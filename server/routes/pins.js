@@ -34,9 +34,15 @@ const naira = (k) => Number(k) / 100;
 router.get(
   '/pins/status',
   wrap(async (_req, res) => {
+    const readiness = await saleReadiness();
+    await new Promise((r) => setImmediate(r)); // keep the shape stable if this ever grows
     res.json({
       ok: true,
-      available: vendors.isConfigured(),
+      available: readiness.ready,
+      configured: vendors.isConfigured(),
+      funded: typeof readiness.float === 'number' ? readiness.float > 0 : null,
+      float: readiness.float ?? null,
+      reason: readiness.reason,
       vendor: config.pinVendor,
       sandbox: Boolean(config.vtuSandbox),
       paymentsConfigured: Boolean(config.paystackSecretKey),
@@ -44,18 +50,67 @@ router.get(
   })
 );
 
+/** Wallet float on its own — used by the admin banner. */
+router.get(
+  '/pins/balance',
+  wrap(async (_req, res) => {
+    const vendor = vendors.current();
+    if (!vendor.isConfigured()) throw new ApiError(503, 'PIN vendor is not configured');
+    if (typeof vendor.balance !== 'function') {
+      return res.json({ ok: true, supported: false, vendor: config.pinVendor });
+    }
+    try {
+      const b = await vendor.balance();
+      res.json({ ok: true, supported: true, vendor: config.pinVendor, ...b });
+    } catch (err) {
+      throw new ApiError(502, `could not read the ${config.pinVendor} wallet`, err.message);
+    }
+  })
+);
+
+/**
+ * Can we actually honour a sale right now?
+ * Configured is not enough — an empty prepaid wallet means every order fails
+ * after the student has paid. When in doubt we say no.
+ */
+async function saleReadiness() {
+  const vendor = vendors.current();
+  if (!vendor.isConfigured()) return { ready: false, reason: 'PIN sales are not open yet.' };
+
+  const items = vendors.catalogue();
+  if (!items.length) return { ready: false, reason: 'No PIN products are enabled.' };
+
+  const cheapest = Math.min(...items.map((i) => i.price));
+  let float = null;
+
+  if (typeof vendor.balance === 'function') {
+    try {
+      float = (await vendor.balance()).naira;
+    } catch {
+      return { ready: false, reason: 'Could not reach the PIN vendor — try again shortly.', float };
+    }
+    if (float < cheapest) {
+      return {
+        ready: false,
+        float,
+        reason: 'PIN sales are paused while the vendor wallet is topped up.',
+      };
+    }
+  }
+  return { ready: true, float };
+}
+
 /** Live catalogue. Prices are computed server-side, never trusted from the client. */
 router.get(
   '/pins/catalogue',
   wrap(async (_req, res) => {
-    const items = vendors.catalogue();
+    const [items, readiness] = await Promise.all([vendors.catalogue(), saleReadiness()]);
     res.json({
       ok: true,
-      available: vendors.isConfigured(),
+      available: readiness.ready,
+      float: readiness.float ?? null,
       items,
-      note: vendors.isConfigured()
-        ? undefined
-        : 'PIN sales are not open yet — the reseller wallet is not funded.',
+      note: readiness.ready ? undefined : readiness.reason,
     });
   })
 );
@@ -103,6 +158,28 @@ router.post(
 
     const item = vendors.catalogue().find((i) => i.id === productId);
     if (!item) throw new ApiError(422, 'unknown PIN product');
+
+    // Never take a student's money for a PIN we cannot buy.
+    const vendor = vendors.current();
+    if (typeof vendor.balance === 'function') {
+      try {
+        const { naira: float } = await vendor.balance();
+        if (float < item.price) {
+          const paused = new ApiError(
+            503,
+            'PIN sales are paused — the payment wallet is being topped up. Please try again shortly.'
+          );
+          paused.expose = true;
+          throw paused;
+        }
+      } catch (err) {
+        if (err instanceof ApiError) throw err;
+        // Balance read failed: fail closed rather than gamble with the student's money.
+        const unknown = new ApiError(503, 'could not confirm PIN stock, please try again shortly');
+        unknown.expose = true;
+        throw unknown;
+      }
+    }
 
     // JAMB cannot be sold without the candidate's profile code.
     if (item.needsProfileCode) {

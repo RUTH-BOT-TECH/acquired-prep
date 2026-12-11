@@ -55,9 +55,11 @@ const config = {
   // only ever vends after the customer's Paystack payment is verified. With no
   // key set the whole feature stays hidden, which is what we want until the
   // reseller account is funded.
-  // which vendor is live: "vtuafrica" (default) or "babspay"
+  // which vendor is live: "vtuafrica" (default), "vtunaija" or "babspay"
   pinVendor: process.env.PIN_VENDOR || 'vtuafrica',
   babspayApiKey: process.env.BABSPAY_API_KEY || '',
+  vtunaijaApiKey: process.env.VTUNAIJA_API_KEY || '',
+  vtunaijaBaseUrl: process.env.VTUNAIJA_BASE_URL || 'https://vtunaija.com.ng/api',
   vtuApiKey: process.env.VTUAFRICA_API_KEY || '',
   vtuBaseUrl:
     process.env.VTUAFRICA_BASE_URL || 'https://vtuafrica.com.ng/portal/api',

@@ -118,3 +118,60 @@ test('JAMB vending refuses to run without a profile code', async () => {
 test('vending requires a unique reference', async () => {
   await assert.rejects(() => examPins.buyPin('waec-result', {}), /reference/i);
 });
+
+/* ------------------------------------------------------------------ */
+/* Vtunaija adapter                                                    */
+/* ------------------------------------------------------------------ */
+
+const vtunaija = require('../server/lib/vtunaija');
+
+test('vtunaija maps their exam ids correctly', () => {
+  assert.equal(vtunaija.PRODUCTS['waec-result'].examName, '1');
+  assert.equal(vtunaija.PRODUCTS['neco-result'].examName, '2');
+  assert.equal(vtunaija.PRODUCTS['nabteb-result'].examName, '3');
+  assert.equal(vtunaija.PRODUCTS['jamb-utme'].examName, '4');
+  assert.equal(vtunaija.PRODUCTS['waec-reg'].examName, '5');
+  assert.equal(vtunaija.PRODUCTS['nbais-result'].examName, '6');
+});
+
+test('JAMB is withheld until the profile-code question is answered', () => {
+  const saved = process.env.VTUNAIJA_JAMB;
+  delete process.env.VTUNAIJA_JAMB;
+  const ids = vtunaija.catalogue().map((i) => i.id);
+  assert.ok(!ids.some((id) => id.startsWith('jamb-')), 'JAMB must not be sold unconfirmed');
+
+  process.env.VTUNAIJA_JAMB = 'unbound';
+  const withJamb = vtunaija.catalogue().map((i) => i.id);
+  assert.ok(withJamb.includes('jamb-utme'), 'JAMB appears once its binding is known');
+  assert.equal(
+    vtunaija.catalogue().find((i) => i.id === 'jamb-utme').needsProfileCode,
+    false,
+    'unbound means no profile code is required'
+  );
+  process.env.VTUNAIJA_JAMB = saved;
+});
+
+test('vtunaija refuses to vend JAMB while gated', async () => {
+  const saved = process.env.VTUNAIJA_JAMB;
+  delete process.env.VTUNAIJA_JAMB;
+  await assert.rejects(() => vtunaija.buyPin('jamb-utme', { ref: 'R1' }), /disabled on vtunaija/i);
+  process.env.VTUNAIJA_JAMB = saved;
+});
+
+test('vtunaija parses parallel pin and serial lists', () => {
+  assert.deepEqual(
+    vtunaija.parsePins({ pin: '111,222', serial: 'AAA,BBB' }),
+    [
+      { serial: 'AAA', pin: '111' },
+      { serial: 'BBB', pin: '222' },
+    ]
+  );
+  // a PIN with no serial must still be delivered, not swallowed
+  assert.deepEqual(vtunaija.parsePins({ pin: '999' }), [{ serial: null, pin: '999' }]);
+  assert.deepEqual(vtunaija.parsePins({ role: 'nothing' }), []);
+});
+
+test('vtunaija never exposes the raw key in a thrown error', async () => {
+  const err = await vtunaija.buyPin('waec-result', { ref: '' }).catch((e) => e);
+  assert.ok(!String(err.message).includes('6c3b5e3e'), 'key must never leak into logs');
+});

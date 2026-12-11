@@ -44,8 +44,11 @@ const babspay = {
   },
 };
 
+const vtunaija = require('./vtunaija');
+
 const registry = {
   vtuafrica: Object.assign(vtuafrica, { id: 'vtuafrica' }),
+  vtunaija,
   babspay,
 };
 
