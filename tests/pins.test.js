@@ -175,3 +175,12 @@ test('vtunaija never exposes the raw key in a thrown error', async () => {
   const err = await vtunaija.buyPin('waec-result', { ref: '' }).catch((e) => e);
   assert.ok(!String(err.message).includes('6c3b5e3e'), 'key must never leak into logs');
 });
+
+test('vtunaija exposes reconciliation because it has no refund endpoint', () => {
+  assert.equal(
+    typeof vtunaija.queryTransaction,
+    'function',
+    'without a refund API, querying the transaction is the only way to resolve a failed vend'
+  );
+  assert.equal(vtunaija.PRODUCTS['jamb-utme'].maxNaira, 7200, 'JAMB stays clamped');
+});

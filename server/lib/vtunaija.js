@@ -222,8 +222,42 @@ async function buyPin(productId, { ref, profileCode, quantity = 1 } = {}) {
   return { raw: d, ref, product: { id: productId, ...p }, pins };
 }
 
+/**
+ * Look a purchase up by request-id.
+ *
+ * This is the only way to learn the truth after a timeout or a `processing`
+ * answer — and it matters because Vtunaija publishes NO refund endpoint. If a
+ * vend debits the wallet and then fails, nothing on their side puts the money
+ * back. Reconciliation is manual, so we must at least know what happened.
+ */
+async function queryTransaction(ref) {
+  const url = new URL(`${BASE()}/transactionquery/index.php`);
+  url.searchParams.set('request-id', ref);
+
+  const res = await fetch(url, {
+    headers: {
+      Authorization: `Token ${config.vtunaijaApiKey}`,
+      'Content-Type': 'application/json',
+      Accept: 'application/json',
+    },
+    signal: AbortSignal.timeout(30_000),
+  });
+  const json = await res.json().catch(() => ({}));
+
+  const d = json.data || {};
+  const state = String(d.status || '').toLowerCase();
+  return {
+    found: Boolean(json.data),
+    status: state || String(json.status || '').toLowerCase(),
+    amount: Number(d.amount || 0),
+    description: d.description || null,
+    raw: json,
+  };
+}
+
 module.exports = {
   id: 'vtunaija',
+  queryTransaction,
   PRODUCTS,
   isConfigured,
   catalogue,

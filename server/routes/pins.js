@@ -379,6 +379,70 @@ router.get(
   })
 );
 
+/**
+ * GET /pins/reconcile?reference=...
+ *
+ * Vtunaija has no refund API, so a vend that debits and then fails leaves money
+ * with them until a human claims it. This asks the vendor what actually
+ * happened and moves the order out of limbo. Safe to call repeatedly.
+ */
+router.get(
+  '/pins/reconcile',
+  wrap(async (req, res) => {
+    const reference = String(req.query.reference || '').trim();
+    const store = await getStore();
+    const order = await store.getPinOrder(reference);
+    if (!order) throw new ApiError(404, 'order not found');
+
+    const vendor = vendors.current();
+    if (typeof vendor.queryTransaction !== 'function') {
+      return res.json({ ok: true, supported: false, status: order.status });
+    }
+
+    const result = await vendor.queryTransaction(reference);
+
+    if (!result.found) {
+      return res.json({
+        ok: true,
+        supported: true,
+        status: order.status,
+        vendorStatus: 'not found at vendor',
+        action: order.status === 'needs_refund' ? 'claim a refund manually' : 'none',
+      });
+    }
+
+    const next =
+      result.status === 'successful' || result.status === 'success'
+        ? 'vendor_completed_without_pin'
+        : result.status === 'processing' || result.status === 'pending'
+          ? 'processing'
+          : order.status;
+
+    const updated = await store.savePinOrder({
+      ...order,
+      status: next === 'processing' ? 'processing' : order.status,
+      error: next === 'vendor_completed_without_pin'
+        ? 'vendor charged and completed but returned no PIN — refund claim required'
+        : order.error,
+    });
+
+    res.json({
+      ok: true,
+      supported: true,
+      status: updated.status,
+      vendorStatus: result.status,
+      amount: result.amount,
+      note: result.description,
+      action:
+        next === 'vendor_completed_without_pin'
+          ? 'contact Vtunaija support with this reference and claim a refund'
+          : next === 'processing'
+            ? 'still in flight — check again shortly'
+            : 'no action needed',
+    });
+  })
+);
+
 /** GET /pins/orders?phone=... — a student's PIN history. */
 router.get(
   '/pins/orders',
