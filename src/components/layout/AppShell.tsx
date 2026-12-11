@@ -84,7 +84,7 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
   };
 
   return (
-    <div className="flex h-full flex-col bg-navy text-[#F2F9F5]">
+    <div className="flex h-full flex-col bg-navy text-[#f7f7f7]">
       <div className="flex h-16 shrink-0 items-center border-b border-white/10 px-5 lg:h-[70px]">
         <button onClick={() => go("/")} aria-label="ACQUIRED PREP home">
           <Logo invert />
@@ -469,7 +469,7 @@ export function AppShell({
 
               <button
                 onClick={() => navigate("/profile")}
-                className="num grid h-10 w-10 shrink-0 place-items-center rounded-full bg-navy text-[12px] font-medium text-[#F2F9F5] transition-transform hover:scale-105"
+                className="num grid h-10 w-10 shrink-0 place-items-center rounded-full bg-navy text-[12px] font-medium text-[#f7f7f7] transition-transform hover:scale-105"
                 aria-label="Open profile"
               >
                 {initials}

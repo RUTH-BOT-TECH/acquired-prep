@@ -29,7 +29,7 @@ export const PREP_CARDS = [
     progress: 72,
     next: "Mock Paper 05 — Saturday 16:00",
     questions: 180,
-    colour: "#04231A",
+    colour: "#131212",
   },
   {
     id: "postutme",
@@ -38,7 +38,7 @@ export const PREP_CARDS = [
     progress: 58,
     next: "Aptitude battery 03 — 45 questions",
     questions: 50,
-    colour: "#0A8A56",
+    colour: "#0b5cab",
   },
   {
     id: "waec",

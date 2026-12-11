@@ -16,7 +16,7 @@ export function useTheme() {
     root.style.colorScheme = theme;
     window.localStorage.setItem(KEY, theme);
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", theme === "dark" ? "#0E1116" : "#04231A");
+    if (meta) meta.setAttribute("content", theme === "dark" ? "#0E1116" : "#131212");
   }, [theme]);
 
   return {

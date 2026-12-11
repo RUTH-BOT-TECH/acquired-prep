@@ -109,12 +109,12 @@ export function AuthLayout({
       </div>
 
       {/* brand column */}
-      <aside className="relative hidden overflow-hidden bg-navy text-[#F2F9F5] lg:block">
+      <aside className="relative hidden overflow-hidden bg-navy text-[#f7f7f7] lg:block">
         <div
           className="absolute inset-0 opacity-[0.13]"
           style={{
             backgroundImage:
-              "repeating-linear-gradient(to bottom, transparent 0 31px, #F2F9F5 31px 32px)",
+              "repeating-linear-gradient(to bottom, transparent 0 31px, #f7f7f7 31px 32px)",
           }}
           aria-hidden="true"
         />
@@ -147,7 +147,7 @@ export function AuthLayout({
 
           <p className="flex items-center gap-2 text-[12px] text-white/45">
             <ShieldCheck className="h-3.5 w-3.5" />
-            Frontend demonstration — no credentials leave your browser.
+            Your password is hashed on our server and never stored in the browser.
           </p>
         </div>
       </aside>

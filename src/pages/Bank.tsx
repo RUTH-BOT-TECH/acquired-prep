@@ -217,7 +217,7 @@ function BankInner({ offlineHint }: { offlineHint?: boolean }) {
                 onClick={() => setSubject(s.name)}
                 className={cn(
                   "flex w-full items-center gap-2.5 rounded-[7px] px-2.5 py-2 text-left transition-colors",
-                  on ? "bg-navy text-[#F2F9F5]" : "hover:bg-bg-deep"
+                  on ? "bg-navy text-[#f7f7f7]" : "hover:bg-bg-deep"
                 )}
               >
                 <span className="text-[15px] leading-none">{s.emoji}</span>

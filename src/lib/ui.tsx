@@ -26,7 +26,7 @@ export function Logo({
   className?: string;
   invert?: boolean;
 }) {
-  const ink = invert ? "#F2F9F5" : "currentColor";
+  const ink = invert ? "#ffffff" : "currentColor";
   return (
     <span className={cn("inline-flex items-center gap-2.5", className)}>
       <svg viewBox="0 0 40 40" className="h-8 w-8 shrink-0" aria-hidden="true">
@@ -35,38 +35,38 @@ export function Logo({
           y="1"
           width="38"
           height="38"
-          rx="10"
-          fill={invert ? "#F2F9F5" : "#04231A"}
+          rx="8"
+          fill={invert ? "#ffffff" : "#0b5cab"}
         />
         {/* open book + rising tick: study → progress */}
         <path
           d="M11.5 13.2c3.1-1.5 6-1.5 8.5.4 2.5-1.9 5.4-1.9 8.5-.4v12.2c-3.1-1.4-6-1.4-8.5.5-2.5-1.9-5.4-1.9-8.5-.5V13.2Z"
           fill="none"
-          stroke={invert ? "#04231A" : "#F2F9F5"}
+          stroke={invert ? "#0b5cab" : "#ffffff"}
           strokeWidth="1.55"
           strokeLinejoin="round"
         />
         <path
           d="M20 13.6v12.3"
-          stroke={invert ? "#04231A" : "#F2F9F5"}
+          stroke={invert ? "#0b5cab" : "#ffffff"}
           strokeWidth="1.4"
           strokeLinecap="round"
         />
         <path
           d="M14.6 18.1c1.2-.35 2.3-.3 3.3.2M14.6 21.2c1.2-.35 2.3-.3 3.3.2"
-          stroke="#34C98A"
+          stroke="#9dc7ea"
           strokeWidth="1.3"
           strokeLinecap="round"
         />
         <path
           d="M25.4 18.1c-1.2-.35-2.3-.3-3.3.2M25.4 21.2c-1.2-.35-2.3-.3-3.3.2"
-          stroke="#34C98A"
+          stroke="#9dc7ea"
           strokeWidth="1.3"
           strokeLinecap="round"
         />
       </svg>
       <span
-        className="text-[15px] font-semibold tracking-[0.14em] leading-none"
+        className="text-[15px] font-bold tracking-[0.08em] leading-none"
         style={{ color: ink }}
       >
         ACQUIRED
@@ -82,16 +82,17 @@ type Variant = "primary" | "accent" | "outline" | "ghost" | "danger" | "quiet";
 type Size = "sm" | "md" | "lg";
 
 const variants: Record<Variant, string> = {
-  primary:
-    "bg-navy text-[#F2F9F5] hover:bg-band-2 active:translate-y-px shadow-[0_1px_2px_rgba(11,27,51,0.18)]",
-  accent:
-    "bg-electric text-white hover:bg-royal active:translate-y-px shadow-[0_1px_2px_rgba(37,99,235,0.25)]",
+  /* solid brand blue — the main call to action */
+  primary: "bg-electric text-white hover:bg-brand-deep",
+  /* same solid treatment, kept as a separate name for call sites */
+  accent: "bg-electric text-white hover:bg-brand-deep",
+  /* white with a grey rule, like Myschool's secondary buttons */
   outline:
-    "bg-surface text-text border border-line-strong hover:border-navy/40 hover:bg-surface-2 active:translate-y-px",
+    "bg-surface text-text border border-line-strong hover:bg-surface-2 hover:border-muted/50",
   ghost: "text-muted hover:text-text hover:bg-bg-deep",
-  danger: "bg-wrong text-white hover:brightness-110 active:translate-y-px",
-  quiet:
-    "bg-band text-band-fg border border-white/15 hover:bg-white/10 active:translate-y-px",
+  danger: "bg-wrong text-white hover:bg-[#b42318]",
+  /* used on dark bands */
+  quiet: "bg-band text-band-fg border border-white/15 hover:bg-white/10",
 };
 
 const sizes: Record<Size, string> = {
@@ -115,7 +116,7 @@ export function Button({
   href?: string;
 }) {
   const cls = cn(
-    "inline-flex items-center justify-center rounded-[7px] font-medium transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] disabled:opacity-50 disabled:pointer-events-none select-none whitespace-nowrap",
+    "inline-flex items-center justify-center rounded-[6px] font-semibold transition-colors duration-150 disabled:opacity-50 disabled:pointer-events-none select-none whitespace-nowrap",
     variants[variant],
     sizes[size],
     className
@@ -156,9 +157,8 @@ export function Card({
   return (
     <div
       className={cn(
-        "rounded-[10px] bg-surface border border-line",
-        hover &&
-          "transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-line-strong hover:-translate-y-0.5 hover:shadow-[0_10px_30px_-18px_rgba(11,27,51,0.35)]",
+        "rounded-[8px] bg-surface border border-line",
+        hover && "transition-colors duration-150 hover:border-line-strong",
         className
       )}
       {...rest}
@@ -180,10 +180,9 @@ export function SectionIndex({
   className?: string;
 }) {
   return (
-    <div className={cn("flex items-center gap-3", className)}>
-      <span className="num text-[11px] font-medium text-electric">{index}</span>
-      <span className="h-px w-6 bg-line-strong" aria-hidden="true" />
-      <span className="label text-muted-warm">{label}</span>
+    <div className={cn("flex items-center gap-2", className)}>
+      <span className="label text-electric">{index}</span>
+      <span className="label text-muted">{label}</span>
     </div>
   );
 }
@@ -203,13 +202,13 @@ export function Pill({
     green: "bg-correct/10 text-correct border-correct/25",
     amber: "bg-flag/10 text-flag border-flag/25",
     red: "bg-wrong/10 text-wrong border-wrong/25",
-    dark: "bg-navy text-[#F2F9F5] border-navy",
+    dark: "bg-band text-band-fg border-band",
     onband: "bg-white/10 text-white border-white/25",
   };
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11.5px] font-medium",
+        "inline-flex items-center gap-1 rounded-[4px] border px-2 py-0.5 text-[11px] font-semibold",
         tones[tone],
         className
       )}
@@ -256,7 +255,7 @@ export function Field({
 }
 
 const controlBase =
-  "w-full rounded-[7px] bg-surface border border-line px-3.5 text-[14.5px] text-text placeholder:text-muted/70 transition-all duration-200 outline-none focus:border-electric focus:ring-[3px] focus:ring-electric/15 disabled:opacity-60";
+  "w-full rounded-[6px] bg-surface border border-line-strong px-3.5 text-[14.5px] text-text placeholder:text-muted/70 transition-colors duration-150 outline-none focus:border-electric focus:ring-[3px] focus:ring-electric/15 disabled:opacity-60";
 
 export function Input({
   className,

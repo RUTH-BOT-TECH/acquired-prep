@@ -28,7 +28,7 @@ export const EXAM_CATEGORIES = [
     years: "2010 – 2025",
     papers: 64,
     progress: 72,
-    colour: "#04231A",
+    colour: "#131212",
     tags: ["Use of English", "Mathematics", "Physics", "Chemistry", "Biology", "Literature"],
   },
   {
@@ -44,7 +44,7 @@ export const EXAM_CATEGORIES = [
     years: "2012 – 2025",
     papers: 88,
     progress: 48,
-    colour: "#0A8A56",
+    colour: "#0b5cab",
     tags: ["Mathematics", "English Language", "Biology", "Government", "Economics"],
   },
   {

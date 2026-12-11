@@ -16,8 +16,8 @@ export const SUBJECTS: Record<
   SubjectId,
   { name: string; code: string; colour: string; total: number }
 > = {
-  english: { name: "Use of English", code: "UTM 101", colour: "#04231A", total: 6 },
-  mathematics: { name: "Mathematics", code: "UTM 102", colour: "#0A8A56", total: 6 },
+  english: { name: "Use of English", code: "UTM 101", colour: "#131212", total: 6 },
+  mathematics: { name: "Mathematics", code: "UTM 102", colour: "#0b5cab", total: 6 },
   physics: { name: "Physics", code: "UTM 103", colour: "#0E9F6E", total: 5 },
   chemistry: { name: "Chemistry", code: "UTM 104", colour: "#B45309", total: 5 },
 };

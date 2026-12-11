@@ -110,7 +110,7 @@ function Trend({ points }: { points: Array<{ label: string; score: number }> }) 
     .join(" ");
   return (
     <svg viewBox={`0 0 ${w} ${h}`} className="h-16 w-full" preserveAspectRatio="none" aria-hidden>
-      <path d={path} fill="none" stroke="#0A8A56" strokeWidth="1.6" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+      <path d={path} fill="none" stroke="#0b5cab" strokeWidth="1.6" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
     </svg>
   );
 }

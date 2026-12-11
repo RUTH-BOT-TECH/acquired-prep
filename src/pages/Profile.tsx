@@ -150,12 +150,12 @@ export default function Profile() {
         {/* identity rail */}
         <aside className="lg:sticky lg:top-28 lg:self-start">
           <Card className="overflow-hidden">
-            <div className="relative bg-navy px-5 py-6 text-center text-[#F2F9F5]">
+            <div className="relative bg-navy px-5 py-6 text-center text-[#f7f7f7]">
               <div
                 className="pointer-events-none absolute inset-0 opacity-[0.12]"
                 style={{
                   backgroundImage:
-                    "repeating-linear-gradient(to bottom, transparent 0 23px, #F2F9F5 23px 24px)",
+                    "repeating-linear-gradient(to bottom, transparent 0 23px, #f7f7f7 23px 24px)",
                 }}
                 aria-hidden="true"
               />
@@ -355,7 +355,7 @@ export default function Profile() {
                               className={cn(
                                 "rounded-full border px-3.5 py-1.5 text-[13px] font-medium transition-all duration-200",
                                 on
-                                  ? "border-navy bg-navy text-[#F2F9F5]"
+                                  ? "border-navy bg-navy text-[#f7f7f7]"
                                   : "border-line bg-surface text-muted hover:border-line-strong hover:text-text"
                               )}
                             >
@@ -528,14 +528,14 @@ export default function Profile() {
                             className={cn(
                               "mb-3.5 flex h-20 items-end gap-2 rounded-[6px] border p-3",
                               opt.id === "light"
-                                ? "border-line bg-[#F2F9F5]"
+                                ? "border-line bg-[#f7f7f7]"
                                 : "border-[#262C35] bg-[#0E1116]"
                             )}
                           >
                             <span
                               className={cn(
                                 "h-2 w-10 rounded-full",
-                                opt.id === "light" ? "bg-[#04231A]" : "bg-[#F2F1EC]"
+                                opt.id === "light" ? "bg-[#131212]" : "bg-[#F2F1EC]"
                               )}
                             />
                             <span className="h-2 w-6 rounded-full bg-[#08804F]" />

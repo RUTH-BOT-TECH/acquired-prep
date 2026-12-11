@@ -210,7 +210,7 @@ export default function Learning() {
                 className={cn(
                   "shrink-0 rounded-full border px-3.5 py-1.5 text-[12.5px] font-medium transition-all duration-200",
                   subject === c.id
-                    ? "border-navy bg-navy text-[#F2F9F5]"
+                    ? "border-navy bg-navy text-[#f7f7f7]"
                     : "border-line bg-surface text-muted hover:border-line-strong hover:text-text"
                 )}
               >

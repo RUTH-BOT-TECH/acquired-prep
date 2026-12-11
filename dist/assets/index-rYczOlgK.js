@@ -26188,7 +26188,7 @@ function Logo({
   className,
   invert = false
 }) {
-  const ink = invert ? "#F2F9F5" : "currentColor";
+  const ink = invert ? "#ffffff" : "currentColor";
   return /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: cn("inline-flex items-center gap-2.5", className), children: [
     /* @__PURE__ */ jsxRuntimeExports.jsxs("svg", { viewBox: "0 0 40 40", className: "h-8 w-8 shrink-0", "aria-hidden": "true", children: [
       /* @__PURE__ */ jsxRuntimeExports.jsx(
@@ -26198,8 +26198,8 @@ function Logo({
           y: "1",
           width: "38",
           height: "38",
-          rx: "10",
-          fill: invert ? "#F2F9F5" : "#04231A"
+          rx: "8",
+          fill: invert ? "#ffffff" : "#0b5cab"
         }
       ),
       /* @__PURE__ */ jsxRuntimeExports.jsx(
@@ -26207,7 +26207,7 @@ function Logo({
         {
           d: "M11.5 13.2c3.1-1.5 6-1.5 8.5.4 2.5-1.9 5.4-1.9 8.5-.4v12.2c-3.1-1.4-6-1.4-8.5.5-2.5-1.9-5.4-1.9-8.5-.5V13.2Z",
           fill: "none",
-          stroke: invert ? "#04231A" : "#F2F9F5",
+          stroke: invert ? "#0b5cab" : "#ffffff",
           strokeWidth: "1.55",
           strokeLinejoin: "round"
         }
@@ -26216,7 +26216,7 @@ function Logo({
         "path",
         {
           d: "M20 13.6v12.3",
-          stroke: invert ? "#04231A" : "#F2F9F5",
+          stroke: invert ? "#0b5cab" : "#ffffff",
           strokeWidth: "1.4",
           strokeLinecap: "round"
         }
@@ -26225,7 +26225,7 @@ function Logo({
         "path",
         {
           d: "M14.6 18.1c1.2-.35 2.3-.3 3.3.2M14.6 21.2c1.2-.35 2.3-.3 3.3.2",
-          stroke: "#34C98A",
+          stroke: "#9dc7ea",
           strokeWidth: "1.3",
           strokeLinecap: "round"
         }
@@ -26234,7 +26234,7 @@ function Logo({
         "path",
         {
           d: "M25.4 18.1c-1.2-.35-2.3-.3-3.3.2M25.4 21.2c-1.2-.35-2.3-.3-3.3.2",
-          stroke: "#34C98A",
+          stroke: "#9dc7ea",
           strokeWidth: "1.3",
           strokeLinecap: "round"
         }
@@ -26243,7 +26243,7 @@ function Logo({
     /* @__PURE__ */ jsxRuntimeExports.jsxs(
       "span",
       {
-        className: "text-[15px] font-semibold tracking-[0.14em] leading-none",
+        className: "text-[15px] font-bold tracking-[0.08em] leading-none",
         style: { color: ink },
         children: [
           "ACQUIRED",
@@ -26254,12 +26254,16 @@ function Logo({
   ] });
 }
 const variants = {
-  primary: "bg-navy text-[#F2F9F5] hover:bg-band-2 active:translate-y-px shadow-[0_1px_2px_rgba(11,27,51,0.18)]",
-  accent: "bg-electric text-white hover:bg-royal active:translate-y-px shadow-[0_1px_2px_rgba(37,99,235,0.25)]",
-  outline: "bg-surface text-text border border-line-strong hover:border-navy/40 hover:bg-surface-2 active:translate-y-px",
+  /* solid brand blue — the main call to action */
+  primary: "bg-electric text-white hover:bg-brand-deep",
+  /* same solid treatment, kept as a separate name for call sites */
+  accent: "bg-electric text-white hover:bg-brand-deep",
+  /* white with a grey rule, like Myschool's secondary buttons */
+  outline: "bg-surface text-text border border-line-strong hover:bg-surface-2 hover:border-muted/50",
   ghost: "text-muted hover:text-text hover:bg-bg-deep",
-  danger: "bg-wrong text-white hover:brightness-110 active:translate-y-px",
-  quiet: "bg-band text-band-fg border border-white/15 hover:bg-white/10 active:translate-y-px"
+  danger: "bg-wrong text-white hover:bg-[#b42318]",
+  /* used on dark bands */
+  quiet: "bg-band text-band-fg border border-white/15 hover:bg-white/10"
 };
 const sizes = {
   sm: "h-9 px-3.5 text-[13px] gap-1.5",
@@ -26276,7 +26280,7 @@ function Button({
   ...rest
 }) {
   const cls = cn(
-    "inline-flex items-center justify-center rounded-[7px] font-medium transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] disabled:opacity-50 disabled:pointer-events-none select-none whitespace-nowrap",
+    "inline-flex items-center justify-center rounded-[6px] font-semibold transition-colors duration-150 disabled:opacity-50 disabled:pointer-events-none select-none whitespace-nowrap",
     variants[variant],
     sizes[size],
     className
@@ -26306,8 +26310,8 @@ function Card({
     "div",
     {
       className: cn(
-        "rounded-[10px] bg-surface border border-line",
-        hover2 && "transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-line-strong hover:-translate-y-0.5 hover:shadow-[0_10px_30px_-18px_rgba(11,27,51,0.35)]",
+        "rounded-[8px] bg-surface border border-line",
+        hover2 && "transition-colors duration-150 hover:border-line-strong",
         className
       ),
       ...rest,
@@ -26326,14 +26330,14 @@ function Pill({
     green: "bg-correct/10 text-correct border-correct/25",
     amber: "bg-flag/10 text-flag border-flag/25",
     red: "bg-wrong/10 text-wrong border-wrong/25",
-    dark: "bg-navy text-[#F2F9F5] border-navy",
+    dark: "bg-band text-band-fg border-band",
     onband: "bg-white/10 text-white border-white/25"
   };
   return /* @__PURE__ */ jsxRuntimeExports.jsx(
     "span",
     {
       className: cn(
-        "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11.5px] font-medium",
+        "inline-flex items-center gap-1 rounded-[4px] border px-2 py-0.5 text-[11px] font-semibold",
         tones[tone],
         className
       ),
@@ -26361,7 +26365,7 @@ function Field({
     ] })
   ] });
 }
-const controlBase = "w-full rounded-[7px] bg-surface border border-line px-3.5 text-[14.5px] text-text placeholder:text-muted/70 transition-all duration-200 outline-none focus:border-electric focus:ring-[3px] focus:ring-electric/15 disabled:opacity-60";
+const controlBase = "w-full rounded-[6px] bg-surface border border-line-strong px-3.5 text-[14.5px] text-text placeholder:text-muted/70 transition-colors duration-150 outline-none focus:border-electric focus:ring-[3px] focus:ring-electric/15 disabled:opacity-60";
 function Input({
   className,
   invalid,
@@ -26829,7 +26833,7 @@ function useTheme() {
     root.style.colorScheme = theme;
     window.localStorage.setItem(KEY, theme);
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", theme === "dark" ? "#0E1116" : "#04231A");
+    if (meta) meta.setAttribute("content", theme === "dark" ? "#0E1116" : "#131212");
   }, [theme]);
   return {
     theme,
@@ -26863,7 +26867,7 @@ const EXAM_CATEGORIES = [
     years: "2010 – 2025",
     papers: 64,
     progress: 72,
-    colour: "#04231A",
+    colour: "#131212",
     tags: ["Use of English", "Mathematics", "Physics", "Chemistry", "Biology", "Literature"]
   },
   {
@@ -26878,7 +26882,7 @@ const EXAM_CATEGORIES = [
     years: "2012 – 2025",
     papers: 88,
     progress: 48,
-    colour: "#0A8A56",
+    colour: "#0b5cab",
     tags: ["Mathematics", "English Language", "Biology", "Government", "Economics"]
   },
   {
@@ -27131,24 +27135,21 @@ const PROMOS = [
     title: "7,116 past questions. 25 subjects. All free to start.",
     body: "Sit real past questions in the exact CBT environment JAMB uses — then see why every answer was right.",
     cta: "Start a free mock",
-    href: "/exams",
-    tone: "from-[#04231A] via-[#06402A] to-[#0A8A56]"
+    href: "/exams"
   },
   {
     kicker: "Offline packs",
     title: "Download all 25 subjects. Study with no data.",
-    body: "1 MB for the entire bank. Load it once, revise on the bus, in the hostel, during a blackout.",
+    body: "About 1 MB for the entire bank. Load it once, revise on the bus, in the hostel, during a blackout.",
     cta: "Get the packs",
-    href: "/bank",
-    tone: "from-[#053B3F] via-[#076B45] to-[#12A86B]"
+    href: "/bank"
   },
   {
     kicker: "New · 2027",
     title: "WAEC & NECO scratch cards, sold at cost.",
     body: "Result checkers and registration PINs, delivered in minutes. No queue, no middleman markup.",
     cta: "See PIN prices",
-    href: "/premium",
-    tone: "from-[#3B2A05] via-[#7A4E06] to-[#B45309]"
+    href: "/premium"
   }
 ];
 function PromoRail() {
@@ -27159,64 +27160,43 @@ function PromoRail() {
     return () => window.clearInterval(id2);
   }, []);
   const p = PROMOS[i];
-  return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "relative overflow-hidden rounded-[12px] border border-line", children: [
-    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: cn("bg-gradient-to-br px-6 py-9 text-[#F2F9F5] sm:px-10 sm:py-12", p.tone), children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsx(
-        "div",
-        {
-          className: "pointer-events-none absolute inset-0 opacity-[0.07]",
-          style: {
-            backgroundImage: "repeating-linear-gradient(to bottom, transparent 0 27px, #F2F9F5 27px 28px)"
-          },
-          "aria-hidden": "true"
-        }
-      ),
-      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "relative", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "label text-white/60", children: p.kicker }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "display mt-3 max-w-[20ch] text-[clamp(1.5rem,4vw,2.3rem)] font-semibold", children: p.title }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-3 max-w-[46ch] text-[14px] leading-relaxed text-white/75", children: p.body }),
-        /* @__PURE__ */ jsxRuntimeExports.jsxs(
-          Button,
-          {
-            className: "mt-6 bg-[#F2F9F5] text-[#04231A] hover:bg-white",
-            onClick: () => navigate(p.href),
-            children: [
-              p.cta,
-              " ",
-              /* @__PURE__ */ jsxRuntimeExports.jsx(ArrowRight, { className: "h-4 w-4" })
-            ]
-          }
-        )
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "overflow-hidden rounded-[8px] border border-line bg-surface", children: [
+    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "relative px-6 py-8 sm:px-8 sm:py-10", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "label text-electric", children: p.kicker }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "display mt-2.5 max-w-[24ch] text-[clamp(1.35rem,3.2vw,1.9rem)]", children: p.title }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-2.5 max-w-[52ch] text-[14px] leading-relaxed text-muted", children: p.body }),
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-5 flex items-center gap-3", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx(Button, { variant: "primary", onClick: () => navigate(p.href), children: p.cta }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "ml-auto flex items-center gap-1.5", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx(
+            "button",
+            {
+              onClick: () => setI((v) => (v - 1 + PROMOS.length) % PROMOS.length),
+              "aria-label": "Previous",
+              className: "grid h-8 w-8 place-items-center rounded-[6px] border border-line-strong text-muted hover:bg-surface-2 hover:text-text",
+              children: /* @__PURE__ */ jsxRuntimeExports.jsx(ChevronLeft, { className: "h-4 w-4" })
+            }
+          ),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(
+            "button",
+            {
+              onClick: () => setI((v) => (v + 1) % PROMOS.length),
+              "aria-label": "Next",
+              className: "grid h-8 w-8 place-items-center rounded-[6px] border border-line-strong text-muted hover:bg-surface-2 hover:text-text",
+              children: /* @__PURE__ */ jsxRuntimeExports.jsx(ChevronRight, { className: "h-4 w-4" })
+            }
+          )
+        ] })
       ] })
     ] }),
-    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "absolute bottom-4 right-4 flex items-center gap-1.5 sm:bottom-5 sm:right-6", children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsx(
-        "button",
-        {
-          onClick: () => setI((v) => (v - 1 + PROMOS.length) % PROMOS.length),
-          "aria-label": "Previous",
-          className: "grid h-7 w-7 place-items-center rounded-full border border-white/25 text-white/70 hover:bg-white/10",
-          children: /* @__PURE__ */ jsxRuntimeExports.jsx(ChevronLeft, { className: "h-3.5 w-3.5" })
-        }
-      ),
-      /* @__PURE__ */ jsxRuntimeExports.jsx(
-        "button",
-        {
-          onClick: () => setI((v) => (v + 1) % PROMOS.length),
-          "aria-label": "Next",
-          className: "grid h-7 w-7 place-items-center rounded-full border border-white/25 text-white/70 hover:bg-white/10",
-          children: /* @__PURE__ */ jsxRuntimeExports.jsx(ChevronRight, { className: "h-3.5 w-3.5" })
-        }
-      )
-    ] }),
-    /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "absolute bottom-5 left-6 flex gap-1.5 sm:left-10", children: PROMOS.map((_, n) => /* @__PURE__ */ jsxRuntimeExports.jsx(
+    /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "flex gap-1.5 border-t border-line bg-surface-2 px-6 py-2.5 sm:px-8", children: PROMOS.map((_, n) => /* @__PURE__ */ jsxRuntimeExports.jsx(
       "button",
       {
         onClick: () => setI(n),
         "aria-label": `Promo ${n + 1}`,
         className: cn(
-          "h-1 rounded-full transition-all",
-          n === i ? "w-6 bg-white" : "w-1.5 bg-white/40"
+          "h-1.5 rounded-full transition-all",
+          n === i ? "w-7 bg-electric" : "w-1.5 bg-line-strong, hover:bg-muted"
         )
       },
       n
@@ -27230,7 +27210,7 @@ const TESTS = [
     blurb: "Build any paper — choose subjects, length and pace — and sit it in the real exam interface.",
     href: "/exams",
     icon: MonitorPlay,
-    accent: "#04231A",
+    accent: "#0b5cab",
     tag: "Core",
     live: true
   },
@@ -27240,7 +27220,7 @@ const TESTS = [
     blurb: "Real UTME past questions, 400-point scoring, full 4-subject mock papers.",
     href: "/ctf/all",
     icon: Timer,
-    accent: "#0A8A56",
+    accent: "#0b5cab",
     tag: "4 subjects",
     live: true
   },
@@ -27250,7 +27230,7 @@ const TESTS = [
     blurb: "Browse all 7,116 questions by subject and year, with worked explanations.",
     href: "/bank",
     icon: BookOpenCheck,
-    accent: "#0D6E63",
+    accent: "#067647",
     tag: "25 subjects",
     live: true
   },
@@ -27260,7 +27240,7 @@ const TESTS = [
     blurb: "Theory and objective practice built from WAEC and NECO past papers.",
     href: "/exams",
     icon: Newspaper,
-    accent: "#7A4E06",
+    accent: "#b45309",
     tag: "Coming"
   }
 ];
@@ -27346,7 +27326,7 @@ function YourFeed() {
       /* @__PURE__ */ jsxRuntimeExports.jsxs(Card, { className: "p-5 lg:col-span-2", children: [
         user ? /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex flex-wrap items-center justify-between gap-4", children: [
           /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-4", children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "relative grid h-14 w-14 place-items-center rounded-full bg-navy text-[17px] font-medium text-[#F2F9F5]", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "relative grid h-14 w-14 place-items-center rounded-full bg-bg-deep text-[17px] font-semibold text-text", children: [
               user.name.slice(0, 1).toUpperCase(),
               user.streak > 0 && /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "absolute -bottom-1 -right-1 flex items-center gap-0.5 rounded-full border border-line bg-surface px-1.5 py-0.5 text-[10px] font-medium text-flag", children: [
                 /* @__PURE__ */ jsxRuntimeExports.jsx(Flame, { className: "h-2.5 w-2.5" }),
@@ -27622,13 +27602,13 @@ function AuthLayout({
         ORG.address
       ] })
     ] }),
-    /* @__PURE__ */ jsxRuntimeExports.jsxs("aside", { className: "relative hidden overflow-hidden bg-navy text-[#F2F9F5] lg:block", children: [
+    /* @__PURE__ */ jsxRuntimeExports.jsxs("aside", { className: "relative hidden overflow-hidden bg-navy text-[#f7f7f7] lg:block", children: [
       /* @__PURE__ */ jsxRuntimeExports.jsx(
         "div",
         {
           className: "absolute inset-0 opacity-[0.13]",
           style: {
-            backgroundImage: "repeating-linear-gradient(to bottom, transparent 0 31px, #F2F9F5 31px 32px)"
+            backgroundImage: "repeating-linear-gradient(to bottom, transparent 0 31px, #f7f7f7 31px 32px)"
           },
           "aria-hidden": "true"
         }
@@ -27653,7 +27633,7 @@ function AuthLayout({
         ] }),
         /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "flex items-center gap-2 text-[12px] text-white/45", children: [
           /* @__PURE__ */ jsxRuntimeExports.jsx(ShieldCheck, { className: "h-3.5 w-3.5" }),
-          "Frontend demonstration — no credentials leave your browser."
+          "Your password is hashed on our server and never stored in the browser."
         ] })
       ] })
     ] })
@@ -28361,7 +28341,7 @@ function SidebarContent({ onNavigate }) {
     navigate(href);
     onNavigate?.();
   };
-  return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex h-full flex-col bg-navy text-[#F2F9F5]", children: [
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex h-full flex-col bg-navy text-[#f7f7f7]", children: [
     /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "flex h-16 shrink-0 items-center border-b border-white/10 px-5 lg:h-[70px]", children: /* @__PURE__ */ jsxRuntimeExports.jsx("button", { onClick: () => go("/"), "aria-label": "ACQUIRED PREP home", children: /* @__PURE__ */ jsxRuntimeExports.jsx(Logo, { invert: true }) }) }),
     /* @__PURE__ */ jsxRuntimeExports.jsxs("nav", { className: "flex-1 overflow-y-auto px-3 py-5 thin-scroll", "aria-label": "Dashboard", children: [
       /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "label px-3 pb-3 text-white/40", children: "Preparation" }),
@@ -28691,7 +28671,7 @@ function AppShell({
             "button",
             {
               onClick: () => navigate("/profile"),
-              className: "num grid h-10 w-10 shrink-0 place-items-center rounded-full bg-navy text-[12px] font-medium text-[#F2F9F5] transition-transform hover:scale-105",
+              className: "num grid h-10 w-10 shrink-0 place-items-center rounded-full bg-navy text-[12px] font-medium text-[#f7f7f7] transition-transform hover:scale-105",
               "aria-label": "Open profile",
               children: initials
             }
@@ -28810,13 +28790,13 @@ function Dashboard() {
         ] })
       ] }),
       children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "relative overflow-hidden rounded-[12px] bg-navy p-5 text-[#F2F9F5] sm:p-6", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "relative overflow-hidden rounded-[12px] bg-navy p-5 text-[#f7f7f7] sm:p-6", children: [
           /* @__PURE__ */ jsxRuntimeExports.jsx(
             "div",
             {
               className: "pointer-events-none absolute inset-0 opacity-[0.1]",
               style: {
-                backgroundImage: "repeating-linear-gradient(to bottom, transparent 0 27px, #F2F9F5 27px 28px)"
+                backgroundImage: "repeating-linear-gradient(to bottom, transparent 0 27px, #f7f7f7 27px 28px)"
               },
               "aria-hidden": "true"
             }
@@ -29084,7 +29064,7 @@ function Trend({ points }) {
   const h = 34;
   const step = w / (points.length - 1);
   const path = points.map((p, i) => `${i === 0 ? "M" : "L"} ${(i * step).toFixed(2)} ${(h - p.score / max * h).toFixed(2)}`).join(" ");
-  return /* @__PURE__ */ jsxRuntimeExports.jsx("svg", { viewBox: `0 0 ${w} ${h}`, className: "h-16 w-full", preserveAspectRatio: "none", "aria-hidden": true, children: /* @__PURE__ */ jsxRuntimeExports.jsx("path", { d: path, fill: "none", stroke: "#0A8A56", strokeWidth: "1.6", strokeLinecap: "round", vectorEffect: "non-scaling-stroke" }) });
+  return /* @__PURE__ */ jsxRuntimeExports.jsx("svg", { viewBox: `0 0 ${w} ${h}`, className: "h-16 w-full", preserveAspectRatio: "none", "aria-hidden": true, children: /* @__PURE__ */ jsxRuntimeExports.jsx("path", { d: path, fill: "none", stroke: "#0b5cab", strokeWidth: "1.6", strokeLinecap: "round", vectorEffect: "non-scaling-stroke" }) });
 }
 function Results() {
   const { navigate } = useRouter();
@@ -29422,7 +29402,12 @@ const EMPTY_PROFILE = { name: "", email: "", phone: "", school: "", bio: "" };
 function Profile() {
   const toast = useToast();
   const { theme, toggle } = useTheme();
-  const { user, refresh } = useAuth();
+  const { user, exam, refresh } = useAuth();
+  const examDate = (() => {
+    const raw = exam?.date;
+    const d = raw ? new Date(raw) : null;
+    return d && !Number.isNaN(d.getTime()) ? d : null;
+  })();
   const [tab, setTab] = reactExports.useState("profile");
   const live = {
     name: user?.name ?? "",
@@ -29443,7 +29428,7 @@ function Profile() {
   const [deleteOpen, setDeleteOpen] = reactExports.useState(false);
   const [prefs, setPrefs] = reactExports.useState({
     targetExam: "JAMB UTME",
-    examYear: "2026",
+    examYear: "2027",
     subjects: ["Use of English", "Mathematics", "Physics", "Chemistry"],
     dailyDrill: true,
     weeklyReport: true,
@@ -29520,41 +29505,42 @@ function Profile() {
       ] }),
       children: [
         /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "grid gap-6 lg:grid-cols-[260px_minmax(0,1fr)]", children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsxs("aside", { className: "lg:sticky lg:top-28 lg:self-start", children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsxs(Card, { className: "overflow-hidden", children: [
-              /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "relative bg-navy px-5 py-6 text-center text-[#F2F9F5]", children: [
-                /* @__PURE__ */ jsxRuntimeExports.jsx(
-                  "div",
-                  {
-                    className: "pointer-events-none absolute inset-0 opacity-[0.12]",
-                    style: {
-                      backgroundImage: "repeating-linear-gradient(to bottom, transparent 0 23px, #F2F9F5 23px 24px)"
-                    },
-                    "aria-hidden": "true"
-                  }
-                ),
-                /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "relative", children: [
-                  /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "num mx-auto grid h-16 w-16 place-items-center rounded-full bg-electric text-[20px] font-medium", children: (user?.name || "?").split(" ").filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join("") }),
-                  /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-3.5 text-[15.5px] font-semibold", children: profile.name }),
-                  /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "num mt-1 text-[11.5px] text-white/55", children: user?.phone ?? "" }),
-                  /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-3.5 flex justify-center", children: /* @__PURE__ */ jsxRuntimeExports.jsx(Pill, { tone: "onband", children: user?.premium ? "Premium" : "Free plan" }) })
-                ] })
-              ] }),
-              /* @__PURE__ */ jsxRuntimeExports.jsx("dl", { className: "divide-y divide-line px-5 py-1", children: [
-                { k: "Target exam", v: prefs.targetExam },
-                { k: "Exam date", v: "02 May 2026" },
-                { k: "Member since", v: user?.createdAt ? new Date(user.createdAt).toLocaleDateString("en-NG", { month: "short", year: "numeric" }) : "—" },
-                { k: "Study streak", v: `${user?.streak ?? 0} days` }
-              ].map((m) => /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center justify-between gap-3 py-3", children: [
-                /* @__PURE__ */ jsxRuntimeExports.jsx("dt", { className: "label text-muted-warm", children: m.k }),
-                /* @__PURE__ */ jsxRuntimeExports.jsx("dd", { className: "text-[13.5px] font-medium", children: m.v })
-              ] }, m.k)) })
+          /* @__PURE__ */ jsxRuntimeExports.jsx("aside", { className: "lg:sticky lg:top-28 lg:self-start", children: /* @__PURE__ */ jsxRuntimeExports.jsxs(Card, { className: "overflow-hidden", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "relative bg-navy px-5 py-6 text-center text-[#f7f7f7]", children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx(
+                "div",
+                {
+                  className: "pointer-events-none absolute inset-0 opacity-[0.12]",
+                  style: {
+                    backgroundImage: "repeating-linear-gradient(to bottom, transparent 0 23px, #f7f7f7 23px 24px)"
+                  },
+                  "aria-hidden": "true"
+                }
+              ),
+              /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "relative", children: [
+                /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "num mx-auto grid h-16 w-16 place-items-center rounded-full bg-electric text-[20px] font-medium", children: (user?.name || "?").split(" ").filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join("") }),
+                /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-3.5 text-[15.5px] font-semibold", children: profile.name }),
+                /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "num mt-1 text-[11.5px] text-white/55", children: user?.phone ?? "" }),
+                /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-3.5 flex justify-center", children: /* @__PURE__ */ jsxRuntimeExports.jsx(Pill, { tone: "onband", children: user?.premium ? "Premium" : "Free plan" }) })
+              ] })
             ] }),
-            /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-4 rounded-[10px] border border-line bg-surface-2 p-4", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "text-[12.5px] leading-relaxed text-muted", children: [
-              /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "label mr-1.5 text-electric", children: "Note" }),
-              "This frontend has no backend. Profile edits reset when you reload the page."
-            ] }) })
-          ] }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("dl", { className: "divide-y divide-line px-5 py-1", children: [
+              { k: "Target exam", v: prefs.targetExam },
+              {
+                k: "Exam date",
+                v: examDate ? examDate.toLocaleDateString("en-NG", {
+                  day: "2-digit",
+                  month: "short",
+                  year: "numeric"
+                }) : "17 Apr 2027"
+              },
+              { k: "Member since", v: user?.createdAt ? new Date(user.createdAt).toLocaleDateString("en-NG", { month: "short", year: "numeric" }) : "—" },
+              { k: "Study streak", v: `${user?.streak ?? 0} days` }
+            ].map((m) => /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center justify-between gap-3 py-3", children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx("dt", { className: "label text-muted-warm", children: m.k }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("dd", { className: "text-[13.5px] font-medium", children: m.v })
+            ] }, m.k)) })
+          ] }) }),
           /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "min-w-0", children: [
             /* @__PURE__ */ jsxRuntimeExports.jsx(Tabs, { layoutId: "settings-tabs", tabs: TABS, value: tab, onChange: setTab }),
             /* @__PURE__ */ jsxRuntimeExports.jsxs(
@@ -29688,7 +29674,7 @@ function Profile() {
                                 ),
                                 className: cn(
                                   "rounded-full border px-3.5 py-1.5 text-[13px] font-medium transition-all duration-200",
-                                  on ? "border-navy bg-navy text-[#F2F9F5]" : "border-line bg-surface text-muted hover:border-line-strong hover:text-text"
+                                  on ? "border-navy bg-navy text-[#f7f7f7]" : "border-line bg-surface text-muted hover:border-line-strong hover:text-text"
                                 ),
                                 children: [
                                   on && /* @__PURE__ */ jsxRuntimeExports.jsx(Check, { className: "mr-1.5 inline h-3 w-3 align-[-1px]" }),
@@ -29846,7 +29832,7 @@ function Profile() {
                               {
                                 className: cn(
                                   "mb-3.5 flex h-20 items-end gap-2 rounded-[6px] border p-3",
-                                  opt.id === "light" ? "border-line bg-[#F2F9F5]" : "border-[#262C35] bg-[#0E1116]"
+                                  opt.id === "light" ? "border-line bg-[#f7f7f7]" : "border-[#262C35] bg-[#0E1116]"
                                 ),
                                 children: [
                                   /* @__PURE__ */ jsxRuntimeExports.jsx(
@@ -29854,7 +29840,7 @@ function Profile() {
                                     {
                                       className: cn(
                                         "h-2 w-10 rounded-full",
-                                        opt.id === "light" ? "bg-[#04231A]" : "bg-[#F2F1EC]"
+                                        opt.id === "light" ? "bg-[#131212]" : "bg-[#F2F1EC]"
                                       )
                                     }
                                   ),
@@ -30654,7 +30640,7 @@ function CbtClassic({ subject: routeSubject }) {
       ] }) }),
       /* @__PURE__ */ jsxRuntimeExports.jsxs("main", { className: "mx-auto max-w-[1080px] px-5 py-8 sm:px-8", children: [
         /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "overflow-hidden rounded-[12px] border border-line bg-surface", children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "relative bg-navy px-6 py-8 text-[#F2F9F5] sm:px-9", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "relative flex flex-col gap-7 sm:flex-row sm:items-end sm:justify-between", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "relative bg-navy px-6 py-8 text-[#f7f7f7] sm:px-9", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "relative flex flex-col gap-7 sm:flex-row sm:items-end sm:justify-between", children: [
             /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
               /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "label text-white/50", children: "Final score" }),
               /* @__PURE__ */ jsxRuntimeExports.jsx("h1", { className: "display mt-3 text-[clamp(1.6rem,4vw,2.6rem)] font-semibold", children: report.jambScore != null ? `${report.jambScore} / 400` : `${report.percent}%` }),
@@ -31216,7 +31202,7 @@ function BankInner({ offlineHint }) {
               onClick: () => setSubject(s.name),
               className: cn(
                 "flex w-full items-center gap-2.5 rounded-[7px] px-2.5 py-2 text-left transition-colors",
-                on ? "bg-navy text-[#F2F9F5]" : "hover:bg-bg-deep"
+                on ? "bg-navy text-[#f7f7f7]" : "hover:bg-bg-deep"
               ),
               children: [
                 /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-[15px] leading-none", children: s.emoji }),
@@ -31374,7 +31360,7 @@ function Bank({ offline = false }) {
   }
   return /* @__PURE__ */ jsxRuntimeExports.jsx(PublicShell, { children: /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mx-auto max-w-[1240px] px-4 pb-16 pt-6 sm:px-6 lg:px-8", children: content }) });
 }
-const MEDAL_TONE = ["#B45309", "#5F7768", "#7A4E06"];
+const MEDAL_TONE = ["#B45309", "#5F7768", "#b45309"];
 function Leaderboard() {
   const { user, ready } = useRequireAuth();
   const [rows, setRows] = reactExports.useState([]);
@@ -31558,7 +31544,7 @@ function Inner({ signedIn }) {
             onClick: () => setYearly(o.id),
             className: cn(
               "rounded-[5px] px-3 py-1.5 text-[12.5px] font-medium transition-colors",
-              yearly === o.id ? "bg-navy text-[#F2F9F5]" : "text-muted hover:text-text"
+              yearly === o.id ? "bg-navy text-[#f7f7f7]" : "text-muted hover:text-text"
             ),
             children: o.label
           },

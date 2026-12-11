@@ -423,12 +423,12 @@ export default function Cbt() {
             transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
           >
             <div className="overflow-hidden rounded-[12px] border border-line bg-surface">
-              <div className="relative bg-navy px-6 py-8 text-[#F2F9F5] sm:px-9">
+              <div className="relative bg-navy px-6 py-8 text-[#f7f7f7] sm:px-9">
                 <div
                   className="pointer-events-none absolute inset-0 opacity-[0.1]"
                   style={{
                     backgroundImage:
-                      "repeating-linear-gradient(to bottom, transparent 0 27px, #F2F9F5 27px 28px)",
+                      "repeating-linear-gradient(to bottom, transparent 0 27px, #f7f7f7 27px 28px)",
                   }}
                   aria-hidden="true"
                 />
@@ -755,7 +755,7 @@ export default function Cbt() {
                     className={cn(
                       "num relative grid aspect-square place-items-center rounded-[6px] border text-[11.5px] font-medium transition-all duration-200",
                       isCurrent
-                        ? "border-navy bg-navy text-[#F2F9F5] ring-2 ring-electric ring-offset-2 ring-offset-surface"
+                        ? "border-navy bg-navy text-[#f7f7f7] ring-2 ring-electric ring-offset-2 ring-offset-surface"
                         : isAnswered
                           ? "border-electric/40 bg-electric/12 text-electric hover:bg-electric/20"
                           : "border-line bg-surface text-muted hover:border-line-strong hover:bg-surface-2"
@@ -886,7 +886,7 @@ export default function Cbt() {
                       className={cn(
                         "num relative grid aspect-square place-items-center rounded-[6px] border text-[12px] font-medium",
                         i === current
-                          ? "border-navy bg-navy text-[#F2F9F5] ring-2 ring-electric ring-offset-2"
+                          ? "border-navy bg-navy text-[#f7f7f7] ring-2 ring-electric ring-offset-2"
                           : isAnswered
                             ? "border-electric/40 bg-electric/12 text-electric"
                             : "border-line text-muted"

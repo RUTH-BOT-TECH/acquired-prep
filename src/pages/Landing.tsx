@@ -33,15 +33,13 @@ const PROMOS = [
     body: "Sit real past questions in the exact CBT environment JAMB uses — then see why every answer was right.",
     cta: "Start a free mock",
     href: "/exams",
-    tone: "from-[#04231A] via-[#06402A] to-[#0A8A56]",
   },
   {
     kicker: "Offline packs",
     title: "Download all 25 subjects. Study with no data.",
-    body: "1 MB for the entire bank. Load it once, revise on the bus, in the hostel, during a blackout.",
+    body: "About 1 MB for the entire bank. Load it once, revise on the bus, in the hostel, during a blackout.",
     cta: "Get the packs",
     href: "/bank",
-    tone: "from-[#053B3F] via-[#076B45] to-[#12A86B]",
   },
   {
     kicker: "New · 2027",
@@ -49,7 +47,6 @@ const PROMOS = [
     body: "Result checkers and registration PINs, delivered in minutes. No queue, no middleman markup.",
     cta: "See PIN prices",
     href: "/premium",
-    tone: "from-[#3B2A05] via-[#7A4E06] to-[#B45309]",
   },
 ];
 
@@ -65,57 +62,45 @@ function PromoRail() {
   const p = PROMOS[i];
 
   return (
-    <div className="relative overflow-hidden rounded-[12px] border border-line">
-      <div className={cn("bg-gradient-to-br px-6 py-9 text-[#F2F9F5] sm:px-10 sm:py-12", p.tone)}>
-        <div
-          className="pointer-events-none absolute inset-0 opacity-[0.07]"
-          style={{
-            backgroundImage:
-              "repeating-linear-gradient(to bottom, transparent 0 27px, #F2F9F5 27px 28px)",
-          }}
-          aria-hidden="true"
-        />
-        <div className="relative">
-          <span className="label text-white/60">{p.kicker}</span>
-          <h2 className="display mt-3 max-w-[20ch] text-[clamp(1.5rem,4vw,2.3rem)] font-semibold">
-            {p.title}
-          </h2>
-          <p className="mt-3 max-w-[46ch] text-[14px] leading-relaxed text-white/75">{p.body}</p>
-          <Button
-            className="mt-6 bg-[#F2F9F5] text-[#04231A] hover:bg-white"
-            onClick={() => navigate(p.href)}
-          >
-            {p.cta} <ArrowRight className="h-4 w-4" />
+    <div className="overflow-hidden rounded-[8px] border border-line bg-surface">
+      <div className="relative px-6 py-8 sm:px-8 sm:py-10">
+        <span className="label text-electric">{p.kicker}</span>
+        <h2 className="display mt-2.5 max-w-[24ch] text-[clamp(1.35rem,3.2vw,1.9rem)]">
+          {p.title}
+        </h2>
+        <p className="mt-2.5 max-w-[52ch] text-[14px] leading-relaxed text-muted">{p.body}</p>
+        <div className="mt-5 flex items-center gap-3">
+          <Button variant="primary" onClick={() => navigate(p.href)}>
+            {p.cta}
           </Button>
+          <div className="ml-auto flex items-center gap-1.5">
+            <button
+              onClick={() => setI((v) => (v - 1 + PROMOS.length) % PROMOS.length)}
+              aria-label="Previous"
+              className="grid h-8 w-8 place-items-center rounded-[6px] border border-line-strong text-muted hover:bg-surface-2 hover:text-text"
+            >
+              <ChevronLeft className="h-4 w-4" />
+            </button>
+            <button
+              onClick={() => setI((v) => (v + 1) % PROMOS.length)}
+              aria-label="Next"
+              className="grid h-8 w-8 place-items-center rounded-[6px] border border-line-strong text-muted hover:bg-surface-2 hover:text-text"
+            >
+              <ChevronRight className="h-4 w-4" />
+            </button>
+          </div>
         </div>
       </div>
 
-      <div className="absolute bottom-4 right-4 flex items-center gap-1.5 sm:bottom-5 sm:right-6">
-        <button
-          onClick={() => setI((v) => (v - 1 + PROMOS.length) % PROMOS.length)}
-          aria-label="Previous"
-          className="grid h-7 w-7 place-items-center rounded-full border border-white/25 text-white/70 hover:bg-white/10"
-        >
-          <ChevronLeft className="h-3.5 w-3.5" />
-        </button>
-        <button
-          onClick={() => setI((v) => (v + 1) % PROMOS.length)}
-          aria-label="Next"
-          className="grid h-7 w-7 place-items-center rounded-full border border-white/25 text-white/70 hover:bg-white/10"
-        >
-          <ChevronRight className="h-3.5 w-3.5" />
-        </button>
-      </div>
-
-      <div className="absolute bottom-5 left-6 flex gap-1.5 sm:left-10">
+      <div className="flex gap-1.5 border-t border-line bg-surface-2 px-6 py-2.5 sm:px-8">
         {PROMOS.map((_, n) => (
           <button
             key={n}
             onClick={() => setI(n)}
             aria-label={`Promo ${n + 1}`}
             className={cn(
-              "h-1 rounded-full transition-all",
-              n === i ? "w-6 bg-white" : "w-1.5 bg-white/40"
+              "h-1.5 rounded-full transition-all",
+              n === i ? "w-7 bg-electric" : "w-1.5 bg-line-strong, hover:bg-muted"
             )}
           />
         ))}
@@ -144,7 +129,7 @@ const TESTS: TestTile[] = [
     blurb: "Build any paper — choose subjects, length and pace — and sit it in the real exam interface.",
     href: "/exams",
     icon: MonitorPlay,
-    accent: "#04231A",
+    accent: "#0b5cab",
     tag: "Core",
     live: true,
   },
@@ -154,7 +139,7 @@ const TESTS: TestTile[] = [
     blurb: "Real UTME past questions, 400-point scoring, full 4-subject mock papers.",
     href: "/ctf/all",
     icon: Timer,
-    accent: "#0A8A56",
+    accent: "#0b5cab",
     tag: "4 subjects",
     live: true,
   },
@@ -164,7 +149,7 @@ const TESTS: TestTile[] = [
     blurb: "Browse all 7,116 questions by subject and year, with worked explanations.",
     href: "/bank",
     icon: BookOpenCheck,
-    accent: "#0D6E63",
+    accent: "#067647",
     tag: "25 subjects",
     live: true,
   },
@@ -174,7 +159,7 @@ const TESTS: TestTile[] = [
     blurb: "Theory and objective practice built from WAEC and NECO past papers.",
     href: "/exams",
     icon: Newspaper,
-    accent: "#7A4E06",
+    accent: "#b45309",
     tag: "Coming",
   },
 ];
@@ -285,7 +270,7 @@ function YourFeed() {
           {user ? (
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div className="flex items-center gap-4">
-                <div className="relative grid h-14 w-14 place-items-center rounded-full bg-navy text-[17px] font-medium text-[#F2F9F5]">
+                <div className="relative grid h-14 w-14 place-items-center rounded-full bg-bg-deep text-[17px] font-semibold text-text">
                   {user.name.slice(0, 1).toUpperCase()}
                   {user.streak > 0 && (
                     <span className="absolute -bottom-1 -right-1 flex items-center gap-0.5 rounded-full border border-line bg-surface px-1.5 py-0.5 text-[10px] font-medium text-flag">

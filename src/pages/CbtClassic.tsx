@@ -396,7 +396,7 @@ export default function CbtClassic({ subject: routeSubject }: { subject: string 
 
         <main className="mx-auto max-w-[1080px] px-5 py-8 sm:px-8">
           <div className="overflow-hidden rounded-[12px] border border-line bg-surface">
-            <div className="relative bg-navy px-6 py-8 text-[#F2F9F5] sm:px-9">
+            <div className="relative bg-navy px-6 py-8 text-[#f7f7f7] sm:px-9">
               <div className="relative flex flex-col gap-7 sm:flex-row sm:items-end sm:justify-between">
                 <div>
                   <span className="label text-white/50">Final score</span>

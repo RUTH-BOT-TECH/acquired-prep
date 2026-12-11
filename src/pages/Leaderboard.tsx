@@ -7,7 +7,7 @@ import { social, type LeaderboardEntry } from "@/lib/api";
 import { Card, EmptyState, Pill, Skeleton } from "@/lib/ui";
 import { cn } from "@/utils/cn";
 
-const MEDAL_TONE = ["#B45309", "#5F7768", "#7A4E06"];
+const MEDAL_TONE = ["#B45309", "#5F7768", "#b45309"];
 
 export default function Leaderboard() {
   const { user, ready } = useRequireAuth();

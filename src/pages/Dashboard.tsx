@@ -175,12 +175,12 @@ export default function Dashboard() {
       }
     >
       {/* welcome band */}
-      <div className="relative overflow-hidden rounded-[12px] bg-navy p-5 text-[#F2F9F5] sm:p-6">
+      <div className="relative overflow-hidden rounded-[12px] bg-navy p-5 text-[#f7f7f7] sm:p-6">
         <div
           className="pointer-events-none absolute inset-0 opacity-[0.1]"
           style={{
             backgroundImage:
-              "repeating-linear-gradient(to bottom, transparent 0 27px, #F2F9F5 27px 28px)",
+              "repeating-linear-gradient(to bottom, transparent 0 27px, #f7f7f7 27px 28px)",
           }}
           aria-hidden="true"
         />

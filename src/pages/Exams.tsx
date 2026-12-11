@@ -133,7 +133,7 @@ export default function Exams() {
             <span className="h-px w-6 bg-white/30" aria-hidden="true" />
             <span className="label text-white/60">{category.full}</span>
           </div>
-          <h2 className="display mt-4 text-[clamp(1.7rem,3.6vw,2.7rem)] font-semibold text-[#F2F9F5]">
+          <h2 className="display mt-4 text-[clamp(1.7rem,3.6vw,2.7rem)] font-semibold text-[#f7f7f7]">
             {category.name}
           </h2>
           <p className="mt-3 max-w-2xl text-[14.5px] leading-relaxed text-white/70">

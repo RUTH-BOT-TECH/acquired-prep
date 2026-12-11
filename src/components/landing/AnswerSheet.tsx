@@ -33,7 +33,7 @@ export function AnswerSheet({ className }: { className?: string }) {
       )}
     >
       {/* printed header band */}
-      <div className="flex items-center justify-between gap-4 rounded-t-[11px] bg-navy px-4 py-3 text-[#F2F9F5] sm:px-5">
+      <div className="flex items-center justify-between gap-4 rounded-t-[11px] bg-navy px-4 py-3 text-[#f7f7f7] sm:px-5">
         <div className="min-w-0">
           <p className="label text-white/55">Candidate answer sheet</p>
           <p className="mt-1 truncate text-[13px] font-medium tracking-[-0.01em]">
