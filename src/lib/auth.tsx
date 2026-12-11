@@ -17,6 +17,7 @@ type AuthState = {
   login: (identifier: string, password: string) => Promise<ApiUser>;
   signup: (body: {
     name: string;
+    username?: string;
     phone: string;
     email?: string;
     password: string;

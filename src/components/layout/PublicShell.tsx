@@ -259,7 +259,8 @@ export function PublicShell({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-screen bg-bg">
       <PublicNav />
-      <main>{children}</main>
+      {/* the nav is fixed — pages must start below it */}
+      <main className="pt-16 lg:pt-[70px]">{children}</main>
       <PublicFooter />
     </div>
   );

@@ -146,6 +146,7 @@ export type LeaderboardResponse = {
 export const auth = {
   signup: (body: {
     name: string;
+    username?: string;
     phone: string;
     email?: string;
     password: string;

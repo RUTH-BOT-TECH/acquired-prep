@@ -60,6 +60,7 @@ CREATE TABLE IF NOT EXISTS daily_questions (
 CREATE TABLE IF NOT EXISTS credentials (
   phone        TEXT PRIMARY KEY,
   email        TEXT,
+  username     TEXT,
   password     TEXT NOT NULL,
   created_at   TEXT NOT NULL DEFAULT (datetime('now')),
   updated_at   TEXT NOT NULL DEFAULT (datetime('now'))
@@ -169,7 +170,8 @@ class SqliteStore {
   }
 
   async init() {
-    // additive migrations for databases created before a column existed
+    // additive migrations for databases created before a column existed.
+    // Each one is guarded so this stays safe to run on every boot.
     try {
       const cols = this.db.prepare('PRAGMA table_info(users)').all().map((c) => c.name);
       if (!cols.includes('is_seed')) {
@@ -177,6 +179,19 @@ class SqliteStore {
         console.log('[sqlite] added users.is_seed');
       }
     } catch { /* table not created yet — the schema above covers it */ }
+
+    // username support (added with the Myschool-style signup form)
+    try {
+      const ccols = this.db.prepare('PRAGMA table_info(credentials)').all().map((c) => c.name);
+      if (!ccols.includes('username')) {
+        this.db.exec('ALTER TABLE credentials ADD COLUMN username TEXT');
+        console.log('[sqlite] added credentials.username');
+      }
+      this.db.exec(
+        'CREATE UNIQUE INDEX IF NOT EXISTS idx_credentials_username ON credentials (lower(username)) WHERE username IS NOT NULL'
+      );
+    } catch { /* credentials table not created yet */ }
+
     return this;
   }
 
@@ -370,19 +385,30 @@ class SqliteStore {
   async getCredentialByLogin(login) {
     const v = String(login || '').trim();
     return this.db.prepare(
-      `SELECT * FROM credentials WHERE phone = ? OR lower(email) = lower(?) LIMIT 1`
-    ).get(v, v) || null;
+      `SELECT * FROM credentials
+        WHERE phone = ? OR lower(email) = lower(?) OR lower(username) = lower(?)
+        LIMIT 1`
+    ).get(v, v, v) || null;
   }
 
-  async saveCredential({ phone, email, password }) {
+  async saveCredential({ phone, email, password, username }) {
     this.db.prepare(
-      `INSERT INTO credentials (phone, email, password) VALUES (?, ?, ?)
+      `INSERT INTO credentials (phone, email, username, password) VALUES (?, ?, ?, ?)
        ON CONFLICT (phone) DO UPDATE SET
          email = COALESCE(excluded.email, credentials.email),
+         username = COALESCE(excluded.username, credentials.username),
          password = excluded.password,
          updated_at = datetime('now')`
-    ).run(phone, email || null, password);
+    ).run(phone, email || null, username || null, password);
     return this.getCredential(phone);
+  }
+
+  async usernameTaken(username) {
+    if (!username) return false;
+    const row = this.db
+      .prepare('SELECT 1 AS x FROM credentials WHERE lower(username) = lower(?)')
+      .get(username);
+    return Boolean(row);
   }
 
   async emailTaken(email) {

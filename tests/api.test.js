@@ -170,6 +170,56 @@ test('POST /user/register captures name + selected subjects', async () => {
   assert.deepStrictEqual(body.user.subjects.sort(), ['Chemistry', 'Mathematics', 'Physics']);
 });
 
+test('signup accepts a username and login works by username, email or phone', async () => {
+  const username = 'amaka_prep';
+  const signup = await api('POST', '/auth/signup', {
+    name: 'Amaka Obi',
+    username,
+    phone: '08099887700',
+    email: 'amaka@example.ng',
+    password: 'Passw0rd!23',
+  });
+  assert.strictEqual(signup.status, 201);
+  assert.strictEqual(signup.body.user.name, 'Amaka Obi');
+
+  for (const login of [username, 'amaka@example.ng', '08099887700']) {
+    const res = await api('POST', '/auth/login', { login, password: 'Passw0rd!23' });
+    assert.strictEqual(res.status, 200, `login failed for ${login}`);
+    assert.ok(res.body.token, `no token for ${login}`);
+  }
+
+  const bad = await api('POST', '/auth/login', { login: username, password: 'wrong' });
+  assert.strictEqual(bad.status, 401);
+
+  const dupe = await api('POST', '/auth/signup', {
+    name: 'Someone Else',
+    username,
+    phone: '08099887701',
+    password: 'Passw0rd!23',
+  });
+  assert.strictEqual(dupe.status, 409);
+});
+
+test('username is normalised to lowercase and short/invalid names are rejected', async () => {
+  const upper = await api('POST', '/auth/signup', {
+    name: 'Case Test',
+    username: 'MixedCase',
+    phone: '08099887702',
+    password: 'Passw0rd!23',
+  });
+  assert.strictEqual(upper.status, 201);
+  const res = await api('POST', '/auth/login', { login: 'mixedcase', password: 'Passw0rd!23' });
+  assert.strictEqual(res.status, 200);
+
+  const tooShort = await api('POST', '/auth/signup', {
+    name: 'Short Name',
+    username: 'ab',
+    phone: '08099887703',
+    password: 'Passw0rd!23',
+  });
+  assert.strictEqual(tooShort.status, 400);
+});
+
 test('GET /user/score reports progress + countdown', async () => {
   const { status, body } = await api('GET', `/user/score?phone=${PHONE}`);
   assert.strictEqual(status, 200);

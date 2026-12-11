@@ -55,6 +55,7 @@ CREATE TABLE IF NOT EXISTS daily_questions (
 CREATE TABLE IF NOT EXISTS credentials (
   phone        TEXT PRIMARY KEY,
   email        TEXT,
+  username     TEXT,
   password     TEXT NOT NULL,
   created_at   TIMESTAMPTZ NOT NULL DEFAULT now(),
   updated_at   TIMESTAMPTZ NOT NULL DEFAULT now()
@@ -156,6 +157,10 @@ class PgStore {
       // needs no table ownership for ADD COLUMN IF NOT EXISTS
       await this.pool
         .query('ALTER TABLE users ADD COLUMN IF NOT EXISTS is_seed BOOLEAN NOT NULL DEFAULT FALSE')
+        .query('ALTER TABLE credentials ADD COLUMN IF NOT EXISTS username TEXT')
+        .query(
+          'CREATE UNIQUE INDEX IF NOT EXISTS credentials_username_idx ON credentials (lower(username)) WHERE username IS NOT NULL'
+        )
         .catch(() => {});
     }
     // keep cold starts fast when the instance was suspended (Neon free tier)
@@ -363,24 +368,34 @@ class PgStore {
     const v = String(login || '').trim();
     const { rows } = await this.pool.query(
       `SELECT * FROM credentials
-        WHERE phone = $1 OR lower(email) = lower($2)
+        WHERE phone = $1 OR lower(email) = lower($1) OR lower(username) = lower($1)
         LIMIT 1`,
-      [v, v]
+      [v]
     );
     return rows[0] || null;
   }
 
-  async saveCredential({ phone, email, password }) {
+  async saveCredential({ phone, email, password, username }) {
     await this.pool.query(
-      `INSERT INTO credentials (phone, email, password)
-       VALUES ($1,$2,$3)
+      `INSERT INTO credentials (phone, email, username, password)
+       VALUES ($1,$2,$3,$4)
        ON CONFLICT (phone) DO UPDATE SET
          email = COALESCE(EXCLUDED.email, credentials.email),
+         username = COALESCE(EXCLUDED.username, credentials.username),
          password = EXCLUDED.password,
          updated_at = now()`,
-      [phone, email || null, password]
+      [phone, email || null, username || null, password]
     );
     return this.getCredential(phone);
+  }
+
+  async usernameTaken(username) {
+    if (!username) return false;
+    const { rows } = await this.pool.query(
+      'SELECT 1 AS x FROM credentials WHERE lower(username) = lower($1)',
+      [username]
+    );
+    return rows.length > 0;
   }
 
   async emailTaken(email) {

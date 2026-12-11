@@ -65,11 +65,19 @@ router.post(
     const password = String(body.password || '');
     const email = body.email ? String(body.email).trim() : null;
 
+    // optional public handle; candidates may sign in with it instead of a phone
+    const username = body.username
+      ? String(body.username).trim().toLowerCase().replace(/[^a-z0-9_.]/g, '')
+      : null;
+
     if (!name) throw new ApiError(400, 'please enter your name');
     if (password.length < PASSWORD_MIN) {
       throw new ApiError(400, `password must be at least ${PASSWORD_MIN} characters`);
     }
     if (email && !auth.isEmail(email)) throw new ApiError(400, 'that email does not look right');
+    if (username && (username.length < 3 || username.length > 20)) {
+      throw new ApiError(400, 'username must be 3 to 20 characters');
+    }
 
     let phone;
     try {
@@ -84,6 +92,9 @@ router.post(
     }
     if (email && (await store.emailTaken(email))) {
       throw new ApiError(409, 'that email is already registered');
+    }
+    if (username && (await store.usernameTaken(username))) {
+      throw new ApiError(409, 'that username is taken — try another');
     }
 
     const subjects = normaliseSubjects(body.subjects).length
@@ -104,7 +115,12 @@ router.post(
     }
     user = await store.saveUser(user);
 
-    await store.saveCredential({ phone, email, password: auth.hashPassword(password) });
+    await store.saveCredential({
+      phone,
+      email,
+      username,
+      password: auth.hashPassword(password),
+    });
 
     const token = auth.newToken();
     await store.createSession(token, phone, auth.sessionExpiry());
@@ -127,7 +143,9 @@ router.post(
     const body = req.body || {};
     const rawLogin = String(body.login || body.identifier || body.phone || body.email || '').trim();
     const password = String(body.password || '');
-    if (!rawLogin || !password) throw new ApiError(400, 'enter your phone/email and password');
+    if (!rawLogin || !password) {
+      throw new ApiError(400, 'enter your username, phone or email and password');
+    }
 
     const store = await getStore();
 
@@ -137,7 +155,7 @@ router.post(
 
     const cred = await store.getCredentialByLogin(login);
     if (!cred || !auth.verifyPassword(password, cred.password)) {
-      throw new ApiError(401, 'wrong phone/email or password');
+      throw new ApiError(401, 'wrong username/phone/email or password');
     }
 
     const user = await store.getUser(cred.phone);

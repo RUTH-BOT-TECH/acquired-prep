@@ -1,10 +1,7 @@
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
 import {
   ArrowRight,
   BookOpenCheck,
-  ChevronLeft,
-  ChevronRight,
   Flame,
   Gift,
   MonitorPlay,
@@ -21,32 +18,35 @@ import { Logo } from "@/lib/ui";
 import { PublicShell } from "@/components/layout/PublicShell";
 import { useRouter } from "@/lib/router";
 import { useAuth } from "@/lib/auth";
-import { bank, social, type LeaderboardEntry, type SubjectsResponse } from "@/lib/api";
+import { social, type LeaderboardEntry } from "@/lib/api";
 import { cn } from "@/utils/cn";
 
 /* --------------------------------------------------------------- promo rail */
 
 const PROMOS = [
   {
-    kicker: "JAMB UTME 2027",
-    title: "7,116 past questions. 25 subjects. All free to start.",
-    body: "Sit real past questions in the exact CBT environment JAMB uses — then see why every answer was right.",
-    cta: "Start a free mock",
+    tag: "FREE",
+    title: "Start practising free",
+    value: "7,116 questions",
+    note: "25 subjects · no card needed",
     href: "/exams",
+    tone: "from-[#0b5cab] to-[#084586]",
   },
   {
-    kicker: "Offline packs",
-    title: "Download all 25 subjects. Study with no data.",
-    body: "About 1 MB for the entire bank. Load it once, revise on the bus, in the hostel, during a blackout.",
-    cta: "Get the packs",
+    tag: "OFFLINE",
+    title: "Study with no data",
+    value: "1 MB pack",
+    note: "Whole bank, saved to your phone",
     href: "/bank",
+    tone: "from-[#067647] to-[#04663c]",
   },
   {
-    kicker: "New · 2027",
-    title: "WAEC & NECO scratch cards, sold at cost.",
-    body: "Result checkers and registration PINs, delivered in minutes. No queue, no middleman markup.",
-    cta: "See PIN prices",
+    tag: "NEW",
+    title: "WAEC & NECO PINs",
+    value: "At cost",
+    note: "Delivered in minutes",
     href: "/premium",
+    tone: "from-[#b45309] to-[#8f4207]",
   },
 ];
 
@@ -55,57 +55,57 @@ function PromoRail() {
   const { navigate } = useRouter();
 
   useEffect(() => {
-    const id = window.setInterval(() => setI((v) => (v + 1) % PROMOS.length), 6500);
+    const id = window.setInterval(() => setI((v) => (v + 1) % PROMOS.length), 5500);
     return () => window.clearInterval(id);
   }, []);
 
-  const p = PROMOS[i];
-
   return (
-    <div className="overflow-hidden rounded-[8px] border border-line bg-surface">
-      <div className="relative px-6 py-8 sm:px-8 sm:py-10">
-        <span className="label text-electric">{p.kicker}</span>
-        <h2 className="display mt-2.5 max-w-[24ch] text-[clamp(1.35rem,3.2vw,1.9rem)]">
-          {p.title}
-        </h2>
-        <p className="mt-2.5 max-w-[52ch] text-[14px] leading-relaxed text-muted">{p.body}</p>
-        <div className="mt-5 flex items-center gap-3">
-          <Button variant="primary" onClick={() => navigate(p.href)}>
-            {p.cta}
-          </Button>
-          <div className="ml-auto flex items-center gap-1.5">
+    <section className="mt-2">
+      <div className="relative overflow-hidden rounded-[14px]">
+        <div
+          className="flex transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
+          style={{ transform: `translateX(-${i * 100}%)` }}
+        >
+          {PROMOS.map((p) => (
             <button
-              onClick={() => setI((v) => (v - 1 + PROMOS.length) % PROMOS.length)}
-              aria-label="Previous"
-              className="grid h-8 w-8 place-items-center rounded-[6px] border border-line-strong text-muted hover:bg-surface-2 hover:text-text"
+              key={p.title}
+              onClick={() => navigate(p.href)}
+              className={cn(
+                "relative flex min-h-[132px] w-full shrink-0 items-center overflow-hidden bg-gradient-to-br px-5 py-5 text-left text-white",
+                p.tone
+              )}
             >
-              <ChevronLeft className="h-4 w-4" />
+              <div className="relative z-10 max-w-[62%]">
+                <span className="inline-block rounded-[4px] bg-white/20 px-1.5 py-0.5 text-[10px] font-bold tracking-wide">
+                  {p.tag}
+                </span>
+                <p className="mt-2 text-[13px] font-medium text-white/85">{p.title}</p>
+                <p className="text-[21px] font-bold leading-tight">{p.value}</p>
+                <span className="mt-1 inline-block text-[11.5px] text-white/80">{p.note}</span>
+              </div>
+              <div className="pointer-events-none absolute -right-6 top-1/2 h-28 w-28 -translate-y-1/2 rounded-full bg-white/10" />
+              <div className="pointer-events-none absolute -right-2 top-1/2 grid h-16 w-16 -translate-y-1/2 place-items-center rounded-full bg-white/15">
+                <BookOpenCheck className="h-8 w-8 text-white" />
+              </div>
             </button>
-            <button
-              onClick={() => setI((v) => (v + 1) % PROMOS.length)}
-              aria-label="Next"
-              className="grid h-8 w-8 place-items-center rounded-[6px] border border-line-strong text-muted hover:bg-surface-2 hover:text-text"
-            >
-              <ChevronRight className="h-4 w-4" />
-            </button>
-          </div>
+          ))}
         </div>
       </div>
 
-      <div className="flex gap-1.5 border-t border-line bg-surface-2 px-6 py-2.5 sm:px-8">
-        {PROMOS.map((_, n) => (
+      <div className="mt-2.5 flex justify-center gap-1.5">
+        {PROMOS.map((p, n) => (
           <button
-            key={n}
+            key={p.title}
             onClick={() => setI(n)}
-            aria-label={`Promo ${n + 1}`}
+            aria-label={`Slide ${n + 1}`}
             className={cn(
-              "h-1.5 rounded-full transition-all",
-              n === i ? "w-7 bg-electric" : "w-1.5 bg-line-strong, hover:bg-muted"
+              "h-[3px] rounded-full transition-all duration-300",
+              n === i ? "w-6 bg-electric" : "w-3 bg-[#d5d5d8]"
             )}
           />
         ))}
       </div>
-    </div>
+    </section>
   );
 }
 
@@ -167,84 +167,46 @@ const TESTS: TestTile[] = [
 function TakeATest() {
   const { navigate } = useRouter();
   return (
-    <section className="mt-8">
-      <div className="flex items-baseline justify-between gap-3">
-        <h2 className="text-[17px] font-semibold tracking-[-0.01em]">Take a test</h2>
-        <span className="text-[12.5px] text-muted">No card required to start</span>
+    <section className="mt-6">
+      <div className="flex items-center justify-between gap-3">
+        <h2 className="text-[19px] font-bold tracking-[-0.02em]">Take a test</h2>
+        <button
+          onClick={() => navigate("/exams")}
+          className="grid h-6 w-6 place-items-center text-muted"
+          aria-label="See all tests"
+        >
+          <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round">
+            <circle cx="5" cy="12" r="1.4" fill="currentColor" stroke="none" />
+            <circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none" />
+            <circle cx="19" cy="12" r="1.4" fill="currentColor" stroke="none" />
+          </svg>
+        </button>
       </div>
 
-      <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        {TESTS.map((t, i) => {
+      {/* horizontal rail on phones, grid from md up — same as Myschool */}
+      <div className="-mx-4 mt-3 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-4 [&::-webkit-scrollbar]:hidden">
+        {TESTS.map((t) => {
           const Icon = t.icon;
           return (
-            <motion.button
+            <button
               key={t.id}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: i * 0.05, ease: [0.16, 1, 0.3, 1] }}
               onClick={() => navigate(t.href)}
-              className="group relative flex flex-col justify-between overflow-hidden rounded-[11px] border border-line bg-surface p-5 text-left transition-all duration-300 hover:-translate-y-0.5 hover:border-line-strong hover:shadow-[0_18px_40px_-26px_rgba(4,35,26,0.45)]"
+              className="group flex w-[280px] shrink-0 snap-start items-center gap-3.5 rounded-[14px] border border-[#ECECEF] bg-[#FAF7F2] p-3.5 text-left transition-colors hover:bg-[#F6F2EB] sm:w-auto"
             >
-              <div>
-                <div className="flex items-start justify-between gap-3">
-                  <span
-                    className="grid h-11 w-11 place-items-center rounded-[9px] text-white"
-                    style={{ background: t.accent }}
-                  >
-                    <Icon className="h-[19px] w-[19px]" />
-                  </span>
-                  {t.tag && (
-                    <span
-                      className={cn(
-                        "rounded-full border px-2 py-0.5 text-[10.5px] font-medium",
-                        t.live
-                          ? "border-correct/30 bg-correct/[0.08] text-correct"
-                          : "border-line bg-bg-deep text-muted"
-                      )}
-                    >
-                      {t.tag}
-                    </span>
-                  )}
-                </div>
-                <h3 className="mt-4 text-[14.5px] font-semibold leading-snug">{t.name}</h3>
-                <p className="mt-1.5 text-[12.5px] leading-relaxed text-muted">{t.blurb}</p>
-              </div>
-              <span className="mt-4 flex items-center gap-1 text-[12.5px] font-medium text-electric">
-                {t.live ? "Start now" : "Preview"}
-                <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+              <span className="grid h-[52px] w-[52px] shrink-0 place-items-center rounded-full bg-white shadow-[0_2px_6px_rgba(0,0,0,0.06)]">
+                <Icon className="h-6 w-6" style={{ color: t.accent }} />
               </span>
-            </motion.button>
+              <span className="min-w-0">
+                <span className="block truncate text-[15px] font-bold leading-snug">{t.name}</span>
+                <span className="mt-0.5 line-clamp-3 block text-[12.5px] leading-[1.45] text-[#5d5d63]">
+                  {t.blurb}
+                </span>
+              </span>
+            </button>
           );
         })}
       </div>
     </section>
-  );
-}
-
-/* ------------------------------------------------------------------- stats */
-
-function StatsStrip() {
-  const [data, setData] = useState<SubjectsResponse | null>(null);
-  useEffect(() => {
-    bank.subjects().then(setData).catch(() => undefined);
-  }, []);
-
-  const items = [
-    { value: data ? data.totalQuestions.toLocaleString() : "7,116", label: "Past questions" },
-    { value: data ? String(data.totalSubjects) : "25", label: "Subjects" },
-    { value: "400", label: "JAMB scoring scale" },
-    { value: "1 MB", label: "Full offline pack" },
-  ];
-
-  return (
-    <div className="mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-[11px] border border-line bg-line sm:grid-cols-4">
-      {items.map((it) => (
-        <div key={it.label} className="bg-surface px-5 py-4">
-          <p className="num text-[22px] font-medium leading-none tracking-[-0.02em]">{it.value}</p>
-          <p className="mt-1.5 text-[12px] text-muted">{it.label}</p>
-        </div>
-      ))}
-    </div>
   );
 }
 
@@ -260,10 +222,23 @@ function YourFeed() {
   }, []);
 
   return (
-    <section className="mt-8">
-      <h2 className="text-[17px] font-semibold tracking-[-0.01em]">
-        {user ? `Welcome back, ${user.name.split(" ")[0]}` : "Your feed"}
-      </h2>
+    <section className="mt-7">
+      <div className="flex items-center justify-between gap-3">
+        <h2 className="text-[19px] font-bold tracking-[-0.02em]">
+          {user ? `Welcome back, ${user.name.split(" ")[0]}` : "Your feed"}
+        </h2>
+        <button
+          onClick={() => navigate(user ? "/dashboard" : "/register")}
+          className="flex h-9 items-center gap-1.5 rounded-full border border-[#E2E2E6] bg-white px-3.5 text-[13.5px] font-semibold text-text"
+        >
+          <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+            <path d="M4 7h9M17 7h3M4 17h3M11 17h9" />
+            <circle cx="15" cy="7" r="2" />
+            <circle cx="9" cy="17" r="2" />
+          </svg>
+          Customise
+        </button>
+      </div>
 
       <div className="mt-3 grid gap-3 lg:grid-cols-3">
         <Card className="p-5 lg:col-span-2">
@@ -485,7 +460,6 @@ export default function Landing() {
       <div className="mx-auto max-w-[1240px] px-4 pb-16 pt-6 sm:px-6 lg:px-8">
         <PromoRail />
         <TakeATest />
-        <StatsStrip />
         <YourFeed />
         <LatestNews />
         <PremiumStrip />

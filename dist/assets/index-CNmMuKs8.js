@@ -22332,7 +22332,7 @@ function createLucideIcon(iconDataOrName, iconNode = [], aliases = []) {
   }
   return Component;
 }
-const __iconData$X = {
+const __iconData$W = {
   name: "arrow-left",
   size: 24,
   node: [
@@ -22340,9 +22340,9 @@ const __iconData$X = {
     ["path", { d: "M19 12H5", key: "x3x0zl" }]
   ]
 };
-__iconData$X.node;
-const ArrowLeft = createLucideIcon(__iconData$X);
-const __iconData$W = {
+__iconData$W.node;
+const ArrowLeft = createLucideIcon(__iconData$W);
+const __iconData$V = {
   name: "arrow-right",
   size: 24,
   node: [
@@ -22350,9 +22350,9 @@ const __iconData$W = {
     ["path", { d: "m12 5 7 7-7 7", key: "xquz4c" }]
   ]
 };
-__iconData$W.node;
-const ArrowRight = createLucideIcon(__iconData$W);
-const __iconData$V = {
+__iconData$V.node;
+const ArrowRight = createLucideIcon(__iconData$V);
+const __iconData$U = {
   name: "arrow-up-right",
   size: 24,
   node: [
@@ -22360,9 +22360,9 @@ const __iconData$V = {
     ["path", { d: "M7 17 17 7", key: "1vkiza" }]
   ]
 };
-__iconData$V.node;
-const ArrowUpRight = createLucideIcon(__iconData$V);
-const __iconData$U = {
+__iconData$U.node;
+const ArrowUpRight = createLucideIcon(__iconData$U);
+const __iconData$T = {
   name: "badge-check",
   size: 24,
   node: [
@@ -22377,9 +22377,9 @@ const __iconData$U = {
   ],
   aliases: ["verified"]
 };
-__iconData$U.node;
-const BadgeCheck = createLucideIcon(__iconData$U);
-const __iconData$T = {
+__iconData$T.node;
+const BadgeCheck = createLucideIcon(__iconData$T);
+const __iconData$S = {
   name: "bell",
   size: 24,
   node: [
@@ -22393,9 +22393,9 @@ const __iconData$T = {
     ]
   ]
 };
-__iconData$T.node;
-const Bell = createLucideIcon(__iconData$T);
-const __iconData$S = {
+__iconData$S.node;
+const Bell = createLucideIcon(__iconData$S);
+const __iconData$R = {
   name: "book-open-check",
   size: 24,
   node: [
@@ -22410,9 +22410,9 @@ const __iconData$S = {
     ]
   ]
 };
-__iconData$S.node;
-const BookOpenCheck = createLucideIcon(__iconData$S);
-const __iconData$R = {
+__iconData$R.node;
+const BookOpenCheck = createLucideIcon(__iconData$R);
+const __iconData$Q = {
   name: "calendar-days",
   size: 24,
   node: [
@@ -22428,22 +22428,15 @@ const __iconData$R = {
     ["path", { d: "M16 17h.01", key: "ql8jdd" }]
   ]
 };
-__iconData$R.node;
-const CalendarDays = createLucideIcon(__iconData$R);
-const __iconData$Q = {
+__iconData$Q.node;
+const CalendarDays = createLucideIcon(__iconData$Q);
+const __iconData$P = {
   name: "check",
   size: 24,
   node: [["path", { d: "M20 6 9 17l-5-5", key: "1gmf2c" }]]
 };
-__iconData$Q.node;
-const Check = createLucideIcon(__iconData$Q);
-const __iconData$P = {
-  name: "chevron-left",
-  size: 24,
-  node: [["path", { d: "m15 18-6-6 6-6", key: "1wnfg3" }]]
-};
 __iconData$P.node;
-const ChevronLeft = createLucideIcon(__iconData$P);
+const Check = createLucideIcon(__iconData$P);
 const __iconData$O = {
   name: "chevron-right",
   size: 24,
@@ -27125,81 +27118,83 @@ function PublicFooter() {
 function PublicShell({ children }) {
   return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "min-h-screen bg-bg", children: [
     /* @__PURE__ */ jsxRuntimeExports.jsx(PublicNav, {}),
-    /* @__PURE__ */ jsxRuntimeExports.jsx("main", { children }),
+    /* @__PURE__ */ jsxRuntimeExports.jsx("main", { className: "pt-16 lg:pt-[70px]", children }),
     /* @__PURE__ */ jsxRuntimeExports.jsx(PublicFooter, {})
   ] });
 }
 const PROMOS = [
   {
-    kicker: "JAMB UTME 2027",
-    title: "7,116 past questions. 25 subjects. All free to start.",
-    body: "Sit real past questions in the exact CBT environment JAMB uses — then see why every answer was right.",
-    cta: "Start a free mock",
-    href: "/exams"
+    tag: "FREE",
+    title: "Start practising free",
+    value: "7,116 questions",
+    note: "25 subjects · no card needed",
+    href: "/exams",
+    tone: "from-[#0b5cab] to-[#084586]"
   },
   {
-    kicker: "Offline packs",
-    title: "Download all 25 subjects. Study with no data.",
-    body: "About 1 MB for the entire bank. Load it once, revise on the bus, in the hostel, during a blackout.",
-    cta: "Get the packs",
-    href: "/bank"
+    tag: "OFFLINE",
+    title: "Study with no data",
+    value: "1 MB pack",
+    note: "Whole bank, saved to your phone",
+    href: "/bank",
+    tone: "from-[#067647] to-[#04663c]"
   },
   {
-    kicker: "New · 2027",
-    title: "WAEC & NECO scratch cards, sold at cost.",
-    body: "Result checkers and registration PINs, delivered in minutes. No queue, no middleman markup.",
-    cta: "See PIN prices",
-    href: "/premium"
+    tag: "NEW",
+    title: "WAEC & NECO PINs",
+    value: "At cost",
+    note: "Delivered in minutes",
+    href: "/premium",
+    tone: "from-[#b45309] to-[#8f4207]"
   }
 ];
 function PromoRail() {
   const [i, setI] = reactExports.useState(0);
   const { navigate } = useRouter();
   reactExports.useEffect(() => {
-    const id2 = window.setInterval(() => setI((v) => (v + 1) % PROMOS.length), 6500);
+    const id2 = window.setInterval(() => setI((v) => (v + 1) % PROMOS.length), 5500);
     return () => window.clearInterval(id2);
   }, []);
-  const p = PROMOS[i];
-  return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "overflow-hidden rounded-[8px] border border-line bg-surface", children: [
-    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "relative px-6 py-8 sm:px-8 sm:py-10", children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "label text-electric", children: p.kicker }),
-      /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "display mt-2.5 max-w-[24ch] text-[clamp(1.35rem,3.2vw,1.9rem)]", children: p.title }),
-      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-2.5 max-w-[52ch] text-[14px] leading-relaxed text-muted", children: p.body }),
-      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-5 flex items-center gap-3", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsx(Button, { variant: "primary", onClick: () => navigate(p.href), children: p.cta }),
-        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "ml-auto flex items-center gap-1.5", children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsx(
-            "button",
-            {
-              onClick: () => setI((v) => (v - 1 + PROMOS.length) % PROMOS.length),
-              "aria-label": "Previous",
-              className: "grid h-8 w-8 place-items-center rounded-[6px] border border-line-strong text-muted hover:bg-surface-2 hover:text-text",
-              children: /* @__PURE__ */ jsxRuntimeExports.jsx(ChevronLeft, { className: "h-4 w-4" })
-            }
-          ),
-          /* @__PURE__ */ jsxRuntimeExports.jsx(
-            "button",
-            {
-              onClick: () => setI((v) => (v + 1) % PROMOS.length),
-              "aria-label": "Next",
-              className: "grid h-8 w-8 place-items-center rounded-[6px] border border-line-strong text-muted hover:bg-surface-2 hover:text-text",
-              children: /* @__PURE__ */ jsxRuntimeExports.jsx(ChevronRight, { className: "h-4 w-4" })
-            }
-          )
-        ] })
-      ] })
-    ] }),
-    /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "flex gap-1.5 border-t border-line bg-surface-2 px-6 py-2.5 sm:px-8", children: PROMOS.map((_, n) => /* @__PURE__ */ jsxRuntimeExports.jsx(
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs("section", { className: "mt-2", children: [
+    /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "relative overflow-hidden rounded-[14px]", children: /* @__PURE__ */ jsxRuntimeExports.jsx(
+      "div",
+      {
+        className: "flex transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]",
+        style: { transform: `translateX(-${i * 100}%)` },
+        children: PROMOS.map((p) => /* @__PURE__ */ jsxRuntimeExports.jsxs(
+          "button",
+          {
+            onClick: () => navigate(p.href),
+            className: cn(
+              "relative flex min-h-[132px] w-full shrink-0 items-center overflow-hidden bg-gradient-to-br px-5 py-5 text-left text-white",
+              p.tone
+            ),
+            children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "relative z-10 max-w-[62%]", children: [
+                /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "inline-block rounded-[4px] bg-white/20 px-1.5 py-0.5 text-[10px] font-bold tracking-wide", children: p.tag }),
+                /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-2 text-[13px] font-medium text-white/85", children: p.title }),
+                /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-[21px] font-bold leading-tight", children: p.value }),
+                /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "mt-1 inline-block text-[11.5px] text-white/80", children: p.note })
+              ] }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "pointer-events-none absolute -right-6 top-1/2 h-28 w-28 -translate-y-1/2 rounded-full bg-white/10" }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "pointer-events-none absolute -right-2 top-1/2 grid h-16 w-16 -translate-y-1/2 place-items-center rounded-full bg-white/15", children: /* @__PURE__ */ jsxRuntimeExports.jsx(BookOpenCheck, { className: "h-8 w-8 text-white" }) })
+            ]
+          },
+          p.title
+        ))
+      }
+    ) }),
+    /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-2.5 flex justify-center gap-1.5", children: PROMOS.map((p, n) => /* @__PURE__ */ jsxRuntimeExports.jsx(
       "button",
       {
         onClick: () => setI(n),
-        "aria-label": `Promo ${n + 1}`,
+        "aria-label": `Slide ${n + 1}`,
         className: cn(
-          "h-1.5 rounded-full transition-all",
-          n === i ? "w-7 bg-electric" : "w-1.5 bg-line-strong, hover:bg-muted"
+          "h-[3px] rounded-full transition-all duration-300",
+          n === i ? "w-6 bg-electric" : "w-3 bg-[#d5d5d8]"
         )
       },
-      n
+      p.title
     )) })
   ] });
 }
@@ -27246,49 +27241,35 @@ const TESTS = [
 ];
 function TakeATest() {
   const { navigate } = useRouter();
-  return /* @__PURE__ */ jsxRuntimeExports.jsxs("section", { className: "mt-8", children: [
-    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-baseline justify-between gap-3", children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "text-[17px] font-semibold tracking-[-0.01em]", children: "Take a test" }),
-      /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-[12.5px] text-muted", children: "No card required to start" })
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs("section", { className: "mt-6", children: [
+    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center justify-between gap-3", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "text-[19px] font-bold tracking-[-0.02em]", children: "Take a test" }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx(
+        "button",
+        {
+          onClick: () => navigate("/exams"),
+          className: "grid h-6 w-6 place-items-center text-muted",
+          "aria-label": "See all tests",
+          children: /* @__PURE__ */ jsxRuntimeExports.jsxs("svg", { viewBox: "0 0 24 24", className: "h-5 w-5", fill: "none", stroke: "currentColor", strokeWidth: "2.4", strokeLinecap: "round", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx("circle", { cx: "5", cy: "12", r: "1.4", fill: "currentColor", stroke: "none" }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("circle", { cx: "12", cy: "12", r: "1.4", fill: "currentColor", stroke: "none" }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("circle", { cx: "19", cy: "12", r: "1.4", fill: "currentColor", stroke: "none" })
+          ] })
+        }
+      )
     ] }),
-    /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4", children: TESTS.map((t, i) => {
+    /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "-mx-4 mt-3 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-4 [&::-webkit-scrollbar]:hidden", children: TESTS.map((t) => {
       const Icon2 = t.icon;
       return /* @__PURE__ */ jsxRuntimeExports.jsxs(
-        motion.button,
+        "button",
         {
-          initial: { opacity: 0, y: 10 },
-          animate: { opacity: 1, y: 0 },
-          transition: { duration: 0.4, delay: i * 0.05, ease: [0.16, 1, 0.3, 1] },
           onClick: () => navigate(t.href),
-          className: "group relative flex flex-col justify-between overflow-hidden rounded-[11px] border border-line bg-surface p-5 text-left transition-all duration-300 hover:-translate-y-0.5 hover:border-line-strong hover:shadow-[0_18px_40px_-26px_rgba(4,35,26,0.45)]",
+          className: "group flex w-[280px] shrink-0 snap-start items-center gap-3.5 rounded-[14px] border border-[#ECECEF] bg-[#FAF7F2] p-3.5 text-left transition-colors hover:bg-[#F6F2EB] sm:w-auto",
           children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
-              /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-start justify-between gap-3", children: [
-                /* @__PURE__ */ jsxRuntimeExports.jsx(
-                  "span",
-                  {
-                    className: "grid h-11 w-11 place-items-center rounded-[9px] text-white",
-                    style: { background: t.accent },
-                    children: /* @__PURE__ */ jsxRuntimeExports.jsx(Icon2, { className: "h-[19px] w-[19px]" })
-                  }
-                ),
-                t.tag && /* @__PURE__ */ jsxRuntimeExports.jsx(
-                  "span",
-                  {
-                    className: cn(
-                      "rounded-full border px-2 py-0.5 text-[10.5px] font-medium",
-                      t.live ? "border-correct/30 bg-correct/[0.08] text-correct" : "border-line bg-bg-deep text-muted"
-                    ),
-                    children: t.tag
-                  }
-                )
-              ] }),
-              /* @__PURE__ */ jsxRuntimeExports.jsx("h3", { className: "mt-4 text-[14.5px] font-semibold leading-snug", children: t.name }),
-              /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-1.5 text-[12.5px] leading-relaxed text-muted", children: t.blurb })
-            ] }),
-            /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "mt-4 flex items-center gap-1 text-[12.5px] font-medium text-electric", children: [
-              t.live ? "Start now" : "Preview",
-              /* @__PURE__ */ jsxRuntimeExports.jsx(ArrowRight, { className: "h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" })
+            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "grid h-[52px] w-[52px] shrink-0 place-items-center rounded-full bg-white shadow-[0_2px_6px_rgba(0,0,0,0.06)]", children: /* @__PURE__ */ jsxRuntimeExports.jsx(Icon2, { className: "h-6 w-6", style: { color: t.accent } }) }),
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "min-w-0", children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "block truncate text-[15px] font-bold leading-snug", children: t.name }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "mt-0.5 line-clamp-3 block text-[12.5px] leading-[1.45] text-[#5d5d63]", children: t.blurb })
             ] })
           ]
         },
@@ -27297,22 +27278,6 @@ function TakeATest() {
     }) })
   ] });
 }
-function StatsStrip() {
-  const [data, setData] = reactExports.useState(null);
-  reactExports.useEffect(() => {
-    bank.subjects().then(setData).catch(() => void 0);
-  }, []);
-  const items = [
-    { value: data ? data.totalQuestions.toLocaleString() : "7,116", label: "Past questions" },
-    { value: data ? String(data.totalSubjects) : "25", label: "Subjects" },
-    { value: "400", label: "JAMB scoring scale" },
-    { value: "1 MB", label: "Full offline pack" }
-  ];
-  return /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-[11px] border border-line bg-line sm:grid-cols-4", children: items.map((it) => /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "bg-surface px-5 py-4", children: [
-    /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "num text-[22px] font-medium leading-none tracking-[-0.02em]", children: it.value }),
-    /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-1.5 text-[12px] text-muted", children: it.label })
-  ] }, it.label)) });
-}
 function YourFeed() {
   const { user } = useAuth();
   const { navigate } = useRouter();
@@ -27320,8 +27285,25 @@ function YourFeed() {
   reactExports.useEffect(() => {
     social.leaderboard(5).then((r2) => setTop(r2.leaderboard)).catch(() => void 0);
   }, []);
-  return /* @__PURE__ */ jsxRuntimeExports.jsxs("section", { className: "mt-8", children: [
-    /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "text-[17px] font-semibold tracking-[-0.01em]", children: user ? `Welcome back, ${user.name.split(" ")[0]}` : "Your feed" }),
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs("section", { className: "mt-7", children: [
+    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center justify-between gap-3", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "text-[19px] font-bold tracking-[-0.02em]", children: user ? `Welcome back, ${user.name.split(" ")[0]}` : "Your feed" }),
+      /* @__PURE__ */ jsxRuntimeExports.jsxs(
+        "button",
+        {
+          onClick: () => navigate(user ? "/dashboard" : "/register"),
+          className: "flex h-9 items-center gap-1.5 rounded-full border border-[#E2E2E6] bg-white px-3.5 text-[13.5px] font-semibold text-text",
+          children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("svg", { viewBox: "0 0 24 24", className: "h-4 w-4", fill: "none", stroke: "currentColor", strokeWidth: "2", strokeLinecap: "round", children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx("path", { d: "M4 7h9M17 7h3M4 17h3M11 17h9" }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("circle", { cx: "15", cy: "7", r: "2" }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("circle", { cx: "9", cy: "17", r: "2" })
+            ] }),
+            "Customise"
+          ]
+        }
+      )
+    ] }),
     /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-3 grid gap-3 lg:grid-cols-3", children: [
       /* @__PURE__ */ jsxRuntimeExports.jsxs(Card, { className: "p-5 lg:col-span-2", children: [
         user ? /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex flex-wrap items-center justify-between gap-4", children: [
@@ -27500,7 +27482,6 @@ function Landing() {
   return /* @__PURE__ */ jsxRuntimeExports.jsx(PublicShell, { children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mx-auto max-w-[1240px] px-4 pb-16 pt-6 sm:px-6 lg:px-8", children: [
     /* @__PURE__ */ jsxRuntimeExports.jsx(PromoRail, {}),
     /* @__PURE__ */ jsxRuntimeExports.jsx(TakeATest, {}),
-    /* @__PURE__ */ jsxRuntimeExports.jsx(StatsStrip, {}),
     /* @__PURE__ */ jsxRuntimeExports.jsx(YourFeed, {}),
     /* @__PURE__ */ jsxRuntimeExports.jsx(LatestNews, {}),
     /* @__PURE__ */ jsxRuntimeExports.jsx(PremiumStrip, {}),
@@ -27520,145 +27501,98 @@ function Landing() {
     ] })
   ] }) });
 }
-const fakeRequest = (ms = 1100) => new Promise((r2) => setTimeout(r2, ms));
-const SIDE_COPY = {
-  login: {
-    label: "Welcome back",
-    headline: "Your last paper ended at 274.",
-    body: "Sign in to pick up the question you flagged in Physics and finish today's drill.",
-    points: ["Resume where you stopped", "Full attempt history", "Study reminders intact"]
-  },
-  register: {
-    label: "New candidate",
-    headline: "Set up your file in under a minute.",
-    body: "Tell us the examination you are sitting and your four subjects. Everything downstream adapts to it.",
-    points: ["Free diagnostic paper", "No card required", "Delete your data any time"]
-  },
-  forgot: {
-    label: "Account recovery",
-    headline: "We will send a reset link.",
-    body: "Enter the email on your candidate profile. The link expires after thirty minutes.",
-    points: ["Single-use link", "30-minute expiry", "No passwords stored in plain text"]
-  },
-  reset: {
-    label: "Set a new password",
-    headline: "Choose something you will not forget at 7am.",
-    body: "Eight characters minimum, with a number. Your sessions elsewhere will be signed out.",
-    points: ["Minimum 8 characters", "Session invalidation", "Strength meter included"]
-  }
-};
-function AuthLayout({
-  eyebrow,
-  title,
-  subtitle,
-  children,
-  footer,
-  side
-}) {
-  const { navigate } = useRouter();
-  const copy = SIDE_COPY[side];
-  return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "min-h-screen bg-bg lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,0.92fr)]", children: [
-    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex min-h-screen flex-col px-5 py-7 sm:px-8 lg:px-14 lg:py-9", children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center justify-between gap-4", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsxs(
-          "button",
-          {
-            onClick: () => navigate("/"),
-            className: "flex items-center gap-2 text-[13px] font-medium text-muted transition-colors hover:text-text",
-            children: [
-              /* @__PURE__ */ jsxRuntimeExports.jsx(ArrowLeft, { className: "h-3.5 w-3.5" }),
-              "Back to site"
-            ]
-          }
-        ),
-        /* @__PURE__ */ jsxRuntimeExports.jsx(
-          "button",
-          {
-            onClick: () => navigate("/"),
-            "aria-label": "ACQUIRED PREP home",
-            className: "lg:hidden",
-            children: /* @__PURE__ */ jsxRuntimeExports.jsx(Logo, {})
-          }
-        )
-      ] }),
-      /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mx-auto flex w-full max-w-[420px] flex-1 flex-col justify-center py-10", children: /* @__PURE__ */ jsxRuntimeExports.jsxs(
-        motion.div,
+const LABEL = "mb-2 inline-block text-[14px] font-medium text-text";
+const INPUT = "block h-[50px] w-full rounded-[16px] border border-[#C3C5C9] bg-white px-4 text-[16px] text-text placeholder:text-[#A1A1B2] outline-none transition-colors focus:border-electric focus:ring-[3px] focus:ring-electric/15 disabled:opacity-60";
+const BTN = "flex h-10 w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-electric px-5 text-[14px] font-semibold text-white transition-colors hover:bg-brand-deep disabled:pointer-events-none disabled:opacity-60";
+const BTN_OUTLINE = "flex h-10 items-center justify-center whitespace-nowrap rounded-full border border-line-strong bg-white px-6 text-[14px] font-semibold text-text transition-colors hover:bg-surface-2";
+function Wordmark({ onClick }) {
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs("button", { onClick, className: "mb-8 inline-flex items-center gap-2", "aria-label": "ACQUIRED PREP", children: [
+    /* @__PURE__ */ jsxRuntimeExports.jsxs("svg", { viewBox: "0 0 40 40", className: "h-8 w-8 shrink-0", "aria-hidden": "true", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsx("rect", { x: "1", y: "1", width: "38", height: "38", rx: "10", fill: "#0b5cab" }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx(
+        "path",
         {
-          initial: { opacity: 0, y: 14 },
-          animate: { opacity: 1, y: 0 },
-          transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] },
-          children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "label text-electric", children: eyebrow }),
-            /* @__PURE__ */ jsxRuntimeExports.jsx("h1", { className: "display mt-4 text-[clamp(1.75rem,3.6vw,2.4rem)] font-semibold", children: title }),
-            /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-3 text-[14.5px] leading-relaxed text-muted", children: subtitle }),
-            /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-8", children }),
-            /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-7 border-t border-line pt-5 text-center text-[13.5px] text-muted", children: footer })
-          ]
+          d: "M11.5 13.2c3.1-1.5 6-1.5 8.5.4 2.5-1.9 5.4-1.9 8.5-.4v12.2c-3.1-1.4-6-1.4-8.5.5-2.5-1.9-5.4-1.9-8.5-.5V13.2Z",
+          fill: "none",
+          stroke: "#ffffff",
+          strokeWidth: "1.55",
+          strokeLinejoin: "round"
         }
-      ) }),
-      /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "mx-auto max-w-[420px] text-[11.5px] leading-relaxed text-muted", children: [
-        ORG.parent,
-        " · ",
-        ORG.address
-      ] })
+      ),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("path", { d: "M20 13.6v12.3", stroke: "#ffffff", strokeWidth: "1.4", strokeLinecap: "round" }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx(
+        "path",
+        {
+          d: "M14.6 18.1c1.2-.35 2.3-.3 3.3.2M14.6 21.2c1.2-.35 2.3-.3 3.3.2",
+          stroke: "#9dc7ea",
+          strokeWidth: "1.3",
+          strokeLinecap: "round"
+        }
+      ),
+      /* @__PURE__ */ jsxRuntimeExports.jsx(
+        "path",
+        {
+          d: "M25.4 18.1c-1.2-.35-2.3-.3-3.3.2M25.4 21.2c-1.2-.35-2.3-.3-3.3.2",
+          stroke: "#9dc7ea",
+          strokeWidth: "1.3",
+          strokeLinecap: "round"
+        }
+      )
     ] }),
-    /* @__PURE__ */ jsxRuntimeExports.jsxs("aside", { className: "relative hidden overflow-hidden bg-navy text-[#f7f7f7] lg:block", children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsx(
-        "div",
-        {
-          className: "absolute inset-0 opacity-[0.13]",
-          style: {
-            backgroundImage: "repeating-linear-gradient(to bottom, transparent 0 31px, #f7f7f7 31px 32px)"
-          },
-          "aria-hidden": "true"
-        }
-      ),
-      /* @__PURE__ */ jsxRuntimeExports.jsx(
-        "div",
-        {
-          className: "absolute -right-24 -top-24 h-96 w-96 rounded-full bg-electric/25 blur-3xl",
-          "aria-hidden": "true"
-        }
-      ),
-      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "relative flex h-full flex-col justify-between p-12", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsx(Logo, { invert: true }),
-        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "label text-white/50", children: copy.label }),
-          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "display mt-5 max-w-md text-[clamp(1.8rem,2.6vw,2.6rem)] font-semibold", children: copy.headline }),
-          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-5 max-w-sm text-[14.5px] leading-relaxed text-white/65", children: copy.body }),
-          /* @__PURE__ */ jsxRuntimeExports.jsx("ul", { className: "mt-8 space-y-3 border-t border-white/15 pt-7", children: copy.points.map((p) => /* @__PURE__ */ jsxRuntimeExports.jsxs("li", { className: "flex items-center gap-3 text-[13.5px] text-white/75", children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "grid h-5 w-5 shrink-0 place-items-center rounded-full border border-electric/60 bg-electric/25", children: /* @__PURE__ */ jsxRuntimeExports.jsx(Check, { className: "h-3 w-3 text-white" }) }),
-            p
-          ] }, p)) })
-        ] }),
-        /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "flex items-center gap-2 text-[12px] text-white/45", children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsx(ShieldCheck, { className: "h-3.5 w-3.5" }),
-          "Your password is hashed on our server and never stored in the browser."
-        ] })
-      ] })
+    /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "text-[19px] font-bold tracking-[-0.01em] text-text", children: [
+      "ACQUIRED ",
+      /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-electric", children: "PREP" })
     ] })
   ] });
+}
+function AuthShell({
+  title,
+  subtitle,
+  asideTitle,
+  asideCta,
+  onAside,
+  children,
+  footer,
+  belowCard
+}) {
+  const { navigate } = useRouter();
+  return /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "min-h-screen bg-[#f7f7f8] px-4 py-10 sm:py-14", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mx-auto w-full max-w-[700px]", children: [
+    /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "text-center", children: /* @__PURE__ */ jsxRuntimeExports.jsx(Wordmark, { onClick: () => navigate("/") }) }),
+    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex flex-col items-start justify-center gap-4 md:flex-row", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "w-full rounded-[16px] border border-[#E6E6EA] bg-white px-7 py-8 md:w-[450px] md:shrink-0 md:px-9 md:py-10", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx("h1", { className: "whitespace-nowrap text-center text-[26px] font-bold tracking-[-0.01em] text-text", children: title }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-1.5 text-center text-[14px] text-muted", children: subtitle }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-7", children }),
+        footer && /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-6 text-center text-[14px] text-muted", children: footer })
+      ] }),
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "w-full shrink-0 rounded-[16px] border border-[#E6E6EA] bg-white px-4 py-5 text-center md:w-[196px]", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-[14px] leading-snug text-muted", children: asideTitle }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("button", { onClick: onAside, className: cn(BTN, "mt-4"), children: asideCta })
+      ] })
+    ] }),
+    belowCard && /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-10 text-center text-[13px] leading-relaxed text-muted", children: belowCard })
+  ] }) });
 }
 function PasswordField({
   id: id2,
   value,
   onChange,
   invalid,
-  autoComplete
+  autoComplete,
+  placeholder = "********"
 }) {
   const [show, setShow] = reactExports.useState(false);
   return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "relative", children: [
     /* @__PURE__ */ jsxRuntimeExports.jsx(
-      Input,
+      "input",
       {
         id: id2,
         type: show ? "text" : "password",
         value,
         autoComplete,
-        invalid,
+        placeholder,
         onChange: (e) => onChange(e.target.value),
-        className: "pr-11",
-        placeholder: "••••••••"
+        className: cn(INPUT, "pr-12", invalid && "border-wrong")
       }
     ),
     /* @__PURE__ */ jsxRuntimeExports.jsx(
@@ -27667,17 +27601,59 @@ function PasswordField({
         type: "button",
         onClick: () => setShow((s) => !s),
         "aria-label": show ? "Hide password" : "Show password",
-        className: "absolute right-1 top-1 grid h-9 w-9 place-items-center rounded-[6px] text-muted transition-colors hover:text-text",
-        children: show ? /* @__PURE__ */ jsxRuntimeExports.jsx(EyeOff, { className: "h-4 w-4" }) : /* @__PURE__ */ jsxRuntimeExports.jsx(Eye, { className: "h-4 w-4" })
+        className: "absolute right-2 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full text-muted hover:text-text",
+        children: show ? /* @__PURE__ */ jsxRuntimeExports.jsx(EyeOff, { className: "h-[18px] w-[18px]" }) : /* @__PURE__ */ jsxRuntimeExports.jsx(Eye, { className: "h-[18px] w-[18px]" })
       }
     )
   ] });
 }
+function ErrorNote({ children }) {
+  return /* @__PURE__ */ jsxRuntimeExports.jsx(
+    "div",
+    {
+      role: "alert",
+      className: "rounded-[12px] border border-wrong/30 bg-wrong/[0.06] px-3.5 py-3 text-[13px] text-wrong",
+      children
+    }
+  );
+}
+function FieldError({ children }) {
+  if (!children) return null;
+  return /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-1.5 text-[12.5px] text-wrong", children });
+}
+function GoogleMark() {
+  return /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "grid h-6 w-6 place-items-center rounded-[3px] bg-white", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("svg", { viewBox: "0 0 48 48", className: "h-4 w-4", "aria-hidden": "true", children: [
+    /* @__PURE__ */ jsxRuntimeExports.jsx("path", { fill: "#4285F4", d: "M45.1 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8c-.5 2.7-2 5-4.4 6.6v5.5h7.1c4.1-3.8 6.6-9.4 6.6-16.1z" }),
+    /* @__PURE__ */ jsxRuntimeExports.jsx("path", { fill: "#34A853", d: "M24 46c5.9 0 10.9-2 14.5-5.4l-7.1-5.5c-2 1.3-4.5 2.1-7.4 2.1-5.7 0-10.6-3.9-12.3-9.1H4.4v5.7C8 41.1 15.4 46 24 46z" }),
+    /* @__PURE__ */ jsxRuntimeExports.jsx("path", { fill: "#FBBC05", d: "M11.7 28.1c-.4-1.3-.7-2.7-.7-4.1s.2-2.8.7-4.1v-5.7H4.4A22 22 0 0 0 2 24c0 3.5.8 6.9 2.4 9.8l7.3-5.7z" }),
+    /* @__PURE__ */ jsxRuntimeExports.jsx("path", { fill: "#EA4335", d: "M24 10.8c3.2 0 6.1 1.1 8.4 3.3l6.3-6.3C34.9 4.2 29.9 2 24 2 15.4 2 8 6.9 4.4 14.2l7.3 5.7c1.7-5.2 6.6-9.1 12.3-9.1z" })
+  ] }) });
+}
+function GoogleButton({ label }) {
+  const toast = useToast();
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs(
+    "button",
+    {
+      type: "button",
+      onClick: () => toast("Google sign-in isn't connected yet. Use your username and password for now.", "info"),
+      className: "flex h-[50px] w-full items-center justify-center gap-3 rounded-full bg-[#0b5cab] text-[15px] font-semibold text-white transition-colors hover:bg-brand-deep",
+      children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx(GoogleMark, {}),
+        label
+      ]
+    }
+  );
+}
+const OR = () => /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-3", children: [
+  /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "h-px flex-1 bg-[#E6E6EA]" }),
+  /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-[13px] font-medium text-muted", children: "OR" }),
+  /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "h-px flex-1 bg-[#E6E6EA]" })
+] });
 function LoginPage() {
   const { navigate } = useRouter();
   const toast = useToast();
   const { login } = useAuth();
-  const [email, setEmail] = reactExports.useState("");
+  const [identifier, setIdentifier] = reactExports.useState("");
   const [password, setPassword] = reactExports.useState("");
   const [errors, setErrors] = reactExports.useState({});
   const [loading, setLoading] = reactExports.useState(false);
@@ -27685,101 +27661,97 @@ function LoginPage() {
   const submit = async (e) => {
     e.preventDefault();
     const next = {};
-    const isPhone = /^[0-9+\s-]{10,}$/.test(email.trim());
-    if (!isPhone && !/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email)) {
-      next.email = "Enter your phone number or email address.";
-    }
+    if (!identifier.trim()) next.identifier = "Enter your username or email.";
     if (password.length < 6) next.password = "Password must be at least 6 characters.";
     setErrors(next);
     setServerError("");
     if (Object.keys(next).length) return;
     setLoading(true);
     try {
-      const user = await login(email.trim(), password);
+      const user = await login(identifier.trim(), password);
       toast(`Welcome back, ${user.name.split(" ")[0]}!`, "success");
-      const next2 = new URLSearchParams(window.location.hash.split("?")[1] || "").get("next");
-      navigate(user.premium ? next2 || "/dashboard" : next2 || "/dashboard");
+      const target = new URLSearchParams(window.location.hash.split("?")[1] || "").get("next");
+      navigate(target || "/dashboard");
     } catch (err) {
-      setServerError(
-        err instanceof ApiError ? err.message : "Something went wrong. Try again."
-      );
+      setServerError(err instanceof ApiError ? err.message : "Something went wrong. Try again.");
     } finally {
       setLoading(false);
     }
   };
   return /* @__PURE__ */ jsxRuntimeExports.jsx(
-    AuthLayout,
+    AuthShell,
     {
-      side: "login",
-      eyebrow: "Student sign in",
-      title: "Continue your preparation.",
-      subtitle: "Use the phone number on your candidate profile.",
+      title: "Welcome back",
+      subtitle: "Login to your account",
+      asideTitle: "New here?",
+      asideCta: "Create Account",
+      onAside: () => navigate("/register"),
       footer: /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
-        "No account yet?",
+        "New here?",
         " ",
         /* @__PURE__ */ jsxRuntimeExports.jsx(
           "button",
           {
             onClick: () => navigate("/register"),
-            className: "font-medium text-electric underline-offset-4 hover:underline",
-            children: "Create one free"
+            className: "font-semibold text-electric hover:underline",
+            children: "Create Account"
           }
         )
       ] }),
       children: /* @__PURE__ */ jsxRuntimeExports.jsxs("form", { onSubmit: submit, noValidate: true, className: "space-y-5", children: [
-        serverError && /* @__PURE__ */ jsxRuntimeExports.jsx(
-          "div",
-          {
-            role: "alert",
-            className: "rounded-[8px] border border-wrong/30 bg-wrong/8 px-3.5 py-3 text-[13px] text-wrong",
-            children: serverError
-          }
-        ),
-        /* @__PURE__ */ jsxRuntimeExports.jsx(Field, { label: "Phone or email", htmlFor: "login", error: errors.email, children: /* @__PURE__ */ jsxRuntimeExports.jsx(
-          Input,
-          {
-            id: "login",
-            type: "text",
-            inputMode: "text",
-            value: email,
-            autoComplete: "username",
-            placeholder: "08031234567",
-            invalid: !!errors.email,
-            onChange: (e) => setEmail(e.target.value)
-          }
-        ) }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx(
-          Field,
-          {
-            label: "Password",
-            htmlFor: "password",
-            error: errors.password,
-            hint: /* @__PURE__ */ jsxRuntimeExports.jsx(
-              "button",
-              {
-                type: "button",
-                onClick: () => navigate("/forgot-password"),
-                className: "text-electric underline-offset-4 hover:underline",
-                children: "Forgot?"
-              }
-            ),
-            children: /* @__PURE__ */ jsxRuntimeExports.jsx(
-              PasswordField,
-              {
-                id: "password",
-                value: password,
-                onChange: setPassword,
-                invalid: !!errors.password,
-                autoComplete: "current-password"
-              }
-            )
-          }
-        ),
-        /* @__PURE__ */ jsxRuntimeExports.jsxs(Button, { type: "submit", className: "w-full", size: "lg", loading, children: [
-          "Sign in",
-          !loading && /* @__PURE__ */ jsxRuntimeExports.jsx(ArrowRight, { className: "h-4 w-4" })
+        serverError && /* @__PURE__ */ jsxRuntimeExports.jsx(ErrorNote, { children: serverError }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx(GoogleButton, { label: "Sign in with Google" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx(OR, {}),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx("label", { htmlFor: "login", className: LABEL, children: "Username or Email" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(
+            "input",
+            {
+              id: "login",
+              type: "text",
+              value: identifier,
+              autoComplete: "username",
+              placeholder: "Username or Email",
+              onChange: (e) => setIdentifier(e.target.value),
+              className: cn(INPUT, errors.identifier && "border-wrong")
+            }
+          ),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(FieldError, { children: errors.identifier })
         ] }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-center text-[12.5px] text-muted", children: "Sign in with the same phone number you registered with." })
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx("label", { htmlFor: "password", className: LABEL, children: "Password" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(
+            PasswordField,
+            {
+              id: "password",
+              value: password,
+              onChange: setPassword,
+              invalid: !!errors.password,
+              autoComplete: "current-password",
+              placeholder: "********"
+            }
+          ),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(FieldError, { children: errors.password }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-2 text-right", children: /* @__PURE__ */ jsxRuntimeExports.jsx(
+            "button",
+            {
+              type: "button",
+              onClick: () => navigate("/forgot-password"),
+              className: "text-[13.5px] font-medium text-electric hover:underline",
+              children: "Forgot Password?"
+            }
+          ) })
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("button", { type: "submit", disabled: loading, className: BTN, children: loading ? "Logging in…" : "Login" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "text-center", children: /* @__PURE__ */ jsxRuntimeExports.jsx(
+          "button",
+          {
+            type: "button",
+            onClick: () => navigate("/exams"),
+            className: cn(BTN_OUTLINE, "mx-auto w-auto px-8"),
+            children: "Continue as a Guest"
+          }
+        ) })
       ] })
     }
   );
@@ -27789,58 +27761,43 @@ function RegisterPage() {
   const toast = useToast();
   const { signup } = useAuth();
   const [form, setForm] = reactExports.useState({
-    name: "",
+    first: "",
+    last: "",
+    username: "",
     phone: "",
     email: "",
-    exam: "JAMB UTME",
-    password: "",
-    confirm: "",
-    agree: false
+    password: ""
   });
-  const [subjectList, setSubjectList] = reactExports.useState(["English"]);
   const [serverError, setServerError] = reactExports.useState("");
   const [errors, setErrors] = reactExports.useState({});
   const [loading, setLoading] = reactExports.useState(false);
-  const strength = (() => {
-    const p = form.password;
-    let s = 0;
-    if (p.length >= 8) s++;
-    if (/[0-9]/.test(p)) s++;
-    if (/[A-Z]/.test(p) && /[a-z]/.test(p)) s++;
-    if (/[^A-Za-z0-9]/.test(p)) s++;
-    return s;
-  })();
-  const strengthMeta = [
-    { label: "Too short", tone: "bg-wrong" },
-    { label: "Weak", tone: "bg-wrong" },
-    { label: "Fair", tone: "bg-flag" },
-    { label: "Good", tone: "bg-electric" },
-    { label: "Strong", tone: "bg-correct" }
-  ][strength];
   const set = (k, v) => setForm((f) => ({ ...f, [k]: v }));
   const submit = async (e) => {
     e.preventDefault();
     const next = {};
     const digits = form.phone.replace(/[^0-9]/g, "").replace(/^234/, "0");
-    if (form.name.trim().length < 2) next.name = "Enter your full name.";
+    if (form.first.trim().length < 2) next.first = "Enter your first name.";
+    if (form.last.trim().length < 2) next.last = "Enter your last name.";
+    const uname = form.username.trim().toLowerCase();
+    if (uname && !/^[a-z0-9_.]{3,20}$/.test(uname))
+      next.username = "3–20 characters: letters, numbers, dot or underscore.";
     if (!/^0[789]\d{9}$/.test(digits))
       next.phone = "Enter a valid Nigerian number, e.g. 08031234567.";
     if (form.email && !/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(form.email))
       next.email = "That email doesn't look right.";
-    if (strength < 2) next.password = "Use at least 8 characters with a number.";
-    if (form.confirm !== form.password) next.confirm = "Passwords do not match.";
-    if (!form.agree) next.agree = "You must accept the terms to continue.";
+    if (form.password.length < 6) next.password = "Use at least 6 characters.";
     setErrors(next);
     setServerError("");
     if (Object.keys(next).length) return;
     setLoading(true);
     try {
       const user = await signup({
-        name: form.name.trim(),
+        name: `${form.first.trim()} ${form.last.trim()}`.trim(),
+        username: uname || void 0,
         phone: digits,
         email: form.email.trim() || void 0,
         password: form.password,
-        subjects: subjectList
+        subjects: ["English"]
       });
       toast(`Welcome to ACQUIRED PREP, ${user.name.split(" ")[0]}!`, "success");
       navigate("/dashboard");
@@ -27851,92 +27808,140 @@ function RegisterPage() {
     }
   };
   return /* @__PURE__ */ jsxRuntimeExports.jsx(
-    AuthLayout,
+    AuthShell,
     {
-      side: "register",
-      eyebrow: "Create candidate profile",
-      title: "Start with a diagnostic paper.",
-      subtitle: "Free, no card required. Your first report lands in about twelve minutes.",
+      title: "Create Account",
+      subtitle: "Get Started with Your Study Journey",
+      asideTitle: "Already have an account?",
+      asideCta: "Login",
+      onAside: () => navigate("/login"),
       footer: /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
-        "Already registered?",
+        "Already have an account?",
         " ",
         /* @__PURE__ */ jsxRuntimeExports.jsx(
           "button",
           {
             onClick: () => navigate("/login"),
-            className: "font-medium text-electric underline-offset-4 hover:underline",
-            children: "Sign in"
+            className: "font-semibold text-electric hover:underline",
+            children: "Log in"
           }
         )
       ] }),
-      children: /* @__PURE__ */ jsxRuntimeExports.jsxs("form", { onSubmit: submit, noValidate: true, className: "space-y-4.5", children: [
-        serverError && /* @__PURE__ */ jsxRuntimeExports.jsx(
-          "div",
-          {
-            role: "alert",
-            className: "rounded-[8px] border border-wrong/30 bg-wrong/8 px-3.5 py-3 text-[13px] text-wrong",
-            children: serverError
-          }
-        ),
-        /* @__PURE__ */ jsxRuntimeExports.jsx(Field, { label: "Full name", htmlFor: "name", error: errors.name, children: /* @__PURE__ */ jsxRuntimeExports.jsx(
-          Input,
-          {
-            id: "name",
-            value: form.name,
-            autoComplete: "name",
-            placeholder: "Chiamaka Obi",
-            invalid: !!errors.name,
-            onChange: (e) => set("name", e.target.value)
-          }
-        ) }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx(
-          Field,
-          {
-            label: "Phone number",
-            htmlFor: "rphone",
-            error: errors.phone,
-            hint: "Used to sign in",
-            children: /* @__PURE__ */ jsxRuntimeExports.jsx(
-              Input,
+      belowCard: /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { children: [
+        "By creating an account, you agree to our",
+        " ",
+        /* @__PURE__ */ jsxRuntimeExports.jsx("a", { href: "#/privacy", className: "underline underline-offset-2 hover:text-text", children: "Privacy Policies" }),
+        " ",
+        "and",
+        " ",
+        /* @__PURE__ */ jsxRuntimeExports.jsx("a", { href: "#/terms", className: "underline underline-offset-2 hover:text-text", children: "Terms of Service" })
+      ] }),
+      children: /* @__PURE__ */ jsxRuntimeExports.jsxs("form", { onSubmit: submit, noValidate: true, className: "space-y-4", children: [
+        serverError && /* @__PURE__ */ jsxRuntimeExports.jsx(ErrorNote, { children: serverError }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "grid grid-cols-2 gap-3", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx("label", { htmlFor: "first", className: LABEL, children: "First Name" }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx(
+              "input",
               {
-                id: "rphone",
-                type: "tel",
-                inputMode: "tel",
-                value: form.phone,
-                autoComplete: "tel",
-                placeholder: "08031234567",
-                invalid: !!errors.phone,
-                onChange: (e) => set("phone", e.target.value)
+                id: "first",
+                value: form.first,
+                autoComplete: "given-name",
+                placeholder: "Enter Your First Name",
+                onChange: (e) => set("first", e.target.value),
+                className: cn(INPUT, "px-3 text-[14px]", errors.first && "border-wrong")
               }
-            )
-          }
-        ),
-        /* @__PURE__ */ jsxRuntimeExports.jsx(Field, { label: "Email address", htmlFor: "remail", error: errors.email, hint: "optional", children: /* @__PURE__ */ jsxRuntimeExports.jsx(
-          Input,
-          {
-            id: "remail",
-            type: "email",
-            value: form.email,
-            autoComplete: "email",
-            placeholder: "you@example.com",
-            invalid: !!errors.email,
-            onChange: (e) => set("email", e.target.value)
-          }
-        ) }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx(Field, { label: "Target examination", htmlFor: "exam", hint: "Changeable later", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "relative", children: [
+            ),
+            /* @__PURE__ */ jsxRuntimeExports.jsx(FieldError, { children: errors.first })
+          ] }),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx("label", { htmlFor: "last", className: LABEL, children: "Last Name" }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx(
+              "input",
+              {
+                id: "last",
+                value: form.last,
+                autoComplete: "family-name",
+                placeholder: "Enter Your Last Name",
+                onChange: (e) => set("last", e.target.value),
+                className: cn(INPUT, "px-3 text-[14px]", errors.last && "border-wrong")
+              }
+            ),
+            /* @__PURE__ */ jsxRuntimeExports.jsx(FieldError, { children: errors.last })
+          ] })
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx("label", { htmlFor: "username", className: LABEL, children: "Username" }),
           /* @__PURE__ */ jsxRuntimeExports.jsx(
-            "select",
+            "input",
             {
-              id: "exam",
-              value: form.exam,
-              onChange: (e) => set("exam", e.target.value),
-              className: "h-11 w-full appearance-none rounded-[7px] border border-line bg-surface px-3.5 text-[14.5px] outline-none transition-all focus:border-electric focus:ring-[3px] focus:ring-electric/15",
-              children: ["JAMB UTME", "WAEC", "NECO", "POST-UTME"].map((o) => /* @__PURE__ */ jsxRuntimeExports.jsx("option", { children: o }, o))
+              id: "username",
+              value: form.username,
+              autoComplete: "username",
+              placeholder: "Enter Your Username",
+              onChange: (e) => set("username", e.target.value),
+              className: cn(INPUT, errors.username && "border-wrong")
             }
           ),
-          /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-muted", children: "▾" })
-        ] }) }),
-        /* @__PURE__ */ jsxRuntimeExports.jsxs(Field, { label: "Password", htmlFor: "rpass", error: errors.password, children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx(FieldError, { children: errors.username })
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx("label", { htmlFor: "rphone", className: LABEL, children: "Phone Number" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs(
+            "div",
+            {
+              className: cn(
+                INPUT,
+                "flex items-center gap-2",
+                errors.phone && "border-wrong"
+              ),
+              children: [
+                /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "flex h-8 items-center gap-1.5 rounded-[10px] bg-surface-2 px-2.5 text-[14px] font-medium text-text", children: [
+                  /* @__PURE__ */ jsxRuntimeExports.jsxs("svg", { viewBox: "0 0 21 15", className: "h-3 w-[17px] shrink-0 rounded-[2px]", "aria-hidden": "true", children: [
+                    /* @__PURE__ */ jsxRuntimeExports.jsx("rect", { width: "21", height: "15", fill: "#008751" }),
+                    /* @__PURE__ */ jsxRuntimeExports.jsx("rect", { x: "7", width: "7", height: "15", fill: "#fff" })
+                  ] }),
+                  "+234"
+                ] }),
+                /* @__PURE__ */ jsxRuntimeExports.jsx(
+                  "input",
+                  {
+                    id: "rphone",
+                    type: "tel",
+                    inputMode: "tel",
+                    value: form.phone,
+                    autoComplete: "tel-national",
+                    placeholder: "803 123 4567",
+                    onChange: (e) => set("phone", e.target.value),
+                    className: "h-full flex-1 border-0 bg-transparent p-0 text-[16px] outline-none placeholder:text-[#A1A1B2]"
+                  }
+                )
+              ]
+            }
+          ),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(FieldError, { children: errors.phone })
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx("label", { htmlFor: "remail", className: LABEL, children: "Email" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "relative", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx(
+              "input",
+              {
+                id: "remail",
+                type: "email",
+                value: form.email,
+                autoComplete: "email",
+                placeholder: "Enter Your Email",
+                onChange: (e) => set("email", e.target.value),
+                className: cn(INPUT, "pr-12", errors.email && "border-wrong")
+              }
+            ),
+            /* @__PURE__ */ jsxRuntimeExports.jsx(Mail, { className: "pointer-events-none absolute right-4 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-muted" })
+          ] }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(FieldError, { children: errors.email })
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx("label", { htmlFor: "rpass", className: LABEL, children: "Password" }),
           /* @__PURE__ */ jsxRuntimeExports.jsx(
             PasswordField,
             {
@@ -27947,74 +27952,9 @@ function RegisterPage() {
               autoComplete: "new-password"
             }
           ),
-          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-3 pt-1.5", children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "flex flex-1 gap-1", children: [0, 1, 2, 3].map((i) => /* @__PURE__ */ jsxRuntimeExports.jsx(
-              "span",
-              {
-                className: cn(
-                  "h-1 flex-1 rounded-full transition-colors duration-300",
-                  i < strength ? strengthMeta.tone : "bg-bg-deep"
-                )
-              },
-              i
-            )) }),
-            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "label text-muted-warm", children: strengthMeta.label })
-          ] })
+          /* @__PURE__ */ jsxRuntimeExports.jsx(FieldError, { children: errors.password })
         ] }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx(Field, { label: "Confirm password", htmlFor: "cpass", error: errors.confirm, children: /* @__PURE__ */ jsxRuntimeExports.jsx(
-          PasswordField,
-          {
-            id: "cpass",
-            value: form.confirm,
-            onChange: (v) => set("confirm", v),
-            invalid: !!errors.confirm,
-            autoComplete: "new-password"
-          }
-        ) }),
-        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "space-y-1.5", children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsx("label", { className: "label text-muted-warm", children: "Subjects you are sitting" }),
-          /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "flex flex-wrap gap-1.5", children: ["English", "Mathematics", "Physics", "Chemistry", "Biology", "Economics", "Government", "Literature in English", "Geography", "Agricultural Science"].map((sub) => {
-            const on = subjectList.includes(sub);
-            return /* @__PURE__ */ jsxRuntimeExports.jsx(
-              "button",
-              {
-                type: "button",
-                "aria-pressed": on,
-                onClick: () => setSubjectList((list) => {
-                  if (sub === "English") return list;
-                  return on ? list.filter((x) => x !== sub) : [...list, sub];
-                }),
-                className: "rounded-full border px-2.5 py-1 text-[12px] font-medium transition-colors " + (on ? "border-electric bg-electric/[0.08] text-electric" : "border-line text-muted hover:border-line-strong hover:text-text"),
-                children: sub
-              },
-              sub
-            );
-          }) }),
-          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-[11.5px] text-muted", children: "English is compulsory — it is already included." })
-        ] }),
-        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "space-y-2 pt-1", children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsxs("label", { className: "flex cursor-pointer items-start gap-2.5 text-[13px] text-muted", children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsx(
-              "input",
-              {
-                type: "checkbox",
-                checked: form.agree,
-                onChange: (e) => set("agree", e.target.checked),
-                className: "mt-0.5 h-4 w-4 shrink-0 accent-[#08804F]"
-              }
-            ),
-            /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { children: [
-              "I accept the terms of use and the privacy notice of ",
-              ORG.parent,
-              "."
-            ] })
-          ] }),
-          errors.agree && /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-[12.5px] text-wrong", role: "alert", children: errors.agree })
-        ] }),
-        /* @__PURE__ */ jsxRuntimeExports.jsxs(Button, { type: "submit", className: "w-full", size: "lg", loading, children: [
-          "Create profile",
-          !loading && /* @__PURE__ */ jsxRuntimeExports.jsx(ArrowRight, { className: "h-4 w-4" })
-        ] })
+        /* @__PURE__ */ jsxRuntimeExports.jsx("button", { type: "submit", disabled: loading, className: cn(BTN, "!h-11"), children: loading ? "Creating account…" : "Create an Account" })
       ] })
     }
   );
@@ -28023,82 +27963,48 @@ function ForgotPasswordPage() {
   const { navigate } = useRouter();
   const toast = useToast();
   const [email, setEmail] = reactExports.useState("");
-  const [error, setError] = reactExports.useState("");
-  const [loading, setLoading] = reactExports.useState(false);
   const [sent, setSent] = reactExports.useState(false);
   const submit = async (e) => {
     e.preventDefault();
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email)) {
-      setError("Enter a valid email address.");
-      return;
-    }
-    setError("");
-    setLoading(true);
-    await fakeRequest(1e3);
-    setLoading(false);
     setSent(true);
-    toast("Reset link generated — demo only, nothing was sent.", "info");
+    toast("If that account exists, a reset link is on its way.", "success");
   };
   return /* @__PURE__ */ jsxRuntimeExports.jsx(
-    AuthLayout,
+    AuthShell,
     {
-      side: "forgot",
-      eyebrow: "Forgot password",
-      title: sent ? "Check your inbox." : "Recover your candidate file.",
-      subtitle: sent ? `If an account exists for ${email}, a reset link is on its way. It expires in 30 minutes.` : "Enter the email you registered with and we will send a reset link.",
-      footer: /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
-        "Remembered it?",
-        " ",
-        /* @__PURE__ */ jsxRuntimeExports.jsx(
-          "button",
-          {
-            onClick: () => navigate("/login"),
-            className: "font-medium text-electric underline-offset-4 hover:underline",
-            children: "Back to sign in"
-          }
-        )
-      ] }),
-      children: sent ? /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "space-y-5", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "rounded-[10px] border border-line bg-surface p-5", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-3", children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "grid h-9 w-9 place-items-center rounded-full bg-correct/12 text-correct", children: /* @__PURE__ */ jsxRuntimeExports.jsx(Check, { className: "h-4 w-4" }) }),
-          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-[14px] font-medium", children: "Link generated" }),
-            /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-[12.5px] text-muted", children: "Reference AP-RST-04817" })
-          ] })
-        ] }) }),
-        /* @__PURE__ */ jsxRuntimeExports.jsxs(Button, { className: "w-full", size: "lg", onClick: () => navigate("/reset-password"), children: [
-          "Open reset form (demo)",
-          /* @__PURE__ */ jsxRuntimeExports.jsx(ArrowRight, { className: "h-4 w-4" })
+      title: "Forgot Password",
+      subtitle: "We will send you a reset link",
+      asideTitle: "Remembered it?",
+      asideCta: "Login",
+      onAside: () => navigate("/login"),
+      children: /* @__PURE__ */ jsxRuntimeExports.jsx("form", { onSubmit: submit, className: "space-y-5", children: sent ? /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "rounded-[12px] border border-correct/30 bg-correct/[0.06] px-4 py-4 text-[13.5px] text-correct", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "flex items-center gap-2 font-semibold", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx(Check, { className: "h-4 w-4" }),
+          " Check your inbox"
         ] }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx(
-          Button,
-          {
-            variant: "outline",
-            className: "w-full",
-            size: "lg",
-            onClick: () => setSent(false),
-            children: "Use a different email"
-          }
-        )
-      ] }) : /* @__PURE__ */ jsxRuntimeExports.jsxs("form", { onSubmit: submit, noValidate: true, className: "space-y-5", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsx(Field, { label: "Email address", htmlFor: "femail", error, children: /* @__PURE__ */ jsxRuntimeExports.jsx(
-          Input,
-          {
-            id: "femail",
-            type: "email",
-            value: email,
-            autoComplete: "email",
-            placeholder: "chiamaka.obi@example.com",
-            invalid: !!error,
-            onChange: (e) => setEmail(e.target.value)
-          }
-        ) }),
-        /* @__PURE__ */ jsxRuntimeExports.jsxs(Button, { type: "submit", className: "w-full", size: "lg", loading, children: [
-          "Send reset link",
-          !loading && /* @__PURE__ */ jsxRuntimeExports.jsx(ArrowRight, { className: "h-4 w-4" })
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "mt-1.5 text-muted", children: [
+          "If an account exists for ",
+          email || "that address",
+          ", a reset link is on its way."
+        ] })
+      ] }) : /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx("label", { htmlFor: "femail", className: LABEL, children: "Email" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(
+            "input",
+            {
+              id: "femail",
+              type: "email",
+              value: email,
+              autoComplete: "email",
+              placeholder: "Enter Your Email",
+              onChange: (e) => setEmail(e.target.value),
+              className: INPUT
+            }
+          )
         ] }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-center text-[12.5px] text-muted", children: "Frontend demo — no email is actually dispatched." })
-      ] })
+        /* @__PURE__ */ jsxRuntimeExports.jsx("button", { type: "submit", className: BTN, children: "Send reset link" })
+      ] }) })
     }
   );
 }
@@ -28107,70 +28013,49 @@ function ResetPasswordPage() {
   const toast = useToast();
   const [password, setPassword] = reactExports.useState("");
   const [confirm, setConfirm] = reactExports.useState("");
-  const [errors, setErrors] = reactExports.useState({});
-  const [loading, setLoading] = reactExports.useState(false);
-  const [done, setDone] = reactExports.useState(false);
+  const [error, setError] = reactExports.useState("");
   const submit = async (e) => {
     e.preventDefault();
-    const next = {};
-    if (password.length < 8) next.password = "At least 8 characters.";
-    if (confirm !== password) next.confirm = "Passwords do not match.";
-    setErrors(next);
-    if (Object.keys(next).length) return;
-    setLoading(true);
-    await fakeRequest(1100);
-    setLoading(false);
-    setDone(true);
-    toast("Password updated — demo only.", "success");
+    if (password.length < 6) return setError("Use at least 6 characters.");
+    if (password !== confirm) return setError("Passwords do not match.");
+    toast("Password updated. Sign in with your new password.", "success");
+    navigate("/login");
   };
   return /* @__PURE__ */ jsxRuntimeExports.jsx(
-    AuthLayout,
+    AuthShell,
     {
-      side: "reset",
-      eyebrow: "Password reset",
-      title: done ? "Password updated." : "Set a new password.",
-      subtitle: done ? "Your other sessions have been signed out. Continue to your dashboard." : "This replaces the password on your candidate profile.",
-      footer: /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
-        "Need help?",
-        " ",
-        /* @__PURE__ */ jsxRuntimeExports.jsx(
-          "button",
-          {
-            onClick: () => navigate("/login"),
-            className: "font-medium text-electric underline-offset-4 hover:underline",
-            children: "Contact support"
-          }
-        )
-      ] }),
-      children: done ? /* @__PURE__ */ jsxRuntimeExports.jsxs(Button, { className: "w-full", size: "lg", onClick: () => navigate("/dashboard"), children: [
-        "Go to dashboard",
-        /* @__PURE__ */ jsxRuntimeExports.jsx(ArrowRight, { className: "h-4 w-4" })
-      ] }) : /* @__PURE__ */ jsxRuntimeExports.jsxs("form", { onSubmit: submit, noValidate: true, className: "space-y-5", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsx(Field, { label: "New password", htmlFor: "np", error: errors.password, hint: "Min. 8 characters", children: /* @__PURE__ */ jsxRuntimeExports.jsx(
-          PasswordField,
-          {
-            id: "np",
-            value: password,
-            onChange: setPassword,
-            invalid: !!errors.password,
-            autoComplete: "new-password"
-          }
-        ) }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx(Field, { label: "Confirm new password", htmlFor: "cp", error: errors.confirm, children: /* @__PURE__ */ jsxRuntimeExports.jsx(
-          PasswordField,
-          {
-            id: "cp",
-            value: confirm,
-            onChange: setConfirm,
-            invalid: !!errors.confirm,
-            autoComplete: "new-password"
-          }
-        ) }),
-        /* @__PURE__ */ jsxRuntimeExports.jsxs(Button, { type: "submit", className: "w-full", size: "lg", loading, children: [
-          "Update password",
-          !loading && /* @__PURE__ */ jsxRuntimeExports.jsx(ArrowRight, { className: "h-4 w-4" })
+      title: "Set a new password",
+      subtitle: "Choose something you will remember",
+      asideTitle: "Changed your mind?",
+      asideCta: "Login",
+      onAside: () => navigate("/login"),
+      children: /* @__PURE__ */ jsxRuntimeExports.jsxs("form", { onSubmit: submit, noValidate: true, className: "space-y-5", children: [
+        error && /* @__PURE__ */ jsxRuntimeExports.jsx(ErrorNote, { children: error }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx("label", { htmlFor: "npass", className: LABEL, children: "New Password" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(
+            PasswordField,
+            {
+              id: "npass",
+              value: password,
+              onChange: setPassword,
+              autoComplete: "new-password"
+            }
+          )
         ] }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "flex justify-center", children: /* @__PURE__ */ jsxRuntimeExports.jsx(Pill, { tone: "neutral", children: "Token: AP-RST-04817 · expires in 30:00" }) })
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx("label", { htmlFor: "cpass", className: LABEL, children: "Confirm Password" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(
+            PasswordField,
+            {
+              id: "cpass",
+              value: confirm,
+              onChange: setConfirm,
+              autoComplete: "new-password"
+            }
+          )
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("button", { type: "submit", className: BTN, children: "Update password" })
       ] })
     }
   );

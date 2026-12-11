@@ -13,6 +13,8 @@ const EMPTY = () => ({
   answers: [], // { id, phone, subject, question_id, year, user_answer, correct, points, answered_on, created_at }
   daily: {}, // `${subject}:${date}` -> { question_id, date, subject }
   payments: {}, // reference -> { phone, reference, amount, status, created_at }
+  credentials: {}, // phone -> { phone, email, username, password, created_at, updated_at }
+  sessions: {}, // token -> { token, phone, expires_at, created_at }
   meta: { version: 1, created_at: new Date().toISOString() },
 });
 
@@ -30,6 +32,8 @@ class JsonStore {
       try {
         this.data = JSON.parse(fs.readFileSync(this.file, 'utf8'));
         if (!this.data.users) throw new Error('bad shape');
+        this.data.credentials = this.data.credentials || {};
+        this.data.sessions = this.data.sessions || {};
       } catch (err) {
         const backup = `${this.file}.corrupt-${Date.now()}`;
         fs.renameSync(this.file, backup);
@@ -60,6 +64,89 @@ class JsonStore {
 
   async flush() {
     await this._writing;
+  }
+
+  /* -------------------------- credentials -------------------------- */
+  /* The JSON store is the last-resort fallback. It still has to support
+     sign-in, or a store problem would lock every student out of the app. */
+
+  async getCredential(phone) {
+    return (this.data.credentials || {})[phone] || null;
+  }
+
+  async getCredentialByLogin(login) {
+    const v = String(login || '').trim().toLowerCase();
+    if (!v) return null;
+    for (const c of Object.values(this.data.credentials || {})) {
+      if (
+        String(c.phone) === String(login).trim() ||
+        (c.email && String(c.email).toLowerCase() === v) ||
+        (c.username && String(c.username).toLowerCase() === v)
+      ) {
+        return c;
+      }
+    }
+    return null;
+  }
+
+  async saveCredential({ phone, email, password, username }) {
+    this.data.credentials = this.data.credentials || {};
+    const prev = this.data.credentials[phone] || {};
+    this.data.credentials[phone] = {
+      ...prev,
+      phone,
+      email: email || prev.email || null,
+      username: username || prev.username || null,
+      password,
+      created_at: prev.created_at || new Date().toISOString(),
+      updated_at: new Date().toISOString(),
+    };
+    await this.persist();
+    return this.data.credentials[phone];
+  }
+
+  async emailTaken(email) {
+    if (!email) return false;
+    const v = String(email).toLowerCase();
+    return Object.values(this.data.credentials || {}).some(
+      (c) => c.email && String(c.email).toLowerCase() === v
+    );
+  }
+
+  async usernameTaken(username) {
+    if (!username) return false;
+    const v = String(username).toLowerCase();
+    return Object.values(this.data.credentials || {}).some(
+      (c) => c.username && String(c.username).toLowerCase() === v
+    );
+  }
+
+  /* ----------------------------- sessions -------------------------- */
+
+  async createSession(token, phone, expiresAt) {
+    this.data.sessions = this.data.sessions || {};
+    this.data.sessions[token] = {
+      token,
+      phone,
+      expires_at: expiresAt,
+      created_at: new Date().toISOString(),
+    };
+    await this.persist();
+    return this.data.sessions[token];
+  }
+
+  async getSession(token) {
+    const s = (this.data.sessions || {})[token];
+    if (!s) return null;
+    if (s.expires_at && new Date(s.expires_at).getTime() < Date.now()) return null;
+    return s;
+  }
+
+  async deleteSession(token) {
+    if (this.data.sessions && this.data.sessions[token]) {
+      delete this.data.sessions[token];
+      await this.persist();
+    }
   }
 
   /* ----------------------------- users ----------------------------- */
