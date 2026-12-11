@@ -96,6 +96,23 @@ CREATE TABLE IF NOT EXISTS payments (
   created_at   TIMESTAMPTZ NOT NULL DEFAULT now(),
   paid_at      TIMESTAMPTZ
 );
+
+CREATE TABLE IF NOT EXISTS pin_orders (
+  reference    TEXT PRIMARY KEY,
+  phone        TEXT NOT NULL,
+  product_id   TEXT NOT NULL,
+  label        TEXT,
+  amount       INTEGER NOT NULL,
+  status       TEXT NOT NULL DEFAULT 'pending',
+  profile_code TEXT,
+  email        TEXT,
+  pins         JSONB,
+  vendor_ref   TEXT,
+  error        TEXT,
+  created_at   TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at   TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS idx_pin_orders_phone ON pin_orders (phone);
 `;
 
 class PgStore {
@@ -366,6 +383,62 @@ class PgStore {
   }
 
   /* --------------------------- credentials -------------------------- */
+
+  /* --------------------------- pin orders -------------------------- */
+
+  async getPinOrder(reference) {
+    const { rows } = await this.pool.query('SELECT * FROM pin_orders WHERE reference = $1', [
+      reference,
+    ]);
+    return rows[0] || null;
+  }
+
+  async savePinOrder(order) {
+    const { rows } = await this.pool.query(
+      `INSERT INTO pin_orders (reference, phone, product_id, label, amount, status, profile_code, email, pins, vendor_ref, error)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11)
+       ON CONFLICT (reference) DO UPDATE SET
+         status = EXCLUDED.status,
+         pins = COALESCE(EXCLUDED.pins, pin_orders.pins),
+         vendor_ref = COALESCE(EXCLUDED.vendor_ref, pin_orders.vendor_ref),
+         error = EXCLUDED.error,
+         updated_at = now()
+       RETURNING *`,
+      [
+        order.reference,
+        order.phone,
+        order.product_id,
+        order.label || null,
+        order.amount,
+        order.status || 'pending',
+        order.profile_code || null,
+        order.email || null,
+        order.pins ? JSON.stringify(order.pins) : null,
+        order.vendor_ref || null,
+        order.error || null,
+      ]
+    );
+    return rows[0];
+  }
+
+  /** Atomic claim — see sqliteStore for the reasoning. */
+  async claimPinOrder(reference) {
+    const { rows } = await this.pool.query(
+      `UPDATE pin_orders SET status = 'processing', updated_at = now()
+       WHERE reference = $1 AND status NOT IN ('processing','delivered')
+       RETURNING *`,
+      [reference]
+    );
+    return rows[0] || null;
+  }
+
+  async listPinOrders(phone, limit = 20) {
+    const { rows } = await this.pool.query(
+      'SELECT * FROM pin_orders WHERE phone = $1 ORDER BY created_at DESC LIMIT $2',
+      [phone, limit]
+    );
+    return rows;
+  }
 
   async getCredential(phone) {
     const { rows } = await this.pool.query('SELECT * FROM credentials WHERE phone = $1', [phone]);

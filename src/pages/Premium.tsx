@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Check, CreditCard, Sparkles, Ticket, Wallet, Zap } from "lucide-react";
 import { AppShell } from "@/components/layout/AppShell";
 import { PublicShell } from "@/components/layout/PublicShell";
@@ -15,12 +15,18 @@ const PERKS = [
   "Priority WhatsApp support",
 ];
 
-/** WAEC/JAMB PIN prices. Read from /service-variations on the live VTpass
- *  account at launch — never hardcode these in the backend. */
-const PINS = [
-  { id: "waec-result", name: "WAEC Result Checker", detail: "Scratch card, instant delivery", price: "₦5,140" },
-  { id: "waec-reg", name: "WAEC Registration PIN", detail: "For 2027 SSCE registration", price: "₦5,500" },
-  { id: "jamb-pin", name: "JAMB UTME PIN", detail: "Profile + registration PIN", price: "₦5,700" },
+/**
+ * PIN prices come from the server (/pins/catalogue), which is the only place
+ * that knows what we actually pay the vendor plus markup. Hardcoding them here
+ * is how you end up advertising ₦5,700 for a ₦7,200 JAMB PIN.
+ */
+type PinItem = { id: string; label: string; price: number; needsProfileCode: boolean };
+
+/** Shown only until /pins/catalogue answers. Prices match the server table. */
+const FALLBACK_PINS: PinItem[] = [
+  { id: "jamb-utme", label: "JAMB UTME PIN", price: 7200, needsProfileCode: true },
+  { id: "waec-result", label: "WAEC Result Checker", price: 5500, needsProfileCode: false },
+  { id: "neco-result", label: "NECO Result Token", price: 2200, needsProfileCode: false },
 ];
 
 const COMPARE = [
@@ -38,6 +44,18 @@ function Inner({ signedIn }: { signedIn: boolean }) {
   const toast = useToast();
   const [loading, setLoading] = useState(false);
   const [yearly, setYearly] = useState(true);
+  const [pins, setPins] = useState<PinItem[]>([]);
+  const [pinsAvailable, setPinsAvailable] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    fetch("/pins/catalogue")
+      .then((r) => r.json())
+      .then((d) => {
+        setPins(d.items || []);
+        setPinsAvailable(Boolean(d.available));
+      })
+      .catch(() => setPinsAvailable(false));
+  }, []);
 
   const pay = async () => {
     if (!signedIn) {
@@ -144,16 +162,20 @@ function Inner({ signedIn }: { signedIn: boolean }) {
               <h3 className="text-[14px] font-semibold">Exam PINs</h3>
             </div>
             <p className="mt-1.5 text-[12.5px] leading-relaxed text-muted">
-              Scratch cards and registration PINs delivered by SMS or WhatsApp within minutes.
+              WAEC, NECO, NABTEB and JAMB PINs — delivered on screen the moment payment confirms.
             </p>
             <ul className="mt-3 divide-y divide-line">
-              {PINS.map((p) => (
+              {(pins.length ? pins : FALLBACK_PINS).map((p) => (
                 <li key={p.id} className="flex items-center justify-between gap-3 py-2.5">
                   <div className="min-w-0">
-                    <p className="truncate text-[13px] font-medium">{p.name}</p>
-                    <p className="text-[11.5px] text-muted">{p.detail}</p>
+                    <p className="truncate text-[13px] font-medium">{p.label}</p>
+                    <p className="text-[11.5px] text-muted">
+                      {p.needsProfileCode ? "JAMB profile code needed" : "Instant delivery"}
+                    </p>
                   </div>
-                  <span className="num shrink-0 text-[13px] font-medium">{p.price}</span>
+                  <span className="num shrink-0 text-[13px] font-medium">
+                    ₦{p.price.toLocaleString("en-NG")}
+                  </span>
                 </li>
               ))}
             </ul>
@@ -161,12 +183,15 @@ function Inner({ signedIn }: { signedIn: boolean }) {
               variant="outline"
               size="sm"
               className="mt-3 w-full"
-              onClick={() =>
-                toast("PIN sales open once the VTpass live wallet is funded — nearly there.", "info")
-              }
+              onClick={() => navigate("/pins")}
             >
               <Wallet className="h-3.5 w-3.5" /> Buy a PIN
             </Button>
+            {pinsAvailable === false && (
+              <p className="mt-2 text-center text-[11px] text-muted">
+                Opening shortly — the vendor wallet is not funded yet.
+              </p>
+            )}
           </Card>
 
           <Card className="p-5">

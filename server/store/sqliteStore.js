@@ -99,6 +99,23 @@ CREATE TABLE IF NOT EXISTS payments (
   paid_at     TEXT
 );
 CREATE INDEX IF NOT EXISTS idx_payments_phone ON payments (phone);
+
+CREATE TABLE IF NOT EXISTS pin_orders (
+  reference    TEXT PRIMARY KEY,
+  phone        TEXT NOT NULL,
+  product_id   TEXT NOT NULL,
+  label        TEXT,
+  amount       INTEGER NOT NULL,
+  status       TEXT NOT NULL DEFAULT 'pending',
+  profile_code TEXT,
+  email        TEXT,
+  pins         TEXT,
+  vendor_ref   TEXT,
+  error        TEXT,
+  created_at   TEXT NOT NULL DEFAULT (datetime('now')),
+  updated_at   TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX IF NOT EXISTS idx_pin_orders_phone ON pin_orders (phone);
 `;
 
 class SqliteStore {
@@ -376,6 +393,64 @@ class SqliteStore {
     return this.getPayment(payment.reference);
   }
 
+  /* --------------------------- pin orders -------------------------- */
+
+  async getPinOrder(reference) {
+    const row = this.db.prepare('SELECT * FROM pin_orders WHERE reference = ?').get(reference);
+    return row ? deserialisePinOrder(row) : null;
+  }
+
+  async savePinOrder(order) {
+    this.db
+      .prepare(
+        `INSERT INTO pin_orders (reference, phone, product_id, label, amount, status, profile_code, email, pins, vendor_ref, error)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+         ON CONFLICT (reference) DO UPDATE SET
+           status = excluded.status,
+           pins = COALESCE(excluded.pins, pin_orders.pins),
+           vendor_ref = COALESCE(excluded.vendor_ref, pin_orders.vendor_ref),
+           error = excluded.error,
+           updated_at = datetime('now')`
+      )
+      .run(
+        order.reference,
+        order.phone,
+        order.product_id,
+        order.label || null,
+        order.amount,
+        order.status || 'pending',
+        order.profile_code || null,
+        order.email || null,
+        order.pins ? JSON.stringify(order.pins) : null,
+        order.vendor_ref || null,
+        order.error || null
+      );
+    return this.getPinOrder(order.reference);
+  }
+
+  /**
+   * Atomically move an order into 'processing'. Returns the row only if THIS
+   * caller won the race — one PIN, one charge, no matter how many webhooks and
+   * pollers arrive at once.
+   */
+  async claimPinOrder(reference) {
+    const row = this.db
+      .prepare(
+        `UPDATE pin_orders SET status = 'processing', updated_at = datetime('now')
+         WHERE reference = ? AND status NOT IN ('processing','delivered')
+         RETURNING *`
+      )
+      .get(reference);
+    return row ? deserialisePinOrder(row) : null;
+  }
+
+  async listPinOrders(phone, limit = 20) {
+    const rows = this.db
+      .prepare('SELECT * FROM pin_orders WHERE phone = ? ORDER BY created_at DESC LIMIT ?')
+      .all(phone, limit);
+    return rows.map(deserialisePinOrder);
+  }
+
   /* --------------------------- credentials ------------------------- */
 
   async getCredential(phone) {
@@ -514,6 +589,21 @@ class SqliteStore {
       .prepare('SELECT COUNT(*) AS n FROM users WHERE score > ? AND is_banned = 0')
       .get(Number(me.score)).n;
     return { rank: ahead + 1, totalPlayers: total };
+  }
+}
+
+function deserialisePinOrder(row) {
+  return {
+    ...row,
+    pins: row.pins ? safeJson(row.pins) : null,
+  };
+}
+
+function safeJson(text) {
+  try {
+    return JSON.parse(text);
+  } catch {
+    return null;
   }
 }
 

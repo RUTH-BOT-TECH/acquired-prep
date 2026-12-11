@@ -49,6 +49,24 @@ const config = {
   premiumPriceKobo: Number(process.env.PREMIUM_PRICE_KOBO || 100000), // ₦1,000
   premiumDays: Number(process.env.PREMIUM_DAYS || 365),
 
+  // Exam PIN vending (WAEC / NECO / NABTEB / JAMB) — VTUAfrica
+  //
+  // Pins are PAID FOR UP FRONT from a prepaid reseller wallet, so the server
+  // only ever vends after the customer's Paystack payment is verified. With no
+  // key set the whole feature stays hidden, which is what we want until the
+  // reseller account is funded.
+  // which vendor is live: "vtuafrica" (default) or "babspay"
+  pinVendor: process.env.PIN_VENDOR || 'vtuafrica',
+  babspayApiKey: process.env.BABSPAY_API_KEY || '',
+  vtuApiKey: process.env.VTUAFRICA_API_KEY || '',
+  vtuBaseUrl:
+    process.env.VTUAFRICA_BASE_URL || 'https://vtuafrica.com.ng/portal/api',
+  vtuSandbox: bool(process.env.VTUAFRICA_SANDBOX, true),
+  // hard stop if the prepaid float drops below this (naira)
+  vtuMinFloatNaira: Number(process.env.VTUAFRICA_MIN_FLOAT || 0),
+  // markup applied on top of the seller's price, in naira
+  pinMarkupNaira: Number(process.env.PIN_MARKUP_NAIRA || 0),
+
   // WhatsApp Cloud API (only needed for the reference webhook)
   whatsappToken: process.env.WHATSAPP_TOKEN || '',
   whatsappPhoneNumberId: process.env.WHATSAPP_PHONE_NUMBER_ID || '',

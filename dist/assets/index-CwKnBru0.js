@@ -16862,7 +16862,7 @@ function createLucideIcon(iconDataOrName, iconNode = [], aliases = []) {
   }
   return Component;
 }
-const __iconData$W = {
+const __iconData$X = {
   name: "arrow-left",
   size: 24,
   node: [
@@ -16870,9 +16870,9 @@ const __iconData$W = {
     ["path", { d: "M19 12H5", key: "x3x0zl" }]
   ]
 };
-__iconData$W.node;
-const ArrowLeft = createLucideIcon(__iconData$W);
-const __iconData$V = {
+__iconData$X.node;
+const ArrowLeft = createLucideIcon(__iconData$X);
+const __iconData$W = {
   name: "arrow-right",
   size: 24,
   node: [
@@ -16880,9 +16880,9 @@ const __iconData$V = {
     ["path", { d: "m12 5 7 7-7 7", key: "xquz4c" }]
   ]
 };
-__iconData$V.node;
-const ArrowRight = createLucideIcon(__iconData$V);
-const __iconData$U = {
+__iconData$W.node;
+const ArrowRight = createLucideIcon(__iconData$W);
+const __iconData$V = {
   name: "arrow-up-right",
   size: 24,
   node: [
@@ -16890,9 +16890,9 @@ const __iconData$U = {
     ["path", { d: "M7 17 17 7", key: "1vkiza" }]
   ]
 };
-__iconData$U.node;
-const ArrowUpRight = createLucideIcon(__iconData$U);
-const __iconData$T = {
+__iconData$V.node;
+const ArrowUpRight = createLucideIcon(__iconData$V);
+const __iconData$U = {
   name: "badge-check",
   size: 24,
   node: [
@@ -16907,9 +16907,9 @@ const __iconData$T = {
   ],
   aliases: ["verified"]
 };
-__iconData$T.node;
-const BadgeCheck = createLucideIcon(__iconData$T);
-const __iconData$S = {
+__iconData$U.node;
+const BadgeCheck = createLucideIcon(__iconData$U);
+const __iconData$T = {
   name: "bell",
   size: 24,
   node: [
@@ -16923,9 +16923,9 @@ const __iconData$S = {
     ]
   ]
 };
-__iconData$S.node;
-const Bell = createLucideIcon(__iconData$S);
-const __iconData$R = {
+__iconData$T.node;
+const Bell = createLucideIcon(__iconData$T);
+const __iconData$S = {
   name: "book-open-check",
   size: 24,
   node: [
@@ -16940,9 +16940,9 @@ const __iconData$R = {
     ]
   ]
 };
-__iconData$R.node;
-const BookOpenCheck = createLucideIcon(__iconData$R);
-const __iconData$Q = {
+__iconData$S.node;
+const BookOpenCheck = createLucideIcon(__iconData$S);
+const __iconData$R = {
   name: "calendar-days",
   size: 24,
   node: [
@@ -16958,23 +16958,23 @@ const __iconData$Q = {
     ["path", { d: "M16 17h.01", key: "ql8jdd" }]
   ]
 };
-__iconData$Q.node;
-const CalendarDays = createLucideIcon(__iconData$Q);
-const __iconData$P = {
+__iconData$R.node;
+const CalendarDays = createLucideIcon(__iconData$R);
+const __iconData$Q = {
   name: "check",
   size: 24,
   node: [["path", { d: "M20 6 9 17l-5-5", key: "1gmf2c" }]]
 };
-__iconData$P.node;
-const Check = createLucideIcon(__iconData$P);
-const __iconData$O = {
+__iconData$Q.node;
+const Check = createLucideIcon(__iconData$Q);
+const __iconData$P = {
   name: "chevron-right",
   size: 24,
   node: [["path", { d: "m9 18 6-6-6-6", key: "mthhwq" }]]
 };
-__iconData$O.node;
-const ChevronRight = createLucideIcon(__iconData$O);
-const __iconData$N = {
+__iconData$P.node;
+const ChevronRight = createLucideIcon(__iconData$P);
+const __iconData$O = {
   name: "circle-check",
   size: 24,
   node: [
@@ -16983,9 +16983,9 @@ const __iconData$N = {
   ],
   aliases: ["check-circle-2"]
 };
-__iconData$N.node;
-const CircleCheck = createLucideIcon(__iconData$N);
-const __iconData$M = {
+__iconData$O.node;
+const CircleCheck = createLucideIcon(__iconData$O);
+const __iconData$N = {
   name: "circle-question-mark",
   size: 24,
   node: [
@@ -16995,9 +16995,9 @@ const __iconData$M = {
   ],
   aliases: ["help-circle", "circle-help"]
 };
-__iconData$M.node;
-const CircleQuestionMark = createLucideIcon(__iconData$M);
-const __iconData$L = {
+__iconData$N.node;
+const CircleQuestionMark = createLucideIcon(__iconData$N);
+const __iconData$M = {
   name: "clipboard-list",
   size: 24,
   node: [
@@ -17015,9 +17015,9 @@ const __iconData$L = {
     ["path", { d: "M8 16h.01", key: "18s6g9" }]
   ]
 };
-__iconData$L.node;
-const ClipboardList = createLucideIcon(__iconData$L);
-const __iconData$K = {
+__iconData$M.node;
+const ClipboardList = createLucideIcon(__iconData$M);
+const __iconData$L = {
   name: "clock",
   size: 24,
   node: [
@@ -17025,9 +17025,9 @@ const __iconData$K = {
     ["path", { d: "M12 6v6l4 2", key: "mmk7yg" }]
   ]
 };
-__iconData$K.node;
-const Clock = createLucideIcon(__iconData$K);
-const __iconData$J = {
+__iconData$L.node;
+const Clock = createLucideIcon(__iconData$L);
+const __iconData$K = {
   name: "credit-card",
   size: 24,
   node: [
@@ -17036,9 +17036,9 @@ const __iconData$J = {
     ["path", { d: "M6 14h2", key: "mk7k0u" }]
   ]
 };
-__iconData$J.node;
-const CreditCard = createLucideIcon(__iconData$J);
-const __iconData$I = {
+__iconData$K.node;
+const CreditCard = createLucideIcon(__iconData$K);
+const __iconData$J = {
   name: "crown",
   size: 24,
   node: [
@@ -17052,9 +17052,9 @@ const __iconData$I = {
     ["path", { d: "M5 21h14", key: "11awu3" }]
   ]
 };
-__iconData$I.node;
-const Crown = createLucideIcon(__iconData$I);
-const __iconData$H = {
+__iconData$J.node;
+const Crown = createLucideIcon(__iconData$J);
+const __iconData$I = {
   name: "download",
   size: 24,
   node: [
@@ -17063,9 +17063,9 @@ const __iconData$H = {
     ["path", { d: "m7 10 5 5 5-5", key: "brsn70" }]
   ]
 };
-__iconData$H.node;
-const Download = createLucideIcon(__iconData$H);
-const __iconData$G = {
+__iconData$I.node;
+const Download = createLucideIcon(__iconData$I);
+const __iconData$H = {
   name: "eye-off",
   size: 24,
   node: [
@@ -17087,9 +17087,9 @@ const __iconData$G = {
     ["path", { d: "m2 2 20 20", key: "1ooewy" }]
   ]
 };
-__iconData$G.node;
-const EyeOff = createLucideIcon(__iconData$G);
-const __iconData$F = {
+__iconData$H.node;
+const EyeOff = createLucideIcon(__iconData$H);
+const __iconData$G = {
   name: "eye",
   size: 24,
   node: [
@@ -17103,9 +17103,9 @@ const __iconData$F = {
     ["circle", { cx: "12", cy: "12", r: "3", key: "1v7zrd" }]
   ]
 };
-__iconData$F.node;
-const Eye = createLucideIcon(__iconData$F);
-const __iconData$E = {
+__iconData$G.node;
+const Eye = createLucideIcon(__iconData$G);
+const __iconData$F = {
   name: "flag",
   size: 24,
   node: [
@@ -17118,9 +17118,9 @@ const __iconData$E = {
     ]
   ]
 };
-__iconData$E.node;
-const Flag = createLucideIcon(__iconData$E);
-const __iconData$D = {
+__iconData$F.node;
+const Flag = createLucideIcon(__iconData$F);
+const __iconData$E = {
   name: "flame",
   size: 24,
   node: [
@@ -17133,9 +17133,9 @@ const __iconData$D = {
     ]
   ]
 };
-__iconData$D.node;
-const Flame = createLucideIcon(__iconData$D);
-const __iconData$C = {
+__iconData$E.node;
+const Flame = createLucideIcon(__iconData$E);
+const __iconData$D = {
   name: "gauge",
   size: 24,
   node: [
@@ -17143,9 +17143,9 @@ const __iconData$C = {
     ["path", { d: "M3.34 19a10 10 0 1 1 17.32 0", key: "19p75a" }]
   ]
 };
-__iconData$C.node;
-const Gauge = createLucideIcon(__iconData$C);
-const __iconData$B = {
+__iconData$D.node;
+const Gauge = createLucideIcon(__iconData$D);
+const __iconData$C = {
   name: "gift",
   size: 24,
   node: [
@@ -17158,9 +17158,9 @@ const __iconData$B = {
     ["rect", { x: "3", y: "7", width: "18", height: "4", rx: "1", key: "1hberx" }]
   ]
 };
-__iconData$B.node;
-const Gift = createLucideIcon(__iconData$B);
-const __iconData$A = {
+__iconData$C.node;
+const Gift = createLucideIcon(__iconData$C);
+const __iconData$B = {
   name: "graduation-cap",
   size: 24,
   node: [
@@ -17175,9 +17175,9 @@ const __iconData$A = {
     ["path", { d: "M6 12.5V16a6 3 0 0 0 12 0v-3.5", key: "1r8lef" }]
   ]
 };
-__iconData$A.node;
-const GraduationCap = createLucideIcon(__iconData$A);
-const __iconData$z = {
+__iconData$B.node;
+const GraduationCap = createLucideIcon(__iconData$B);
+const __iconData$A = {
   name: "grid-3x3",
   size: 24,
   node: [
@@ -17189,9 +17189,9 @@ const __iconData$z = {
   ],
   aliases: ["grid", "grid-3-x-3"]
 };
-__iconData$z.node;
-const Grid3x3 = createLucideIcon(__iconData$z);
-const __iconData$y = {
+__iconData$A.node;
+const Grid3x3 = createLucideIcon(__iconData$A);
+const __iconData$z = {
   name: "info",
   size: 24,
   node: [
@@ -17200,9 +17200,9 @@ const __iconData$y = {
     ["path", { d: "M12 8h.01", key: "e9boi3" }]
   ]
 };
-__iconData$y.node;
-const Info = createLucideIcon(__iconData$y);
-const __iconData$x = {
+__iconData$z.node;
+const Info = createLucideIcon(__iconData$z);
+const __iconData$y = {
   name: "library-big",
   size: 24,
   node: [
@@ -17217,8 +17217,16 @@ const __iconData$x = {
     ]
   ]
 };
+__iconData$y.node;
+const LibraryBig = createLucideIcon(__iconData$y);
+const __iconData$x = {
+  name: "loader-circle",
+  size: 24,
+  node: [["path", { d: "M21 12a9 9 0 1 1-6.219-8.56", key: "13zald" }]],
+  aliases: ["loader-2"]
+};
 __iconData$x.node;
-const LibraryBig = createLucideIcon(__iconData$x);
+const LoaderCircle = createLucideIcon(__iconData$x);
 const __iconData$w = {
   name: "log-out",
   size: 24,
@@ -26180,10 +26188,10 @@ const PERKS = [
   "Offline packs for all 25 subjects",
   "Priority WhatsApp support"
 ];
-const PINS = [
-  { id: "waec-result", name: "WAEC Result Checker", detail: "Scratch card, instant delivery", price: "₦5,140" },
-  { id: "waec-reg", name: "WAEC Registration PIN", detail: "For 2027 SSCE registration", price: "₦5,500" },
-  { id: "jamb-pin", name: "JAMB UTME PIN", detail: "Profile + registration PIN", price: "₦5,700" }
+const FALLBACK_PINS = [
+  { id: "jamb-utme", label: "JAMB UTME PIN", price: 7200, needsProfileCode: true },
+  { id: "waec-result", label: "WAEC Result Checker", price: 5500, needsProfileCode: false },
+  { id: "neco-result", label: "NECO Result Token", price: 2200, needsProfileCode: false }
 ];
 const COMPARE = [
   { k: "Questions per day", free: "20", premium: "Unlimited" },
@@ -26199,6 +26207,14 @@ function Inner({ signedIn }) {
   const toast = useToast();
   const [loading, setLoading] = reactExports.useState(false);
   const [yearly, setYearly] = reactExports.useState(true);
+  const [pins, setPins] = reactExports.useState([]);
+  const [pinsAvailable, setPinsAvailable] = reactExports.useState(null);
+  reactExports.useEffect(() => {
+    fetch("/pins/catalogue").then((r2) => r2.json()).then((d) => {
+      setPins(d.items || []);
+      setPinsAvailable(Boolean(d.available));
+    }).catch(() => setPinsAvailable(false));
+  }, []);
   const pay = async () => {
     if (!signedIn) {
       navigate("/login?next=%2Fpremium");
@@ -26274,13 +26290,16 @@ function Inner({ signedIn }) {
             /* @__PURE__ */ jsxRuntimeExports.jsx(Ticket, { className: "h-4 w-4 text-electric" }),
             /* @__PURE__ */ jsxRuntimeExports.jsx("h3", { className: "text-[14px] font-semibold", children: "Exam PINs" })
           ] }),
-          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-1.5 text-[12.5px] leading-relaxed text-muted", children: "Scratch cards and registration PINs delivered by SMS or WhatsApp within minutes." }),
-          /* @__PURE__ */ jsxRuntimeExports.jsx("ul", { className: "mt-3 divide-y divide-line", children: PINS.map((p) => /* @__PURE__ */ jsxRuntimeExports.jsxs("li", { className: "flex items-center justify-between gap-3 py-2.5", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-1.5 text-[12.5px] leading-relaxed text-muted", children: "WAEC, NECO, NABTEB and JAMB PINs — delivered on screen the moment payment confirms." }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("ul", { className: "mt-3 divide-y divide-line", children: (pins.length ? pins : FALLBACK_PINS).map((p) => /* @__PURE__ */ jsxRuntimeExports.jsxs("li", { className: "flex items-center justify-between gap-3 py-2.5", children: [
             /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "min-w-0", children: [
-              /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "truncate text-[13px] font-medium", children: p.name }),
-              /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-[11.5px] text-muted", children: p.detail })
+              /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "truncate text-[13px] font-medium", children: p.label }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-[11.5px] text-muted", children: p.needsProfileCode ? "JAMB profile code needed" : "Instant delivery" })
             ] }),
-            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "num shrink-0 text-[13px] font-medium", children: p.price })
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "num shrink-0 text-[13px] font-medium", children: [
+              "₦",
+              p.price.toLocaleString("en-NG")
+            ] })
           ] }, p.id)) }),
           /* @__PURE__ */ jsxRuntimeExports.jsxs(
             Button,
@@ -26288,13 +26307,14 @@ function Inner({ signedIn }) {
               variant: "outline",
               size: "sm",
               className: "mt-3 w-full",
-              onClick: () => toast("PIN sales open once the VTpass live wallet is funded — nearly there.", "info"),
+              onClick: () => navigate("/pins"),
               children: [
                 /* @__PURE__ */ jsxRuntimeExports.jsx(Wallet, { className: "h-3.5 w-3.5" }),
                 " Buy a PIN"
               ]
             }
-          )
+          ),
+          pinsAvailable === false && /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-2 text-center text-[11px] text-muted", children: "Opening shortly — the vendor wallet is not funded yet." })
         ] }),
         /* @__PURE__ */ jsxRuntimeExports.jsxs(Card, { className: "p-5", children: [
           /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-2", children: [
@@ -26338,6 +26358,320 @@ function Premium() {
     return /* @__PURE__ */ jsxRuntimeExports.jsx(AppShell, { title: "Premium", subtitle: "One payment, the whole 2027 cycle.", chromeless: true, children: /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "px-4 pb-16 pt-2 sm:px-6 lg:px-8", children: /* @__PURE__ */ jsxRuntimeExports.jsx(Inner, { signedIn: true }) }) });
   }
   return /* @__PURE__ */ jsxRuntimeExports.jsx(PublicShell, { children: /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mx-auto max-w-[1240px] px-4 pb-16 pt-6 sm:px-6 lg:px-8", children: /* @__PURE__ */ jsxRuntimeExports.jsx(Inner, { signedIn: false }) }) });
+}
+const naira = (n) => `₦${n.toLocaleString("en-NG")}`;
+function CopyRow({ label, value }) {
+  const [copied, setCopied] = reactExports.useState(false);
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center justify-between gap-3 border-t border-[#cfe0f0] py-2.5 first:border-t-0", children: [
+    /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "label text-[#6b8fb5]", children: label }),
+    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-2", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "font-mono text-[14px] font-semibold tracking-wide text-electric", children: value }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx(
+        "button",
+        {
+          type: "button",
+          onClick: () => {
+            navigator.clipboard?.writeText(value).then(
+              () => {
+                setCopied(true);
+                setTimeout(() => setCopied(false), 1600);
+              },
+              () => {
+              }
+            );
+          },
+          className: "rounded border border-[#cfe0f0] bg-white px-2 py-1 text-[10px] font-semibold text-electric",
+          children: copied ? "Copied" : "Copy"
+        }
+      )
+    ] })
+  ] });
+}
+function Pins() {
+  const { navigate } = useRouter();
+  const { user } = useAuth();
+  const toast = useToast();
+  const [items, setItems] = reactExports.useState([]);
+  const [available, setAvailable] = reactExports.useState(null);
+  const [selected, setSelected] = reactExports.useState(null);
+  const [profileCode, setProfileCode] = reactExports.useState("");
+  const [candidate, setCandidate] = reactExports.useState(null);
+  const [checking, setChecking] = reactExports.useState(false);
+  const [paying, setPaying] = reactExports.useState(false);
+  const [order, setOrder] = reactExports.useState(null);
+  const item = reactExports.useMemo(() => items.find((i) => i.id === selected) || null, [items, selected]);
+  reactExports.useEffect(() => {
+    fetch("/pins/catalogue").then((r2) => r2.json()).then((d) => {
+      setItems(d.items || []);
+      setAvailable(Boolean(d.available));
+      if (d.items?.length) setSelected(d.items[0].id);
+    }).catch(() => setAvailable(false));
+  }, []);
+  const verifyProfile = reactExports.useCallback(async () => {
+    if (!item || !profileCode.trim()) return;
+    setChecking(true);
+    setCandidate(null);
+    try {
+      const res = await fetch("/pins/verify-profile", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ productId: item.id, profileCode: profileCode.trim() })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) throw new Error(data?.error || "Could not verify that code");
+      setCandidate({ name: data.name || null });
+    } catch (err) {
+      toast(err instanceof Error ? err.message : "Verification failed", "error");
+    } finally {
+      setChecking(false);
+    }
+  }, [item, profileCode, toast]);
+  const pay = async () => {
+    if (!item) return;
+    if (!user?.phone) {
+      navigate("/login?next=%2Fpins");
+      return;
+    }
+    if (item.needsProfileCode && (!profileCode.trim() || !candidate)) {
+      toast("Verify your JAMB profile code first", "error");
+      return;
+    }
+    setPaying(true);
+    try {
+      const res = await fetch("/pins/checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          phone: user.phone,
+          productId: item.id,
+          profileCode: item.needsProfileCode ? profileCode.trim() : void 0
+        })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (data?.authorization_url) {
+        try {
+          localStorage.setItem("pending-pin", data.reference);
+        } catch {
+        }
+        window.location.href = data.authorization_url;
+        return;
+      }
+      throw new Error(data?.error || "Could not start checkout");
+    } catch (err) {
+      toast(err instanceof Error ? err.message : "Checkout failed", "error");
+      setPaying(false);
+    }
+  };
+  reactExports.useEffect(() => {
+    let ref = null;
+    try {
+      ref = localStorage.getItem("pending-pin");
+    } catch {
+      ref = null;
+    }
+    const params = new URLSearchParams(window.location.hash.split("?")[1] || "");
+    const fromUrl = params.get("reference") || params.get("trxref");
+    const reference = fromUrl || ref;
+    if (!reference) return;
+    let stopped = false;
+    let tries = 0;
+    const tick = async () => {
+      if (stopped) return;
+      tries += 1;
+      try {
+        const res = await fetch(`/pins/verify?reference=${encodeURIComponent(reference)}`);
+        const data = await res.json().catch(() => ({}));
+        if (data?.order) {
+          setOrder({
+            reference: data.order.reference,
+            label: data.order.label,
+            amount: data.order.amount / 100,
+            status: data.order.status,
+            pins: data.order.pins || null,
+            error: data.order.error || null
+          });
+        }
+        if (data?.status === "delivered") {
+          try {
+            localStorage.removeItem("pending-pin");
+          } catch {
+          }
+          stopped = true;
+          return;
+        }
+      } catch {
+      }
+      if (tries < 40 && !stopped) setTimeout(tick, 3e3);
+    };
+    tick();
+    return () => {
+      stopped = true;
+    };
+  }, []);
+  if (order?.status === "delivered" && order.pins?.length) {
+    return /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mx-auto max-w-[520px] px-4 py-8", children: /* @__PURE__ */ jsxRuntimeExports.jsxs(Card, { className: "p-6", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mx-auto grid h-14 w-14 place-items-center rounded-full bg-correct", children: /* @__PURE__ */ jsxRuntimeExports.jsx(Check, { className: "h-7 w-7 text-white", strokeWidth: 3 }) }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "mt-4 text-center text-[20px] font-bold tracking-tight", children: "Payment confirmed" }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-1.5 text-center text-[13px] text-muted", children: "Your PIN is below — it is also saved to your account." }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-5 rounded-xl border-[1.5px] border-dashed border-electric bg-[#f5f9fe] px-4 py-1", children: order.pins.map((p, i) => /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
+        p.serial && /* @__PURE__ */ jsxRuntimeExports.jsx(CopyRow, { label: "Serial", value: p.serial }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx(CopyRow, { label: "PIN", value: p.pin })
+      ] }, i)) }),
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-4 rounded-lg border border-[#ECECEF] bg-[#FAF7F2] px-3.5 py-3 text-[12px] leading-relaxed text-[#5a5a60]", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("b", { className: "text-text", children: [
+          order.label,
+          " · ",
+          naira(order.amount)
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("br", {}),
+        "Keep this safe. For JAMB, take the serial and PIN to an accredited CBT centre or bank to finish registration."
+      ] }),
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-5 flex gap-2", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx(Button, { variant: "outline", className: "flex-1", onClick: () => setOrder(null), children: "Buy another" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx(Button, { className: "flex-1", onClick: () => navigate("/dashboard"), children: "Done" })
+      ] })
+    ] }) });
+  }
+  if (order) {
+    const failed = ["failed", "needs_refund", "underpaid"].includes(order.status);
+    return /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mx-auto max-w-[520px] px-4 py-8", children: /* @__PURE__ */ jsxRuntimeExports.jsxs(Card, { className: "p-6 text-center", children: [
+      failed ? /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mx-auto grid h-14 w-14 place-items-center rounded-full bg-flag/15", children: /* @__PURE__ */ jsxRuntimeExports.jsx(TriangleExclamationPoint, { className: "h-7 w-7 text-flag" }) }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "mt-4 text-[18px] font-bold", children: order.status === "underpaid" ? "Payment was short" : "PIN could not be issued" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-1.5 text-[13px] leading-relaxed text-muted", children: "Your payment was received but we could not generate the PIN. This is on us — a refund is being processed to the account you paid from." }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-4 rounded-lg border border-line bg-surface-2 px-3 py-2 text-left text-[11.5px] text-muted", children: [
+          "Reference ",
+          /* @__PURE__ */ jsxRuntimeExports.jsx("b", { className: "text-text", children: order.reference }),
+          order.error ? /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx("br", {}),
+            "Reason: ",
+            order.error
+          ] }) : null
+        ] })
+      ] }) : /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mx-auto grid h-14 w-14 place-items-center rounded-full bg-electric/10", children: /* @__PURE__ */ jsxRuntimeExports.jsx(LoaderCircle, { className: "h-7 w-7 animate-spin text-electric" }) }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "mt-4 text-[18px] font-bold", children: "Confirming payment…" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-1.5 text-[13px] leading-relaxed text-muted", children: "This usually takes a few seconds. You can leave this page — the PIN will still be issued and saved to your account." })
+      ] }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx(Button, { variant: "outline", className: "mt-5 w-full", onClick: () => navigate("/dashboard"), children: "Back to dashboard" })
+    ] }) });
+  }
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mx-auto max-w-[520px] px-4 py-5", children: [
+    /* @__PURE__ */ jsxRuntimeExports.jsxs(
+      "button",
+      {
+        type: "button",
+        onClick: () => navigate("/premium"),
+        className: "mb-4 inline-flex items-center gap-1.5 text-[12.5px] font-medium text-muted hover:text-text",
+        children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx(ArrowLeft, { className: "h-3.5 w-3.5" }),
+          " Back"
+        ]
+      }
+    ),
+    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-2", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsx(Ticket, { className: "h-4 w-4 text-electric" }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("h1", { className: "text-[20px] font-bold tracking-tight", children: "Buy an exam PIN" })
+    ] }),
+    /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-1 text-[13px] text-muted", children: "Delivered to this screen the second payment confirms." }),
+    available === false && /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-4 rounded-lg border border-[#fedf89] bg-[#fffaeb] px-3.5 py-3 text-[12.5px] leading-relaxed text-[#b54708]", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsx("b", { children: "PIN sales are not open yet." }),
+      " The reseller wallet is not funded, so nothing can be vended. Prices below are live and safe to read."
+    ] }),
+    /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-4 space-y-2", children: items.map((i) => /* @__PURE__ */ jsxRuntimeExports.jsxs(
+      "button",
+      {
+        type: "button",
+        onClick: () => {
+          setSelected(i.id);
+          setCandidate(null);
+          setProfileCode("");
+        },
+        className: cn(
+          "flex w-full items-center gap-3 rounded-xl border bg-surface px-3.5 py-3 text-left transition-colors",
+          selected === i.id ? "border-electric bg-[#f5f9fe] ring-1 ring-inset ring-electric" : "border-line hover:bg-surface-2"
+        ),
+        children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx(
+            "span",
+            {
+              className: cn(
+                "grid h-8 w-8 shrink-0 place-items-center rounded-lg",
+                selected === i.id ? "bg-electric" : "bg-surface-2"
+              ),
+              children: /* @__PURE__ */ jsxRuntimeExports.jsx(
+                Ticket,
+                {
+                  className: cn("h-4 w-4", selected === i.id ? "text-white" : "text-electric")
+                }
+              )
+            }
+          ),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "min-w-0 flex-1", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "block text-[13.5px] font-semibold leading-tight", children: i.label }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "mt-0.5 block text-[11.5px] text-muted", children: i.needsProfileCode ? "Needs your JAMB profile code" : "Instant delivery" })
+          ] }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "num shrink-0 text-[14px] font-semibold", children: naira(i.price) })
+        ]
+      },
+      i.id
+    )) }),
+    item?.needsProfileCode && /* @__PURE__ */ jsxRuntimeExports.jsxs(Card, { className: "mt-4 p-4", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsx("label", { className: "label text-muted-warm", children: "JAMB profile code" }),
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-1.5 flex gap-2", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx(
+          "input",
+          {
+            value: profileCode,
+            onChange: (e) => {
+              setProfileCode(e.target.value.replace(/\D/g, "").slice(0, 12));
+              setCandidate(null);
+            },
+            placeholder: "10–12 digits",
+            inputMode: "numeric",
+            className: "h-11 min-w-0 flex-1 rounded-[9px] border-[1.5px] border-line bg-surface px-3 text-[14px] font-semibold tracking-wider outline-none focus:border-electric"
+          }
+        ),
+        /* @__PURE__ */ jsxRuntimeExports.jsx(
+          Button,
+          {
+            variant: "outline",
+            onClick: verifyProfile,
+            loading: checking,
+            disabled: profileCode.length < 10,
+            children: "Verify"
+          }
+        )
+      ] }),
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "mt-2 text-[11.5px] leading-relaxed text-muted", children: [
+        "Text ",
+        /* @__PURE__ */ jsxRuntimeExports.jsx("b", { className: "text-text", children: "NIN <your 11-digit NIN>" }),
+        " to",
+        " ",
+        /* @__PURE__ */ jsxRuntimeExports.jsx("b", { className: "text-text", children: "55019" }),
+        " to get this (₦100)."
+      ] }),
+      candidate && /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-3 flex items-start gap-2.5 rounded-lg border border-[#d6e8d6] bg-[#f0f7f0] px-3 py-2.5", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx(ShieldCheck, { className: "mt-0.5 h-4 w-4 shrink-0 text-correct" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-[12.5px] font-semibold", children: candidate.name || "Profile verified" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-[11px] text-[#5a7d5a]", children: "Check the name — a PIN cannot be moved to another profile." })
+        ] })
+      ] })
+    ] }),
+    /* @__PURE__ */ jsxRuntimeExports.jsx(
+      Button,
+      {
+        size: "lg",
+        className: "mt-4 w-full",
+        onClick: pay,
+        loading: paying,
+        disabled: available === false || !item || item.needsProfileCode && !candidate,
+        children: item ? `Pay ${naira(item.price)}` : "Loading…"
+      }
+    ),
+    /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-2.5 text-center text-[11.5px] text-muted", children: "Paystack · card, transfer or USSD · PIN appears the moment payment confirms" })
+  ] });
 }
 const POSTS = [
   {
@@ -26433,6 +26767,7 @@ function Routes() {
   if (route === "/bank") return /* @__PURE__ */ jsxRuntimeExports.jsx(Bank, {});
   if (route === "/leaderboard") return /* @__PURE__ */ jsxRuntimeExports.jsx(Leaderboard, {});
   if (route === "/premium") return /* @__PURE__ */ jsxRuntimeExports.jsx(Premium, {});
+  if (route === "/pins") return /* @__PURE__ */ jsxRuntimeExports.jsx(Pins, {});
   if (route === "/news") return /* @__PURE__ */ jsxRuntimeExports.jsx(News, {});
   if (route === "/offline") return /* @__PURE__ */ jsxRuntimeExports.jsx(Bank, { offline: true });
   const ctf = matchPath("/ctf/:subject", route);

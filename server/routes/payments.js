@@ -206,6 +206,19 @@ router.post(
     if (event?.event === 'charge.success') {
       const { reference, amount, metadata } = event.data || {};
       const phone = metadata?.phone;
+
+      // A PIN purchase and a premium upgrade share this webhook. The metadata
+      // tells them apart, and a PIN order must be delivered even if the student
+      // closed the tab — that is the whole point of handling it here.
+      if (metadata?.kind === 'exam-pin' && reference) {
+        try {
+          await require('./pins').confirmAndVend(reference);
+        } catch (err) {
+          console.error('[pins] webhook delivery failed', reference, err.message);
+        }
+        return res.sendStatus(200);
+      }
+
       if (phone && reference) {
         try {
           await activatePremium(phone, reference, amount);

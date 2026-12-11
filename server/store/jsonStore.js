@@ -13,6 +13,7 @@ const EMPTY = () => ({
   answers: [], // { id, phone, subject, question_id, year, user_answer, correct, points, answered_on, created_at }
   daily: {}, // `${subject}:${date}` -> { question_id, date, subject }
   payments: {}, // reference -> { phone, reference, amount, status, created_at }
+  pinOrders: {}, // reference -> { phone, product_id, amount, status, pins, ... }
   credentials: {}, // phone -> { phone, email, username, password, created_at, updated_at }
   sessions: {}, // token -> { token, phone, expires_at, created_at }
   meta: { version: 1, created_at: new Date().toISOString() },
@@ -34,6 +35,7 @@ class JsonStore {
         if (!this.data.users) throw new Error('bad shape');
         this.data.credentials = this.data.credentials || {};
         this.data.sessions = this.data.sessions || {};
+        this.data.pinOrders = this.data.pinOrders || {};
       } catch (err) {
         const backup = `${this.file}.corrupt-${Date.now()}`;
         fs.renameSync(this.file, backup);
@@ -244,6 +246,42 @@ class JsonStore {
     this.data.payments[payment.reference] = payment;
     await this.persist();
     return payment;
+  }
+
+  /* --------------------------- pin orders -------------------------- */
+
+  getPinOrder(reference) {
+    return this.data.pinOrders[reference] || null;
+  }
+
+  async savePinOrder(order) {
+    const prev = this.data.pinOrders[order.reference] || {};
+    this.data.pinOrders[order.reference] = {
+      ...prev,
+      ...order,
+      pins: order.pins || prev.pins || null,
+      vendor_ref: order.vendor_ref || prev.vendor_ref || null,
+      updated_at: new Date().toISOString(),
+    };
+    await this.persist();
+    return this.data.pinOrders[order.reference];
+  }
+
+  async claimPinOrder(reference) {
+    const o = this.data.pinOrders[reference];
+    if (!o) return null;
+    if (o.status === 'processing' || o.status === 'delivered') return null;
+    o.status = 'processing';
+    o.updated_at = new Date().toISOString();
+    await this.persist();
+    return o;
+  }
+
+  listPinOrders(phone, limit = 20) {
+    return Object.values(this.data.pinOrders)
+      .filter((o) => o.phone === phone)
+      .sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)))
+      .slice(0, limit);
   }
 
   /* -------------------------- leaderboard -------------------------- */

@@ -104,11 +104,15 @@
     --font-weight-semibold: 600;
     --font-weight-bold: 700;
     --font-weight-black: 900;
+    --tracking-tight: -.025em;
     --tracking-wide: .025em;
+    --tracking-wider: .05em;
     --leading-tight: 1.25;
     --leading-snug: 1.375;
     --leading-relaxed: 1.625;
     --radius-md: .375rem;
+    --radius-lg: .5rem;
+    --radius-xl: .75rem;
     --radius-2xl: 1rem;
     --ease-in: cubic-bezier(.4, 0, 1, 1);
     --ease-out: cubic-bezier(0, 0, .2, 1);
@@ -801,6 +805,10 @@
     margin-bottom: calc(var(--spacing) * 3.5);
   }
 
+  .mb-4 {
+    margin-bottom: calc(var(--spacing) * 4);
+  }
+
   .mb-5 {
     margin-bottom: calc(var(--spacing) * 5);
   }
@@ -1307,6 +1315,10 @@
     max-width: 420px;
   }
 
+  .max-w-\[520px\] {
+    max-width: 520px;
+  }
+
   .max-w-\[700px\] {
     max-width: 700px;
   }
@@ -1775,12 +1787,20 @@
     border-radius: 3.40282e38px;
   }
 
+  .rounded-lg {
+    border-radius: var(--radius-lg);
+  }
+
   .rounded-md {
     border-radius: var(--radius-md);
   }
 
   .rounded-none {
     border-radius: 0;
+  }
+
+  .rounded-xl {
+    border-radius: var(--radius-xl);
   }
 
   .rounded-s {
@@ -1933,6 +1953,18 @@
 
   .border-\[\#ECECEF\] {
     border-color: #ececef;
+  }
+
+  .border-\[\#cfe0f0\] {
+    border-color: #cfe0f0;
+  }
+
+  .border-\[\#d6e8d6\] {
+    border-color: #d6e8d6;
+  }
+
+  .border-\[\#fedf89\] {
+    border-color: #fedf89;
   }
 
   .border-band {
@@ -2233,12 +2265,24 @@
     background-color: #d5d5d8;
   }
 
+  .bg-\[\#f0f7f0\] {
+    background-color: #f0f7f0;
+  }
+
+  .bg-\[\#f5f9fe\] {
+    background-color: #f5f9fe;
+  }
+
   .bg-\[\#f7f7f7\] {
     background-color: #f7f7f7;
   }
 
   .bg-\[\#f7f7f8\] {
     background-color: #f7f7f8;
+  }
+
+  .bg-\[\#fffaeb\] {
+    background-color: #fffaeb;
   }
 
   .bg-band {
@@ -3053,6 +3097,10 @@
     vertical-align: -1px;
   }
 
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+
   .text-lg\/7 {
     font-size: var(--text-lg);
     line-height: calc(var(--spacing) * 7);
@@ -3120,6 +3168,10 @@
 
   .text-\[17px\] {
     font-size: 17px;
+  }
+
+  .text-\[18px\] {
+    font-size: 18px;
   }
 
   .text-\[19px\] {
@@ -3318,9 +3370,19 @@
     letter-spacing: .08em;
   }
 
+  .tracking-tight {
+    --tw-tracking: var(--tracking-tight);
+    letter-spacing: var(--tracking-tight);
+  }
+
   .tracking-wide {
     --tw-tracking: var(--tracking-wide);
     letter-spacing: var(--tracking-wide);
+  }
+
+  .tracking-wider {
+    --tw-tracking: var(--tracking-wider);
+    letter-spacing: var(--tracking-wider);
   }
 
   .text-wrap {
@@ -3347,12 +3409,28 @@
     color: #4a4a4f;
   }
 
+  .text-\[\#5a5a60\] {
+    color: #5a5a60;
+  }
+
+  .text-\[\#5a7d5a\] {
+    color: #5a7d5a;
+  }
+
   .text-\[\#5d5d63\] {
     color: #5d5d63;
   }
 
+  .text-\[\#6b8fb5\] {
+    color: #6b8fb5;
+  }
+
   .text-\[\#8b8b91\] {
     color: #8b8b91;
+  }
+
+  .text-\[\#b54708\] {
+    color: #b54708;
   }
 
   .text-\[\#f7f7f7\] {
@@ -3623,10 +3701,6 @@
     opacity: .1;
   }
 
-  .opacity-\[0\.12\] {
-    opacity: .12;
-  }
-
   .shadow {
     --tw-shadow: 0 1px 3px 0 var(--tw-shadow-color, #0000001a), 0 1px 2px -1px var(--tw-shadow-color, #0000001a);
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
@@ -3692,7 +3766,7 @@
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
   }
 
-  .ring {
+  .ring, .ring-1 {
     --tw-ring-shadow: var(--tw-ring-inset, ) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
   }
@@ -4006,6 +4080,11 @@
     .placeholder\:text-muted\/70::placeholder {
       color: color-mix(in oklab, var(--color-muted) 70%, transparent);
     }
+  }
+
+  .first\:border-t-0:first-child {
+    border-top-style: var(--tw-border-style);
+    border-top-width: 0;
   }
 
   .last\:border-0:last-child {

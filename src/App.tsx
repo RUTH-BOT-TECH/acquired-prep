@@ -13,6 +13,7 @@ import CbtClassic from "@/pages/CbtClassic";
 import Bank from "@/pages/Bank";
 import Leaderboard from "@/pages/Leaderboard";
 import Premium from "@/pages/Premium";
+import { Pins } from "@/pages/Pins";
 import News from "@/pages/News";
 
 function NotFound() {
@@ -61,6 +62,7 @@ function Routes() {
   if (route === "/bank") return <Bank />;
   if (route === "/leaderboard") return <Leaderboard />;
   if (route === "/premium") return <Premium />;
+  if (route === "/pins") return <Pins />;
   if (route === "/news") return <News />;
   if (route === "/offline") return <Bank offline />;
 
