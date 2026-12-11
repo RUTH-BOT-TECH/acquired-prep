@@ -1,0 +1,228 @@
+'use strict';
+
+/**
+ * ACQUIRED PREP API — entry point.
+ * Works on any Node host and on Vercel (serverless via api/index.js).
+ */
+const fs = require('node:fs');
+const path = require('node:path');
+const express = require('express');
+const config = require('./config');
+const routes = require('./routes');
+const { notFound, errorHandler } = require('./middleware/error');
+const { rateLimit } = require('./middleware/rateLimit');
+const { apiKeyGuard } = require('./middleware/auth');
+const questions = require('./lib/questions');
+const packs = require('./lib/packs');
+const { scoreCard } = require('./lib/botEngine');
+
+function createApp() {
+  const app = express();
+  app.disable('x-powered-by');
+  app.set('trust proxy', 1);
+
+  // CORS — the WhatsApp bot webhook, admin dashboard and CBT web client are
+  // all cross-origin, so allow them everywhere.
+  app.use((req, res, next) => {
+    res.set('Access-Control-Allow-Origin', '*');
+    res.set('Access-Control-Allow-Methods', 'GET,POST,PUT,DELETE,OPTIONS');
+    res.set('Access-Control-Allow-Headers', 'Content-Type, Authorization, x-api-key');
+    if (req.method === 'OPTIONS') return res.sendStatus(204);
+    next();
+  });
+
+  // Capture the raw body so we can verify Paystack webhook signatures.
+  app.use(
+    express.json({
+      limit: '100kb',
+      verify: (req, _res, buf) => {
+        req.rawBody = buf;
+      },
+    })
+  );
+
+  // security-ish headers
+  app.use((_req, res, next) => {
+    res.set('X-Content-Type-Options', 'nosniff');
+    res.set('Referrer-Policy', 'no-referrer');
+    next();
+  });
+
+  // warm the question bank + store on boot (fire-and-forget)
+  questions.load();
+  const { getStore } = require('./store');
+  getStore().catch((err) => console.error('[store] init failed', err.message));
+
+  app.get('/api', (_req, res) => {
+    res.json({
+      ok: true,
+      name: 'ACQUIRED PREP API',
+      tagline: 'JAMB UTME 2027 WhatsApp prep bot — 25 subjects, past questions, streaks, leaderboard',
+      version: '1.0.0',
+      exam: 'JAMB UTME 2027',
+      docs: 'https://github.com/your-org/aceutme#readme',
+      endpoints: {
+        'GET /health': 'service + question bank stats',
+        'GET /subjects': 'all 25 UTME subjects with question counts',
+        'GET /years?subject=biology': 'years available per subject',
+        'GET /question?subject=biology': 'random question (answer hidden)',
+        'GET /question?subject=physics&year=2019': 'random question from a year',
+        'GET /question?subject=biology&format=text': 'WhatsApp-ready formatting',
+        'POST /answer': 'grade an answer → result + explanation + points',
+        'GET /daily-question?subject=biology': 'question of the day',
+        'GET /daily-questions': 'all four subjects for the daily broadcast',
+        'POST /user/register': 'register a WhatsApp number',
+        'GET /user/score?phone=234...': 'score, streak, accuracy, rank',
+        'GET /user/progress?phone=234...': 'full per-subject progress report',
+        'POST /user/score/update': 'adjust score by a delta',
+        'POST /user/subjects': 'save the subjects a student picked',
+        'GET /leaderboard': 'top 10 students',
+        'POST /payment/initiate': 'Paystack checkout for ₦1,000 premium',
+        'GET /payment/verify?reference=...': 'verify + activate premium',
+        'POST /payment/webhook': 'Paystack server webhook',
+        'GET /webhook/whatsapp': 'Meta webhook verification',
+        'POST /webhook/whatsapp': 'incoming WhatsApp messages → bot replies',
+      },
+    });
+  });
+
+  const publicDir = path.resolve(__dirname, '..', 'public');
+  const dataDir = path.resolve(__dirname, '..', 'data');
+
+  // Build identity. app.js exposes it as Ace.BUILD so any page can show which
+  // deploy it is actually running — the fastest way to tell "cached old copy"
+  // from "this deploy is broken".
+  const BUILD_ID = (() => {
+    // Prefer the bundle's own identity: it is the thing that actually changes
+    // between deploys, and it stays identical on every cold start. File mtimes
+    // are useless here — unpacking the bundle resets them.
+    if (config.bundleSha) return String(config.bundleSha).slice(0, 12);
+    try {
+      const st = fs.statSync(path.join(publicDir, 'css', 'app.css'));
+      return new Date(st.mtimeMs).toISOString().slice(0, 16).replace('T', ' ');
+    } catch { return 'unknown'; }
+  })();
+
+  app.get('/build', (_req, res) => res.json({ ok: true, build: BUILD_ID, sw: 'aceutme-v4' }));
+
+  app.get('/health', (_req, res) => {
+    const stats = questions.getStats();
+    res.json({
+      ok: true,
+      status: 'healthy',
+      uptimeSeconds: Math.round(process.uptime()),
+      env: config.env,
+      storage: config.storageDriver,
+      questions: stats,
+      examDate: config.examDate,
+      scoreCard: typeof scoreCard === 'function' ? 'ready' : 'missing',
+    });
+  });
+
+  // ---- website: static pages under /public (same origin as the API) ----
+  // Everyone gets the public API. Mutating endpoints get the optional key guard.
+  app.use('/answer', apiKeyGuard);
+  app.use('/user', apiKeyGuard);
+  app.use('/payment/initiate', apiKeyGuard);
+  app.use('/payment/verify', apiKeyGuard);
+
+  // ---- question bank & stores warm-up already triggered above ----
+
+  app.use(rateLimit());
+  app.use('/', routes);   // API first (so /leaderboard returns JSON to API clients)
+
+  // ---- website pages (last) ----
+  const page = (name) => (_req, res) => {
+    res.set('Cache-Control', 'no-cache, no-store, must-revalidate');
+    res.set('X-Ace-Build', BUILD_ID);
+    res.sendFile(path.join(publicDir, name));
+  };
+
+  // ---- the React app (vite build → ../dist) -------------------------
+  // Static assets are hashed by Vite, so they can be cached hard.
+  const distDir = process.env.DIST_DIR || path.resolve(__dirname, '..', 'dist');
+  const hasDist = fs.existsSync(path.join(distDir, 'index.html'));
+  if (hasDist) {
+    app.use('/assets', express.static(path.join(distDir, 'assets'), { maxAge: '1y', immutable: true }));
+    app.use('/fonts', express.static(path.join(publicDir, 'fonts'), { maxAge: '1y', immutable: true }));
+    app.get(['/manifest.webmanifest', '/icon.svg'], (req, res) => {
+      res.set('Cache-Control', 'public, max-age=3600');
+      res.sendFile(path.join(distDir, path.basename(req.path)));
+    });
+  }
+
+  app.use('/css', express.static(path.join(publicDir, 'css'), { maxAge: '1h' }));
+  app.use('/js', express.static(path.join(publicDir, 'js'), { maxAge: '1h' }));
+  app.use('/img', express.static(path.join(publicDir, 'img'), { maxAge: '1d' }));
+  app.use('/dev', express.static(path.join(publicDir, 'dev')));
+  // offline study packs — long cache, they only change on rebuild
+  // the study page must win over the static directory at the same path
+  app.get('/offline', (_req, res) => res.sendFile(path.join(publicDir, 'offline.html')));
+  app.get('/offline/', (_req, res) => res.sendFile(path.join(publicDir, 'offline.html')));
+  app.use('/offline', express.static(path.join(publicDir, 'offline'), { maxAge: '7d' }));
+
+  // Offline question packs.
+  // The deployed bundle omits public/packs (3.6 MB that is fully derivable from
+  // data/). Serve the pre-built files when they exist — local dev and any older
+  // deployment — and rebuild in memory from the question bank when they don't.
+  app.use('/packs', express.static(path.join(publicDir, 'packs'), {
+    maxAge: '7d',
+    fallthrough: true,
+  }));
+  app.get('/packs/:name', (req, res) => {
+    const buf = packs.get(req.params.name, dataDir);
+    if (!buf) return res.status(404).json({ error: 'no such pack' });
+    res.set('Content-Type', 'application/json; charset=utf-8');
+    res.set('Cache-Control', 'public, max-age=604800');
+    res.send(buf);
+  });
+
+  // PWA: the service worker must be served from the root scope
+  app.get('/sw.js', (_req, res) => {
+    res.set('Cache-Control', 'no-cache');
+    res.type('application/javascript');
+    // dist first (a fresh build), then public/ (local dev)
+    const distSw = path.join(process.env.DIST_DIR || path.resolve(__dirname, '..', 'dist'), 'sw.js');
+    res.sendFile(fs.existsSync(distSw) ? distSw : path.join(publicDir, 'sw.js'));
+  });
+  app.get('/manifest.webmanifest', (_req, res) => {
+    res.type('application/manifest+json');
+    res.sendFile(path.join(publicDir, 'manifest.webmanifest'));
+  });
+
+  // Deep links are served by the React shell below. (These used to map to
+  // standalone HTML files from the pre-React app; those files are gone, and
+  // sending a visitor to a missing file returned 404 for every shared link.)
+
+  // Everything else that is not an API call belongs to the React router.
+  // Hash routing means the server only ever sees "/", but deep links and
+  // crawlers still get the app shell.
+  if (hasDist) {
+    app.get('*', (req, res, next) => {
+      if (req.path.startsWith('/api') || /\.[a-z0-9]+$/i.test(req.path)) return next();
+      res.sendFile(path.join(distDir, 'index.html'));
+    });
+  }
+
+  app.use(notFound);
+  app.use(errorHandler);
+
+  return app;
+}
+
+const app = createApp();
+
+if (require.main === module) {
+  app.listen(config.port, '0.0.0.0', () => {
+    const stats = questions.getStats();
+    console.log('');
+    console.log('  🎓  ACQUIRED PREP API');
+    console.log(`  ▶   http://localhost:${config.port}`);
+    console.log(`  📦  storage: ${config.storageDriver}`);
+    console.log(`  📚  questions: ${stats.total} (${Object.entries(stats.bySubject).map(([s, n]) => `${s} ${n}`).join(', ')})`);
+    console.log(`  📅  JAMB UTME: ${config.examDate}`);
+    console.log('');
+  });
+}
+
+module.exports = app;

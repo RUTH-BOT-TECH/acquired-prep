@@ -1,0 +1,2225 @@
+[
+  {
+    "id": "art-080170",
+    "subject": "Art",
+    "year": "2026",
+    "question": "Ben Enwonwu gained international recognition mainly for his achievements in",
+    "options": {
+      "A": "Architecture",
+      "B": "Sculpture and Painting",
+      "C": "Textile Design",
+      "D": "Ceramics"
+    },
+    "answer": "B",
+    "explanation": "Ben Enwonwu is celebrated as one of Nigeria's foremost modern artists, renowned especially for his sculptures and\npaintings, including the famous bronze sculpture of Queen Elizabeth II.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "art-080171",
+    "subject": "Art",
+    "year": "2026",
+    "question": "Art is often used in religion primarily to",
+    "options": {
+      "A": "replace sacred writings",
+      "B": "discourage ceremonies",
+      "C": "support worship and express spiritual beliefs",
+      "D": "decorate government offices"
+    },
+    "answer": "C",
+    "explanation": "Religious art communicates spiritual ideas and is used in worship, festivals, shrines, churches, mosques, and other sacred places.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "art-080172",
+    "subject": "Art",
+    "year": "2026",
+    "question": "One social function of art is to",
+    "options": {
+      "A": "reduce literacy",
+      "B": "replace traditional leadership",
+      "C": "increase inflation",
+      "D": "promote communication and social values"
+    },
+    "answer": "D",
+    "explanation": "Art communicates ideas, promotes unity, preserves traditions, and reflects the values and experiences of society.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "art-080173",
+    "subject": "Art",
+    "year": "2026",
+    "question": "One major function of art in society is to",
+    "options": {
+      "A": "discourage creativity",
+      "B": "preserve culture and history",
+      "C": "replace scientific discoveries",
+      "D": "eliminate religious beliefs"
+    },
+    "answer": "B",
+    "explanation": "Art preserves the history, traditions, beliefs, and values of societies, enabling future generations to understand their\ncultural heritage.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "art-080174",
+    "subject": "Art",
+    "year": "2026",
+    "question": "The repeated use of lines in a composition to create visual movement demonstrates",
+    "options": {
+      "A": "rhythm",
+      "B": "casting",
+      "C": "engraving",
+      "D": "modelling"
+    },
+    "answer": "A",
+    "explanation": "Rhythm is a principle of design achieved through repetition, guiding the viewer's eye across the artwork.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "art-080175",
+    "subject": "Art",
+    "year": "2026",
+    "question": "The Renaissance period is associated with the revival of",
+    "options": {
+      "A": "abstract painting",
+      "B": "modern digital art",
+      "C": "African traditional masks",
+      "D": "Classical Greek and Roman ideals"
+    },
+    "answer": "D",
+    "explanation": "The Renaissance emphasized the rebirth of Classical learning, realism, perspective, and humanism. Artists such as\nLeonardo da Vinci and Michelangelo flourished during this era.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "art-080176",
+    "subject": "Art",
+    "year": "2026",
+    "question": "Hue refers to the",
+    "options": {
+      "A": "particular name of a colour",
+      "B": "brightness of a colour",
+      "C": "roughness of a surface",
+      "D": "purity of a pigment"
+    },
+    "answer": "A",
+    "explanation": "Hue is the actual identity or name of a colour, such as red, blue, green, or yellow. It is one of the fundamental properties\nof colour.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "art-080177",
+    "subject": "Art",
+    "year": "2026",
+    "question": "Which Nigerian craft is traditionally associated with leatherwork?",
+    "options": {
+      "A": "Igbo Ukwu bronzes",
+      "B": "Benin plaques",
+      "C": "Nok terracotta",
+      "D": "Kano craft industry"
+    },
+    "answer": "D",
+    "explanation": "Kano is famous for leather products such as bags, shoes, saddles, and decorative items produced by skilled craftsmen.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "art-080178",
+    "subject": "Art",
+    "year": "2026",
+    "question": "A famous Nigerian craft associated with Bida is",
+    "options": {
+      "A": "textile printing",
+      "B": "bronze casting",
+      "C": "brass work",
+      "D": "glass making"
+    },
+    "answer": "C",
+    "explanation": "Bida is renowned for brass work, particularly decorative and functional brass products produced by skilled craftsmen.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "art-080179",
+    "subject": "Art",
+    "year": "2026",
+    "question": "The principle of design that creates a feeling of stability in an artwork is",
+    "options": {
+      "A": "Balance",
+      "B": "Emphasis",
+      "C": "Movement",
+      "D": "Rhythm"
+    },
+    "answer": "A",
+    "explanation": "Balance is the distribution of visual weight within a composition. It may be symmetrical, asymmetrical, or radial to\nachieve stability.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "art-080180",
+    "subject": "Art",
+    "year": "2026",
+    "question": "Art appreciation involves the ability to",
+    "options": {
+      "A": "repair artworks",
+      "B": "evaluate and interpret artworks",
+      "C": "sell artworks exclusively",
+      "D": "produce artworks only"
+    },
+    "answer": "B",
+    "explanation": "Art appreciation helps individuals understand, analyse, evaluate, and derive meaning from works of art.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "art-080181",
+    "subject": "Art",
+    "year": "2026",
+    "question": "An art entrepreneur generates income through",
+    "options": {
+      "A": "political campaigns",
+      "B": "artistic products and services",
+      "C": "military activities",
+      "D": "agricultural subsidies only"
+    },
+    "answer": "B",
+    "explanation": "Art entrepreneurship involves using artistic skills and creativity to establish sustainable businesses and generate income",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "art-080182",
+    "subject": "Art",
+    "year": "2026",
+    "question": "Which period of art history is generally regarded as the earliest stage of artistic development?",
+    "options": {
+      "A": "Prehistoric Art",
+      "B": "Medieval Art",
+      "C": "Renaissance Art",
+      "D": "Contemporary Art"
+    },
+    "answer": "A",
+    "explanation": "Prehistoric Art includes early cave paintings, carvings, and sculptures created before written history. These works\nrepresent the earliest known forms of human artistic expression.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "art-080183",
+    "subject": "Art",
+    "year": "2026",
+    "question": "The Egyptian civilization is best known for its",
+    "options": {
+      "A": "impressionist paintings",
+      "B": "abstract expressionism",
+      "C": "cubist architecture",
+      "D": "pyramids and monumental sculpture"
+    },
+    "answer": "D",
+    "explanation": "Ancient Egyptian art is famous for pyramids, temples, statues, and tomb paintings that reflected religion and life after death.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "art-075224",
+    "subject": "Art",
+    "year": "2025",
+    "question": "What is the artistic term for a structured path for the viewer's eye to follow?",
+    "options": {
+      "A": "Direction",
+      "B": "Texture",
+      "C": "Movement",
+      "D": "Proportion"
+    },
+    "answer": "C",
+    "explanation": "Movement is the visual path created by design to lead the eye.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "art-075226",
+    "subject": "Art",
+    "year": "2025",
+    "question": "Which craft involves carving and hollowing wood to create utensils or sculptures?",
+    "options": {
+      "A": "Wood painting",
+      "B": "Wood carving",
+      "C": "Wood turning",
+      "D": "Wood burning"
+    },
+    "answer": "B",
+    "explanation": "Wood carving shapes wood using tools like chisels and knives.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "art-075228",
+    "subject": "Art",
+    "year": "2025",
+    "question": "In traditional Nigerian art, wall paintings are commonly found in:",
+    "options": {
+      "A": "Palaces and shrines",
+      "B": "Hospitals",
+      "C": "Warehouses",
+      "D": "Banks"
+    },
+    "answer": "A",
+    "explanation": "Indigenous wall paintings are used for ritual and decoration in traditional settings.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "art-075230",
+    "subject": "Art",
+    "year": "2025",
+    "question": "What element of design refers to the lightness or darkness of a colour?",
+    "options": {
+      "A": "Value",
+      "B": "Tone",
+      "C": "Texture",
+      "D": "Hue"
+    },
+    "answer": "A",
+    "explanation": "Value refers to the degree of lightness or darkness in colours.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "art-075232",
+    "subject": "Art",
+    "year": "2025",
+    "question": "The Yoruba people are most associated with which type of traditional art?",
+    "options": {
+      "A": "Terracotta sculpture",
+      "B": "Weaving Aso-Oke",
+      "C": "Wall painting",
+      "D": "Bronze casting"
+    },
+    "answer": "B",
+    "explanation": "Aso-Oke is a woven ceremonial fabric traditional to the Yoruba.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "art-075233",
+    "subject": "Art",
+    "year": "2025",
+    "question": "Which medium is commonly used for charcoal drawing?",
+    "options": {
+      "A": "Oil paint",
+      "B": "Charcoal sticks",
+      "C": "Graphite",
+      "D": "Ink"
+    },
+    "answer": "B",
+    "explanation": "Charcoal sticks are ideal for expressive shading and lines in drawing",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "art-075235",
+    "subject": "Art",
+    "year": "2025",
+    "question": "Which type of balance is achieved when both sides of a composition are identical?",
+    "options": {
+      "A": "Symmetrical",
+      "B": "Vertical",
+      "C": "Radial",
+      "D": "Asymmetrical"
+    },
+    "answer": "A",
+    "explanation": "Symmetrical balance uses mirror-like arrangements to create equilibrium.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "art-075238",
+    "subject": "Art",
+    "year": "2025",
+    "question": "In traditional Nigerian pottery, which material is most commonly used?",
+    "options": {
+      "A": "Paper",
+      "B": "Glass",
+      "C": "Clay",
+      "D": "Metal"
+    },
+    "answer": "C",
+    "explanation": "Clay is the foundational material for Nigerian indigenous pottery.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "art-075240",
+    "subject": "Art",
+    "year": "2025",
+    "question": "In drawing, a vanishing point is used to create?",
+    "options": {
+      "A": "Pattern",
+      "B": "Emphasis",
+      "C": "Unity",
+      "D": "Depth and perspective"
+    },
+    "answer": "A",
+    "explanation": "Vanishing points make two-dimensional drawings appear three-dimensional.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "art-075242",
+    "subject": "Art",
+    "year": "2025",
+    "question": "Which traditional Nigerian art uses symbolic drawings often on the body or walls?",
+    "options": {
+      "A": "Adinkra",
+      "B": "Batik",
+      "C": "Uli",
+      "D": "Nsibidi"
+    },
+    "answer": "C",
+    "explanation": "Uli is an Igbo art form using dyes to create designs on skin or walls.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "art-075245",
+    "subject": "Art",
+    "year": "2025",
+    "question": "What is the difference between fine art and applied art?",
+    "options": {
+      "A": "Fine art is decorative; applied art is functional",
+      "B": "Fine art is modern; applied art is ancient",
+      "C": "Fine art is for children; applied art is for adults",
+      "D": "Fine art is expensive; applied art is cheap"
+    },
+    "answer": "A",
+    "explanation": "Fine art focuses on beauty; applied art blends aesthetics with utility.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "art-075247",
+    "subject": "Art",
+    "year": "2025",
+    "question": "Which Nigerian ethnic group is associated with Uli body painting?",
+    "options": {
+      "A": "Hausa",
+      "B": "Tiv",
+      "C": "Igbo",
+      "D": "Ibibio"
+    },
+    "answer": "C",
+    "explanation": "The Igbo use Uli for traditional body and wall decoration.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "art-075250",
+    "subject": "Art",
+    "year": "2025",
+    "question": "Which of the following is classified under performing arts?",
+    "options": {
+      "A": "Dance",
+      "B": "Architecture",
+      "C": "Painting",
+      "D": "Ceramics"
+    },
+    "answer": "A",
+    "explanation": "Performing arts include dance, music, and drama—arts involving live performance",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "art-075252",
+    "subject": "Art",
+    "year": "2025",
+    "question": "The manipulation of clay to form pots and vessels is known as:",
+    "options": {
+      "A": "Modelling",
+      "B": "Throwing",
+      "C": "Casting",
+      "D": "Embossing"
+    },
+    "answer": "B",
+    "explanation": "Throwing is shaping clay on a wheel into circular forms.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "art-075254",
+    "subject": "Art",
+    "year": "2025",
+    "question": "In Nigerian art, masks are primarily used for:",
+    "options": {
+      "A": "Festivals and rituals",
+      "B": "School performance",
+      "C": "Toy making",
+      "D": "Decoration"
+    },
+    "answer": "A",
+    "explanation": "Masks often hold spiritual significance and are used in rituals.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "art-075257",
+    "subject": "Art",
+    "year": "2025",
+    "question": "Which technique is most suitable for creating texture in a drawing?",
+    "options": {
+      "A": "Outlining",
+      "B": "Blending",
+      "C": "Hatching",
+      "D": "Blocking"
+    },
+    "answer": "C",
+    "explanation": "Hatching uses lines to suggest form and surface texture.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "art-075261",
+    "subject": "Art",
+    "year": "2025",
+    "question": "The application of wax to resist dye in textile design is called:",
+    "options": {
+      "A": "Stencilling",
+      "B": "Tie-dye",
+      "C": "Batik",
+      "D": "Appliqué"
+    },
+    "answer": "C",
+    "explanation": "Batik involves wax-resist dyeing for detailed patterns",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "art-075265",
+    "subject": "Art",
+    "year": "2025",
+    "question": "What is the name of the decorative art using beads in traditional Nigerian culture?",
+    "options": {
+      "A": "Adinkra",
+      "B": "Beadwork",
+      "C": "Quilting",
+      "D": "Embroidery"
+    },
+    "answer": "B",
+    "explanation": "Beadwork is a craft using beads for aesthetic, cultural, and ceremonial decoration.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "art-075268",
+    "subject": "Art",
+    "year": "2025",
+    "question": "The process of shaping clay by hand without using a wheel is called?",
+    "options": {
+      "A": "Hand building",
+      "B": "Throwing",
+      "C": "Glazing",
+      "D": "Casting"
+    },
+    "answer": "A",
+    "explanation": "Hand building involves using fingers and simple tools to shape clay without a potter's wheel.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "art-075270",
+    "subject": "Art",
+    "year": "2025",
+    "question": "Which principle of design involves the repetition of elements to create movement?",
+    "options": {
+      "A": "Rhythm",
+      "B": "Balance",
+      "C": "Unity",
+      "D": "Variety"
+    },
+    "answer": "A",
+    "explanation": "Rhythm uses repeated patterns or elements to suggest motion.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "art-075286",
+    "subject": "Art",
+    "year": "2025",
+    "question": "Which of the following processes is used in textile printing?",
+    "options": {
+      "A": "Silkscreening",
+      "B": "Embossing",
+      "C": "Carving",
+      "D": "Casting"
+    },
+    "answer": "A",
+    "explanation": "Silkscreening allows ink to pass through stencils onto fabric.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "art-075288",
+    "subject": "Art",
+    "year": "2025",
+    "question": "Which Nigerian textile technique uses resist dyeing to create patterns?",
+    "options": {
+      "A": "Uli",
+      "B": "Aso-Oke",
+      "C": "Tie-dye",
+      "D": "Embroidery"
+    },
+    "answer": "C",
+    "explanation": "Tie-dye involves tying sections of fabric before dyeing to resist colour and form patterns.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "art-075289",
+    "subject": "Art",
+    "year": "2025",
+    "question": "What technique is used to create repeated patterns on fabric?",
+    "options": {
+      "A": "Stippling",
+      "B": "Etching",
+      "C": "Blending",
+      "D": "Block printing"
+    },
+    "answer": "D",
+    "explanation": "Block printing uses carved stamps to apply repeating designs onto fabric.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "art-075290",
+    "subject": "Art",
+    "year": "2025",
+    "question": "What is the main function of a kiln in ceramics?",
+    "options": {
+      "A": "Clay sourcing",
+      "B": "Colour mixing",
+      "C": "Clay hardening",
+      "D": "Surface glazing"
+    },
+    "answer": "C",
+    "explanation": "Kilns fire the clay at high temperatures, causing it to harden into ceramic.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "art-075293",
+    "subject": "Art",
+    "year": "2025",
+    "question": "What artistic skill is required to blend colours smoothly in a painting?",
+    "options": {
+      "A": "Colour blocking",
+      "B": "Cross-hatching",
+      "C": "Rendering",
+      "D": "Pointillism"
+    },
+    "answer": "C",
+    "explanation": "Rendering helps in creating realistic transitions between colours.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "art-075295",
+    "subject": "Art",
+    "year": "2025",
+    "question": "The arrangement of visual elements to create a sense of oneness is called:",
+    "options": {
+      "A": "Variety",
+      "B": "Emphasis",
+      "C": "Dominance",
+      "D": "Unity"
+    },
+    "answer": "D",
+    "explanation": "Unity ties elements together to make a composition feel complete and harmonious.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "art-075299",
+    "subject": "Art",
+    "year": "2025",
+    "question": "Which is a craft commonly practised in Northern Nigeria?",
+    "options": {
+      "A": "Glass blowing",
+      "B": "Stone mosaic",
+      "C": "Stained glass",
+      "D": "Leather work"
+    },
+    "answer": "D",
+    "explanation": "Kano and Zaria in Northern Nigeria are known for leather artistry.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "art-075301",
+    "subject": "Art",
+    "year": "2025",
+    "question": "Which of the following art forms is considered two-dimensional?",
+    "options": {
+      "A": "Textile weaving",
+      "B": "Pottery",
+      "C": "Sculpture",
+      "D": "Painting"
+    },
+    "answer": "D",
+    "explanation": "Painting exists on a flat surface and lacks physical depth.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "art-075303",
+    "subject": "Art",
+    "year": "2025",
+    "question": "Which element of design is essential in drawing contour lines?",
+    "options": {
+      "A": "Line",
+      "B": "Shape",
+      "C": "Form",
+      "D": "Space"
+    },
+    "answer": "A",
+    "explanation": "In Fine Arts, lines are used to define contours and boundaries.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "art-075306",
+    "subject": "Art",
+    "year": "2025",
+    "question": "The classification of art into functional and non-functional depends on:",
+    "options": {
+      "A": "The tools used",
+      "B": "The purpose it serves",
+      "C": "Its size",
+      "D": "The colour applied"
+    },
+    "answer": "B",
+    "explanation": "Functional art serves a use; non-functional art is purely aesthetic.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "art-075313",
+    "subject": "Art",
+    "year": "2025",
+    "question": "Which material is most common in Yoruba traditional sculpture?",
+    "options": {
+      "A": "Stone",
+      "B": "Beads",
+      "C": "Metal",
+      "D": "Terracotta"
+    },
+    "answer": "D",
+    "explanation": "Yoruba artisans historically used terracotta (baked clay) for sculptural forms.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "art-075315",
+    "subject": "Art",
+    "year": "2025",
+    "question": "What technique is primarily used in producing bronze sculptures in Benin art?",
+    "options": {
+      "A": "Glazing",
+      "B": "Wood carving",
+      "C": "Stone sculpting",
+      "D": "Lost-wax casting"
+    },
+    "answer": "D",
+    "explanation": "Benin bronze artists used the lost-wax method to achieve fine details.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "art-075324",
+    "subject": "Art",
+    "year": "2025",
+    "question": "Which of these is NOT a type of art?",
+    "options": {
+      "A": "Performing art",
+      "B": "Ethical art",
+      "C": "Culinary art",
+      "D": "Visual art"
+    },
+    "answer": "B",
+    "explanation": "Ethical art is not a recognized art form, while the others are valid.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "art-075326",
+    "subject": "Art",
+    "year": "2025",
+    "question": "The term 'composition' in art refers to?",
+    "options": {
+      "A": "The arrangement of visual elements",
+      "B": "The medium used",
+      "C": "Subject of the art",
+      "D": "The colour palette"
+    },
+    "answer": "C",
+    "explanation": "Composition is the strategic placement of elements in an artwork.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "art-075331",
+    "subject": "Art",
+    "year": "2025",
+    "question": "What principle of art involves differences that create visual interest?",
+    "options": {
+      "A": "Contrast",
+      "B": "Emphasis",
+      "C": "Harmony",
+      "D": "Balance"
+    },
+    "answer": "A",
+    "explanation": "Contrast highlights differences to catch attention.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "art-075355",
+    "subject": "Art",
+    "year": "2025",
+    "question": "What does the term \"medium\" refer in art?",
+    "options": {
+      "A": "A type of balance",
+      "B": "The material used",
+      "C": "A spiritual guide",
+      "D": "The mood of a painting"
+    },
+    "answer": "B",
+    "explanation": "In art, \"medium\" refers to the material or substance an artist uses to create a work, such as oil paint, watercolor, clay, or digital tools.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "art-075356",
+    "subject": "Art",
+    "year": "2025",
+    "question": "An art that depends on time and live action is:",
+    "options": {
+      "A": "Textile art",
+      "B": "Graffiti",
+      "C": "Performance art",
+      "D": "Still life painting"
+    },
+    "answer": "C",
+    "explanation": "Performance art involves live actions and often unfolds over time, making time and movement essential parts of the artwork.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "art-075357",
+    "subject": "Art",
+    "year": "2025",
+    "question": "Which principle is concerned with the repetition of elements to create harmony?",
+    "options": {
+      "A": "Balance",
+      "B": "Variety",
+      "C": "Rhythm",
+      "D": "Unity"
+    },
+    "answer": "C",
+    "explanation": "Rhythm in art is about repeating elements like shapes, colors, or lines to create a sense of movement and harmony.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "art-075358",
+    "subject": "Art",
+    "year": "2025",
+    "question": "Which of the following is an example of ephemeral art?",
+    "options": {
+      "A": "Mosaic",
+      "B": "Mural",
+      "C": "Bronze statue",
+      "D": "Ice sculpture"
+    },
+    "answer": "D",
+    "explanation": "Ephemeral art is temporary and lasts only a short time. An ice sculpture melts and disappears, making it a good example of ephemeral art.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "art-075359",
+    "subject": "Art",
+    "year": "2025",
+    "question": "Which technique uses wax to resist dye on cloth?",
+    "options": {
+      "A": "Quilting",
+      "B": "Batik",
+      "C": "Tie-dye",
+      "D": "To say"
+    },
+    "answer": "B",
+    "explanation": "Batik is a technique where wax is applied to cloth to resist dye, creating patterns and designs.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "art-075360",
+    "subject": "Art",
+    "year": "2025",
+    "question": "In colour theory, complementary colours are located where?",
+    "options": {
+      "A": "Near the centre",
+      "B": "Opposite on the colour wheel",
+      "C": "Next to each other",
+      "D": "In the same family"
+    },
+    "answer": "B",
+    "explanation": "Complementary colours are pairs of colours that are directly opposite each other on the colour wheel, such as red and green or blue and orange.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "art-075361",
+    "subject": "Art",
+    "year": "2025",
+    "question": "What is the function of perspective in drawing?",
+    "options": {
+      "A": "To flatten the image",
+      "B": "To depict spatial depth",
+      "C": "To show emotion",
+      "D": "To add texture"
+    },
+    "answer": "B",
+    "explanation": "Perspective in drawing is used to create the illusion of depth and distance, making a two-dimensional image look three-dimensional.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "art-075364",
+    "subject": "Art",
+    "year": "2025",
+    "question": "The process of melting metal and pouring it into a mold is called:",
+    "options": {
+      "A": "Casting",
+      "B": "Forging",
+      "C": "Carving",
+      "D": "Welding"
+    },
+    "answer": "A",
+    "explanation": "Casting involves melting metal and pouring it into a mold to create a desired shape.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "art-075366",
+    "subject": "Art",
+    "year": "2025",
+    "question": "In art, the term 'focal point' refers to:",
+    "options": {
+      "A": "The area of greatest interest",
+      "B": "The background area",
+      "C": "The edge of the frame",
+      "D": "The secondary object"
+    },
+    "answer": "A",
+    "explanation": "The focal point is the primary area that draws and holds the viewer's attention first, often through contrast, placement, or emphasis.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "art-075367",
+    "subject": "Art",
+    "year": "2025",
+    "question": "Which Nigerian ethnic group is associated with the famous Nok terracotta?",
+    "options": {
+      "A": "Nok",
+      "B": "Ibibio",
+      "C": "Hausa",
+      "D": "Tiv"
+    },
+    "answer": "A",
+    "explanation": "The Nok culture—named after the village where artifacts were first found—is directly linked to these ancient terracotta sculptures from central Nigeria, dating back over 2,000 years.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "art-075368",
+    "subject": "Art",
+    "year": "2025",
+    "question": "What kind of sculpture is created by assembling different found objects?",
+    "options": {
+      "A": "Relief",
+      "B": "Carving",
+      "C": "Mosaic",
+      "D": "Assemblage"
+    },
+    "answer": "D",
+    "explanation": "Assemblage is the art form that involves gathering and combining disparate found or everyday objects into a three-dimensional work, often associated with Dada, Surrealism, and modern artists like Robert Rauschenberg.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "art-075369",
+    "subject": "Art",
+    "year": "2025",
+    "question": "What type of line suggests movement and energy in art?",
+    "options": {
+      "A": "Vertical",
+      "B": "Horizontal",
+      "C": "Diagonal",
+      "D": "Static"
+    },
+    "answer": "C",
+    "explanation": "Diagonal lines create a sense of instability, dynamism, action, and forward motion, unlike stable horizontal/vertical lines or static ones.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "art-075370",
+    "subject": "Art",
+    "year": "2025",
+    "question": "Which art principle is applied to make certain parts stand out in a composition?",
+    "options": {
+      "A": "Rhythm",
+      "B": "Emphasis",
+      "C": "Balance",
+      "D": "Unity"
+    },
+    "answer": "B",
+    "explanation": "Emphasis (also linked to creating a focal point) is the principle used to highlight or make specific areas dominant through contrast, isolation, or other techniques, so they stand out from the rest.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "art-075371",
+    "subject": "Art",
+    "year": "2025",
+    "question": "In art, a harmonious design is created by using:",
+    "options": {
+      "A": "Large shapes",
+      "B": "Similar elements",
+      "C": "Clashing colours",
+      "D": "Conflicting patterns"
+    },
+    "answer": "B",
+    "explanation": "A harmonious design is achieved by repeating or using similar elements such as related colors, shapes, textures, or lines. This creates a sense of unity and balance, making the artwork feel calm and well-organized.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "art-075372",
+    "subject": "Art",
+    "year": "2025",
+    "question": "Which type of sculpture projects from a flat background but remains attached to it?",
+    "options": {
+      "A": "Full round",
+      "B": "Subtractive",
+      "C": "Relief",
+      "D": "Assembly"
+    },
+    "answer": "C",
+    "explanation": "A relief sculpture projects from a flat background but remains attached to it, unlike sculpture in the round, which stands freely.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "art-075373",
+    "subject": "Art",
+    "year": "2025",
+    "question": "Which Nigerian city is historically famous for bronze casting?",
+    "options": {
+      "A": "Ilorin",
+      "B": "Zaria",
+      "C": "Ibadan",
+      "D": "Benin"
+    },
+    "answer": "D",
+    "explanation": "Benin City is famous for its ancient bronze casting tradition, known as the Benin Bronzes. These artworks were produced by skilled guilds for the Benin royal court and are celebrated worldwide for their detailed craftsmanship and historical importance.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "art-075374",
+    "subject": "Art",
+    "year": "2025",
+    "question": "A mural is a:",
+    "options": {
+      "A": "Sketchbook",
+      "B": "Small sculpture",
+      "C": "Clay pot",
+      "D": "Painting on wall"
+    },
+    "answer": "D",
+    "explanation": "A mural is a large artwork painted or applied directly on a wall or ceiling, often in public or outdoor spaces.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "art-075375",
+    "subject": "Art",
+    "year": "2025",
+    "question": "What is the term for art made from small pieces of glass or tile?",
+    "options": {
+      "A": "Collage",
+      "B": "Fresco",
+      "C": "Relief",
+      "D": "Mosaic"
+    },
+    "answer": "D",
+    "explanation": "Mosaic is the technique of creating images or patterns by arranging small pieces (tesserae) of colored glass, stone, tile, etc., often used in ancient and decorative art.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "art-075376",
+    "subject": "Art",
+    "year": "2025",
+    "question": "What is a 'palette' in painting?",
+    "options": {
+      "A": "A shading technique",
+      "B": "A brush cleaner",
+      "C": "A board for mixing colours",
+      "D": "A type of frame"
+    },
+    "answer": "C",
+    "explanation": "A palette is the surface or board an artist uses to mix and hold paints while painting.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "art-075377",
+    "subject": "Art",
+    "year": "2025",
+    "question": "What is the term for artwork that uses letters or words as main element?",
+    "options": {
+      "A": "Word art",
+      "B": "Typography",
+      "C": "Letterform art",
+      "D": "Calligraphy"
+    },
+    "answer": "B",
+    "explanation": "Typography is an art that uses letters and words as the main visual elements, focusing on their design, arrangement, and style.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "art-075379",
+    "subject": "Art",
+    "year": "2025",
+    "question": "Which of the following is a subtractive sculptural process?",
+    "options": {
+      "A": "Modelling",
+      "B": "Carving",
+      "C": "Welding",
+      "D": "Casting"
+    },
+    "answer": "B",
+    "explanation": "Carving is a subtractive sculptural process where material is removed from a solid block to create the sculpture.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "art-075380",
+    "subject": "Art",
+    "year": "2025",
+    "question": "What is the use of tints and shades in a painting primarily meant to show?",
+    "options": {
+      "A": "Saturation",
+      "B": "Hue",
+      "C": "Value",
+      "D": "Temperature"
+    },
+    "answer": "C",
+    "explanation": "Tints (lighter versions) and shades (darker versions) of a color are used to show value, which refers to the lightness or darkness in a painting.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "art-075381",
+    "subject": "Art",
+    "year": "2025",
+    "question": "What is the term for texture that is suggested but not physically felt?",
+    "options": {
+      "A": "Real texture",
+      "B": "Surface texture",
+      "C": "Actual texture",
+      "D": "Simulated texture"
+    },
+    "answer": "D",
+    "explanation": "Simulated texture is an illusion of texture created visually but cannot be physically felt.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "art-075382",
+    "subject": "Art",
+    "year": "2025",
+    "question": "The process of adding materials onto a surface in art is called:",
+    "options": {
+      "A": "Additive",
+      "B": "Additive",
+      "C": "Collage",
+      "D": "Subtractive"
+    },
+    "answer": "B",
+    "explanation": "The additive process in art involves building up or joining materials to create a form. It’s commonly used in sculpture, like modeling with clay, where the artist adds material step by step to make the final piece.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "art-075384",
+    "subject": "Art",
+    "year": "2025",
+    "question": "The process of building up a sculpture with soft materials is known as:",
+    "options": {
+      "A": "Casting",
+      "B": "Subtracting",
+      "C": "Assembling",
+      "D": "Modelling"
+    },
+    "answer": "D",
+    "explanation": "Modelling is an additive process where an artist shapes soft materials like clay, wax, or plaster. Because these materials are pliable, the artist can easily add or move material to create the desired form.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "art-075385",
+    "subject": "Art",
+    "year": "2025",
+    "question": "What is the art term for a preliminary sketch or plan?",
+    "options": {
+      "A": "Thumbnail",
+      "B": "Prototype",
+      "C": "Composition",
+      "D": "Draft"
+    },
+    "answer": "A",
+    "explanation": "A thumbnail sketch is a small, quick drawing that helps an artist explore ideas and layouts before starting a detailed artwork. It’s a fast way to plan and solve visual problems.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "art-075387",
+    "subject": "Art",
+    "year": "2025",
+    "question": "Which traditional Nigerian craft involves embossing leather for decoration?",
+    "options": {
+      "A": "Batik",
+      "B": "Weaving",
+      "C": "Pottery",
+      "D": "Leather tooling"
+    },
+    "answer": "D",
+    "explanation": "Leather tooling is a traditional Nigerian craft common in northern areas like Kano and among the Yoruba in Oyo. It uses tools like stamps and hammers to emboss or carve decorative patterns on leather, making items such as cushions, bags, and saddles.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "art-075389",
+    "subject": "Art",
+    "year": "2025",
+    "question": "What is the term for colours next to each other on the colour wheel?",
+    "options": {
+      "A": "Split complementary",
+      "B": "Triadic",
+      "C": "Complementary",
+      "D": "Analogous"
+    },
+    "answer": "D",
+    "explanation": "Analogous colors are three or more colors next to each other on the color wheel, like blue, blue-green, and green. They share similar tones, creating harmony and a calm feeling often seen in nature.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "art-075390",
+    "subject": "Art",
+    "year": "2025",
+    "question": "Which primary colour is not used to make green?",
+    "options": {
+      "A": "Red",
+      "B": "Yellow",
+      "C": "None",
+      "D": "Blue"
+    },
+    "answer": "A",
+    "explanation": "In traditional color theory, green is a secondary color made by mixing the primary colors yellow and blue.\n Red is not used to make green; it’s actually the complementary color of green. Adding red to green usually dulls the color, making it look muddy or brown.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "art-075392",
+    "subject": "Art",
+    "year": "2025",
+    "question": "The term \"still life\" in painting refers to:",
+    "options": {
+      "A": "Landscapes with no movement",
+      "B": "Portraits of people standing still",
+      "C": "Arrangements of inanimate objects",
+      "D": "Painting of dead bodies"
+    },
+    "answer": "C",
+    "explanation": "Still life is an art genre that depicts non-living objects like fruit, flowers, or everyday items. It focuses on studying light, texture, and composition using subjects that don’t move",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "art-075394",
+    "subject": "Art",
+    "year": "2025",
+    "question": "Which of the following art movements focused on light and quick brushstrokes?",
+    "options": {
+      "A": "Cubism",
+      "B": "Abstract Expressionism",
+      "C": "Impressionism",
+      "D": "Surrealism"
+    },
+    "answer": "C",
+    "explanation": "Impressionism began in 19th-century France and aims to capture the fleeting effects of light and color. Artists used quick, short brushstrokes and unblended colors to create a shimmering, vibrant impression of a moment.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "art-075396",
+    "subject": "Art",
+    "year": "2025",
+    "question": "What are the three primary colours?",
+    "options": {
+      "A": "Red, Yellow, Blue",
+      "B": "Red, White, Black",
+      "C": "Orange, Green, Violet",
+      "D": "Red, Green, Blue"
+    },
+    "answer": "A",
+    "explanation": "In the RYB color model, used in traditional art, Red, Yellow, and Blue are the primary colors. They can’t be made by mixing other colors, but can be combined to create all other colors on the wheel.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "art-075397",
+    "subject": "Art",
+    "year": "2025",
+    "question": "In painting, a 'warm' colour palette consists of:",
+    "options": {
+      "A": "White, grey, black",
+      "B": "Yellow, orange, red",
+      "C": "Brown, navy, silver",
+      "D": "Blue, green, violet"
+    },
+    "answer": "B",
+    "explanation": "Warm colours remind us of heat, sunlight, and fire. They take up half of the color wheel and seem to advance in a painting, making spaces feel cozy or energetic.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "art-075399",
+    "subject": "Art",
+    "year": "2025",
+    "question": "A design that repeats a motif over and over is called a:",
+    "options": {
+      "A": "Pattern",
+      "B": "Rhythm",
+      "C": "Harmony",
+      "D": "Focal point"
+    },
+    "answer": "A",
+    "explanation": "A pattern is a planned, repeated design of shapes, lines, or colors across a surface. Patterns add decoration and visual interest, like the geometric designs in Ankara fabric or mosaic tiles.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "art-075400",
+    "subject": "Art",
+    "year": "2025",
+    "question": "Which of the following careers is closely associated with applied arts?",
+    "options": {
+      "A": "Sculptor",
+      "B": "Musician",
+      "C": "Fashion designer",
+      "D": "Dancer"
+    },
+    "answer": "C",
+    "explanation": "Applied arts add artistic design to everyday, useful objects. A fashion designer is an applied artist because they create clothing that is both creative and practical.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "art-075401",
+    "subject": "Art",
+    "year": "2025",
+    "question": "A sculpture that moves or has kinetic parts is called:",
+    "options": {
+      "A": "Static",
+      "B": "Relief sculpture",
+      "C": "Mobile",
+      "D": "Environmental sculpture"
+    },
+    "answer": "C",
+    "explanation": "A mobile is a kinetic sculpture that moves, usually by air or a motor. Invented by Marcel Duchamp for Alexander Calder’s work, mobiles are balanced to gently rotate and change shape with the breeze.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "art-075403",
+    "subject": "Art",
+    "year": "2025",
+    "question": "Which principle ensures a sense of visual stability in artwork?",
+    "options": {
+      "A": "Balance",
+      "B": "Proportion",
+      "C": "Movement",
+      "D": "Contrast"
+    },
+    "answer": "A",
+    "explanation": "Balance in art is the even distribution of visual weight, like colors, shapes, and textures. A balanced artwork feels stable and pleasing, while imbalance can make it feel awkward or heavy.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "art-048017",
+    "subject": "Art",
+    "year": "2018",
+    "question": "The glory of the Gothic Cathedrals is their",
+    "options": {
+      "A": "use of colour marbels",
+      "B": "simple architectural rendering",
+      "C": "use of magnificent stained glass",
+      "D": "complex architectural rendering"
+    },
+    "answer": "C",
+    "explanation": "The correct answer is *C. use of magnificent stained glass*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "art-048018",
+    "subject": "Art",
+    "year": "2018",
+    "question": "Dyes are colourants most suitable for",
+    "options": {
+      "A": "printing on fabrics",
+      "B": "painting on walls",
+      "C": "drawing on canvas",
+      "D": "printing on papers"
+    },
+    "answer": "A",
+    "explanation": "The correct answer is *A. printing on fabrics*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "art-048019",
+    "subject": "Art",
+    "year": "2018",
+    "question": "In traditional Nigerian art, there is a cultural and artistic connection between",
+    "options": {
+      "A": "Nok and Ife",
+      "B": "Benin and Igala",
+      "C": "Nok Benin",
+      "D": "Ife and Benin"
+    },
+    "answer": "A",
+    "explanation": "The correct answer is *A. Nok and Ife*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "art-048020",
+    "subject": "Art",
+    "year": "2018",
+    "question": "The first tertiary institution in Nigeria to have an art curriculum was",
+    "options": {
+      "A": "Yaba College of Technology, Lagos",
+      "B": "Institute of Management Technology, Enugu",
+      "C": "University of Nigerua, Nsukka",
+      "D": "Ahmadu Bello University, Zaria"
+    },
+    "answer": "A",
+    "explanation": "The correct answer is *A. Yaba College of Technology, Lagos*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "art-048021",
+    "subject": "Art",
+    "year": "2018",
+    "question": "In lettering one of the principles is that round characters are placed",
+    "options": {
+      "A": "apart",
+      "B": "closely",
+      "C": "at an angle",
+      "D": "overhead"
+    },
+    "answer": "B",
+    "explanation": "The correct answer is *B. closely*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "art-048022",
+    "subject": "Art",
+    "year": "2018",
+    "question": "Prehistoric cave paintings reflected",
+    "options": {
+      "A": "animals",
+      "B": "building",
+      "C": "plants",
+      "D": "people"
+    },
+    "answer": "A",
+    "explanation": "The correct answer is *A. animals*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "art-048023",
+    "subject": "Art",
+    "year": "2018",
+    "question": "Captions used to enhance television announcements would be more understandable if produced as",
+    "options": {
+      "A": "collage",
+      "B": "graphics",
+      "C": "painting",
+      "D": "mosaics"
+    },
+    "answer": "B",
+    "explanation": "The correct answer is *B. graphics*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "art-048024",
+    "subject": "Art",
+    "year": "2018",
+    "question": "Which of the following does a textile artist use to form patterns?",
+    "options": {
+      "A": "motif",
+      "B": "posters",
+      "C": "yam",
+      "D": "logo"
+    },
+    "answer": "A",
+    "explanation": "The correct answer is *A. motif*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "art-048025",
+    "subject": "Art",
+    "year": "2018",
+    "question": "In Nigeria, thorn carving is practised in",
+    "options": {
+      "A": "Shagamu and Oshogbo",
+      "B": "Owo and Ado -Ekiti",
+      "C": "Ado-Ekiti and Ilesha",
+      "D": "Owo and Shagamu"
+    },
+    "answer": "D",
+    "explanation": "Thorn carving in Western Nigeria (Yorubaland) began in the 20th century, it is being said to have begun in a school in 1930s, where the headmaster of a school in Shagamu encouraged some boys to carve stamps (such as those used for Adrinka printing) out of the soft thorns of local trees. Owo is a town in Ondo State and it is credited with the origin of thorn carving in Nigeria, thanks to Mr.J.D.Akeredolu, a craft teacher who experimented with thorn wood carvings. His students continued the craft, and it has since become a signature art form of the region.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "art-048026",
+    "subject": "Art",
+    "year": "2018",
+    "question": "A spatula can be inprovised using",
+    "options": {
+      "A": "feather",
+      "B": "wood",
+      "C": "charcoal",
+      "D": "clay"
+    },
+    "answer": "B",
+    "explanation": "The correct answer is *B. wood*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "art-048027",
+    "subject": "Art",
+    "year": "2018",
+    "question": "An armature is essential to the artists in executing large works in",
+    "options": {
+      "A": "ceramics",
+      "B": "craft",
+      "C": "sculpture",
+      "D": "carving"
+    },
+    "answer": "C",
+    "explanation": "The correct answer is *C. sculpture*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "art-048028",
+    "subject": "Art",
+    "year": "2018",
+    "question": "Varninsh is essential for the protection of",
+    "options": {
+      "A": "water colour painting",
+      "B": "pastel painting",
+      "C": "oil painting",
+      "D": "gouache painting"
+    },
+    "answer": "C",
+    "explanation": "The correct answer is *C. oil painting*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "art-048029",
+    "subject": "Art",
+    "year": "2018",
+    "question": "Dogo of Mali is renown for its",
+    "options": {
+      "A": "textile",
+      "B": "masks",
+      "C": "engravings",
+      "D": "decorations"
+    },
+    "answer": "B",
+    "explanation": "The correct answer is *B. masks*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "art-048030",
+    "subject": "Art",
+    "year": "2018",
+    "question": "In computer graphics the name given to a device used in navigating the window environment is",
+    "options": {
+      "A": "pencil",
+      "B": "ruling pen",
+      "C": "keyboard",
+      "D": "mouse"
+    },
+    "answer": "D",
+    "explanation": "The correct answer is *D. mouse*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "art-048031",
+    "subject": "Art",
+    "year": "2018",
+    "question": "Byzantine art emerged in the 4thcentury in",
+    "options": {
+      "A": "Constantinople",
+      "B": "Crete",
+      "C": "Rome",
+      "D": "Paris"
+    },
+    "answer": "A",
+    "explanation": "The correct answer is *A. Constantinople*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "art-048032",
+    "subject": "Art",
+    "year": "2018",
+    "question": "The use of lines to describe an object is known as",
+    "options": {
+      "A": "drawing",
+      "B": "pottery",
+      "C": "painting",
+      "D": "graphics"
+    },
+    "answer": "A",
+    "explanation": "The correct answer is *A. drawing*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "art-048033",
+    "subject": "Art",
+    "year": "2018",
+    "question": "Which of the following pigments can be obtained locally from clay?",
+    "options": {
+      "A": "lemon yellow",
+      "B": "yellow ochre",
+      "C": "green",
+      "D": "blue"
+    },
+    "answer": "B",
+    "explanation": "The correct answer is *B. yellow ochre*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "art-048034",
+    "subject": "Art",
+    "year": "2018",
+    "question": "Pointillism become more popular during",
+    "options": {
+      "A": "the Renaissance",
+      "B": "Modern Art",
+      "C": "Classicsm",
+      "D": "Impressionism"
+    },
+    "answer": "D",
+    "explanation": "The correct answer is *D. Impressionism*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "art-048035",
+    "subject": "Art",
+    "year": "2018",
+    "question": "Which of the following is best arranged in order of softness?",
+    "options": {
+      "A": "2B, H and 3B",
+      "B": "3B, 2B, H and HB",
+      "C": "H, HB, 2B and 3B",
+      "D": "3B, HB, H and 2B"
+    },
+    "answer": "C",
+    "explanation": "The correct answer is *C. H, HB, 2B and 3B*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "art-048036",
+    "subject": "Art",
+    "year": "2018",
+    "question": "Which of the following is regarded as the founder of Nigerian museums?",
+    "options": {
+      "A": "Kenneth Murray",
+      "B": "William Faggs",
+      "C": "Jimoh Akolo",
+      "D": "Ben Enwonwu"
+    },
+    "answer": "A",
+    "explanation": "The correct answer is *A. Kenneth Murray*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "art-048037",
+    "subject": "Art",
+    "year": "2018",
+    "question": "In the pictorial composition given, the eye level is represented by line",
+    "options": {
+      "A": "GH",
+      "B": "KL",
+      "C": "EF",
+      "D": "IJ"
+    },
+    "answer": "A",
+    "explanation": "In perspective drawing the eye level is also known as the horizon line. The horizon line is an imaginary line that represents the viewer's eye level or line of sight. it is an imaginary line that appears where it seems as if the sky is touching land. All objects above the horizon line is in the area considered to be above eye level (the viewer's eye is essentially looking up), while objects below the horizon line is below the viewer's eye level, otherwise said to be below eye level.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "image": "/img/q/d01390125d43344268f9.png"
+  },
+  {
+    "id": "art-048038",
+    "subject": "Art",
+    "year": "2018",
+    "question": "If the shape illustrated above is a mould, which of the following will best fit into it?\n i.\n ii.\n iii.\n iv.",
+    "options": {
+      "A": "i",
+      "B": "ii",
+      "C": "iii",
+      "D": "iv"
+    },
+    "answer": "B",
+    "explanation": "The correct answer is *B. ii*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "image": "/img/q/fbc8203da1bcf6b04148.png",
+    "needs_explanation": true
+  },
+  {
+    "id": "art-048039",
+    "subject": "Art",
+    "year": "2018",
+    "question": "Which of the following are characteristics of Egyptian arts?",
+    "options": {
+      "A": "Rigidity and frontality",
+      "B": "use of bright and raw colours",
+      "C": "short feet and small thighs",
+      "D": "roundness of shoulder"
+    },
+    "answer": "A",
+    "explanation": "The correct answer is *A. Rigidity and frontality*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "art-048040",
+    "subject": "Art",
+    "year": "2018",
+    "question": "An atomizer is most ideal in the application of",
+    "options": {
+      "A": "fixative",
+      "B": "polymer",
+      "C": "linseed oil",
+      "D": "poster colours"
+    },
+    "answer": "A",
+    "explanation": "The correct answer is *A. fixative*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "art-048041",
+    "subject": "Art",
+    "year": "2018",
+    "question": "Wood carving in Yorubaland was primarily meant for",
+    "options": {
+      "A": "royalty",
+      "B": "economic purpose",
+      "C": "ceremony",
+      "D": "religious purpose"
+    },
+    "answer": "D",
+    "explanation": "The correct answer is *D. religious purpose*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "art-048042",
+    "subject": "Art",
+    "year": "2018",
+    "question": "i. ii. iii.iv.\n From the diagram above, the effect of solidity is best exhibited in?",
+    "options": {
+      "A": "iii",
+      "B": "i",
+      "C": "iv",
+      "D": "ii"
+    },
+    "answer": "B",
+    "explanation": "The correct answer is *B. i*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "art-048043",
+    "subject": "Art",
+    "year": "2018",
+    "question": "Which of the following grades of pencils is good for making marks?",
+    "options": {
+      "A": "4B",
+      "B": "2H",
+      "C": "4H",
+      "D": "HB"
+    },
+    "answer": "C",
+    "explanation": "H pencils have a very hard lead that is designed to create fine details and light marks. The higher the number of the grade the more fine details and extremely light marks they make. 4H will create a finer detailed and more lighter mark than the 2H.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "art-048044",
+    "subject": "Art",
+    "year": "2018",
+    "question": "Artworks that are produced to serve a utilitarian purpose are classified as?",
+    "options": {
+      "A": "theatre arts",
+      "B": "liberal arts",
+      "C": "applied arts",
+      "D": "fine arts"
+    },
+    "answer": "C",
+    "explanation": "The correct answer is *C. applied arts*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "art-048045",
+    "subject": "Art",
+    "year": "2018",
+    "question": "The Zaria Art School is known for its",
+    "options": {
+      "A": "motif design",
+      "B": "natural synthesis",
+      "C": "unnatural synthesis",
+      "D": "freedom of expression"
+    },
+    "answer": "D",
+    "explanation": "The correct answer is *D. freedom of expression*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "art-048046",
+    "subject": "Art",
+    "year": "2018",
+    "question": "Literary art involves",
+    "options": {
+      "A": "poetry and prose",
+      "B": "drama",
+      "C": "architecture",
+      "D": "painting and sculpture"
+    },
+    "answer": "A",
+    "explanation": "The correct answer is *A. poetry and prose*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "art-048047",
+    "subject": "Art",
+    "year": "2018",
+    "question": "A permanent pattern made on the skin is called",
+    "options": {
+      "A": "graffito",
+      "B": "body painting",
+      "C": "body design",
+      "D": "tatoo"
+    },
+    "answer": "D",
+    "explanation": "The correct answer is *D. tatoo*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "art-048048",
+    "subject": "Art",
+    "year": "2018",
+    "question": "Which of the following supports was used by Roman painters for expression?",
+    "options": {
+      "A": "Walls",
+      "B": "Canvas",
+      "C": "Metal panels",
+      "D": "Wooden panels"
+    },
+    "answer": "D",
+    "explanation": "The correct answer is *D. Wooden panels*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "art-048049",
+    "subject": "Art",
+    "year": "2018",
+    "question": "Ikogosi Warm Spring is decribed as a natural phenomenon because it",
+    "options": {
+      "A": "occurs naturally in the wet season",
+      "B": "occurs naturally",
+      "C": "is artificially kept warm",
+      "D": "is naturally warm in the dry season"
+    },
+    "answer": "B",
+    "explanation": "The correct answer is *B. occurs naturally*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "art-048050",
+    "subject": "Art",
+    "year": "2018",
+    "question": "Which of the following towns is famous for the production of calabash?",
+    "options": {
+      "A": "Jos",
+      "B": "Nok",
+      "C": "Oyo",
+      "D": "Benin"
+    },
+    "answer": "C",
+    "explanation": "The correct answer is *C. Oyo*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "art-048051",
+    "subject": "Art",
+    "year": "2018",
+    "question": "In corel draw application, ruler guide is used to get the",
+    "options": {
+      "A": "accurate size of a given object",
+      "B": "lower size of a given object",
+      "C": "top size of a given object",
+      "D": "inaccurate size of a given object"
+    },
+    "answer": "A",
+    "explanation": "The correct answer is *A. accurate size of a given object*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "art-048052",
+    "subject": "Art",
+    "year": "2018",
+    "question": "The Egyptian sculptural piece that is hald animal is the",
+    "options": {
+      "A": "Nefetiti",
+      "B": "Masteba",
+      "C": "Sphinx",
+      "D": "Mummy"
+    },
+    "answer": "C",
+    "explanation": "The correct answer is *C. Sphinx*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "art-048053",
+    "subject": "Art",
+    "year": "2018",
+    "question": "Calligraphy pen can be preserved after use by",
+    "options": {
+      "A": "steaming in hot water",
+      "B": "oiling",
+      "C": "greasing",
+      "D": "rinsing in cold water"
+    },
+    "answer": "D",
+    "explanation": "The correct answer is *D. rinsing in cold water*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "art-048054",
+    "subject": "Art",
+    "year": "2018",
+    "question": "The starch used for designing in adire-eleko is boiled with",
+    "options": {
+      "A": "indigo dye and white alum",
+      "B": "yellow dye and white alum",
+      "C": "red dye and white alum",
+      "D": "green dye and white alum"
+    },
+    "answer": "A",
+    "explanation": "The correct answer is *A. indigo dye and white alum*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "art-048055",
+    "subject": "Art",
+    "year": "2018",
+    "question": "The Mbari artists were mainly based in",
+    "options": {
+      "A": "Esie",
+      "B": "Oshogbo",
+      "C": "Lagos",
+      "D": "Ibadan"
+    },
+    "answer": "D",
+    "explanation": "The word 'Mbari' was initially coined from Yoruba expression 'Mbari Mbayo' which can be translated literally \"If i have the opportunity to see, i would be delighted\". The concept of Mbari started among the young talented artists, who grouped themselves at Ibadan in the early 1950s. They included playwriters, artists, dramatists, drummers etc who were not given any recognition nor granted any patronage because of colonial mentality. Although there is another Mbari, or Mbari houses which is in no way related to Mbari Mbayo of Ibadan. This Mbari art is practiced in Owerri in Imo state, and the word is coined from the Igbo word Mbari meaning ''act of creation''. The Owerri Mbari is a mud sculpture usually erected in mud houses made for their deified gods.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "art-048056",
+    "subject": "Art",
+    "year": "2018",
+    "question": "Mosaic art of decoration was introduced during the",
+    "options": {
+      "A": "Romanesque period",
+      "B": "Gothic period",
+      "C": "prehistoric period",
+      "D": "Medieval period"
+    },
+    "answer": "A",
+    "explanation": "The correct answer is *A. Romanesque period*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "art-048057",
+    "subject": "Art",
+    "year": "2018",
+    "question": "Emphasis in a composition, means that attention is drawn to",
+    "options": {
+      "A": "the entire surface of the composition",
+      "B": "certain parts than others",
+      "C": "colour harmony",
+      "D": "colours predominantly used"
+    },
+    "answer": "B",
+    "explanation": "The correct answer is *B. certain parts than others*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "art-048058",
+    "subject": "Art",
+    "year": "2018",
+    "question": "Plasticine is an art medium that can be used in place of",
+    "options": {
+      "A": "wood",
+      "B": "ivory",
+      "C": "mud",
+      "D": "clay"
+    },
+    "answer": "D",
+    "explanation": "The correct answer is *D. clay*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "art-048059",
+    "subject": "Art",
+    "year": "2018",
+    "question": "The effect produced by the combination of light, shape and colour is",
+    "options": {
+      "A": "shading",
+      "B": "painting",
+      "C": "plating",
+      "D": "serigraphy"
+    },
+    "answer": "B",
+    "explanation": "The correct answer is *B. painting*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "art-048060",
+    "subject": "Art",
+    "year": "2018",
+    "question": "i. ii. iii.iv.\n The illustration reflects contrast of",
+    "options": {
+      "A": "tone and size",
+      "B": "size and texture",
+      "C": "shape and size",
+      "D": "tone and shape"
+    },
+    "answer": "D",
+    "explanation": "The illustrations (i-iv) showcases a contrast in its display of irregular shapes with different tonal variations which can be seen by squinting the eyes (tone here simply means the lightness or darkness of an object). Illustration (ii) represents the highlight, (iv) represnts the light tone, (iii) is the mid tone and illustration (i) is the dark tone or shadow. Therefore, the illustration is a contrast of tones and shapes.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "art-048061",
+    "subject": "Art",
+    "year": "2018",
+    "question": "The famous artist who worked with Suzanne Wenger was",
+    "options": {
+      "A": "Twin Seven Seven",
+      "B": "Ulli Beier",
+      "C": "Jimoh Buraimoh",
+      "D": "Jimoh Akolo"
+    },
+    "answer": "B",
+    "explanation": "The correct answer is *B. Ulli Beier*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "art-048062",
+    "subject": "Art",
+    "year": "2018",
+    "question": "The annual Igue Festival is celebrated in",
+    "options": {
+      "A": "Benin",
+      "B": "Akure",
+      "C": "Ondo",
+      "D": "Warri"
+    },
+    "answer": "A",
+    "explanation": "The Igue festival is celebrated in Benin city, Edo State, Nigeria. It usually takes place between Christmas and New year, specifically held at the Oba's palace, where the monarch performs rituals and offers prayers. This festival is a significant cultural event for the Benin people, marking the end of the year and ushering in the new one with thanksgiving and spiritual renewal.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "art-048063",
+    "subject": "Art",
+    "year": "2018",
+    "question": "The design above is composed of",
+    "options": {
+      "A": "elliptical forms",
+      "B": "elliptical shapes",
+      "C": "basic shapes",
+      "D": "basic forms"
+    },
+    "answer": "C",
+    "explanation": "The correct answer is *C. basic shapes*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "image": "/img/q/62403e3917dc9d2bc1e6.png",
+    "needs_explanation": true
+  },
+  {
+    "id": "art-048064",
+    "subject": "Art",
+    "year": "2018",
+    "question": "Architecture, an important feature of the built environment, is an example of",
+    "options": {
+      "A": "Literary Art",
+      "B": "Coptic Art",
+      "C": "Visual Art",
+      "D": "Performing Art"
+    },
+    "answer": "C",
+    "explanation": "The correct answer is *C. Visual Art*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "art-048065",
+    "subject": "Art",
+    "year": "2018",
+    "question": "A work of art is successful if the",
+    "options": {
+      "A": "elements are well organized",
+      "B": "colours are sharp",
+      "C": "surface is bright",
+      "D": "work is monumental"
+    },
+    "answer": "A",
+    "explanation": "The correct answer is *A. elements are well organized*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "art-048066",
+    "subject": "Art",
+    "year": "2018",
+    "question": "An abstract art is a realistic representation of",
+    "options": {
+      "A": "distorted representation of an art",
+      "B": "still life drawings",
+      "C": "drawing of human figures",
+      "D": "nature"
+    },
+    "answer": "A",
+    "explanation": "The correct answer is *A. distorted representation of an art*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  }
+]

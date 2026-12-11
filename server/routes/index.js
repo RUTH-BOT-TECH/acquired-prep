@@ -1,0 +1,18 @@
+'use strict';
+
+const express = require('express');
+
+const router = express.Router();
+
+const auth = require('./auth');
+router.use(auth.router);
+router.use(require('./mock'));
+router.use(require('./questions'));
+router.use(require('./answers'));
+router.use(require('./daily'));
+router.use(require('./users'));
+router.use(require('./leaderboard'));
+router.use(require('./payments'));
+router.use(require('./whatsapp'));
+
+module.exports = router;

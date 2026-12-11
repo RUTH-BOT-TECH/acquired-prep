@@ -1,0 +1,3213 @@
+[
+  {
+    "id": "geog-075440",
+    "subject": "Geography",
+    "year": "2025",
+    "question": "A typical example of landforms produced by marine erosion is a",
+    "options": {
+      "A": "stack",
+      "B": "spit",
+      "C": "beach",
+      "D": "mud-flat"
+    },
+    "answer": "A",
+    "explanation": "A stack is a landform produced by marine erosion where a headland is worn away by wave action.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-075441",
+    "subject": "Geography",
+    "year": "2025",
+    "question": "The main advantage of the chain survey over the prismatic compass survey is that the former",
+    "options": {
+      "A": "does not require a base map",
+      "B": "yields relatively more accurate results",
+      "C": "closes its boundaries with no correction",
+      "D": "involves highly more portable equipment"
+    },
+    "answer": "B",
+    "explanation": "Chain surveys are known for their accuracy, especially for measuring distances and angles.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-075443",
+    "subject": "Geography",
+    "year": "2025",
+    "question": "On a population map of the world, all but one of the following appear generally as regions of low population density",
+    "options": {
+      "A": "The Island of Java",
+      "B": "The Amazon forests",
+      "C": "The hot deserts",
+      "D": "Antarctica"
+    },
+    "answer": "A",
+    "explanation": "Java is actually one of the most densely populated regions in the world.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-075444",
+    "subject": "Geography",
+    "year": "2025",
+    "question": "Which of the following type of agriculture would you expect to find around a big city in an industrial society, such as in Europe?",
+    "options": {
+      "A": "Dairy farming",
+      "B": "Grain farming",
+      "C": "Animal husbandry",
+      "D": "Fish farming"
+    },
+    "answer": "A",
+    "explanation": "Dairy farming is often found near large cities to supply fresh milk and diary products to the urban population.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-075446",
+    "subject": "Geography",
+    "year": "2025",
+    "question": "Smooth oval hills composed mainly of boulders or glacial sands and gravels are known as",
+    "options": {
+      "A": "arêtes",
+      "B": "drumlins",
+      "C": "moraines",
+      "D": "eskers"
+    },
+    "answer": "B",
+    "explanation": "Drumlins are smooth, oval hills formed by glacial erosion and deposition.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-075449",
+    "subject": "Geography",
+    "year": "2025",
+    "question": "Which of the following zones is the least industrialized in Nigeria?",
+    "options": {
+      "A": "Port Harcourt-Aba",
+      "B": "Lokoja-Ajaokuta",
+      "C": "Lagos-Ikeja",
+      "D": "Kaduna-Zaria"
+    },
+    "answer": "B",
+    "explanation": "While Lokoja-Ajaokuta has industrial potential, it is not as industrialized as other zones like Lagos-Ikeja or Port Harcourt-Aba.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-075450",
+    "subject": "Geography",
+    "year": "2025",
+    "question": "Which of the following most accurately describes the climate of coastal lands which are adjacent to cool ocean currents?",
+    "options": {
+      "A": "monsoon rainfall pattern",
+      "B": "winter rain, summer drought",
+      "C": "rain all year round",
+      "D": "summer rain, winter drought"
+    },
+    "answer": "B",
+    "explanation": "Coastal areas with cool ocean currents often experience mild winters with rainfall and dry summers.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-075452",
+    "subject": "Geography",
+    "year": "2025",
+    "question": "Two factors that promote rapid chemical weathering in the tropics are",
+    "options": {
+      "A": "high temperature and high humidity",
+      "B": "low temperature and high humidity",
+      "C": "high temperature and extreme aridity",
+      "D": "high temperature and low humidity"
+    },
+    "answer": "A",
+    "explanation": "High temperature and high humidity promote chemical weathering in tropical regions",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-075453",
+    "subject": "Geography",
+    "year": "2025",
+    "question": "Which of the following factors must account for the rapid increase in world population during the twentieth century?",
+    "options": {
+      "A": "Increasing world production of food",
+      "B": "The slave trade was abolished",
+      "C": "Death rates have decreased rapidly",
+      "D": "Birth rates have increased rapidly"
+    },
+    "answer": "C",
+    "explanation": "The rapid decrease in death rates, largely due to improvements in health care and sanitation, has contributed significantly to population growth.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-075454",
+    "subject": "Geography",
+    "year": "2025",
+    "question": "Which of the following towns is NOT a pre-colonial town?",
+    "options": {
+      "A": "Bida",
+      "B": "Ilorin",
+      "C": "Ibadan",
+      "D": "Enugu"
+    },
+    "answer": "D",
+    "explanation": "Enugu is a city in Nigeria that developed during the colonial period primarily due to coal mining.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-075456",
+    "subject": "Geography",
+    "year": "2025",
+    "question": "Mixed farming implies",
+    "options": {
+      "A": "growing crops and rearing animals on a given land area",
+      "B": "growing grains and root crops on the same piece of land",
+      "C": "keeping poultry and rearing pigs on one and the same farm",
+      "D": "mixed cultivation of wheat, barley, and oats"
+    },
+    "answer": "A",
+    "explanation": "Mixed farming involves both crop production and animal husbandry on the same farm.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-075458",
+    "subject": "Geography",
+    "year": "2025",
+    "question": "In which of the following countries is commercial grain farming an important occupation?",
+    "options": {
+      "A": "Spain",
+      "B": "Canada",
+      "C": "Kenya",
+      "D": "Nigeria"
+    },
+    "answer": "B",
+    "explanation": "Canada is a significant producer and exporter of grains, such as wheat, barley, and oats.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-075459",
+    "subject": "Geography",
+    "year": "2025",
+    "question": "The main use of the Abney Level in surveying is to determine the",
+    "options": {
+      "A": "angle of inclination",
+      "B": "area coverage",
+      "C": "spot height",
+      "D": "relative location"
+    },
+    "answer": "A",
+    "explanation": "An Abney level is used to measure the angle of inclination or slope",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-075461",
+    "subject": "Geography",
+    "year": "2025",
+    "question": "Which of the following phenomena is not directly related to the rotation of the Earth?",
+    "options": {
+      "A": "night and day",
+      "B": "varying duration of sunshine hours",
+      "C": "seasonal changes",
+      "D": "unequal solar radiation on the earth's surface"
+    },
+    "answer": "C",
+    "explanation": "Seasonal changes are primarily caused by the tilt of the Earth's axis as it orbits the sun",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-075463",
+    "subject": "Geography",
+    "year": "2025",
+    "question": "Temperature is to isotherms as air pressure is to",
+    "options": {
+      "A": "isobars",
+      "B": "isopleths",
+      "C": "isolines",
+      "D": "contours"
+    },
+    "answer": "A",
+    "explanation": "Isobars are lines on a map that connect points of equal atmospheric pressure, just like isotherms connect points of equal temperature.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-075464",
+    "subject": "Geography",
+    "year": "2025",
+    "question": "Which of the following factors least explains the fast-growing population in Africa?",
+    "options": {
+      "A": "the education of women",
+      "B": "control of diseases",
+      "C": "improvement in transportation",
+      "D": "decline in death rate"
+    },
+    "answer": "C",
+    "explanation": "While transportation improvement can have various impacts, they are not a primary driver of population growth.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-075465",
+    "subject": "Geography",
+    "year": "2025",
+    "question": "What does subsistence agriculture mean?",
+    "options": {
+      "A": "Agricultural production for household consumption",
+      "B": "Agricultural production for cash",
+      "C": "Extensive agriculture",
+      "D": "Intensive agriculture"
+    },
+    "answer": "A",
+    "explanation": "Subsistence agriculture focuses on growing food for the farmer's family or local community, rather than for commercial sale.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-075467",
+    "subject": "Geography",
+    "year": "2025",
+    "question": "Pick out the incorrect statement",
+    "options": {
+      "A": "Scandinavia is noted for its hardwood timber",
+      "B": "The North Sea is a great fishing area",
+      "C": "Katanga is a copper mining region",
+      "D": "The Ruhr is a great industrial region"
+    },
+    "answer": "A",
+    "explanation": "Scandinavia is primarily known for softwood timber such as pine and spruce, not hardwood.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-075468",
+    "subject": "Geography",
+    "year": "2025",
+    "question": "Which statement is NOT true of the Middle Belt in Nigeria",
+    "options": {
+      "A": "The soil is not productive",
+      "B": "there are insect pests and disease carriers",
+      "C": "the population is sparse",
+      "D": "none of the above"
+    },
+    "answer": "D",
+    "explanation": "The middle belt in Nigeria is known for its fertile soil, moderate population density, and presence of mineral resources",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-075470",
+    "subject": "Geography",
+    "year": "2025",
+    "question": "Which of the following has the highest mean annual rainfall?",
+    "options": {
+      "A": "Lagos",
+      "B": "Accra",
+      "C": "Freetown",
+      "D": "Lome"
+    },
+    "answer": "C",
+    "explanation": "Freetown, Sierra Leone, experiences a tropical monsoon climate with high rainfall",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-075471",
+    "subject": "Geography",
+    "year": "2025",
+    "question": "Which is not exported by the Republic of South Africa?",
+    "options": {
+      "A": "Wines",
+      "B": "Maize",
+      "C": "Coffee",
+      "D": "Wool"
+    },
+    "answer": "C",
+    "explanation": "South Africa is not a major coffee-producing country, and coffee is not a significant export",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-075472",
+    "subject": "Geography",
+    "year": "2025",
+    "question": "Which pair of activities would you NOT find in an equatorial climate? 1. Commercial grain farming. 2. rice cultivation. 3. lumbering. 4. plantation agriculture. 5. dry farming",
+    "options": {
+      "A": "3 and 4",
+      "B": "2 and 5",
+      "C": "1 and 2",
+      "D": "1 and 5"
+    },
+    "answer": "D",
+    "explanation": "1 and 5 (Commercial grain farming and dry farming). Equatorial climates are characterised by high temperatures and high rainfall, making them unsuitable for commercial grain farming and dry farming.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-075473",
+    "subject": "Geography",
+    "year": "2025",
+    "question": "Which of the following currents has a warming influence upon the coast along which it flows?",
+    "options": {
+      "A": "Benguela current",
+      "B": "Labrador current",
+      "C": "Canaries current",
+      "D": "Mozambique current"
+    },
+    "answer": "D",
+    "explanation": "The Mozambique current is a warm ocean current that has a warming influence on the coastal regions it touches.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-075474",
+    "subject": "Geography",
+    "year": "2025",
+    "question": "Inter-regional trade between countries in West Africa is promoted mainly by",
+    "options": {
+      "A": "competition among the nations in Africa",
+      "B": "production of similar goods",
+      "C": "deliberate government policies in recent times",
+      "D": "relationship with former colonial rulers"
+    },
+    "answer": "C",
+    "explanation": "Government policies and initiatives have played a significant role in promoting inter-regional trade in West Africa.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-075475",
+    "subject": "Geography",
+    "year": "2025",
+    "question": "What is the Nile Valley best known for?",
+    "options": {
+      "A": "Industrial development",
+      "B": "Water navigation",
+      "C": "Hydro-electricity",
+      "D": "Commerce"
+    },
+    "answer": "C",
+    "explanation": "The Nile River is a significant source of hydroelectric power with several dams along its course.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-075476",
+    "subject": "Geography",
+    "year": "2025",
+    "question": "How were the major mountain belts of the world produced?",
+    "options": {
+      "A": "By wind erosion",
+      "B": "By glacial erosion",
+      "C": "By Folding",
+      "D": "By weathering"
+    },
+    "answer": "C",
+    "explanation": "The major mountain belts of the world were formed through the process of folding, where tectonic plates collide and push up the Earth's crust.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-075477",
+    "subject": "Geography",
+    "year": "2025",
+    "question": "Which ONE of the following statements about the railway lines of Africa is false?",
+    "options": {
+      "A": "The railway lines of Africa generally run from the coast inland",
+      "B": "There is no trans-continental railway in Africa which can be compared with the Trans-Siberian Railway in length or importance",
+      "C": "Africa's railway lines are all of uniform gauge",
+      "D": "Few railway lines in Africa cross from one country to another"
+    },
+    "answer": "C",
+    "explanation": "Africa railway lines have different gauges, which can create challenges for transportation and trade",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-075478",
+    "subject": "Geography",
+    "year": "2025",
+    "question": "The Middle Belt of West Africa is NOT characterised by one of the following. Which one?",
+    "options": {
+      "A": "Few large towns",
+      "B": "Low population densities",
+      "C": "Much export crop production",
+      "D": "Ethnic fragmentation"
+    },
+    "answer": "C",
+    "explanation": "The middle belt of West Africa is not particularly known for large-scale export crop production compared to other regions",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-075479",
+    "subject": "Geography",
+    "year": "2025",
+    "question": "The length of a year is 365($$\\frac{1}{4}$$)days because that is the time it takes.",
+    "options": {
+      "A": "the sun to revolve around its orbit",
+      "B": "the moon to revolve once around the earth",
+      "C": "the earth to revolve once round the sun",
+      "D": "the earth to rotate on its axis"
+    },
+    "answer": "C",
+    "explanation": "A year is the time it takes the Earth to complete one orbit around the sun",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "has_math": true
+  },
+  {
+    "id": "geog-075480",
+    "subject": "Geography",
+    "year": "2025",
+    "question": "Which of the following gradients is the steepest?",
+    "options": {
+      "A": "1 in 134",
+      "B": "1 in 351",
+      "C": "1 in 153",
+      "D": "1 in 531"
+    },
+    "answer": "C",
+    "explanation": "A gradient of 1 in 153 is steeper than the other options.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-075481",
+    "subject": "Geography",
+    "year": "2025",
+    "question": "When the gradient of a river channel changes from a steep to a gentle angle, the main activity of the river will be",
+    "options": {
+      "A": "eroding",
+      "B": "depositing",
+      "C": "terracing",
+      "D": "deepening"
+    },
+    "answer": "B",
+    "explanation": "When a river's gradient changes from steep to gentle, it tends to deposit sediments rather than erode",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-075482",
+    "subject": "Geography",
+    "year": "2025",
+    "question": "Which one of the following countries has an export trade which is dominated by a single mineral?",
+    "options": {
+      "A": "Zambia",
+      "B": "Central Africa Empire",
+      "C": "Kenya",
+      "D": "Uganda"
+    },
+    "answer": "A",
+    "explanation": "Zambia's economy is heavily reliant on copper exports.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-075483",
+    "subject": "Geography",
+    "year": "2025",
+    "question": "Which of the following lakes owes its origin mainly to faulting?",
+    "options": {
+      "A": "Lake Superior",
+      "B": "Lake Victoria",
+      "C": "Lake Malawi",
+      "D": "Lake Chad"
+    },
+    "answer": "C",
+    "explanation": "Lake Malawi is a rift valley lake, formed by tectonic activity and faulting.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-075484",
+    "subject": "Geography",
+    "year": "2025",
+    "question": "If a map at a scale of 1:50,000 is reduced by half, what is the new scale of the map?",
+    "options": {
+      "A": "1:100,000",
+      "B": "1:25,000",
+      "C": "1:200,000",
+      "D": "1:250,000"
+    },
+    "answer": "B",
+    "explanation": "New scale of the map: 1:25,000 > 1:50,000 reduced by half becomes 1:25,000 is incorrect, 1:100000 would be double the scale, half would be 1:100,000. So 1:50000 reduced by half is 1:100,000",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-075485",
+    "subject": "Geography",
+    "year": "2025",
+    "question": "The wearing away of the sides and bottom of a river's channel is called",
+    "options": {
+      "A": "attrition",
+      "B": "corrosion action",
+      "C": "corrosion",
+      "D": "hydraulic action"
+    },
+    "answer": "D",
+    "explanation": "Hydraulic action refers to the force of water wearing away the sides and bottom of a river's channel",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-075486",
+    "subject": "Geography",
+    "year": "2025",
+    "question": "The greatest volume of shipping across the Atlantic Ocean is",
+    "options": {
+      "A": "between Europe and North America",
+      "B": "between Africa and South America",
+      "C": "between Africa and North America",
+      "D": "between North America and South America"
+    },
+    "answer": "A",
+    "explanation": "The North Atlantic route between Europe and North America is one of the busiest shipping lanes in the world.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-075487",
+    "subject": "Geography",
+    "year": "2025",
+    "question": "Which of the following provides the best location for a bakery?",
+    "options": {
+      "A": "Near a large market for bread",
+      "B": "Near a regular source of flour",
+      "C": "In an area of cheap labour",
+      "D": "Near a source of good clean water"
+    },
+    "answer": "A",
+    "explanation": "Being close to a large market allows for easier distribution and fresher products",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-075488",
+    "subject": "Geography",
+    "year": "2025",
+    "question": "Which purpose is NOT served by the Kainji Dam?",
+    "options": {
+      "A": "provision of research facilities",
+      "B": "provision of water of domestic use all over Nigeria",
+      "C": "provision of fishing facilities",
+      "D": "generation of electricity for use all over Nigeria"
+    },
+    "answer": "D",
+    "explanation": "The Kainji Dam primarily generates hydroelectric power and supports irrigation, fishing, and recreational act",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-075498",
+    "subject": "Geography",
+    "year": "2025",
+    "question": "Industries are broadly classified into",
+    "options": {
+      "A": "primary, secondary, and tertiary",
+      "B": "fishing, mining, and food processing",
+      "C": "mining, furniture making, and cocoa processing",
+      "D": "primary, secondary, and manufacturing"
+    },
+    "answer": "A",
+    "explanation": "Industries are broadly classified into primary(extractive), secondary(manufacturing) and tertiary(service-based)",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-075500",
+    "subject": "Geography",
+    "year": "2025",
+    "question": "The most significant factor which accounts for the rapid growth in the population of the capital cities of West Africa is",
+    "options": {
+      "A": "political rallies",
+      "B": "sport events",
+      "C": "rural-urban migration",
+      "D": "religious tourism"
+    },
+    "answer": "C",
+    "explanation": "The most significant factor which accounts for the rapid growth in the population of the capital cities of West Africa is rural-urban migration",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-075503",
+    "subject": "Geography",
+    "year": "2025",
+    "question": "What is the temperature around an aeroplane flying at an altitude of 4000 metres if the temperature on the earth surface is 40 &ordm;C?",
+    "options": {
+      "A": "66 °C",
+      "B": "14 °C",
+      "C": "26 °C",
+      "D": "12 °C"
+    },
+    "answer": "B",
+    "explanation": "Assuming a standard lapse rate of about 6.5&ordm;C per 1000 metres at 4000 metres, the temperature would drop by approximately 26&ordm;C. If the surface temperature is 40&ordm;C, the temperature at 4000 metres would be around 14&ordm;C.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-075505",
+    "subject": "Geography",
+    "year": "2025",
+    "question": "Which of the following wave actions is a process of erosion",
+    "options": {
+      "A": "saltation",
+      "B": "traction",
+      "C": "hydraulic",
+      "D": "suspension"
+    },
+    "answer": "C",
+    "explanation": "The wave action that is a process of erosion is hydraulic action. Hydraulic action involves the force of water crashing against the shore, causing erosion.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-075506",
+    "subject": "Geography",
+    "year": "2025",
+    "question": "Which of the following factors is a major boost to tourism?\n Adequate publicity about natural scenery. Promoting a destination's natural beauty can significantly boost tourism.",
+    "options": {
+      "A": "Adequate publicity about natural scenery",
+      "B": "Higher dependency ratio of the population",
+      "C": "Variation in mode of transportation",
+      "D": "Variation in mode of transportation"
+    },
+    "answer": "A",
+    "explanation": "The correct answer is *A. Adequate publicity about natural scenery*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "geog-075508",
+    "subject": "Geography",
+    "year": "2025",
+    "question": "The heavy, dark soil associated with floodable valley bottoms is a",
+    "options": {
+      "A": "lateritic soil",
+      "B": "hydromorphic soil",
+      "C": "ferrallitic soil",
+      "D": "podzolic soil"
+    },
+    "answer": "B",
+    "explanation": "Hydromorphic soils are often found in valley bottoms and are characterized by their dark colour and high water table",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-075509",
+    "subject": "Geography",
+    "year": "2025",
+    "question": "Urban floods are mainly caused by",
+    "options": {
+      "A": "blockage of drains and waterways",
+      "B": "clearance of vegetation on farmlands",
+      "C": "construction of dams and barrages",
+      "D": "establishment of shelter belts"
+    },
+    "answer": "A",
+    "explanation": "Urban floods are mainly caused by blockage of drains and waterways, which can prevent water from flowing properly and lead to flooding.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-075511",
+    "subject": "Geography",
+    "year": "2025",
+    "question": "A feature produced by water in desert areas is",
+    "options": {
+      "A": "barchans",
+      "B": "yardangs",
+      "C": "wadis",
+      "D": "zeugens"
+    },
+    "answer": "C",
+    "explanation": "Wadis are dry riverbeds that can flood during rainfall often found in arid regions.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-075512",
+    "subject": "Geography",
+    "year": "2025",
+    "question": "Which of the following are characteristics of most large cities? They I. have large populations II. are administrative centers III. are religious centers IV. are commercial centers",
+    "options": {
+      "A": "I and III only",
+      "B": "II and III only",
+      "C": "I and IV only",
+      "D": "II and IV only"
+    },
+    "answer": "C",
+    "explanation": "Most large cities. I have large populations IV. are commercial centers making",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-075515",
+    "subject": "Geography",
+    "year": "2025",
+    "question": "Which of the following is an important line of longitude?",
+    "options": {
+      "A": "Arctic Circle",
+      "B": "Prime Meridian",
+      "C": "Antarctic Circle",
+      "D": "Tropic of Cancer"
+    },
+    "answer": "B",
+    "explanation": "The Prime Meridian is a key reference point for longitude measurements.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-075516",
+    "subject": "Geography",
+    "year": "2025",
+    "question": "The temperature reading at the peak of a volcano is 6&ordm;C. What will be the temperature at the foot of the volcano, which is 3000 metres from the surrounding low land?",
+    "options": {
+      "A": "25.5°C",
+      "B": "13.5°C",
+      "C": "23.5°C",
+      "D": "5.5°C"
+    },
+    "answer": "A",
+    "explanation": "Assuming a lapse rate of 6.5&ordm;C per 1000 meters, for 3000 meters, the temperature difference would be approximately 19.5&ordm;C. If the temperature at the peak is 6&ordm;C, at the foot it would be around 25.5&ordm;C.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-075520",
+    "subject": "Geography",
+    "year": "2025",
+    "question": "Which of the following best describes the characteristics of a rural settlement",
+    "options": {
+      "A": "large area coverage",
+      "B": "secondary activities",
+      "C": "primary activities",
+      "D": "tertiary activities"
+    },
+    "answer": "C",
+    "explanation": "Rural settlements are best described by primary activities such as agriculture, forestry, and fishing.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-075521",
+    "subject": "Geography",
+    "year": "2025",
+    "question": "On March 21 each year, all towns in the southern hemisphere experience?",
+    "options": {
+      "A": "longer period of twilight",
+      "B": "complete daylight for 14hours",
+      "C": "equal length of day and night",
+      "D": "partial darkness"
+    },
+    "answer": "C",
+    "explanation": "On March 21 each year, all towns experience equal length of day and night, as this date marks the equinox. During an equinox, the sun is directly overhead at the equator, resulting in equal daylight and darkness globally.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-075522",
+    "subject": "Geography",
+    "year": "2025",
+    "question": "Which of the following is a major environmental problem in heavily industrialized regions?",
+    "options": {
+      "A": "Accelerated erosion",
+      "B": "Frost damage",
+      "C": "Water pollution",
+      "D": "Acid rain"
+    },
+    "answer": "D",
+    "explanation": "Acid rain is a major environmental problem in heavily industrialized regions caused by the release of pollutants into the atmosphere.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-075523",
+    "subject": "Geography",
+    "year": "2025",
+    "question": "Which of the following is a wind deposited landforms? Loess is a type of sedimentary deposit formed from wind-blown dust.",
+    "options": {
+      "A": "Loess",
+      "B": "Yardang",
+      "C": "Rock pedestal",
+      "D": "Deflation hollow"
+    },
+    "answer": "A",
+    "explanation": "The correct answer is *A. Loess*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "geog-075524",
+    "subject": "Geography",
+    "year": "2025",
+    "question": "The vegetation of the warm Temperate Eastern Margin is characterized by",
+    "options": {
+      "A": "evergreen shrubs and thickets",
+      "B": "mixed coniferous and broad-leaved evergreen forests",
+      "C": "mixed deciduous and coniferous forests",
+      "D": "mixed tropical rainforests and monsoonal forests"
+    },
+    "answer": "C",
+    "explanation": "The vegetation of the warm Temperate Eastern Margin is characterized by mixed deciduous and coniferous forests",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-075525",
+    "subject": "Geography",
+    "year": "2025",
+    "question": "Which of the following criteria is used to classify settlements into rural or urban?",
+    "options": {
+      "A": "Location",
+      "B": "Age",
+      "C": "Function",
+      "D": "Site"
+    },
+    "answer": "C",
+    "explanation": "Settlements are often classified into rural or urban based on their function, such as economic activities, population density, and infrastructure.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-075526",
+    "subject": "Geography",
+    "year": "2025",
+    "question": "The industrial belt of Japan produces",
+    "options": {
+      "A": "ships, electronics, and motor vehicles",
+      "B": "warships, ammunitions, and building materials",
+      "C": "fertilizers, pesticides, and combined harvesters",
+      "D": "leather goods, plastic, and pharmaceutical products"
+    },
+    "answer": "A",
+    "explanation": "The industrial belt of Japan is known for producing ships, electronics, and motor vehicles",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-075527",
+    "subject": "Geography",
+    "year": "2025",
+    "question": "Which of the following features is associated with the upper course of a river?",
+    "options": {
+      "A": "Delta",
+      "B": "Levee",
+      "C": "Meander",
+      "D": "Waterfall"
+    },
+    "answer": "D",
+    "explanation": "Waterfall are commonly found in the upper course of a river where the terrain is steeper",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-075528",
+    "subject": "Geography",
+    "year": "2025",
+    "question": "More Hydroelectric Power projects should be constructed in Tropical Africa because",
+    "options": {
+      "A": "skilled labour is scarce",
+      "B": "there are absence of waterfalls on rivers",
+      "C": "there is an increasing demand for power",
+      "D": "there is scanty rainfall"
+    },
+    "answer": "C",
+    "explanation": "Tropical Africa has significant potential for hydroelectric power due to its water resources and growing energy demands.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-075529",
+    "subject": "Geography",
+    "year": "2025",
+    "question": "Which of the following landforms is associated with parallel faulting?",
+    "options": {
+      "A": "Gorge",
+      "B": "Inselberg",
+      "C": "Dyke",
+      "D": "Rift valley"
+    },
+    "answer": "D",
+    "explanation": "Rift valleys are formed by parallel faults and tectonic activity",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-075530",
+    "subject": "Geography",
+    "year": "2025",
+    "question": "The rock which has the capacity to retain underground water is?",
+    "options": {
+      "A": "compact",
+      "B": "permeable",
+      "C": "crystalline",
+      "D": "impermeable"
+    },
+    "answer": "B",
+    "explanation": "Permeable rocks allow water to flow through them and can retain significant amounts of water.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-075533",
+    "subject": "Geography",
+    "year": "2025",
+    "question": "The sun is overhead at the tropic of Capricorn on",
+    "options": {
+      "A": "June 21",
+      "B": "December 22",
+      "C": "September 23",
+      "D": "March 21"
+    },
+    "answer": "B",
+    "explanation": "The sun is overhead at the tropic of Capricorn on December 22, which marks the summer solstice in the southern Hemisphere",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-075535",
+    "subject": "Geography",
+    "year": "2025",
+    "question": "The scale of the map in representative fraction(RF) is",
+    "options": {
+      "A": "1:100,000",
+      "B": "1:50,000",
+      "C": "1:25,000",
+      "D": "1:200,000"
+    },
+    "answer": "B",
+    "explanation": "Representative Fracture(RF) is a way of expressing the scale of a map as a ratio, where the first number represents the distance on the map and the second number represents the actual distance on the ground. In this case, 1:50000 means that 1 unit on the map represents 50 000 units in reality.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "image": "/img/q/68f8351dab551b7111b7.png"
+  },
+  {
+    "id": "geog-075536",
+    "subject": "Geography",
+    "year": "2025",
+    "question": "An example fossil fuel is",
+    "options": {
+      "A": "coal",
+      "B": "clay",
+      "C": "granite",
+      "D": "sandstone"
+    },
+    "answer": "A",
+    "explanation": "An example fossil fuel is coal, while other options are not fossil fuel",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-075537",
+    "subject": "Geography",
+    "year": "2025",
+    "question": "Which month in the station has the highest rainfall?",
+    "options": {
+      "A": "July",
+      "B": "September",
+      "C": "January",
+      "D": "October"
+    },
+    "answer": "D",
+    "explanation": "Based on the data provided, October has the highest rainfall with 230mm.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "image": "/img/q/69c33990d968cd788cbd.png"
+  },
+  {
+    "id": "geog-075538",
+    "subject": "Geography",
+    "year": "2025",
+    "question": "What is the annual rainfall for station X?",
+    "options": {
+      "A": "1160 mm",
+      "B": "1461 mm",
+      "C": "1504 mm",
+      "D": "1511 mm"
+    },
+    "answer": "D",
+    "explanation": "To find the annual rainfall, add up the rainfall for all the months: 52 + 50 + 56 + 89 + 180 + 189 + 140 + 163 + 228 + 230 + 83 + 41 = 1511mm.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "image": "/img/q/45c93de91c2328409a58.png"
+  },
+  {
+    "id": "geog-075539",
+    "subject": "Geography",
+    "year": "2025",
+    "question": "Calculate the range of temperature for the station",
+    "options": {
+      "A": "5°C",
+      "B": "12°C",
+      "C": "14°C",
+      "D": "2°C"
+    },
+    "answer": "C",
+    "explanation": "The temperature range is calculated by subtracting the lowest temperature from the highest temperature. The highest temperature is 30&ordm;C and the lowest is 16&ordm;C. So, the range is 30 - 16 = 14&ordm;C",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "image": "/img/q/9c128c5e187deeb02d44.png"
+  },
+  {
+    "id": "geog-075540",
+    "subject": "Geography",
+    "year": "2025",
+    "question": "Which of the following statements is true about rainfall in station X?",
+    "options": {
+      "A": "the rainfall in the station is uniformly distributed over the months",
+      "B": "rainfall mainly falls in winter",
+      "C": "the rainfall duration is six months",
+      "D": "the station has a double maximum rainfall"
+    },
+    "answer": "D",
+    "explanation": "The station has a double maximum rainfall, although the data provided doesn't perfectly support this without more context on what \"double maximum\" specifically refers to in this case.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "image": "/img/q/d2820c7929240652214b.png"
+  },
+  {
+    "id": "geog-075541",
+    "subject": "Geography",
+    "year": "2025",
+    "question": "The longitude, which almost bisects Africa into two equal halves, east and west, is longitude",
+    "options": {
+      "A": "20°E",
+      "B": "20°W",
+      "C": "40°E",
+      "D": "40°W"
+    },
+    "answer": "A",
+    "explanation": "The longitude, which almost bisects Africa into two equal halves, east and west, is longitude 20&ordm;E",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-075542",
+    "subject": "Geography",
+    "year": "2025",
+    "question": "Which of the following pairs of landforms are of desert origin",
+    "options": {
+      "A": "yardangs and batholiths",
+      "B": "zeugens and inselbergs",
+      "C": "barchans and tombolos",
+      "D": "sandbars and tombolos"
+    },
+    "answer": "B",
+    "explanation": "Zeugens are rock formation shaped by wind erosion, and Inselbergs are isolated rocks hills commonly found in desert regions.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-075543",
+    "subject": "Geography",
+    "year": "2025",
+    "question": "A fog is most likely to develop when a",
+    "options": {
+      "A": "warm moist wind blows over a cold current",
+      "B": "cold, dry winds blows over a warm current",
+      "C": "warm moist wind blows over a warm current",
+      "D": "warm, dry winds blows over a cold current"
+    },
+    "answer": "A",
+    "explanation": "A fog is most likely to develop when a warm, moist wind blows over a cold current, causing the air to cool and condense",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-071229",
+    "subject": "Geography",
+    "year": "2024",
+    "question": "Which of the following settlement type is the largest?",
+    "options": {
+      "A": "Conurbation",
+      "B": "City",
+      "C": "Megalopolis",
+      "D": "Agglomeration"
+    },
+    "answer": "C",
+    "explanation": "Megalopolis is the largest settlement type, referring to a vast urban complex formed by the coalescence of multiple cities.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-071230",
+    "subject": "Geography",
+    "year": "2024",
+    "question": "The location of iron and steel industry at Ajakuta in Nigeria is best explained by the presence of (1) iron ore at Itakpe (11) limestone at Ewekoro (III) river port at Lokoja (IV) coal at Orukpa and Okaba",
+    "options": {
+      "A": "ll and IV",
+      "B": "I and II only",
+      "C": "I and IV only",
+      "D": "Il and Ill only"
+    },
+    "answer": "B",
+    "explanation": "The location of the iron and steel industry at Ajaokuta in Nigeria is best explained by the presence of iron ore at Itakpe and limestone at Ewekoro.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-071231",
+    "subject": "Geography",
+    "year": "2024",
+    "question": "One characteristic that distinguishes urban settlements from rural settlements is that",
+    "options": {
+      "A": "rural settlements are areas of secondary activities",
+      "B": "urban settlements are areas of primary activities",
+      "C": "urban settlements are areas of secondary and tertiary activities",
+      "D": "both primary and tertiary activities predominate in urban settlement"
+    },
+    "answer": "C",
+    "explanation": "Urban settlements are distinguished from rural settlements by being areas of secondary and tertiary activities. Urban areas are typically centers of commerce, industry, and services, while rural areas are primarily focused on agriculture and primary activities",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-071232",
+    "subject": "Geography",
+    "year": "2024",
+    "question": "A major problem in agricultural development in Nigeria is",
+    "options": {
+      "A": "the application of fertilizer instead of manure",
+      "B": "insufficient labour",
+      "C": "insufficient storage facilities",
+      "D": "the presence of equatorial forest"
+    },
+    "answer": "C",
+    "explanation": "A major problem in agricultural development in Nigeria is insufficient storage facilities, which can lead to post-harvest losses.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-071233",
+    "subject": "Geography",
+    "year": "2024",
+    "question": "They are formed in layers and derived from old rocks and the remains of dead organic materials. This description refers",
+    "options": {
+      "A": "intrusive rocks",
+      "B": "sedimentary rocks",
+      "C": "metamorphic rocks",
+      "D": "igneous rocks"
+    },
+    "answer": "B",
+    "explanation": "The description refers to sedimentary rocks. Sedimentary rocks are formed in layers and derived from old rocks and the remains of dead organic materials.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-071234",
+    "subject": "Geography",
+    "year": "2024",
+    "question": "Which of the following geographical regions of Nigeria covers one-fifth of the country and has a generally flat surface dotted with granitic hills? The",
+    "options": {
+      "A": "North-Eastern highlands",
+      "B": "Cross River basin",
+      "C": "Western highlands",
+      "D": "North-Central highlands"
+    },
+    "answer": "B",
+    "explanation": "The Cross River Basin covers one-fifth of Nigeria and has a generally flat surface dotted with granitic hills.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-071235",
+    "subject": "Geography",
+    "year": "2024",
+    "question": "The solar system comprises the sun and",
+    "options": {
+      "A": "nine planets",
+      "B": "seven planets",
+      "C": "six planets",
+      "D": "eight planets"
+    },
+    "answer": "D",
+    "explanation": "The solar system comprises the sun and eight planets (Mercury, Mars, Venus, Earth, Neptune, Uranus, Saturn, and Jupiter).",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-071236",
+    "subject": "Geography",
+    "year": "2024",
+    "question": "On June 21st, when the sun is overhead at the Tropic of Cancer,places in the Northern Hemisphere experience",
+    "options": {
+      "A": "shorter day and longer night",
+      "B": "longer day and night",
+      "C": "longer day and shorter night",
+      "D": "twilight"
+    },
+    "answer": "C",
+    "explanation": "longer day and shorter night. On June 21st, the sun is overhead at the Tropic of Cancer (23.5°N latitude), which marks the summer solstic in the Northern Hemisphere. As a result, places in the Northern Hemisphere experience:\nLonger days (more daylight hours)\nShorter nights (fewer darkness hours)\nThis is because the North Pole is tilted towards the sun, causing the sun to appear higher in the sky and remain visible for a longer period",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-071237",
+    "subject": "Geography",
+    "year": "2024",
+    "question": "Which of the following least influences population density in Nigeria?",
+    "options": {
+      "A": "Tsetse fly infestation",
+      "B": "Mining",
+      "C": "Fertile agricultural land",
+      "D": "Thick forest vegetation"
+    },
+    "answer": "B",
+    "explanation": "Mining least influences population density in Nigeria. While mining can lead to an influx of people into mining areas, it does not have a significant impact on population density in Nigeria as a whole.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-071238",
+    "subject": "Geography",
+    "year": "2024",
+    "question": "Which of the following countries is located within the Horn of Africa?",
+    "options": {
+      "A": "Kenya",
+      "B": "Djiboti",
+      "C": "Chad",
+      "D": "Swaziland"
+    },
+    "answer": "B",
+    "explanation": "Djibouti is a country located within the Horn of Africa. The Horn of Africa refers to the peninsula in Eastern Africa that juts out into the Arabian Sea, and includes countries such as Djibouti, Eritrea, Ethiopia, and Somalia. Swaziland is a landlocked country in Southern Africa Chad is a landlocked country in Central Africa, Kenya is a country in East Africa, and Libya is a country in North Africa, but none of these countries are located within the Horn of Africa.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-071239",
+    "subject": "Geography",
+    "year": "2024",
+    "question": "Which of the following climatic types is found on the western margins of continents between altitude 300 and 400 North and South of the Equator?",
+    "options": {
+      "A": "China type",
+      "B": "Mediterranean",
+      "C": "Sudan savanna",
+      "D": "Monsoon"
+    },
+    "answer": "B",
+    "explanation": "The Mediterranean climatic type is found on the western margins of continents between latitudes 30° and 40° North and South of the Equator.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-071240",
+    "subject": "Geography",
+    "year": "2024",
+    "question": "Which of the following is not a sea route?",
+    "options": {
+      "A": "New york-London-Rotterdam",
+      "B": "London-capetown-melbourne",
+      "C": "sydnry-suez-London",
+      "D": "London-moscow-baghdad"
+    },
+    "answer": "D",
+    "explanation": "London-Moscow-Baghdad is not a sea route, as it passes through landlocked cities",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-071241",
+    "subject": "Geography",
+    "year": "2024",
+    "question": "Which of the following best explains why wind action is more predominant in Arid regions than in Humid regions?",
+    "options": {
+      "A": "Lack of surface drainage and the presence of strong winds",
+      "B": "Excessively high temperature during the day and night",
+      "C": "Loose surface materials and the absence of vegetation cover",
+      "D": "Insufficient and unreliable rainfall"
+    },
+    "answer": "C",
+    "explanation": "Wind action is more predominant in arid regions than in humid regions because of loose surface materials and the absence of vegetation cover. In arid regions, the lack of vegetation and loose surface materials allow wind to easily pick up and transport particles.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-071242",
+    "subject": "Geography",
+    "year": "2024",
+    "question": "Cement factory is usually located near",
+    "options": {
+      "A": "source of capital",
+      "B": "source of raw materials",
+      "C": "the market",
+      "D": "source of labour"
+    },
+    "answer": "B",
+    "explanation": "Cement factories are usually located near sources of raw materials, such as limestone and clay.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-071243",
+    "subject": "Geography",
+    "year": "2024",
+    "question": "Mountains formed as a result of compressional forces in the earth's crust are",
+    "options": {
+      "A": "block mountains",
+      "B": "residual mountains",
+      "C": "volcanic mountains",
+      "D": "fold mountains"
+    },
+    "answer": "D",
+    "explanation": "Mountains formed as a result of compressional forces in the earth's crust are fold mountains. Fold mountains are formed when the earth's crust is compressed and folded, resulting in the formation of mountains.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-071244",
+    "subject": "Geography",
+    "year": "2024",
+    "question": "All the following are causes of mechanical weathering except",
+    "options": {
+      "A": "temperature changes",
+      "B": "frost action",
+      "C": "alternate wetting and drying",
+      "D": "rain action"
+    },
+    "answer": "D",
+    "explanation": "Rain action is not a cause of mechanical weathering. Mechanical weathering is the breakdown of rocks into smaller particles through physical forces such as temperature changes, frost action, and the action of plants and animals.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-071245",
+    "subject": "Geography",
+    "year": "2024",
+    "question": "Which of the following regions in Nigeria has an average height of over 100 metres above sea level?",
+    "options": {
+      "A": "Biu Plateau",
+      "B": "North-Central Highlands",
+      "C": "Udi Plateau",
+      "D": "Adamawa Highlands"
+    },
+    "answer": "A",
+    "explanation": "The Biu Plateau has an average height of over 100 meters above sea level. The Biu Plateau is a region of high ground in northeastern Nigeria",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-071246",
+    "subject": "Geography",
+    "year": "2024",
+    "question": "Which of the following dams in Africa provides both irrigation water and hydro-electricity?",
+    "options": {
+      "A": "Gezira",
+      "B": "Kainji",
+      "C": "Cabora Bassa",
+      "D": "Akosombo"
+    },
+    "answer": "D",
+    "explanation": "The Akosombo Dam in Ghana provides both irrigation water and hydro-electricity. The dam was built on the Volta River and provides hydro-electric power and irrigation water for agriculture.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-071247",
+    "subject": "Geography",
+    "year": "2024",
+    "question": "A conurbation is a settlement",
+    "options": {
+      "A": "with about 500.000 people",
+      "B": "where a large number of town join together over a considerable area",
+      "C": "in which two or more towns have joined together with each retaining its identity",
+      "D": "whose people are predominantly farmers"
+    },
+    "answer": "B",
+    "explanation": "A conurbation is a settlement where a large number of towns join together over a considerable area.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-071248",
+    "subject": "Geography",
+    "year": "2024",
+    "question": "All the major industrial zones of Nigeria owe their origin mainly to",
+    "options": {
+      "A": "influx of migrant labour",
+      "B": "self-help projects",
+      "C": "the abundance of water resources",
+      "D": "the presence of cash crops"
+    },
+    "answer": "C",
+    "explanation": "All the major industrial zones of Nigeria owe their origin mainly to the abundance of water resources, which provides hydroelectric power and water supply for industries",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-071249",
+    "subject": "Geography",
+    "year": "2024",
+    "question": "Temperatures of adjacent coastlands are reduced when on - shore winds blow over cold currents because the",
+    "options": {
+      "A": "current increases the total rainfall in such areas",
+      "B": "current influences the temperature of the prevailing winds",
+      "C": "rainfall in sunny areas is usually heavy",
+      "D": "current influences the air pressure"
+    },
+    "answer": "B",
+    "explanation": "Temperatures of adjacent coastlands are reduced when on-shore winds blow over cold currents because the current influences the temperature of the prevailing winds. When on-shore winds blow over cold currents, they bring cooler air to the coast, reducing temperatures.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-071250",
+    "subject": "Geography",
+    "year": "2024",
+    "question": "When the sun is directly overhead at the tropic of Capricorn (23 %, °) on 22nd December, the Northern Hemisphere experiences it's",
+    "options": {
+      "A": "twilight",
+      "B": "spring equinox",
+      "C": "winter solstice",
+      "D": "summer solstice"
+    },
+    "answer": "C",
+    "explanation": "When the sun is directly overhead at the tropic of Capricorn (23° 20&prime;) on December 22nd, the Northern Hemisphere experiences winter solstice. This occurs when the North Pole is tilted away from the sun, resulting in the shortest day of the year.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-071251",
+    "subject": "Geography",
+    "year": "2024",
+    "question": "Which of the following rock types is coal associated with?",
+    "options": {
+      "A": "Mechanically-formed sedimentary rocks",
+      "B": "Plutonic igneous rocks",
+      "C": "Organically-formed sedimentary rocks",
+      "D": "Hard crystalline rocks"
+    },
+    "answer": "C",
+    "explanation": "Coal is associated with organically-formed sedimentary rocks. Coal is formed from the remains of plants that have been buried for millions of years.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-071252",
+    "subject": "Geography",
+    "year": "2024",
+    "question": "A large expanse of low, level land, formed due to an uplift of part of the sea floor bordering a continent is called",
+    "options": {
+      "A": "a deltaic plain",
+      "B": "an outwash plain",
+      "C": "flood plain",
+      "D": "Da coastal plain"
+    },
+    "answer": "D",
+    "explanation": "A large expanse of low, level land formed due to an uplift of part of the sea floor bordering a continent is called a coastal plain. Coastal plain are formed when the sea floor is uplifted and exposed, creating a flat or gently sloping area.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-071253",
+    "subject": "Geography",
+    "year": "2024",
+    "question": "Which of the following are best explains the drift of population from rural to the cities in Nigeria?",
+    "options": {
+      "A": "There is food scarcity in the rural areas",
+      "B": "There are more job opportunities in the cities",
+      "C": "Better recreational facilities are available in the cities",
+      "D": "The cost of living in the cities is very high"
+    },
+    "answer": "B",
+    "explanation": "The drift of population from rural to urban areas in Nigeria is best explained by the availability of more job opportunities in the cities. Man people move from rural areas to cities in search of better job opportunities and higher living standards.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-071254",
+    "subject": "Geography",
+    "year": "2024",
+    "question": "Which of the following best accounts for the decline in the importance of rail transport in Africa?",
+    "options": {
+      "A": "Low volume of goods available for transportation",
+      "B": "Short distances covered by railways",
+      "C": "High competition from road transport",
+      "D": "Threat of retrenchment of railway workers"
+    },
+    "answer": "C",
+    "explanation": "The decline in the importance of rail transport in Africa is best accounted for by high competition from road transport. In many African countries, roads have been improved, making road transport a more attractive option than rail transport.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-071255",
+    "subject": "Geography",
+    "year": "2024",
+    "question": "If the local time at a place X is 12.00 noon when the G.M.T is 5.00a.m then X is located on longitude",
+    "options": {
+      "A": "75°W",
+      "B": "10°W",
+      "C": "105°E",
+      "D": "75°E"
+    },
+    "answer": "A",
+    "explanation": "If the local time at a place X is 12:00 noon when the GMT is 5:00 am, then X is located on longitude 75° W. This is because the local time is hours behind GMT, indicating a longitude of 75° W.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-071256",
+    "subject": "Geography",
+    "year": "2024",
+    "question": "All the following are members of the ECOWAS except",
+    "options": {
+      "A": "Cote d'Ivoire",
+      "B": "Cameroun",
+      "C": "Burkina Faso",
+      "D": "Senegal"
+    },
+    "answer": "B",
+    "explanation": "Cameroon is not a member of ECOWAS. ECOWAS is a regional economic union of 15 West African countries, and Cameroon is not one of them.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-071257",
+    "subject": "Geography",
+    "year": "2024",
+    "question": "Which of the following is not a proof to show that the earth is spherical in shape?",
+    "options": {
+      "A": "twilight and dawn",
+      "B": "lunar eclipse",
+      "C": "aerial photograph",
+      "D": "sunrise and sunset"
+    },
+    "answer": "D",
+    "explanation": "Sunrise and sunset are not proofs that the Earth is spherical in shape, as they can be observed on other celestial bodies as well.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-071258",
+    "subject": "Geography",
+    "year": "2024",
+    "question": "Nigeria is located between longitude",
+    "options": {
+      "A": "1oE and 10°E",
+      "B": "3°E and 10°E",
+      "C": "3°E and 15°E",
+      "D": "2°E and 15°E"
+    },
+    "answer": "C",
+    "explanation": "Nigeria is located between longitude 3oE and 15°E.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-071259",
+    "subject": "Geography",
+    "year": "2024",
+    "question": "The world's busiest shipping routes are on the",
+    "options": {
+      "A": "Indian ocean",
+      "B": "Pacific ocean",
+      "C": "Atlantic ocean",
+      "D": "Antarctic circle"
+    },
+    "answer": "C",
+    "explanation": "The world's busiest shipping routes are on the Atlantic Ocean",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-071260",
+    "subject": "Geography",
+    "year": "2024",
+    "question": "The outer layer of the earth is called the",
+    "options": {
+      "A": "crust",
+      "B": "mantle",
+      "C": "barysphere",
+      "D": "hemisphere"
+    },
+    "answer": "A",
+    "explanation": "The outer layer of the earth is called the crust. Other options are not.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-071261",
+    "subject": "Geography",
+    "year": "2024",
+    "question": "The major problem facing the utilization of human resources in West Africa is",
+    "options": {
+      "A": "unemployment",
+      "B": "housing for all by the year 2000",
+      "C": "soil infertility",
+      "D": "emigration"
+    },
+    "answer": "A",
+    "explanation": "Unemployment is a major problem facing the utilization of human resources in West Africa.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-071262",
+    "subject": "Geography",
+    "year": "2024",
+    "question": "The development of hydro-electric power in Nigeria is least affected by the",
+    "options": {
+      "A": "a regular supply of water",
+      "B": "availability of suitable sites for dams",
+      "C": "rapid increase in demand for electricity",
+      "D": "presence of high mountains"
+    },
+    "answer": "B",
+    "explanation": "The development of hydro-electric power in Nigeria is least affected by the availability of suitable sites for dams. While suitable sites are necessary for building dams, other factors such as a regular supply of water and high mountains are more critical for hydro-electric power development.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-071263",
+    "subject": "Geography",
+    "year": "2024",
+    "question": "The equatorial diameter of the earth is approximately",
+    "options": {
+      "A": "14.76km",
+      "B": "6.760km",
+      "C": "14.67km",
+      "D": "8.760km"
+    },
+    "answer": "B",
+    "explanation": "The equatorial diameter of the earth is approximately 6,760 km. This is the distance from the equator to the equator, passing through the center of the earth.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-071264",
+    "subject": "Geography",
+    "year": "2024",
+    "question": "All the following are advantages of the bush fallowing system in West Africa except that it",
+    "options": {
+      "A": "is very economical in the use of land",
+      "B": "reduces the need for the use of artificial fertilizers",
+      "C": "allows land to regain its fertility during fallow",
+      "D": "could lead to soil erosion"
+    },
+    "answer": "A",
+    "explanation": "The bush fallowing system in West Africa is not very economical in the use of land. Bush fallowing involves leaving land fallow for several years to regain its fertility, which can lead to inefficient use of land.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-071265",
+    "subject": "Geography",
+    "year": "2024",
+    "question": "The tourist centre of Ogbunike cave is located near",
+    "options": {
+      "A": "Ikeja in Lagos state",
+      "B": "Yankari in Bauchi state",
+      "C": "Onitsha in Anambra state",
+      "D": "Kainji in Niger State"
+    },
+    "answer": "C",
+    "explanation": "The tourist centre of Ogbunike Cave is located near Onitsha in Anambra State.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-071266",
+    "subject": "Geography",
+    "year": "2024",
+    "question": "Which of the following is an effect of rural-urban migration on the source region?\nRural unemployment",
+    "options": {
+      "A": "Rural unemployment",
+      "B": "Rural depopulation",
+      "C": "urban depopulation",
+      "D": "Rural congestion"
+    },
+    "answer": "B",
+    "explanation": "Rural-urban migration leads to rural depopulation. When people move from rural areas to cities, it can lead to a decline in population in rural areas.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-071267",
+    "subject": "Geography",
+    "year": "2024",
+    "question": "Which of the following is not an element of climate?",
+    "options": {
+      "A": "precipitation",
+      "B": "air pressure",
+      "C": "altitude",
+      "D": "temperature"
+    },
+    "answer": "C",
+    "explanation": "Altitude is not an element of climate, but rather a factor that influences climate.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-071268",
+    "subject": "Geography",
+    "year": "2024",
+    "question": "Which of the following best accounts for the high population density in the Nile Valley?",
+    "options": {
+      "A": "Conducive climate",
+      "B": "Migration from Europe during winter",
+      "C": "Presence of rich alluvial winter",
+      "D": "Presence of numerous oil fields"
+    },
+    "answer": "C",
+    "explanation": "The high population density in the Nile Valley is due to the presence of rich alluvial soil, which supports intensive agriculture and settlement.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-071274",
+    "subject": "Geography",
+    "year": "2024",
+    "question": "Rocks which have been formed by the cooling and solidification of molten magma are called",
+    "options": {
+      "A": "sedimentary rocks",
+      "B": "metamorphic rocks",
+      "C": "conglomerates",
+      "D": "igneous rocks"
+    },
+    "answer": "D",
+    "explanation": "Igneous rocks are formed from the cooling and solidification of molten magma",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-071275",
+    "subject": "Geography",
+    "year": "2024",
+    "question": "The climatic belts recognized by the Greek were",
+    "options": {
+      "A": "hot, mild and cool",
+      "B": "equatorial, polar and torrid",
+      "C": "torrid, temperate and frigid",
+      "D": "hot, cold and medium"
+    },
+    "answer": "C",
+    "explanation": "The ancient Greeks recognized three climatic belts: the torrid zone (near the equator), the temperate zone (in the middle latitudes), and the frigid zone (near the poles).",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-071276",
+    "subject": "Geography",
+    "year": "2024",
+    "question": "A conurbation can best be described as",
+    "options": {
+      "A": "two or more towns joined together, each town maintaining its own identity",
+      "B": "a big area of land with few settlements",
+      "C": "a large village with thousands of people",
+      "D": "a large area with big cities"
+    },
+    "answer": "A",
+    "explanation": "A conurbation is a term used to describe a group of cities, towns, or urban areas that have merged together to form a single urban entity, while still retaining their individual identities.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-071277",
+    "subject": "Geography",
+    "year": "2024",
+    "question": "Sills, dykes and batholiths are examples of",
+    "options": {
+      "A": "extrusive volcanic landforms",
+      "B": "depositional landforms",
+      "C": "intrusive volcanic landforms",
+      "D": "landforms from earthquakes"
+    },
+    "answer": "C",
+    "explanation": "Sills, dykes, and batholiths are all examples of intrusive volcanic landforms, formed when magma cools and solidifies beneath the Earth's surface",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-071278",
+    "subject": "Geography",
+    "year": "2024",
+    "question": "Which of the following is not true of pie chart?",
+    "options": {
+      "A": "data with wide extreme can be conveniently represented in a pie chart",
+      "B": "statistics of various item can be represented on a single diagram",
+      "C": "it is often difficult to compare the component parts",
+      "D": "it is easy to draw"
+    },
+    "answer": "A",
+    "explanation": "Pie charts are not suitable for representing data with wide extremes, as they are better suited for showing proportions and percentages.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-071279",
+    "subject": "Geography",
+    "year": "2024",
+    "question": "Which of the following environmental hazards is due primarily to human activities?",
+    "options": {
+      "A": "hurricane",
+      "B": "ozone depletion",
+      "C": "earthquake",
+      "D": "volcanic eruption"
+    },
+    "answer": "B",
+    "explanation": "Ozone depletion is an environmental hazard primarily caused by human activities, such as the release of chlorofluorocarbons (CFCs) and other ozone-depleting substances into the atmosphere.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-071280",
+    "subject": "Geography",
+    "year": "2024",
+    "question": "Life expectancy refers to the",
+    "options": {
+      "A": "age at which people retire from their jobs",
+      "B": "average age at which people die",
+      "C": "age at which people receive their pension",
+      "D": "achievement one makes in life"
+    },
+    "answer": "B",
+    "explanation": "Life expectancy refers to the average age at which people in a population are expected to die, based on mortality rates and other factors.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-071281",
+    "subject": "Geography",
+    "year": "2024",
+    "question": "The most common mode of transportation in Africa is",
+    "options": {
+      "A": "road",
+      "B": "soil",
+      "C": "ocean",
+      "D": "air"
+    },
+    "answer": "A",
+    "explanation": "In Africa, the most common mode of transportation is by road, as many countries have extensive road networks that connect cities, towns, and villages. While air transportation is available in some countries, it is not as widespread as road transportation. Soil is not a mode of transportation, and ocean transportation is primarily used for international trade and travel.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-071282",
+    "subject": "Geography",
+    "year": "2024",
+    "question": "A great advantage of Basin irrigation is that",
+    "options": {
+      "A": "the basin helps to trap much alluvium to enrich the soil",
+      "B": "it makes it possible to irrigate larger areas",
+      "C": "it is an expensive means of irrigation",
+      "D": "water is not wasted"
+    },
+    "answer": "D",
+    "explanation": "A great advantage of Basin irrigation is that water is not wasted, as the basin helps to trap and conserve water.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-071283",
+    "subject": "Geography",
+    "year": "2024",
+    "question": "All the following are problems of mining in Africa except",
+    "options": {
+      "A": "inadequate unskilled labour",
+      "B": "use of obsolete technology",
+      "C": "shortage of power",
+      "D": "inadequate foreign capital"
+    },
+    "answer": "A",
+    "explanation": "Inadequate unskilled labor is not a problem of mining in Africa, as many Africans have the necessary skills and expertise. The other options - use of obsolete technology, inadequate foreign capital, and shortage of power - are all significant challenges facing the mining industry in Africa.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-071285",
+    "subject": "Geography",
+    "year": "2024",
+    "question": "A settlement developed at the meeting point of roads is known as a",
+    "options": {
+      "A": "port town",
+      "B": "nodal town",
+      "C": "confluence town",
+      "D": "gap town"
+    },
+    "answer": "B",
+    "explanation": "A nodal town is a settlement that develops at the meeting point of roads, where people and goods come together to exchange goods and services. This type of town often becomes a hub of economic activity and growth.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-071286",
+    "subject": "Geography",
+    "year": "2024",
+    "question": "'It is a port that specializes in receiving and redistributing goods to the neighboring countries'. Which of the following ports is described in the preceding statement?",
+    "options": {
+      "A": "Ferry port",
+      "B": "Enterport",
+      "C": "River port",
+      "D": "outport"
+    },
+    "answer": "B",
+    "explanation": "An Entrepot port is a specialized port that receives and redistributes goods to neighboring countries. It acts as a hub for international trade collecting goods from various sources and shipping them to other destinations.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-071287",
+    "subject": "Geography",
+    "year": "2024",
+    "question": "Africa's largest timber producer is",
+    "options": {
+      "A": "Ghana",
+      "B": "Malawi",
+      "C": "Zaire",
+      "D": "Nigeria"
+    },
+    "answer": "C",
+    "explanation": "Zaire (now the Democratic Republic of Congo) is Africa's largest timber producer.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-071288",
+    "subject": "Geography",
+    "year": "2024",
+    "question": "A geyser is best described as/an",
+    "options": {
+      "A": "explosion of volcano",
+      "B": "fountain of super heated stream",
+      "C": "thermal stream",
+      "D": "pool of hot water"
+    },
+    "answer": "B",
+    "explanation": "A geyser is a natural spring that ejects hot water and steam in a fountain-like shape, often at regular intervals.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-071289",
+    "subject": "Geography",
+    "year": "2024",
+    "question": "A line joining places having an equal degree of cloudiness is an",
+    "options": {
+      "A": "isotherm",
+      "B": "isohyet",
+      "C": "isoneph",
+      "D": "isobar"
+    },
+    "answer": "C",
+    "explanation": "An isoneph is a line joining places having an equal degree of cloudiness",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-071290",
+    "subject": "Geography",
+    "year": "2024",
+    "question": "The process of head ward erosion will lead to the formation of",
+    "options": {
+      "A": "pot holes",
+      "B": "river capture",
+      "C": "oxbow lakes",
+      "D": "alluvial cones"
+    },
+    "answer": "B",
+    "explanation": "Headward erosion can lead to river capture, where a river erodes its way upstream and captures the flow of another river",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-071291",
+    "subject": "Geography",
+    "year": "2024",
+    "question": "Which of the following is a fossil fuel?",
+    "options": {
+      "A": "Gneiss",
+      "B": "Granite",
+      "C": "Lignite",
+      "D": "Mica"
+    },
+    "answer": "C",
+    "explanation": "Lignite is a fossil fuel, also known as brown coal",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-071292",
+    "subject": "Geography",
+    "year": "2024",
+    "question": "Which of the following lines of latitudes divides the earth into two hemispheres",
+    "options": {
+      "A": "Tropic of Cancer",
+      "B": "The Equator",
+      "C": "Tropic of Capricorn",
+      "D": "Antarctic Circle"
+    },
+    "answer": "B",
+    "explanation": "The Equator divides the Earth into two hemispheres - the Northern Hemisphere and the Southern Hemisphere",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-071293",
+    "subject": "Geography",
+    "year": "2024",
+    "question": "Sunrise and sunset are not proofs that the Earth is spherical in shape, as they can be observed on other celestial bodies as well.",
+    "options": {
+      "A": "mercury and venus",
+      "B": "venus and mars",
+      "C": "mercury and Saturn",
+      "D": "venus and Jupiter"
+    },
+    "answer": "A",
+    "explanation": "Mercury and Venus are the two planets that lie between the Sun and Earth.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-071294",
+    "subject": "Geography",
+    "year": "2024",
+    "question": "The system of cultivation of tropical commercial crops estates is known as",
+    "options": {
+      "A": "mixed cropping",
+      "B": "bush fallowing",
+      "C": "intensive farming",
+      "D": "plantation agriculture"
+    },
+    "answer": "D",
+    "explanation": "The system of cultivation of tropical commercial crops estates is known as plantation agriculture",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-071295",
+    "subject": "Geography",
+    "year": "2024",
+    "question": "A mercury barometer is used for measuring",
+    "options": {
+      "A": "wind speed",
+      "B": "atmospheric pressure",
+      "C": "temperature",
+      "D": "sunshine"
+    },
+    "answer": "B",
+    "explanation": "A mercury barometer is used to measure atmospheric pressure, which is the pressure exerted by the weight of the air in the atmosphere.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-071296",
+    "subject": "Geography",
+    "year": "2024",
+    "question": "When a ship appears over the distant horizon the",
+    "options": {
+      "A": "mast is seen before the hull",
+      "B": "hull is seen before the cabin",
+      "C": "cabin is seen before the mast",
+      "D": "hull and the mast are seen together"
+    },
+    "answer": "A",
+    "explanation": "When a ship appears over the distant horizon, the mast is seen before the hull, due to the curvature of the Earth.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-071297",
+    "subject": "Geography",
+    "year": "2024",
+    "question": "The Gezira scheme and the Manaquil Extension are famous for the cultivation of",
+    "options": {
+      "A": "cotton",
+      "B": "kolanut",
+      "C": "beans and other legumes",
+      "D": "sugarcane"
+    },
+    "answer": "A",
+    "explanation": "The Gezira scheme and the Manaquil Extension are famous for the cultivation of cotton.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-071298",
+    "subject": "Geography",
+    "year": "2024",
+    "question": "An example of an organically formed sedimentary rock is",
+    "options": {
+      "A": "coal",
+      "B": "granite",
+      "C": "rock salt",
+      "D": "sandstone"
+    },
+    "answer": "A",
+    "explanation": "Coal is an organically formed sedimentary rock, formed from the remains of ancient plants.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-071299",
+    "subject": "Geography",
+    "year": "2024",
+    "question": "The ocean that connects Europe and America is the",
+    "options": {
+      "A": "Antarctic ocean",
+      "B": "Atlantic ocean",
+      "C": "Arctic ocean",
+      "D": "Indian ocean"
+    },
+    "answer": "B",
+    "explanation": "The Atlantic Ocean connects Europe and America, separating the two continents.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-071300",
+    "subject": "Geography",
+    "year": "2024",
+    "question": "Which activity requires the following? I. Large area of land usually in thousands of hectares II. Availability of water either in the form of rain or irrigation III. High capital outlay",
+    "options": {
+      "A": "plantation agriculture",
+      "B": "lumbering",
+      "C": "tourism industry",
+      "D": "mining"
+    },
+    "answer": "A",
+    "explanation": "Plantation agriculture requires a large area of land, usually in thousands of hectares, to cultivate crops such as coffee, tea, or cocoa. It als requires adequate water supply, either through rainfall or irrigation, and significant capital investment for equipment, labor, and infrastructure.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-071301",
+    "subject": "Geography",
+    "year": "2024",
+    "question": "In which part of the atmosphere does rain clouds develop?",
+    "options": {
+      "A": "thermosphere",
+      "B": "exosphere",
+      "C": "stratosphere",
+      "D": "Troposphere"
+    },
+    "answer": "D",
+    "explanation": "Rain clouds develop in the troposphere, the lowest layer of the atmosphere",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-071302",
+    "subject": "Geography",
+    "year": "2024",
+    "question": "Which type of rock are quartzite, schist and marble",
+    "options": {
+      "A": "Metamorphic",
+      "B": "sedimentary",
+      "C": "volcanic",
+      "D": "Igneous"
+    },
+    "answer": "A",
+    "explanation": "Quartzite, schist, and marble are all examples of metamorphic rocks, formed when existing rocks are transformed by heat and pressure.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-071303",
+    "subject": "Geography",
+    "year": "2024",
+    "question": "The nearest planet to the sun is the",
+    "options": {
+      "A": "Earth",
+      "B": "Mercury",
+      "C": "Pluto",
+      "D": "Mars"
+    },
+    "answer": "B",
+    "explanation": "Mercury is the planet closest to the sun. Other options are not.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-071304",
+    "subject": "Geography",
+    "year": "2024",
+    "question": "The angular distance of a point on the Earth's surface measured in degrees from the centre of the Earth east or west of the Greenwich Meridian is known as",
+    "options": {
+      "A": "orbit",
+      "B": "latitude",
+      "C": "axis",
+      "D": "longitude"
+    },
+    "answer": "D",
+    "explanation": "Longitude is the angular distance of a point on the Earth's surface measured in degrees from the center of the Earth east or west of the Greenwich Meridian.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-071305",
+    "subject": "Geography",
+    "year": "2024",
+    "question": "Copper is an important raw material in the",
+    "options": {
+      "A": "pharmaceutical industry",
+      "B": "chemical industry",
+      "C": "oil refining industry",
+      "D": "electrical industry"
+    },
+    "answer": "D",
+    "explanation": "Copper is an essential raw material in the electrical industry, used for making wires, circuits, and other electrical components.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-071306",
+    "subject": "Geography",
+    "year": "2024",
+    "question": "Which of the following features is shared by Hong Kong, Java and Manhattan?",
+    "options": {
+      "A": "multi-racial communities",
+      "B": "rapid industrial growth",
+      "C": "high population density",
+      "D": "high military technology"
+    },
+    "answer": "C",
+    "explanation": "Hong Kong, Java, and Manhattan are all known for their high population density, with large numbers of people living in a relatively small\narea.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-071307",
+    "subject": "Geography",
+    "year": "2024",
+    "question": "The innermost section of the Earth is the",
+    "options": {
+      "A": "sial",
+      "B": "mantle",
+      "C": "crust",
+      "D": "core"
+    },
+    "answer": "D",
+    "explanation": "The innermost section of the Earth is the core other options are not.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-071308",
+    "subject": "Geography",
+    "year": "2024",
+    "question": "The part of the earth's crust that is covered by oceans and seas is called",
+    "options": {
+      "A": "stratosphere",
+      "B": "ionosphere",
+      "C": "hydrosphere",
+      "D": "biosphere"
+    },
+    "answer": "C",
+    "explanation": "The hydrosphere refers to the part of the Earth's crust that is covered by oceans and seas.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-071309",
+    "subject": "Geography",
+    "year": "2024",
+    "question": "The major source of power for most terrestrial ecosystems is",
+    "options": {
+      "A": "geothermal energy",
+      "B": "nuclear power",
+      "C": "solar energy",
+      "D": "hydroelectric power"
+    },
+    "answer": "C",
+    "explanation": "Solar energy is the major source of power for most terrestrial ecosystems, as it provides the energy that drives photosynthesis in plants.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-071310",
+    "subject": "Geography",
+    "year": "2024",
+    "question": "The term over-population is best defined as the situation where",
+    "options": {
+      "A": "the population exceeds available resources",
+      "B": "birth rate is equal to death rate",
+      "C": "there is an increasing birth rate and a decreasing infant mortality rate",
+      "D": "there is high population density"
+    },
+    "answer": "A",
+    "explanation": "Over-population occurs when the number of people in a given area exceeds the available resources, such as food, water, shelter, and\nhealthcare.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-071311",
+    "subject": "Geography",
+    "year": "2024",
+    "question": "The longest river in Africa is River",
+    "options": {
+      "A": "Zambezi",
+      "B": "nile",
+      "C": "Senegal",
+      "D": "congo"
+    },
+    "answer": "B",
+    "explanation": "The longest river in Africa is the Nile River other options are not",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-071312",
+    "subject": "Geography",
+    "year": "2024",
+    "question": "Which of the following is not a type of mountain?",
+    "options": {
+      "A": "conical mountain",
+      "B": "mountain of accumulation",
+      "C": "block mountain",
+      "D": "fold mountain"
+    },
+    "answer": "B",
+    "explanation": "There is no such thing as a \"mountain of accumulation\". The other options - conical mountain, block mountain, and fold mountain - are all types of mountains.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-071313",
+    "subject": "Geography",
+    "year": "2024",
+    "question": "When wet and dry bulb thermometers record the same temperature, it means",
+    "options": {
+      "A": "air is dry",
+      "B": "air is saturated",
+      "C": "humidity is high",
+      "D": "humidity is low"
+    },
+    "answer": "B",
+    "explanation": "When the wet and dry bulb thermometers record the same temperature, it means that the air is saturated with water vapour.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-068123",
+    "subject": "Geography",
+    "year": "2023",
+    "question": "The broad-leafed evergreen and dense equatorial forest of the Amazon basin is called",
+    "options": {
+      "A": "blanos",
+      "B": "campos",
+      "C": "selvas",
+      "D": "pampas"
+    },
+    "answer": "C",
+    "explanation": "Amazon rainforest is located in south America. It covers an area of 5,500,000 sq km. Broad-leaf evergreen trees are found in this forest. This forest is also known as selva",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-068124",
+    "subject": "Geography",
+    "year": "2023",
+    "question": "River regime is best described as the",
+    "options": {
+      "A": "seasonal variation in the volume of water in a river",
+      "B": "period a river overflows its bank",
+      "C": "amount of load a river carries",
+      "D": "rate at which a river flows"
+    },
+    "answer": "D",
+    "explanation": "The river regime generally describes the character of the typical fluctuations of a flow of a river, but can also refer to the mathematical relationship between the river discharge and its width, depth and slope",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-068126",
+    "subject": "Geography",
+    "year": "2023",
+    "question": "Which of the following has the highest salinity?",
+    "options": {
+      "A": "Dead sea",
+      "B": "Mediterranean sea",
+      "C": "Red sea",
+      "D": "South Atlantic ocean"
+    },
+    "answer": "A",
+    "explanation": "The dead sea is a lake. It is also called the salt sea. The Dead sea is the world's saltiest water body with 33.7% salinity.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-068127",
+    "subject": "Geography",
+    "year": "2023",
+    "question": "A settlement where two rivers meet is called a",
+    "options": {
+      "A": "nodal town",
+      "B": "linear settlement",
+      "C": "nucleated settlement",
+      "D": "confluence town"
+    },
+    "answer": "D",
+    "explanation": "A confluence is the meeting of two or more bodies of water. It refers to the point where two streams flow together, merging into a singke stream.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-068128",
+    "subject": "Geography",
+    "year": "2023",
+    "question": "Plateaux formed together with fold mountains are best described as",
+    "options": {
+      "A": "dissected",
+      "B": "tactonic",
+      "C": "intermoutau",
+      "D": "piedmout"
+    },
+    "answer": "C",
+    "explanation": "Fold mountains are usually created where two of earth's tectonic plates are prushed",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-068129",
+    "subject": "Geography",
+    "year": "2023",
+    "question": "Which of the following rocks is organically formed?",
+    "options": {
+      "A": "coal",
+      "B": "grit",
+      "C": "shale",
+      "D": "gypsum"
+    },
+    "answer": "C",
+    "explanation": "Shale rocks are made of clay-sized particles and have a laminated appearance. They are a type of organica sedimentary rock.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-068130",
+    "subject": "Geography",
+    "year": "2023",
+    "question": "Kossou Dam is located on river",
+    "options": {
+      "A": "nile",
+      "B": "volta",
+      "C": "badama",
+      "D": "cunene"
+    },
+    "answer": "C",
+    "explanation": "Lake Kossou is Cote d'ivores largest lake. It lies on the Bandama river in the center of the country. It is an artificial lake, created in 1973 by damming the Badama river at kossou",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-068131",
+    "subject": "Geography",
+    "year": "2023",
+    "question": "A major function performed by rural settlement is",
+    "options": {
+      "A": "commercial",
+      "B": "industrial",
+      "C": "administrative",
+      "D": "agriculture"
+    },
+    "answer": "D",
+    "explanation": "Agriculture i.e farming is usually the main occupation of the villagers who are involved in the production of food for human consumption.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-068132",
+    "subject": "Geography",
+    "year": "2023",
+    "question": "A line joining all points of equal salinity is an",
+    "options": {
+      "A": "isoplech",
+      "B": "isopach",
+      "C": "isoba",
+      "D": "isohaline"
+    },
+    "answer": "D",
+    "explanation": "An isohaline is a line joining points of equal salinity in an ocean or other saline body of water. Salinity refers to the saltiness or dissolved salt content of a body of water.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-068133",
+    "subject": "Geography",
+    "year": "2023",
+    "question": "The highest concentration of industries in Nigeria is found in the",
+    "options": {
+      "A": "South-eastern zone",
+      "B": "North-central zone",
+      "C": "Western zone",
+      "D": "Mid-western zone"
+    },
+    "answer": "C",
+    "explanation": "The highest concentration of industries in Nigeria is found in the Western zone. This is due to factors such as the availability of resources, infrastructure, and a large market. The other zones do not have as high a concentration of industries.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-068134",
+    "subject": "Geography",
+    "year": "2023",
+    "question": "Which of the following is not a process of chemical weathering?",
+    "options": {
+      "A": "frost action",
+      "B": "hydrolysis",
+      "C": "oxidation",
+      "D": "carbonation"
+    },
+    "answer": "A",
+    "explanation": "Chemical weathering is the gradual disintegration of rocks due to their exposure to air and water, the agents/processes involved include: solution, oxidation, carbonation, hydration and hydrolysis",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-068135",
+    "subject": "Geography",
+    "year": "2023",
+    "question": "The coastal regions of Sierra Leone record an annual rainfall of over",
+    "options": {
+      "A": "5,000mm",
+      "B": "3000mm",
+      "C": "4,800mm",
+      "D": "6,500mm"
+    },
+    "answer": "C",
+    "explanation": "Annual rainfall in Sierra Leone coastal regions is over 4,800m, which makes it the wettest country in West Africa.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-068136",
+    "subject": "Geography",
+    "year": "2023",
+    "question": "Buying and selling of goods and services within a country is termed as",
+    "options": {
+      "A": "international trade",
+      "B": "barter",
+      "C": "foreign trade",
+      "D": "internal trade"
+    },
+    "answer": "D",
+    "explanation": "Buying and selling of goods within the boundaries or borders of a country, it is known as internal trade.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-068137",
+    "subject": "Geography",
+    "year": "2023",
+    "question": "Which of the following is a wind deposited land form?",
+    "options": {
+      "A": "yardang",
+      "B": "rock pedestal",
+      "C": "loess",
+      "D": "deflation hollow"
+    },
+    "answer": "C",
+    "explanation": "Loess are fine, loose particles which are carried by wind. They are deposited outside the desert as loess.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-068139",
+    "subject": "Geography",
+    "year": "2023",
+    "question": "The table above shows the temperature and rainfall distribution of station Z. Study and use it to answer the question.\nWhat is the annual range of temperature for station Z",
+    "options": {
+      "A": "$$10^o$$C",
+      "B": "(\\54^0\\)C",
+      "C": "$$22^o$$C",
+      "D": "$$32^o$$C"
+    },
+    "answer": "A",
+    "explanation": "The annual range of temperature is calculated by subtracting the lowest temperature of the year from the highest temperature of the year. From the table, the highest temperature is 32oC (in April) and the lowest is 22oC (in January). Therefore, the annual range of temperature is 32 - 22 = 10oC.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "image": "/img/q/44c09d4b753557ddd3ed.png"
+  },
+  {
+    "id": "geog-068140",
+    "subject": "Geography",
+    "year": "2023",
+    "question": "The table above shows the temperature and rainfall distribution of station Z. Study and use it to answer the question.Which month of the year has the highest temperature",
+    "options": {
+      "A": "April",
+      "B": "May",
+      "C": "June",
+      "D": "August"
+    },
+    "answer": "A",
+    "explanation": "The table above shows the temperature and rainfall distribution of station Z. Study and use it to answer the question.Which month of the year has the highest temperature",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-068141",
+    "subject": "Geography",
+    "year": "2023",
+    "question": "The table above shows the temperature and rainfall distribution of station Z. Study and use it to answer the question.The wettest month of the year is",
+    "options": {
+      "A": "April",
+      "B": "june",
+      "C": "May",
+      "D": "August"
+    },
+    "answer": "D",
+    "explanation": "The wettest month of the year is determined by the month with the highest rainfall. From the table, the highest rainfall is 307mm, which occurs in August. Therefore, the wettest month of the year is August.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "image": "/img/q/3fa6f4bfba44149ba92e.png"
+  },
+  {
+    "id": "geog-068142",
+    "subject": "Geography",
+    "year": "2023",
+    "question": "Water vapour is turned into water droplets by the process of",
+    "options": {
+      "A": "convection",
+      "B": "evaporation",
+      "C": "liquefaction",
+      "D": "condensation"
+    },
+    "answer": "D",
+    "explanation": "Condensation is the process where water vapour becomes liquid. It is the reverse action of evaporation",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-068143",
+    "subject": "Geography",
+    "year": "2023",
+    "question": "What is the population density of a country with a total population of 140,000,000 and a total land area of 500,000 (\\Km^2\\)?",
+    "options": {
+      "A": "200 persons per $$km^2$$",
+      "B": "500 persons per $$km^2$$",
+      "C": "350 persons per (\\km^2\\)",
+      "D": "280 persons per $$km^2$$"
+    },
+    "answer": "D",
+    "explanation": "Population density(persons per km) = Total population/Total land Area $$km^2$$\n=140,000,000/500,000=280 persons per $$km^2$$",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "has_math": true
+  },
+  {
+    "id": "geog-068144",
+    "subject": "Geography",
+    "year": "2023",
+    "question": "Which of the following rocks is produced by the solidification of magna within the earth crust",
+    "options": {
+      "A": "extrusive rock",
+      "B": "sedimentary rock",
+      "C": "plutonic rocks",
+      "D": "metamorphic rock"
+    },
+    "answer": "C",
+    "explanation": "Plutonic igneous rocks (also known as intrusive igneous rocks) are rocks formed when the motten magma cools and solidifies slowly before it gets to the surface of the earth to form large crystals.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-068146",
+    "subject": "Geography",
+    "year": "2023",
+    "question": "Crater lakes are usually associated with areas",
+    "options": {
+      "A": "that have heavy fault lines",
+      "B": "that have active volcanoes",
+      "C": "that have extinct volcanoes",
+      "D": "where subsidence has taken place"
+    },
+    "answer": "C",
+    "explanation": "A crater lake is usually considered as a dormant volcano. They tend to have a steep-sided conical form",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-068147",
+    "subject": "Geography",
+    "year": "2023",
+    "question": "Which of the following is associated with savanna vegetation?",
+    "options": {
+      "A": "shallow-rooted trees",
+      "B": "Trees that grow throughout the year",
+      "C": "dense vegetation",
+      "D": "scrub"
+    },
+    "answer": "D",
+    "explanation": "Savannas represents the vast majority of the areas which are characterised by a layerof perenial herbaceous plants, such as sedges with varrying degree of scrubs",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-068148",
+    "subject": "Geography",
+    "year": "2023",
+    "question": "The instrument used to measure relative humidity is called",
+    "options": {
+      "A": "hygrometer",
+      "B": "anemometer",
+      "C": "barometer",
+      "D": "thermometer"
+    },
+    "answer": "A",
+    "explanation": "The instrument used to measure relative humidity is called hygrometer. The hygrometer consist of wet and dry bulb thermometer placed side by side in the sterensonscreen.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-068149",
+    "subject": "Geography",
+    "year": "2023",
+    "question": "Which of the following is not a problem militating against political and economic integration in West Africa?",
+    "options": {
+      "A": "currency",
+      "B": "political instability",
+      "C": "powerful colonial economic ties",
+      "D": "religion"
+    },
+    "answer": "A",
+    "explanation": "Political and economic integration can be hindered by powerful colonial ties, religion and political instability but currency should not be an obstacle because there should be an established exchange rate.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-068150",
+    "subject": "Geography",
+    "year": "2023",
+    "question": "Which of the following landforms is associated with parallel vaulting?",
+    "options": {
+      "A": "Gorge",
+      "B": "Rift valley",
+      "C": "Inselberg",
+      "D": "Dyke"
+    },
+    "answer": "B",
+    "explanation": "It should be noted that landforms produced by faulting are Rift valley and Block mountain. Rift valley occurs when there are tensional and compression forces operating. Two parallel faults occur and there will be gravitational force leading to the sinking of the land between the faults.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-068151",
+    "subject": "Geography",
+    "year": "2023",
+    "question": "An example of a coastline of emergence is",
+    "options": {
+      "A": "a raised beach",
+      "B": "a dalmation coast",
+      "C": "a ria coast",
+      "D": "an estuarian coast"
+    },
+    "answer": "A",
+    "explanation": "Emergent coastlines are produced by post-glacial adjustment. These are parts of the littoral zone where a fall in sea level expose land once part of the sea bed. Examples include: Raised beach, Fossil cliff, raised stumps etc.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-068152",
+    "subject": "Geography",
+    "year": "2023",
+    "question": "Which of the following is not a plantation crop?",
+    "options": {
+      "A": "cocoa",
+      "B": "oil palm",
+      "C": "rubber",
+      "D": "rye"
+    },
+    "answer": "D",
+    "explanation": "Rye is not a plantation crop. Plantation crops are perennial crops that are grown on a large scale by an individual or a company.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-068153",
+    "subject": "Geography",
+    "year": "2023",
+    "question": "Soil erosion by action of rain can be caused y all the following except",
+    "options": {
+      "A": "scanty vegetation",
+      "B": "aridity",
+      "C": "tropical rainstorms",
+      "D": "steep slopes"
+    },
+    "answer": "B",
+    "explanation": "Aridity is a long term lack of rainfall or moisture. Soil erosion cannot take place in an srid area.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-068154",
+    "subject": "Geography",
+    "year": "2023",
+    "question": "The sparse population in the middle belt of West Africa can be traced to all of the following except",
+    "options": {
+      "A": "inter-ethnic war",
+      "B": "tsetse fly infestation",
+      "C": "Arab slave trade in the North",
+      "D": "concentration of industries"
+    },
+    "answer": "D",
+    "explanation": "Inter-ethnic war, Arab slave trade and tsetse fly infestation will lead to a decrease in population but concentration of industries would rather increase the population",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-068155",
+    "subject": "Geography",
+    "year": "2023",
+    "question": "When weathering occurs on hill slopes, rock debris usually pile up at the bottom of the hill slope to form",
+    "options": {
+      "A": "creep",
+      "B": "levee",
+      "C": "pebbles",
+      "D": "scrcee"
+    },
+    "answer": "D",
+    "explanation": "Scree is a collection of broken rock fragments at the base pf a cliff or other steep rocky mass that has accumulated through periodic rockfall.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-068156",
+    "subject": "Geography",
+    "year": "2023",
+    "question": "Jos plateau is an example of a",
+    "options": {
+      "A": "Basalt plateau",
+      "B": "Volcanic plateau",
+      "C": "Plutonic plateau",
+      "D": "Tectonic plateau"
+    },
+    "answer": "B",
+    "explanation": "Jos plateau is a Volcanic plateau . It possess volcanic features such as a dome, single vents and clusters of 3-4 cones aligned.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-068157",
+    "subject": "Geography",
+    "year": "2023",
+    "question": "The world's greatest gold producer is",
+    "options": {
+      "A": "South Africa",
+      "B": "Ghana",
+      "C": "Nigeria",
+      "D": "Canada"
+    },
+    "answer": "B",
+    "explanation": "After a temporary set back in 2021 due to a sharp decline in output, Ghana has reclaimed its position as the top Gold producer",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-068158",
+    "subject": "Geography",
+    "year": "2023",
+    "question": "Which of the following is a major boost of tourism?",
+    "options": {
+      "A": "adequate publicity about natural scenery",
+      "B": "variation in mode of transportation",
+      "C": "higher dependency ratio of the population",
+      "D": "specialization in labour force"
+    },
+    "answer": "A",
+    "explanation": "When a country publicies the view, and natural features, it would give the people an impression of how it looks like.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-068159",
+    "subject": "Geography",
+    "year": "2023",
+    "question": "Africa has the largest potential reserve of hydro-electric power in the world because",
+    "options": {
+      "A": "it is surrounded by large oceans",
+      "B": "many of the areas are not accessible",
+      "C": "it has copious rainfall and many water falls",
+      "D": "Africans have not developed the use of hydro-electric"
+    },
+    "answer": "A",
+    "explanation": "It is of no doubt that Africa has the highest potential reserves of hydro-electric power because it is surrounded by large oceans.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-068160",
+    "subject": "Geography",
+    "year": "2023",
+    "question": "Great Britain and Germany are trading partners of west African countries from",
+    "options": {
+      "A": "Western Europe",
+      "B": "South America",
+      "C": "North America",
+      "D": "The far east"
+    },
+    "answer": "A",
+    "explanation": "Great Britain and German are present in the Western part of the European continent.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-068161",
+    "subject": "Geography",
+    "year": "2023",
+    "question": "Under the Greek system of climate classification, the world is divided into",
+    "options": {
+      "A": "hot, temperate and dry zones",
+      "B": "temperate, fridgid and hot zones",
+      "C": "torrid, equatorial and tropical zones",
+      "D": "torrid, temperate and frigid zones"
+    },
+    "answer": "D",
+    "explanation": "Greek system of classification of climate is one of the earliest, ordinary and rough climate Classification put forward by the greek people . The basis for the Greek classification is temperature.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-068162",
+    "subject": "Geography",
+    "year": "2023",
+    "question": "Which of the following is a feature of heavy industries?",
+    "options": {
+      "A": "capital intensive",
+      "B": "small scale plants",
+      "C": "consumer goods production",
+      "D": "low turn-over"
+    },
+    "answer": "A",
+    "explanation": "Features of a heavy industry\n-It is usually a large scale plant\n-It has high turn-overs\n-Products of heavy industries are usually heavy e.g ships, iron etc.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-068163",
+    "subject": "Geography",
+    "year": "2023",
+    "question": "Which of the following is not true of the North Atlantic sea route?",
+    "options": {
+      "A": "It links Nigeria with Europe",
+      "B": "It is the busiest sea route",
+      "C": "Goods carried on the route include grains",
+      "D": "It links North America with Europe"
+    },
+    "answer": "C",
+    "explanation": "The North Atlantic sea route is the busiest sea route in the world. It links North America with Europe and Nigeria with Western Europe. Goods carried on this route do not include graius.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-068164",
+    "subject": "Geography",
+    "year": "2023",
+    "question": "Soil erosion by action of rain can be caused by all of the following except",
+    "options": {
+      "A": "tropical rainstorms",
+      "B": "scanty vegetation",
+      "C": "steep slopes",
+      "D": "aridity"
+    },
+    "answer": "D",
+    "explanation": "Soil erosion by the action of rain, also known as water erosion, is primarily caused by the removal of vegetation, steep slopes that increase the speed of runoff, and heavy rainstorms. Aridity, on the other hand, refers to dry conditions, which are less likely to cause soil erosion by rain. Therefore, the correct answer is 'aridity'.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-068165",
+    "subject": "Geography",
+    "year": "2023",
+    "question": "In which erosional plain is an inselberg commonly found",
+    "options": {
+      "A": "pediplain",
+      "B": "flood plain",
+      "C": "penaplain",
+      "D": "outerwash plain"
+    },
+    "answer": "B",
+    "explanation": "Inselberg is formed from the existence of extensive old plateau",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-068166",
+    "subject": "Geography",
+    "year": "2023",
+    "question": "The largest ocean in the world is the",
+    "options": {
+      "A": "Arctic ocean",
+      "B": "Atlantic ocean",
+      "C": "Indian ocean",
+      "D": "Pacific ocean"
+    },
+    "answer": "D",
+    "explanation": "The Pacific Ocean is the largest ocean in the world. It is larger than all of the Earth's land area combined. The other options, the Atlantic Ocean, Indian Ocean, and Arctic Ocean, are smaller in comparison.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-068167",
+    "subject": "Geography",
+    "year": "2023",
+    "question": "The type of energy that is most environmentally friendly is",
+    "options": {
+      "A": "Thermal",
+      "B": "Nuclear",
+      "C": "hydro electric",
+      "D": "solar"
+    },
+    "answer": "D",
+    "explanation": "Solar energy is considered the most environmentally friendly type of energy. This is because it is a renewable source of energy that does not emit any greenhouse gases during production. Solar panels can be installed on rooftops, which does not require any additional land space. Hydroelectric energy, while also renewable, can have significant environmental impacts including habitat destruction and water quality impacts. Thermal and nuclear energy both have significant environmental impacts including greenhouse gas emissions and radioactive waste, respectively.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-068168",
+    "subject": "Geography",
+    "year": "2023",
+    "question": "Rocks are said to be crystalline when the atoms forming them are",
+    "options": {
+      "A": "found in sedimentary rocks",
+      "B": "found in crystalline rocks",
+      "C": "arrenged in a deposit pattern",
+      "D": "arranged vertically"
+    },
+    "answer": "C",
+    "explanation": "Crystalline rocks are rocks that;\n-do not contain fossils\n-do not occur in layers i.e they are non-stratified",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-068171",
+    "subject": "Geography",
+    "year": "2023",
+    "question": "Which of the following pairs of landforms can be found in the desert areas?",
+    "options": {
+      "A": "Barchans and tombolos",
+      "B": "Zeugens and rock pedestals",
+      "C": "Sauddoars and tombolos",
+      "D": "Yardangs and batholiths"
+    },
+    "answer": "B",
+    "explanation": "Zeugens: These are tabular masses with a layer of soft rock lying beneath layer of hard rock\nRock pedestals: It consist of horizontal layer of hard and soft rocks",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-068172",
+    "subject": "Geography",
+    "year": "2023",
+    "question": "Which of the following sources of power supply is renewable?",
+    "options": {
+      "A": "gas",
+      "B": "nuclear",
+      "C": "solar",
+      "D": "cone"
+    },
+    "answer": "D",
+    "explanation": "Solar energy is the energy gotten from the sun. The sun is the largest (star and its also the ultimate source of light and energy to all the planets. Coal, gas and Nuclear energy are hot renewable(i.e they cannot be reused when exhausted)",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-068173",
+    "subject": "Geography",
+    "year": "2023",
+    "question": "Which of the following is not correct about the great circle?",
+    "options": {
+      "A": "The Equator is a Great Circle among the latitudes",
+      "B": "The Greenwich Meridian and the International Date Line are the only lines of latitude forming a Great Circle",
+      "C": "The Great Circle divides the earth into two equal spheres",
+      "D": "The centre of the Great Circle is also the centre of the earth"
+    },
+    "answer": "B",
+    "explanation": "Great Circles:\n-A great circle is any line thatdivides the earth into two hemispheres\n-The center of the Great circle is the center of the earth\n-Equator is the only line of latitude that is a great circle",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-068175",
+    "subject": "Geography",
+    "year": "2023",
+    "question": "The type of agriculture in which water is conserved in a year so that crops can be grown in succeeding years by ploughing, mulching or harrowing is known as",
+    "options": {
+      "A": "arable farming",
+      "B": "intensive cultivation",
+      "C": "extensive cultivation",
+      "D": "dry farming"
+    },
+    "answer": "D",
+    "explanation": "Dry farming is a type of agriculture in which water is conserved in a year, particularly during dry season. It is often described as crop production without irrigation",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-068176",
+    "subject": "Geography",
+    "year": "2023",
+    "question": "One of the features of wind deposition is",
+    "options": {
+      "A": "a mesa",
+      "B": "an inselberg",
+      "C": "a ventifact",
+      "D": "barchan"
+    },
+    "answer": "B",
+    "explanation": "Inselberg is formed from the existence of extensive old plateau. It is caused as a result of weathering and remval of weathered materials",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-068177",
+    "subject": "Geography",
+    "year": "2023",
+    "question": "Which of the following stations is situated in a region of tropical monsoon climate?",
+    "options": {
+      "A": "Valencia",
+      "B": "In salah",
+      "C": "Bombay(Munbai)",
+      "D": "Durban"
+    },
+    "answer": "C",
+    "explanation": "Bombay (Mumbai) is located in a region of tropical monsoon climate. A tropical monsoon climate is characterized by high temperatures throughout the year and a significant amount of rainfall, usually in the form of a pronounced wet season. Bombay (Mumbai) experiences this type of climate, with a heavy monsoon season.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-068178",
+    "subject": "Geography",
+    "year": "2023",
+    "question": "The instrument used to measure the duration of sunshine is the",
+    "options": {
+      "A": "campbell-stokes recorder",
+      "B": "cup-anemometer",
+      "C": "aneroid barometer",
+      "D": "aneroid barometer"
+    },
+    "answer": "A",
+    "explanation": "The direction of sunshine is measured using either campbell-stokes recorder or modern sunshine sensor.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "geog-068179",
+    "subject": "Geography",
+    "year": "2023",
+    "question": "The land-use activities which can be considered responsible for soil erosion in the tropics are",
+    "options": {
+      "A": "irrigation, terrace farming and crop rotation",
+      "B": "mining, bush fallowing and market gardening",
+      "C": "industrialization, monoculture and lumbering",
+      "D": "bush fallowing, overgrazing and monoculture"
+    },
+    "answer": "C",
+    "explanation": "Industrial activities such as production, construction etc, monoculture and lumbering are responsible for erosion in the tropics",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  }
+]

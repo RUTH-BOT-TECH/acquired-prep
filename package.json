@@ -1,0 +1,28 @@
+{
+  "name": "acquired-prep",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ACQUIRED PREP — JAMB UTME 2027 practice platform: 7,116 past questions, 25 subjects, timed CBT mocks, leaderboard, streaks, offline packs.",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --test tests/api.test.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "pg": "^8.13.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.1.17",
+    "@types/node": "22.19.17",
+    "@types/react": "19.2.7",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "5.1.1",
+    "tailwindcss": "4.1.17",
+    "typescript": "5.9.3",
+    "vite": "7.3.7",
+    "jsdom": "^24.0.0"
+  }
+}

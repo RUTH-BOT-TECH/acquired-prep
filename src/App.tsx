@@ -1,0 +1,93 @@
+import { RouterProvider, matchPath, useRouter } from "@/lib/router";
+import { ToastProvider, Button, Logo } from "@/lib/ui";
+import { AuthProvider } from "@/lib/auth";
+import { useTheme } from "@/hooks/useTheme";
+import { useEffect } from "react";
+
+import Landing from "@/pages/Landing";
+import { LoginPage, RegisterPage, ForgotPasswordPage, ResetPasswordPage } from "@/pages/Auth";
+import Dashboard from "@/pages/Dashboard";
+import Results from "@/pages/Results";
+import Profile from "@/pages/Profile";
+import CbtClassic from "@/pages/CbtClassic";
+import Bank from "@/pages/Bank";
+import Leaderboard from "@/pages/Leaderboard";
+import Premium from "@/pages/Premium";
+import News from "@/pages/News";
+
+function NotFound() {
+  const { navigate } = useRouter();
+  return (
+    <div className="grid min-h-screen place-items-center bg-bg px-5">
+      <div className="w-full max-w-md text-center">
+        <div className="mx-auto w-fit">
+          <Logo />
+        </div>
+        <p className="num mt-10 text-[clamp(3.5rem,14vw,6rem)] font-medium leading-none tracking-[-0.05em] text-electric">
+          404
+        </p>
+        <h1 className="display mt-4 text-[clamp(1.5rem,4vw,2.2rem)] font-semibold">
+          That page is not on the timetable.
+        </h1>
+        <p className="mt-3 text-[14.5px] leading-relaxed text-muted">
+          The address you followed does not match any section of ACQUIRED PREP. Head back to the
+          dashboard or return to the site.
+        </p>
+        <div className="mt-7 flex flex-col gap-2.5 sm:flex-row sm:justify-center">
+          <Button onClick={() => navigate("/dashboard")}>Go to dashboard</Button>
+          <Button variant="outline" onClick={() => navigate("/")}>
+            Back to home
+          </Button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Routes() {
+  const { path } = useRouter();
+  const route = path.split("?")[0];
+
+  if (route === "/" || route === "") return <Landing />;
+  if (route === "/login") return <LoginPage />;
+  if (route === "/register") return <RegisterPage />;
+  if (route === "/forgot-password") return <ForgotPasswordPage />;
+  if (route === "/reset-password") return <ResetPasswordPage />;
+  if (route === "/dashboard") return <Dashboard />;
+  if (route === "/exams") return <CbtClassic subject="all" />;
+  if (route === "/cbt") return <CbtClassic subject="all" />;
+  if (route === "/results") return <Results />;
+  if (route === "/profile") return <Profile />;
+  if (route === "/bank") return <Bank />;
+  if (route === "/leaderboard") return <Leaderboard />;
+  if (route === "/premium") return <Premium />;
+  if (route === "/news") return <News />;
+  if (route === "/offline") return <Bank offline />;
+
+  // /ctf/<subject> — subject CBT, and /ctf/all — mixed paper
+  const ctf = matchPath("/ctf/:subject", route);
+  if (ctf) return <CbtClassic subject={decodeURIComponent(ctf.subject)} />;
+
+  return <NotFound />;
+}
+
+function ThemeBoot() {
+  const { theme } = useTheme();
+  useEffect(() => {
+    document.documentElement.classList.toggle("dark", theme === "dark");
+  }, [theme]);
+  return null;
+}
+
+export default function App() {
+  return (
+    <RouterProvider>
+      <ToastProvider>
+        <AuthProvider>
+          <ThemeBoot />
+          <Routes />
+        </AuthProvider>
+      </ToastProvider>
+    </RouterProvider>
+  );
+}

@@ -1,0 +1,509 @@
+'use strict';
+
+/**
+ * Postgres store — production driver (works on Neon/Supabase/any Postgres).
+ * Same interface as JsonStore. Schema is created on boot (idempotent).
+ */
+let PgPool = null;
+try {
+  // optional dependency — only required when STORAGE_DRIVER=postgres
+  PgPool = require('pg').Pool;
+} catch {
+  PgPool = null;
+}
+
+const SCHEMA = `
+CREATE TABLE IF NOT EXISTS users (
+  phone            TEXT PRIMARY KEY,
+  name             TEXT,
+  score            INTEGER NOT NULL DEFAULT 0,
+  streak           INTEGER NOT NULL DEFAULT 0,
+  longest_streak   INTEGER NOT NULL DEFAULT 0,
+  last_answer_date TEXT,
+  subjects         JSONB NOT NULL DEFAULT '[]'::jsonb,
+  premium_until    DATE,
+  is_banned        BOOLEAN NOT NULL DEFAULT FALSE,
+  -- TRUE for demo rows created by scripts/seed, so they can be removed in one
+  -- statement once the board has real students on it
+  is_seed          BOOLEAN NOT NULL DEFAULT FALSE,
+  created_at       TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at       TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE TABLE IF NOT EXISTS answers (
+  id           BIGSERIAL PRIMARY KEY,
+  phone        TEXT NOT NULL,
+  subject      TEXT NOT NULL,
+  question_id  TEXT NOT NULL,
+  year         TEXT,
+  user_answer  TEXT,
+  correct      BOOLEAN NOT NULL,
+  points       INTEGER NOT NULL DEFAULT 0,
+  answered_on  TEXT NOT NULL,
+  created_at   TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS answers_phone_idx ON answers (phone);
+CREATE INDEX IF NOT EXISTS answers_day_idx ON answers (phone, answered_on);
+
+CREATE TABLE IF NOT EXISTS daily_questions (
+  subject      TEXT NOT NULL,
+  day          TEXT NOT NULL,
+  question_id  TEXT NOT NULL,
+  PRIMARY KEY (subject, day)
+);
+
+CREATE TABLE IF NOT EXISTS credentials (
+  phone        TEXT PRIMARY KEY,
+  email        TEXT,
+  password     TEXT NOT NULL,
+  created_at   TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at   TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE UNIQUE INDEX IF NOT EXISTS credentials_email_idx
+  ON credentials (lower(email)) WHERE email IS NOT NULL;
+
+CREATE TABLE IF NOT EXISTS sessions (
+  token      TEXT PRIMARY KEY,
+  phone      TEXT NOT NULL,
+  expires_at TIMESTAMPTZ NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS sessions_phone_idx ON sessions (phone);
+
+CREATE TABLE IF NOT EXISTS mock_exams (
+  id          BIGSERIAL PRIMARY KEY,
+  phone       TEXT NOT NULL,
+  subject     TEXT NOT NULL,
+  total       INTEGER NOT NULL,
+  correct     INTEGER NOT NULL DEFAULT 0,
+  score       INTEGER NOT NULL DEFAULT 0,
+  duration_s  INTEGER,
+  started_at  TIMESTAMPTZ NOT NULL DEFAULT now(),
+  finished_at TIMESTAMPTZ,
+  review_json TEXT
+);
+-- migration for databases created before answer-sheet replay existed
+ALTER TABLE mock_exams ADD COLUMN IF NOT EXISTS review_json TEXT;
+CREATE INDEX IF NOT EXISTS mock_exams_phone_idx ON mock_exams (phone);
+
+CREATE TABLE IF NOT EXISTS payments (
+  reference    TEXT PRIMARY KEY,
+  phone        TEXT NOT NULL,
+  amount       INTEGER NOT NULL,
+  status       TEXT NOT NULL DEFAULT 'pending',
+  channel      TEXT,
+  created_at   TIMESTAMPTZ NOT NULL DEFAULT now(),
+  paid_at      TIMESTAMPTZ
+);
+`;
+
+class PgStore {
+  constructor(connectionString) {
+    if (!PgPool) {
+      throw new Error(
+        'Postgres driver selected but "pg" is not installed. Run: npm install pg'
+      );
+    }
+    // Serverless-safe pool settings.
+    //   • Supabase pooler caps connections, so keep the pool tiny — one
+    //     connection per warm lambda, not five.
+    //   • Vercel/Functions freeze between requests; an idle client held open
+    //     gets killed by the pooler, so recycle aggressively.
+    const isServerless = Boolean(process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME);
+    this.pool = new PgPool({
+      connectionString,
+      ssl: /localhost|127\.0\.0\.1/.test(connectionString)
+        ? false
+        : { rejectUnauthorized: false },
+      max: isServerless ? 1 : 5,
+      idleTimeoutMillis: 10_000,
+      connectionTimeoutMillis: 8_000,
+      allowExitOnIdle: true,
+    });
+    // never let a dropped backend crash the process (Supabase idles clients)
+    this.pool.on('error', (err) => {
+      console.warn('[pg] idle client error (recovering):', err.message);
+    });
+  }
+
+  async init() {
+    // Only run the DDL when the schema is actually missing.
+    //
+    // On a managed Postgres (Supabase) the runtime user is deliberately NOT the
+    // table owner — it gets DML rights only, which is what we want. Running
+    // `CREATE TABLE IF NOT EXISTS` / `CREATE INDEX IF NOT EXISTS` on every cold
+    // start would still need ownership, so the app would refuse to boot on a
+    // perfectly healthy database. Probe first; bootstrap only when empty.
+    let present = false;
+    try {
+      const ready = await this.pool.query(
+        `SELECT to_regclass('public.users') IS NOT NULL AS present`
+      );
+      present = Boolean(ready.rows[0] && ready.rows[0].present);
+    } catch {
+      // pg-mem (unit tests) and very old servers lack to_regclass
+      const ready = await this.pool.query(
+        `SELECT count(*)::int AS n FROM information_schema.tables
+          WHERE table_schema = 'public' AND table_name = 'users'`
+      );
+      present = Boolean(ready.rows[0] && Number(ready.rows[0].n) > 0);
+    }
+    if (!present) {
+      console.log('[pg] empty database → creating schema');
+      await this.pool.query(SCHEMA);
+    } else {
+      // additive migrations — safe to run on every boot, and the runtime role
+      // needs no table ownership for ADD COLUMN IF NOT EXISTS
+      await this.pool
+        .query('ALTER TABLE users ADD COLUMN IF NOT EXISTS is_seed BOOLEAN NOT NULL DEFAULT FALSE')
+        .catch(() => {});
+    }
+    // keep cold starts fast when the instance was suspended (Neon free tier)
+    this._warm = this.pool.query('SELECT 1').catch(() => {});
+    return this;
+  }
+
+  async flush() {}
+
+  /* ----------------------------- users ----------------------------- */
+
+  async getUser(phone) {
+    const { rows } = await this.pool.query('SELECT * FROM users WHERE phone = $1', [phone]);
+    return rows[0] ? this._mapUser(rows[0]) : null;
+  }
+
+  _mapUser(r) {
+    return {
+      ...r,
+      score: Number(r.score),
+      streak: Number(r.streak),
+      longest_streak: Number(r.longest_streak),
+      subjects: typeof r.subjects === 'string' ? JSON.parse(r.subjects) : r.subjects,
+      premium_until: r.premium_until ? this._fmtDate(r.premium_until) : null,
+      last_answer_date: r.last_answer_date ? this._fmtDate(r.last_answer_date) : null,
+    };
+  }
+
+  _fmtDate(v) {
+    if (!v) return null;
+    if (typeof v === 'string') return v.slice(0, 10);
+    return v.toISOString().slice(0, 10);
+  }
+
+  async saveUser(user) {
+    const { rows } = await this.pool.query(
+      `INSERT INTO users (phone, name, score, streak, longest_streak, last_answer_date, subjects, premium_until, is_banned, is_seed, created_at, updated_at)
+       VALUES ($1,$2,$3,$4,$5,$6,$7::jsonb,$8,$9,$10,COALESCE($11, now()),now())
+       ON CONFLICT (phone) DO UPDATE SET
+         name = EXCLUDED.name,
+         score = EXCLUDED.score,
+         streak = EXCLUDED.streak,
+         longest_streak = EXCLUDED.longest_streak,
+         last_answer_date = EXCLUDED.last_answer_date,
+         subjects = EXCLUDED.subjects,
+         premium_until = EXCLUDED.premium_until,
+         is_banned = EXCLUDED.is_banned,
+         is_seed = EXCLUDED.is_seed,
+         updated_at = now()
+       RETURNING *`,
+      [
+        user.phone,
+        user.name || null,
+        user.score || 0,
+        user.streak || 0,
+        user.longest_streak || 0,
+        user.last_answer_date || null,
+        JSON.stringify(user.subjects || []),
+        user.premium_until || null,
+        Boolean(user.is_banned),
+        Boolean(user.is_seed),
+        user.created_at || null,
+      ]
+    );
+    return this._mapUser(rows[0]);
+  }
+
+  async findUserByName(name) {
+    if (!name) return null;
+    const { rows } = await this.pool.query(
+      'SELECT * FROM users WHERE lower(trim(name)) = lower(trim($1)) LIMIT 1',
+      [name]
+    );
+    return rows[0] ? this._mapUser(rows[0]) : null;
+  }
+
+  async allUsers() {
+    const { rows } = await this.pool.query('SELECT * FROM users');
+    return rows.map((r) => this._mapUser(r));
+  }
+
+  /* ---------------------------- answers ---------------------------- */
+
+  async addAnswer(record) {
+    const { rows } = await this.pool.query(
+      `INSERT INTO answers (phone, subject, question_id, year, user_answer, correct, points, answered_on)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8) RETURNING *`,
+      [
+        record.phone,
+        record.subject,
+        record.question_id,
+        record.year || null,
+        record.user_answer || null,
+        Boolean(record.correct),
+        record.points || 0,
+        record.answered_on,
+      ]
+    );
+    return rows[0];
+  }
+
+  async countAnswersToday(phone, date) {
+    const { rows } = await this.pool.query(
+      'SELECT COUNT(*)::int AS n FROM answers WHERE phone = $1 AND answered_on = $2',
+      [phone, date]
+    );
+    return rows[0].n;
+  }
+
+  async recentQuestionIds(phone, limit = 80) {
+    const { rows } = await this.pool.query(
+      `SELECT question_id FROM (
+         SELECT question_id, id FROM answers WHERE phone = $1 ORDER BY id DESC LIMIT $2
+       ) t ORDER BY id ASC`,
+      [phone, limit]
+    );
+    return rows.map((r) => r.question_id);
+  }
+
+  async userAnswers(phone) {
+    const { rows } = await this.pool.query(
+      'SELECT * FROM answers WHERE phone = $1 ORDER BY id ASC',
+      [phone]
+    );
+    return rows;
+  }
+
+  async statsFor(phone) {
+    const { rows } = await this.pool.query(
+      `SELECT subject,
+              COUNT(*)::int AS answered,
+              SUM(CASE WHEN correct THEN 1 ELSE 0 END)::int AS correct
+       FROM answers WHERE phone = $1 GROUP BY subject`,
+      [phone]
+    );
+    const bySubject = {};
+    let answered = 0;
+    let correct = 0;
+    for (const r of rows) {
+      bySubject[r.subject] = { answered: r.answered, correct: r.correct };
+      answered += r.answered;
+      correct += r.correct;
+    }
+    return {
+      answered,
+      correct,
+      wrong: answered - correct,
+      accuracy: answered ? Math.round((correct / answered) * 100) : 0,
+      bySubject,
+    };
+  }
+
+  /* -------------------------- daily picks -------------------------- */
+
+  async getDaily(subject, date) {
+    const { rows } = await this.pool.query(
+      'SELECT * FROM daily_questions WHERE subject = $1 AND day = $2',
+      [subject, date]
+    );
+    return rows[0] ? { question_id: rows[0].question_id, date: rows[0].day, subject } : null;
+  }
+
+  async setDaily(subject, date, questionId) {
+    await this.pool.query(
+      `INSERT INTO daily_questions (subject, day, question_id) VALUES ($1,$2,$3)
+       ON CONFLICT (subject, day) DO NOTHING`,
+      [subject, date, questionId]
+    );
+    return this.getDaily(subject, date);
+  }
+
+  /* --------------------------- payments ---------------------------- */
+
+  async getPayment(reference) {
+    const { rows } = await this.pool.query('SELECT * FROM payments WHERE reference = $1', [reference]);
+    return rows[0] || null;
+  }
+
+  async savePayment(payment) {
+    const { rows } = await this.pool.query(
+      `INSERT INTO payments (reference, phone, amount, status, channel, paid_at)
+       VALUES ($1,$2,$3,$4,$5,$6)
+       ON CONFLICT (reference) DO UPDATE SET status = EXCLUDED.status, paid_at = EXCLUDED.paid_at
+       RETURNING *`,
+      [
+        payment.reference,
+        payment.phone,
+        payment.amount,
+        payment.status || 'pending',
+        payment.channel || null,
+        payment.paid_at || null,
+      ]
+    );
+    return rows[0];
+  }
+
+  /* --------------------------- credentials -------------------------- */
+
+  async getCredential(phone) {
+    const { rows } = await this.pool.query('SELECT * FROM credentials WHERE phone = $1', [phone]);
+    return rows[0] || null;
+  }
+
+  async getCredentialByLogin(login) {
+    const v = String(login || '').trim();
+    const { rows } = await this.pool.query(
+      `SELECT * FROM credentials
+        WHERE phone = $1 OR lower(email) = lower($2)
+        LIMIT 1`,
+      [v, v]
+    );
+    return rows[0] || null;
+  }
+
+  async saveCredential({ phone, email, password }) {
+    await this.pool.query(
+      `INSERT INTO credentials (phone, email, password)
+       VALUES ($1,$2,$3)
+       ON CONFLICT (phone) DO UPDATE SET
+         email = COALESCE(EXCLUDED.email, credentials.email),
+         password = EXCLUDED.password,
+         updated_at = now()`,
+      [phone, email || null, password]
+    );
+    return this.getCredential(phone);
+  }
+
+  async emailTaken(email) {
+    if (!email) return false;
+    const { rows } = await this.pool.query(
+      'SELECT 1 AS x FROM credentials WHERE lower(email) = lower($1)',
+      [email]
+    );
+    return rows.length > 0;
+  }
+
+  /* ----------------------------- sessions --------------------------- */
+
+  async createSession(token, phone, expiresAt) {
+    await this.pool.query(
+      'INSERT INTO sessions (token, phone, expires_at) VALUES ($1,$2,$3)',
+      [token, phone, expiresAt]
+    );
+  }
+
+  async getSession(token) {
+    if (!token) return null;
+    const { rows } = await this.pool.query('SELECT * FROM sessions WHERE token = $1', [token]);
+    if (!rows[0]) return null;
+    // expired → clean up and treat as absent, like the sqlite driver
+    if (new Date(rows[0].expires_at).getTime() < Date.now()) {
+      await this.pool.query('DELETE FROM sessions WHERE token = $1', [token]);
+      return null;
+    }
+    return rows[0];
+  }
+
+  async deleteSession(token) {
+    await this.pool.query('DELETE FROM sessions WHERE token = $1', [token]);
+  }
+
+  async purgeExpiredSessions() {
+    await this.pool.query('DELETE FROM sessions WHERE expires_at < now()');
+  }
+
+  /* ------------------------------ mocks ----------------------------- */
+
+  async createMockExam({ phone, subject, total }) {
+    const { rows } = await this.pool.query(
+      'INSERT INTO mock_exams (phone, subject, total) VALUES ($1,$2,$3) RETURNING id',
+      [phone, subject, total]
+    );
+    return { id: Number(rows[0].id) };
+  }
+
+  async getMockExam(id) {
+    const { rows } = await this.pool.query('SELECT * FROM mock_exams WHERE id = $1', [id]);
+    return rows[0] || null;
+  }
+
+  async finishMockExam(id, { correct, score, durationS, review }) {
+    const { rows } = await this.pool.query(
+      `UPDATE mock_exams
+          SET correct = $1, score = $2, duration_s = $3, finished_at = now(),
+              review_json = $5
+        WHERE id = $4
+        RETURNING *`,
+      [correct, score, durationS || null, id, review ? JSON.stringify(review) : null]
+    );
+    return rows[0] || this.getMockExam(id);
+  }
+
+  async mockExamsFor(phone, limit = 10) {
+    const { rows } = await this.pool.query(
+      'SELECT * FROM mock_exams WHERE phone = $1 ORDER BY id DESC LIMIT $2',
+      [phone, limit]
+    );
+    return rows;
+  }
+
+  /* -------------------------- account purge ------------------------- */
+
+  async deleteUser(phone) {
+    const client = await this.pool.connect();
+    try {
+      await client.query('BEGIN');
+      await client.query('DELETE FROM answers WHERE phone = $1', [phone]);
+      await client.query('DELETE FROM mock_exams WHERE phone = $1', [phone]);
+      await client.query('DELETE FROM sessions WHERE phone = $1', [phone]);
+      await client.query('DELETE FROM credentials WHERE phone = $1', [phone]);
+      await client.query('DELETE FROM users WHERE phone = $1', [phone]);
+      await client.query('COMMIT');
+    } catch (err) {
+      await client.query('ROLLBACK');
+      throw err;
+    } finally {
+      client.release();
+    }
+    return true;
+  }
+
+  /* -------------------------- leaderboard -------------------------- */
+
+  async leaderboard(limit = 10) {
+    const { rows } = await this.pool.query(
+      `SELECT phone, name, score, streak, longest_streak, last_answer_date,
+              subjects, premium_until FROM users
+       WHERE score > 0 AND is_banned = FALSE
+       ORDER BY score DESC, streak DESC, created_at ASC LIMIT $1`,
+      [limit]
+    );
+    return rows.map((r) => this._mapUser(r));
+  }
+
+  async rankOf(phone) {
+    const { rows } = await this.pool.query(
+      `SELECT COUNT(*)::int AS ahead FROM users
+       WHERE score > (SELECT COALESCE(score, 0) FROM users WHERE phone = $1)
+         AND score > 0 AND is_banned = FALSE`,
+      [phone]
+    );
+    const total = await this.pool.query(
+      'SELECT COUNT(*)::int AS n FROM users WHERE score > 0 AND is_banned = FALSE'
+    );
+    return rows[0]
+      ? { rank: rows[0].ahead + 1, totalPlayers: total.rows[0].n }
+      : { rank: null, totalPlayers: total.rows[0].n };
+  }
+}
+
+module.exports = PgStore;

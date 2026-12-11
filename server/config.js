@@ -1,0 +1,68 @@
+'use strict';
+
+/**
+ * Central configuration. Every value can be overridden with an env var so the
+ * same code runs locally, on Vercel, or on any Node host.
+ */
+const path = require('node:path');
+
+const bool = (v, fallback = false) => {
+  if (v === undefined || v === null || v === '') return fallback;
+  return ['1', 'true', 'yes', 'on'].includes(String(v).toLowerCase());
+};
+
+const config = {
+  bundleSha: process.env.APP_BUNDLE_SHA || '',
+  env: process.env.NODE_ENV || 'development',
+  port: Number(process.env.PORT || 3000),
+
+  // shared secret the WhatsApp bot (or any client) sends in the x-api-key header.
+  // Leave empty in development to disable the check.
+  botApiKey: process.env.BOT_API_KEY || '',
+
+  // storage: "sqlite" (default), "postgres" (Vercel/Neon), or "json" (fallback)
+  storageDriver:
+    process.env.STORAGE_DRIVER ||
+    (process.env.DATABASE_URL ? 'postgres' : 'sqlite'),
+
+  databaseUrl: process.env.DATABASE_URL || '',
+  dataDir: process.env.DATA_DIR || path.resolve(__dirname, '..', 'data'),
+  dbDir: process.env.DB_DIR || path.resolve(__dirname, '..', 'db'),
+
+  // quiz rules
+  freeQuestionsPerDay: Number(process.env.FREE_QUESTIONS_PER_DAY || 20),
+  pointsPerCorrect: Number(process.env.POINTS_PER_CORRECT || 10),
+  streakBonusPoints: Number(process.env.STREAK_BONUS_POINTS || 2),
+  streakBonusCapDays: Number(process.env.STREAK_BONUS_CAP_DAYS || 10),
+  // include questions from the most recent sittings (2021-2025).
+  // On by default: AceUTME is a free study tool and recent papers are the
+  // most valuable practice material for 2027 candidates.
+  includeRecentYears: bool(process.env.INCLUDE_RECENT_YEARS, true),
+
+  // JAMB UTME 2027 (the exam this app is built for)
+  examDate: process.env.EXAM_DATE || '2027-04-17',
+
+  // Paystack
+  paystackSecretKey: process.env.PAYSTACK_SECRET_KEY || '',
+  paystackPublicKey: process.env.PAYSTACK_PUBLIC_KEY || '',
+  paystackCallbackUrl: process.env.PAYSTACK_CALLBACK_URL || '',
+  premiumPriceKobo: Number(process.env.PREMIUM_PRICE_KOBO || 100000), // ₦1,000
+  premiumDays: Number(process.env.PREMIUM_DAYS || 365),
+
+  // WhatsApp Cloud API (only needed for the reference webhook)
+  whatsappToken: process.env.WHATSAPP_TOKEN || '',
+  whatsappPhoneNumberId: process.env.WHATSAPP_PHONE_NUMBER_ID || '',
+  whatsappVerifyToken: process.env.WHATSAPP_VERIFY_TOKEN || 'aceutme-verify',
+
+  // base URL of this API — lets the bot call its own payment/verify routes
+  selfUrl: process.env.SELF_URL || 'http://localhost:' + (process.env.PORT || 3000),
+
+  // how many days of inactivity before a streak dies
+  rateLimitWindowMs: Number(process.env.RATE_LIMIT_WINDOW_MS || 60_000),
+  rateLimitMax: Number(process.env.RATE_LIMIT_MAX || 120),
+};
+
+config.isProduction = config.env === 'production';
+config.subjectList = ['English', 'Mathematics', 'Biology', 'Physics'];
+
+module.exports = config;

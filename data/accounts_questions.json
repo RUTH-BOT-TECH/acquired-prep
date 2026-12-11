@@ -1,0 +1,3216 @@
+[
+  {
+    "id": "acco-074989",
+    "subject": "Principles of Accounts",
+    "year": "2025",
+    "question": "The directors of Olu Ltd. recommended a dividend of 10% on 1,000,000 ordinary share capital of GH&cent; 2.00 each. The amount of dividend declared is",
+    "options": {
+      "A": "GH¢ 10,000",
+      "B": "GH¢ 200,000",
+      "C": "GH¢ 100,000",
+      "D": "GH¢ 20,000"
+    },
+    "answer": "B",
+    "explanation": "The share capital = GH&cent;2.00 × 1,000,000 = GH&cent;2,000,000.\nDividend = 10% of GH&cent;2,000,000 = GH&cent;200,000.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-074990",
+    "subject": "Principles of Accounts",
+    "year": "2025",
+    "question": "A computer set bought for #150,000 was disposed for #45,000 after some years of use. The profit on disposal was #7,500. Accumulated depreciation at the time of disposal was",
+    "options": {
+      "A": "#112,500",
+      "B": "#105,000",
+      "C": "#97,500",
+      "D": "#37,500"
+    },
+    "answer": "C",
+    "explanation": "Accumulated depreciation\n= Cost &minus; Disposal price &minus; Profit\n= ₦150,000 &minus; ₦45,000 &minus; ₦7,500\n= ₦97,500.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-074991",
+    "subject": "Principles of Accounts",
+    "year": "2025",
+    "question": "Which of the following terms is not used to describe the total amount stated in the memorandum of association approved by the Registrar of Companies?",
+    "options": {
+      "A": "Registered capital",
+      "B": "Issued capital",
+      "C": "Authorised capital",
+      "D": "Nominal capital"
+    },
+    "answer": "B",
+    "explanation": "The term 'issued capital' does not describe the total amount stated in the Memorandum of Association. The memorandum of association states the company’s authorized (nominal) capital, also known as registered capital, which is the maximum share capital the company is permitted to issue.\n Issued capital refers only to the portion of the authorized capital that has actually been issued to shareholders and fully paid. Therefore, issued capital is not the total amount stated in the memorandum of association.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-074992",
+    "subject": "Principles of Accounts",
+    "year": "2025",
+    "question": "Shares issued below the nominal value are referred to as shares at",
+    "options": {
+      "A": "discount",
+      "B": "face value",
+      "C": "cumulative value",
+      "D": "premium"
+    },
+    "answer": "A",
+    "explanation": "Shares issued at a nominal value below the actual value are known as shares issued at a discount. The nominal value (par value) of a share is its face value. When shares are issued at a price lower than this face value, they are said to be issued at a discount.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-074993",
+    "subject": "Principles of Accounts",
+    "year": "2025",
+    "question": "Sulah took two textile materials worth GH&cent; 500 from his business for his children's use. This would be treated as",
+    "options": {
+      "A": "drawings.",
+      "B": "loan.",
+      "C": "stock.",
+      "D": "sales"
+    },
+    "answer": "A",
+    "explanation": "When a business owner takes goods for personal use, it is treated as drawings. Drawings are withdrawals of business assets by the owner for personal use. Since Sulah took textile materials worth GH&cent;500 for his children, this is treated as drawings.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-074994",
+    "subject": "Principles of Accounts",
+    "year": "2025",
+    "question": "Discounts received are",
+    "options": {
+      "A": "credited to the Profit and Loss Account",
+      "B": "credited to the trading account",
+      "C": "credited to the Appropriation Account",
+      "D": "debited to the Profit and Loss Account"
+    },
+    "answer": "A",
+    "explanation": "Discounts received are a gain to the business and are therefore credited to the Profit and Loss Account. Since it is an income, the Discount Received account is credited. At the end of the period, it is transferred to the Profit and Loss Account by crediting the Profit and Loss Account.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-074995",
+    "subject": "Principles of Accounts",
+    "year": "2025",
+    "question": "Below-the-line item in public sector accounting means such an item is",
+    "options": {
+      "A": "less than what is budgeted for",
+      "B": "not budgeted for in the current fiscal year",
+      "C": "to be carried forward to the next fiscal year",
+      "D": "budgeted for in the current fiscal year"
+    },
+    "answer": "B",
+    "explanation": "A below-the-line item in public sector accounting refers to an item that is not budgeted for in the current fiscal year. Such items are not included in the main budget and usually arise from unexpected or unplanned expenses.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-074996",
+    "subject": "Principles of Accounts",
+    "year": "2025",
+    "question": "Which of the following is not part of prime cost of production?",
+    "options": {
+      "A": "depreciation of factory equipment",
+      "B": "direct expenses",
+      "C": "cost raw materials",
+      "D": "carriage on raw materials"
+    },
+    "answer": "A",
+    "explanation": "Prime cost of production consists of direct costs such as raw materials, direct labour, and other direct expenses. Depreciation of factory equipment is an indirect cost and therefore not included in prime cost.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-074997",
+    "subject": "Principles of Accounts",
+    "year": "2025",
+    "question": "A feature of government accounting is that the",
+    "options": {
+      "A": "Accounts are prepared on an accrual basis.",
+      "B": "Accounts are prepared on a cash basis.",
+      "C": "fixed assets are depreciated.",
+      "D": "objective is to report profit made by the government."
+    },
+    "answer": "B",
+    "explanation": "Government accounting is mainly based on the cash basis of accounting. Transactions are recorded only when cash is received or paid. Unlike the accrual basis, receivables and payables are not recognized.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-074998",
+    "subject": "Principles of Accounts",
+    "year": "2025",
+    "question": "A bank statement shows an overdraft of GH&cent;190,000. Kofi, a debtor, paid GH&cent;400,000 into the account. The new bank balance is",
+    "options": {
+      "A": "GH¢210,000 overdrawn",
+      "B": "GH¢590,000 overdrawn",
+      "C": "GH¢590,000",
+      "D": "GH¢210,000"
+    },
+    "answer": "D",
+    "explanation": "The account is overdrawn by GH&cent;190,000.\nWhen Kofi, a debtor, pays GH&cent;400,000 into the account, the overdraft is cleared, and the new balance becomes GH&cent;210,000 positive (400,000 &minus; 190,000 = 210,000).",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-075001",
+    "subject": "Principles of Accounts",
+    "year": "2025",
+    "question": "Use the following information to answer questions 11 and 12.\n Receipt and Payments: 31st December, 2016\n The total income received for the year is",
+    "options": {
+      "A": "#1,980",
+      "B": "#1,690",
+      "C": "#2,640",
+      "D": "#2,180"
+    },
+    "answer": "C",
+    "explanation": "Total income for the year = Cash at bank (₦460) + Subscriptions (₦520) + Donations (₦500) + Sales of tickets (₦490) + Entrance fees (₦670)\n= ₦2,640.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "image": "/img/q/04434574cb41c9184469.png"
+  },
+  {
+    "id": "acco-075003",
+    "subject": "Principles of Accounts",
+    "year": "2025",
+    "question": "Use the following information to answer questions 11 and 12.\n The surplus for the year is",
+    "options": {
+      "A": "#1,970",
+      "B": "#1,650",
+      "C": "#1,330",
+      "D": "#1,890"
+    },
+    "answer": "B",
+    "explanation": "Total income = 460 + 520 + 500 + 490 + 670 = ₦2,640\nTotal payment = 200 + 540 + 140 + 110 = ₦990\nSurplus = Total income &minus; Total payment = 2,640 &minus; 990 = ₦1,650",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "image": "/img/q/95a0e7faa82b2cc28954.png"
+  },
+  {
+    "id": "acco-075004",
+    "subject": "Principles of Accounts",
+    "year": "2025",
+    "question": "Capital receipt is collected",
+    "options": {
+      "A": "from trade debtors",
+      "B": "on sales of stock in trade",
+      "C": "from trading activities",
+      "D": "on sales of motor vehicles"
+    },
+    "answer": "D",
+    "explanation": "Capital receipt is a non-recurring income that creates a liability or reduces an asset. It is received from the sale of fixed assets, such as a motor vehicle. Sales of stock, trade debtors, or trading activities are regular business income and are classified as revenue receipts, not capital receipts.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-075005",
+    "subject": "Principles of Accounts",
+    "year": "2025",
+    "question": "Which of the following is a component of prime cost?",
+    "options": {
+      "A": "Factory rent",
+      "B": "Depreciation",
+      "C": "Factory electricity",
+      "D": "Royalty"
+    },
+    "answer": "D",
+    "explanation": "Prime costs are expenses that can be directly charged to a specific unit of production. Royalty is a direct expense and is included in prime cost. All other options are classified as factory overhead.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-075006",
+    "subject": "Principles of Accounts",
+    "year": "2025",
+    "question": "The accounting principle that states that, in the preparation of an accounting statement, revenue is recognized as soon as goods are passed on to the customer is the",
+    "options": {
+      "A": "matching concept",
+      "B": "materiality concept",
+      "C": "consistency concept",
+      "D": "realization concept"
+    },
+    "answer": "D",
+    "explanation": "The realization concept states that revenue is recognized when it is earned and realizable, not when cash is received. This means revenue is recorded when goods are delivered or services provided. Thus, recognizing revenue as soon as goods are passed to the customer follows the realization concept.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-075008",
+    "subject": "Principles of Accounts",
+    "year": "2025",
+    "question": "In departmental accounts, rent is apportioned on the basis of",
+    "options": {
+      "A": "volume of sales",
+      "B": "floor area occupied",
+      "C": "purchases",
+      "D": "number of personnel in each department"
+    },
+    "answer": "B",
+    "explanation": "In departmental accounting, expenses are apportioned to departments using a fair basis. Rent is usually apportioned based on the floor area occupied by each department, as space occupied reflects the benefit each department gains from the rent.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-075009",
+    "subject": "Principles of Accounts",
+    "year": "2025",
+    "question": "The process of recording the financial transactions of government is",
+    "options": {
+      "A": "cost accounting",
+      "B": "management accounting",
+      "C": "public sector accounting",
+      "D": "financial accounting"
+    },
+    "answer": "C",
+    "explanation": "Public sector accounting involves recording, summarizing, analyzing, and reporting the financial transactions of the government. It covers the receipt, custody, and use of public funds, as well as accountability for them. Therefore, recording government financial transactions is part of public sector accounting.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-075013",
+    "subject": "Principles of Accounts",
+    "year": "2025",
+    "question": "Which of the following errors affects the agreement of a Trial Balance?",
+    "options": {
+      "A": "Posting the Purchase of a van to the debit side of the purchases account",
+      "B": "Failure to enter sales in the books",
+      "C": "Wrong addition in the sales account",
+      "D": "Crediting a purchase to A. Tambi's account instead of F. Tambi's account"
+    },
+    "answer": "C",
+    "explanation": "The trial balance will not agree if there is an error involving a single entry, such as a wrong addition in the sales account. This is because the trial balance totals all debits and credits in a double-entry system. Errors affecting two accounts will not affect the trial balance agreement.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-075014",
+    "subject": "Principles of Accounts",
+    "year": "2025",
+    "question": "Which of the following is an advantage of the imprest system?",
+    "options": {
+      "A": "making high profits in the business",
+      "B": "Rewarding the imprest holder",
+      "C": "Meeting small items of expenditure",
+      "D": "Easy preparation of the final accounts"
+    },
+    "answer": "C",
+    "explanation": "The imprest system is used to control petty cash. Its main advantage is efficient management of small expenses. It does not directly increase profits, reward the imprest holder, or simplify final account preparation.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-075016",
+    "subject": "Principles of Accounts",
+    "year": "2025",
+    "question": "The document which sets out the internal arrangement for the proper management of a company is the",
+    "options": {
+      "A": "memorandum of association",
+      "B": "prospectus",
+      "C": "certificate of incorporation",
+      "D": "article of association"
+    },
+    "answer": "D",
+    "explanation": "The Articles of Association set out the internal rules for managing a company, including shareholders’ rights, directors’ powers, and meeting procedures. The Memorandum of Association governs the company’s external relations. The Prospectus invites the public to subscribe to shares, while the Certificate of Incorporation proves the company’s legal existence.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-075017",
+    "subject": "Principles of Accounts",
+    "year": "2025",
+    "question": "Which of the following is the basis of accounting in public service?",
+    "options": {
+      "A": "Expenditure",
+      "B": "Accrual",
+      "C": "Profit",
+      "D": "Cash"
+    },
+    "answer": "D",
+    "explanation": "Public service accounting uses the cash basis, meaning revenues are recorded when cash is received and expenses when paid. This differs from the accrual basis, where transactions are recorded when earned or incurred, regardless of cash flow.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-075018",
+    "subject": "Principles of Accounts",
+    "year": "2025",
+    "question": "Which of the following is not part of the double-entry system?",
+    "options": {
+      "A": "Profit and Loss Account",
+      "B": "Appropriation Account",
+      "C": "Trading Account",
+      "D": "Balance sheet"
+    },
+    "answer": "D",
+    "explanation": "The balance sheet, also called the statement of financial position, shows a business’s assets, liabilities, and capital. It is a financial statement, not a part of the double-entry bookkeeping process.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-075019",
+    "subject": "Principles of Accounts",
+    "year": "2025",
+    "question": "The head office usually issues goods to branches at",
+    "options": {
+      "A": "cost price",
+      "B": "prime cost",
+      "C": "net realisable value",
+      "D": "production cost"
+    },
+    "answer": "A",
+    "explanation": "The head office issues goods to branches at cost price because it reflects the actual production cost without any profit. This gives the most accurate value of goods transferred to the branch.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-075021",
+    "subject": "Principles of Accounts",
+    "year": "2025",
+    "question": "Receipts and Payments Account of Abalure Youth Club for the year ended 31st December 2018\n Subscriptions for 2017 and 2019 received during the year were #180,000 and #150,000, respectively.\n The surplus for the year 2018 was",
+    "options": {
+      "A": "#5,235,000",
+      "B": "#7,865,000",
+      "C": "#5,845,000",
+      "D": "#7,535,000"
+    },
+    "answer": "A",
+    "explanation": "Surplus = 11,930,000 (i.e the addition of all income in the receipts and payment account) - 8,095,000 (from total expenses) = #5,235,000",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "image": "/img/q/befae79e75acce9e5dfc.png"
+  },
+  {
+    "id": "acco-075022",
+    "subject": "Principles of Accounts",
+    "year": "2025",
+    "question": "In the absence of a partnership agreement, additional capital contributions by partners attract interest of",
+    "options": {
+      "A": "10%",
+      "B": "12%",
+      "C": "15%",
+      "D": "5%"
+    },
+    "answer": "D",
+    "explanation": "If there is no partnership agreement, the Partnership Act 1890 applies. The Act states that no interest is allowed on capital. However, partners may agree to pay interest, commonly at 5% per annum, but this is not legally required.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-075024",
+    "subject": "Principles of Accounts",
+    "year": "2025",
+    "question": "Receipts and payments Account of Abalure Youth Club for the year ended 31st December 2018\n Subscriptions for 2017 and 2019 received during the year were #180,000 and #150,000 respectively.\n Total expenses debited to income and expenditure Account for 2018 was",
+    "options": {
+      "A": "#8,095,000",
+      "B": "#4,095,000",
+      "C": "#4,515,000",
+      "D": "#1,610,000"
+    },
+    "answer": "A",
+    "explanation": "Total expenses for 2018 = Wages and salaries (₦2,400,000) + Rent and rates (₦600,000) + Anniversary dance expenses (₦955,000) + Travelling expenses (₦140,000) + Kitchen equipment (₦4,000,000) = ₦8,095,000.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "image": "/img/q/6504c2caec7688476783.png"
+  },
+  {
+    "id": "acco-075028",
+    "subject": "Principles of Accounts",
+    "year": "2025",
+    "question": "Use the following information to answer the question\n The following transactions were recorded in the cash book of Ibusah for the month of February 2019:\n The total income for the month is",
+    "options": {
+      "A": "D 478,300",
+      "B": "D 278,000.",
+      "C": "D 154,800",
+      "D": "D 180, 000"
+    },
+    "answer": "B",
+    "explanation": "Total income for the month = Commission received (D 180,000) + Receipts from Ojah (D 98,000) = D 278,000.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "image": "/img/q/2c0dff590f33f8d744fa.png"
+  },
+  {
+    "id": "acco-075030",
+    "subject": "Principles of Accounts",
+    "year": "2025",
+    "question": "Use the following information to answer the question\n The following transactions were recorded in the cash book of Ibusah for the month of February 2019\n The balance brought down at the end of the month is",
+    "options": {
+      "A": "D 306,900",
+      "B": "D 278,000",
+      "C": "D 154,800",
+      "D": "D 478,300"
+    },
+    "answer": "B",
+    "explanation": "Balance Brought Down = Opening Balance + Income(Expenses + Drawings)\n Balance Brought Down = (D 200,000 + D 180, 000 + D 98, 000) - (D 40,000 + D 73, 000 + D 28,600 + D 12, 800)\n = D 478, 000 - D 154, 8000 = D 323, 200",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "image": "/img/q/79aeba1e7670176542a6.png"
+  },
+  {
+    "id": "acco-075032",
+    "subject": "Principles of Accounts",
+    "year": "2025",
+    "question": "According to the entity concept, ownership is",
+    "options": {
+      "A": "separated from the business",
+      "B": "vested on the management",
+      "C": "not separated from the business",
+      "D": "vested on the board of directors"
+    },
+    "answer": "A",
+    "explanation": "The entity concept states that a business is separate from its owners. Business transactions are recorded independently of owners’ personal transactions, ensuring financial statements reflect the business’s activities only.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-075034",
+    "subject": "Principles of Accounts",
+    "year": "2025",
+    "question": "If sales is D 12,000, and the gross profit markup percentage is 25%. What is the cost of sales?",
+    "options": {
+      "A": "D 9,000",
+      "B": "D 9,600",
+      "C": "D 3,000",
+      "D": "D 2,400"
+    },
+    "answer": "A",
+    "explanation": "Gross profit = 25% × D12,000 = D3,000\nCost of sales = Total sales &minus; Gross profit = 12,000 &minus; 3,000 = D9,000",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-075036",
+    "subject": "Principles of Accounts",
+    "year": "2025",
+    "question": "A suspense account is used to",
+    "options": {
+      "A": "record sales",
+      "B": "agree the trial balance",
+      "C": "prepare the balance sheet",
+      "D": "record purchase"
+    },
+    "answer": "B",
+    "explanation": "A suspense account is a temporary account used to balance the trial balance when there is a discrepancy. It holds the difference until errors are found and corrected.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-075037",
+    "subject": "Principles of Accounts",
+    "year": "2025",
+    "question": "Which of the following is apportioned in proportion of the purchases of each department?",
+    "options": {
+      "A": "Carriage outwards",
+      "B": "Selling commission",
+      "C": "Bad debts",
+      "D": "Discounts received"
+    },
+    "answer": "D",
+    "explanation": "Trading and profit or loss accounts are prepared for each department following normal procedures. Common expenses are apportioned, while discount received is apportioned based on each department’s purchases.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-075039",
+    "subject": "Principles of Accounts",
+    "year": "2025",
+    "question": "The transfer of goods between departments is recorded by debiting",
+    "options": {
+      "A": "stock account and crediting trading account",
+      "B": "trading account and crediting purchases account",
+      "C": "the receiving department and crediting the giving department",
+      "D": "the giving department and crediting the receiving department"
+    },
+    "answer": "C",
+    "explanation": "When goods are transferred between departments, the receiving department is debited (receiving an asset), and the giving department is credited (giving up an asset). This follows the double-entry principle. Therefore, the correct treatment is debiting the receiving and crediting the giving department.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-075043",
+    "subject": "Principles of Accounts",
+    "year": "2025",
+    "question": "Which of the following is not true of a trial balance?",
+    "options": {
+      "A": "list taken of the account balance in the general ledger",
+      "B": "proof of the arithmetical accuracy of the ledger postings",
+      "C": "list of account abstracted from a subsidiary ledger to check their agreement with the related control account",
+      "D": "summary of data for the preparation of financial statement"
+    },
+    "answer": "C",
+    "explanation": "A trial balance is an internal report used within the accounting department. It lists all debit and credit balances from the ledger for a period to check that total debits equal total credits.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-075051",
+    "subject": "Principles of Accounts",
+    "year": "2025",
+    "question": "Use the following information to answer this question\n A fixed asset was bought for #60,000 on 1st January, 1997. Depreciation was provided at 10% on cost. It was sold for #16,000 on 30th June, 2001.\n The profit or loss sale was",
+    "options": {
+      "A": "17,000 loss",
+      "B": "#16,000 loss",
+      "C": "#17,000 profit",
+      "D": "#16,000 profit"
+    },
+    "answer": "A",
+    "explanation": "Calculation of depreciation\n = $$\\frac{10}{100} \\times 60, 000$$ = # 6000\n Depreciation at the year of disposal = $$\\frac{6}{12}$$ x $$\\frac{10}{100}$$ x 60,000 = #3000\n #\n Cost\n 60,000\n provision for depreciation\n 27,000\n Cash realised from sales of assets\n 16,000\n loss on sales\n 17,000\n 60000 60,000",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "has_math": true
+  },
+  {
+    "id": "acco-075053",
+    "subject": "Principles of Accounts",
+    "year": "2025",
+    "question": "Use the following information to answer this question\n A fixed asset was bought for #60,000 on 1st January, 1997. Depreciation was provided at 10% on cost. It was sold for #16,000 on 30th June, 2001.\n The net book value at the time of sale was",
+    "options": {
+      "A": "#17,000",
+      "B": "#16,000",
+      "C": "#33,000",
+      "D": "#30,000"
+    },
+    "answer": "C",
+    "explanation": "Net book value at the time of sales = cost - Accumulated depreciation at the time of sales\n =60,000 - 27,000\n Net book value = #33,000",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-075071",
+    "subject": "Principles of Accounts",
+    "year": "2025",
+    "question": "Receipts and payments account discloses",
+    "options": {
+      "A": "creditors",
+      "B": "debtors",
+      "C": "capital items",
+      "D": "prepayment"
+    },
+    "answer": "C",
+    "explanation": "Capital items involve the purchase or sale of fixed assets and other long-term investments. These transactions are recorded in the Receipts and Payments account because they involve actual cash flows.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-075074",
+    "subject": "Principles of Accounts",
+    "year": "2025",
+    "question": "In partnership dissolution, an asset taken over by a partner is debited to",
+    "options": {
+      "A": "partners capital account and credited to realization account",
+      "B": "realization account and credited to capital account",
+      "C": "partners capital account and credited to asset account",
+      "D": "asset account and credited to realization account"
+    },
+    "answer": "A",
+    "explanation": "The accounting entries are: Debit Partners' capital account and Credit Realization account.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-075100",
+    "subject": "Principles of Accounts",
+    "year": "2025",
+    "question": "The objective of a departmental accounts is to ascertain the",
+    "options": {
+      "A": "departmental labour turnover",
+      "B": "departmental performance",
+      "C": "stock held by the departmental",
+      "D": "number of staff in the department"
+    },
+    "answer": "B",
+    "explanation": "The objective of departmental accounts is to determine the performance of each department. It involves keeping separate accounts for every department to assess their profitability and aid decision-making.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-075102",
+    "subject": "Principles of Accounts",
+    "year": "2025",
+    "question": "Which of the following describe trial balance?",
+    "options": {
+      "A": "It is a special account",
+      "B": "It reveals the financial position of a business",
+      "C": "It is a list of accounting balances on the books",
+      "D": "It shows all the entries in the books"
+    },
+    "answer": "C",
+    "explanation": "A trial balance is a list of all general ledger accounts, showing each account’s name and balance. Each balance is either a debit or a credit.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-075105",
+    "subject": "Principles of Accounts",
+    "year": "2025",
+    "question": "In bank reconciliation, when a cash book shows a credit balance, uncredited cheques are:\nI. deducted from the cash book balance\nII. added to the bank statement balance\nIII. added to the cash book balance",
+    "options": {
+      "A": "I and II only",
+      "B": "III only",
+      "C": "II and III only",
+      "D": "I, II, and III"
+    },
+    "answer": "A",
+    "explanation": "In bank reconciliation, a credit balance in the cash book means the bank owes the business. Uncredited cheques—those issued but not yet presented to the bank—are deducted from the cash book balance.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-075107",
+    "subject": "Principles of Accounts",
+    "year": "2025",
+    "question": "Which of the following is a spreadsheet application?",
+    "options": {
+      "A": "Excel",
+      "B": "Internet",
+      "C": "Windows",
+      "D": "Word"
+    },
+    "answer": "A",
+    "explanation": "Excel is a spreadsheet application consisting of rows and columns used to organize, sort, and manage data. It allows for performing various arithmetic operations on the data.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-075109",
+    "subject": "Principles of Accounts",
+    "year": "2025",
+    "question": "Into how many major types can general-purpose computers be classified?",
+    "options": {
+      "A": "four",
+      "B": "six",
+      "C": "five",
+      "D": "three"
+    },
+    "answer": "D",
+    "explanation": "General-purpose computers are classified into three types:\n 1. Personal computers (desktops, laptops, smartphones, tablets)\n 2. Servers, which provide information to other computers on a network\n 3. Supercomputers, used for complex tasks like weather forecasting and scientific simulations.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-075113",
+    "subject": "Principles of Accounts",
+    "year": "2025",
+    "question": "Cash receipts and payments involving discounts are entered in",
+    "options": {
+      "A": "two-column cash book",
+      "B": "analytical cash book",
+      "C": "three-column cash book",
+      "D": "petty cash book"
+    },
+    "answer": "C",
+    "explanation": "A three-column cash book records cash receipts and payments, including discounts. It has separate columns for discount, cash, and bank transactions, allowing discounts to be recorded alongside cash and bank entries.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-075116",
+    "subject": "Principles of Accounts",
+    "year": "2025",
+    "question": "Which of the following is used before the appropriation bill is approved?",
+    "options": {
+      "A": "supplementary general warrant",
+      "B": "warrant transfer",
+      "C": "provisional general warrant",
+      "D": "reserved expenditure warrant"
+    },
+    "answer": "C",
+    "explanation": "A provisional general warrant is issued before the appropriation bill is approved. It allows the government to withdraw funds from the consolidated fund to run government operations while the bill is under consideration.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-075120",
+    "subject": "Principles of Accounts",
+    "year": "2025",
+    "question": "The cost of raw materials consumed is",
+    "options": {
+      "A": "#43,500",
+      "B": "#45,500",
+      "C": "#45,000",
+      "D": "#53,000"
+    },
+    "answer": "A",
+    "explanation": "Cost of raw materials consumed = Opening stock + Purchases &minus; Closing stock\n= 8,000 + 45,000 &minus; 9,500 = ₦43,500.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "image": "/img/q/b56109415f507926f423.png"
+  },
+  {
+    "id": "acco-075126",
+    "subject": "Principles of Accounts",
+    "year": "2025",
+    "question": "Prime cost is",
+    "options": {
+      "A": "#53,000",
+      "B": "#46,300",
+      "C": "#52,750",
+      "D": "#49,950"
+    },
+    "answer": "D",
+    "explanation": "Prime cost = cost of raw materials consumed + direct expenses\n= 43,500 + 6450 = #49,950",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "image": "/img/q/b9fe64279cac32ab40bb.png"
+  },
+  {
+    "id": "acco-075129",
+    "subject": "Principles of Accounts",
+    "year": "2025",
+    "question": "Factory cost of production",
+    "options": {
+      "A": "#52,750",
+      "B": "#53,300",
+      "C": "#56,300",
+      "D": "#45,500"
+    },
+    "answer": "C",
+    "explanation": "Factory cost of production = Prime cost + Factory overheads\n= 52,950 + (2,800 + 3,200 + 350)\n= 52,950 + 6,350 = 56,300.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "image": "/img/q/b6cecbd7c52c61f1aa56.png"
+  },
+  {
+    "id": "acco-075136",
+    "subject": "Principles of Accounts",
+    "year": "2025",
+    "question": "Production cost is",
+    "options": {
+      "A": "#56,300",
+      "B": "#53,000",
+      "C": "#55,800",
+      "D": "#57,300"
+    },
+    "answer": "C",
+    "explanation": "production cost = factory cost of production + opening W.I.P - Closing W.I.P\ncost = 56,300 +3,250 -3,750 = #55,800",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "image": "/img/q/e779722aa94ce6c337e7.png"
+  },
+  {
+    "id": "acco-075149",
+    "subject": "Principles of Accounts",
+    "year": "2025",
+    "question": "Use the following information to answer questions 52 to 54\nTaiwo is a sole trader who keeps his petty cash on the imprest system, the imprest amount being #4,000.\n The following transactions took place for a particular month:\n Dec 1 petty cash in hand 517\n1 petty cash to imprest 3,483\n6 Bought notebooks 328\n7 Paid wages 914\n14 Bought postage stamps 375\n16 Paid to J. Thomas, a creditor 536\n 21 Paid wages 928\n23 Bought envelopes 437\n27 Bought postage stamps 210\n Amount to be reimbursed at the end of the month is",
+    "options": {
+      "A": "#4,000",
+      "B": "#3,728",
+      "C": "#1,842",
+      "D": "#3,483"
+    },
+    "answer": "B",
+    "explanation": "Amount to be reimbursed = Total expenses incurred\n= 328 + 914 + 375 + 536 + 928 + 437 + 210 = ₦3,728.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-075151",
+    "subject": "Principles of Accounts",
+    "year": "2025",
+    "question": "Taiwo is a sole trader who keeps his petty cash on the imprest system, the imprest amount being #4,000.\n The following transactions took place for a particular month:\n Dec 1 petty cash in hand 517\n1 petty cash to imprest 3,483\n6 Bought notebooks 328\n7 Paid wages 914\n14 Bought postage stamps 375\n16 Paid to J. Thomas, a creditor 536\n 21 Paid wages 928\n23 Bought envelopes 437\n27 Bought postage stamps 210\n Amount spent on stationery is",
+    "options": {
+      "A": "#585",
+      "B": "#437",
+      "C": "#538",
+      "D": "#765"
+    },
+    "answer": "D",
+    "explanation": "The amount spent on stationery = the sum of the amounts spent on notebooks and envelopes\n = # 328 + # 437 = # 765",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-075152",
+    "subject": "Principles of Accounts",
+    "year": "2025",
+    "question": "Taiwo is a sole trader who keeps his petty cash on the imprest system, the imprest amount being #4,000.\n The following transactions took place for a particular month:\n Dec 1 petty cash in hand 517\n1 petty cash to imprest 3,483\n6 Bought notebooks 328\n7 Paid wages 914\n14 Bought postage stamps 375\n16 Paid to J. Thomas, a creditor 536\n 21 Paid wages 928\n23 Bought envelopes 437\n27 Bought postage stamps 210\n Amount to be posted to the personal ledger is",
+    "options": {
+      "A": "#765",
+      "B": "#536",
+      "C": "#517",
+      "D": "#585"
+    },
+    "answer": "B",
+    "explanation": "In the imprest system, the amount to be posted to the personal ledger is the amount paid to a creditor. The amount paid to J. Thomas is #536",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-075154",
+    "subject": "Principles of Accounts",
+    "year": "2025",
+    "question": "The class of share to which payment of dividend depends on profit is",
+    "options": {
+      "A": "preference shares",
+      "B": "bonus shares",
+      "C": "forfeited shares",
+      "D": "ordinary shares"
+    },
+    "answer": "D",
+    "explanation": "Ordinary shares carry dividends that depend on the company’s profits and are not fixed. Forfeited shares are shares taken back by the company due to non-payment of calls. Bonus shares are free additional shares issued to existing shareholders. Preference shares carry a fixed dividend, which is paid before dividends on ordinary shares.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-075155",
+    "subject": "Principles of Accounts",
+    "year": "2025",
+    "question": "Which of the following is not a credit item in the Sales Ledger Control Account?",
+    "options": {
+      "A": "Dishonoured cheque",
+      "B": "Discount allowed",
+      "C": "Cash received",
+      "D": "Returns inward"
+    },
+    "answer": "A",
+    "explanation": "In the Sales Ledger Control Account, credit items include cash received, discount allowed, and returns inward, as they reduce the amount owed by debtors.\n A dishonoured cheque increases the debtor’s balance and is therefore debited, not credited. Hence, it is not a credit item.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-075157",
+    "subject": "Principles of Accounts",
+    "year": "2025",
+    "question": "Which of the following is determined in the Trading Account?",
+    "options": {
+      "A": "Net profit",
+      "B": "Prime cost",
+      "C": "Factory overheads",
+      "D": "Cost of goods sold"
+    },
+    "answer": "D",
+    "explanation": "The Trading Account is prepared to determine gross profit or gross loss, and in doing so it calculates the cost of goods sold (COGS).",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-075158",
+    "subject": "Principles of Accounts",
+    "year": "2025",
+    "question": "An example of a self-balancing account is the",
+    "options": {
+      "A": "control account",
+      "B": "creditors account",
+      "C": "suspense account",
+      "D": "debtors account"
+    },
+    "answer": "A",
+    "explanation": "A self-balancing account is one whose balance agrees with the total of the related subsidiary ledger. Control accounts (like Sales Ledger Control Account or Purchases Ledger Control Account) are designed for this purpose.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-075160",
+    "subject": "Principles of Accounts",
+    "year": "2025",
+    "question": "Which of the following transactions is a revenue expenditure?",
+    "options": {
+      "A": "Purchase of a new engine",
+      "B": "Construction of office wall",
+      "C": "Purchase of fuel for vehicle",
+      "D": "Purchase of a plant"
+    },
+    "answer": "C",
+    "explanation": "Revenue expenditure is money spent on the day-to-day running of a business. Its benefit lasts for less than one year, and it is charged in the same accounting year.\n An example is the purchase of fuel for a vehicle, since it is a recurring expense with a short-term benefit.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-075161",
+    "subject": "Principles of Accounts",
+    "year": "2025",
+    "question": "Suspense account is used in the correction of",
+    "options": {
+      "A": "errors that affect the agreement of a trial balance",
+      "B": "errors that affect the accuracy of the net profit",
+      "C": "errors that do not affect the agreement of a trial balance",
+      "D": "all errors in the trial balance"
+    },
+    "answer": "A",
+    "explanation": "A suspense account is a temporary account used to record the difference when the trial balance does not balance. The difference is posted to the suspense account until the errors are found and corrected. It is used for correcting errors that affect the agreement of the trial balance.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-075162",
+    "subject": "Principles of Accounts",
+    "year": "2025",
+    "question": "When shares are sold at less than the nominal value, it means they are issued at",
+    "options": {
+      "A": "a premium",
+      "B": "par",
+      "C": "a loss",
+      "D": "a discount"
+    },
+    "answer": "D",
+    "explanation": "When shares are sold for less than their nominal (par) value, they are said to be issued at a discount. The nominal value is the face value stated in the company’s constitution. This typically occurs when a company requires immediate funds or struggles to attract investors.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-075163",
+    "subject": "Principles of Accounts",
+    "year": "2025",
+    "question": "Which of the following is not credited to debtors control account?",
+    "options": {
+      "A": "Bad debts",
+      "B": "Discounts allowed",
+      "C": "Provision for bad debt",
+      "D": "Bills receivable"
+    },
+    "answer": "C",
+    "explanation": "Provision for bad debts is not credited to debtors control account. It is not an item of debtors control account. It is always ignored when it is given.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-075164",
+    "subject": "Principles of Accounts",
+    "year": "2025",
+    "question": "The capital of a sole trader changes as a result of",
+    "options": {
+      "A": "drawings by cheque",
+      "B": "equipment purchased by cheque",
+      "C": "paying wages by cash",
+      "D": "goods purchase by cheque"
+    },
+    "answer": "A",
+    "explanation": "The capital of a sole trader changes when the owner makes drawings by cheque. Drawings are withdrawals for personal use, and they reduce the owner’s capital in the business.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-075165",
+    "subject": "Principles of Accounts",
+    "year": "2025",
+    "question": "The balance on the Sales Ledger Control Account at the end of the accounting year represents total",
+    "options": {
+      "A": "credit sales for the year",
+      "B": "trade debtors at the end of the year",
+      "C": "cash sales for the year",
+      "D": "amount transferred from the Sales Day Book"
+    },
+    "answer": "B",
+    "explanation": "The balance on the Sales Ledger Control Account at the end of the accounting year represents the total trade debtors. It shows the total amount owed to the business by its customers.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-075166",
+    "subject": "Principles of Accounts",
+    "year": "2025",
+    "question": "Which of the following is not a source document?",
+    "options": {
+      "A": "Invoice",
+      "B": "Credit note",
+      "C": "Debit note",
+      "D": "Bank note"
+    },
+    "answer": "D",
+    "explanation": "A bank note is not a source document. Source documents provide evidence of business transactions, such as invoices, receipts, credit notes, and debit notes. A bank note is only a means of payment and does not record a specific transaction.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-075167",
+    "subject": "Principles of Accounts",
+    "year": "2025",
+    "question": "Provision for depreciation on delivery van is charged to",
+    "options": {
+      "A": "manufacturing account",
+      "B": "trading account",
+      "C": "profit and loss account",
+      "D": "appropriation account"
+    },
+    "answer": "C",
+    "explanation": "Provision for depreciation on a delivery van is charged to the Profit and Loss Account. Depreciation is the reduction in value of an asset due to wear and tear or obsolescence, and it is treated as an expense when calculating net profit or loss.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-075168",
+    "subject": "Principles of Accounts",
+    "year": "2025",
+    "question": "A sales daybook is used to record",
+    "options": {
+      "A": "cash sales of fixed assets",
+      "B": "cash and credit sales of stock",
+      "C": "credit sales of stock",
+      "D": "cash sales of stock"
+    },
+    "answer": "C",
+    "explanation": "A sales day book (or sales journal) records only credit sales of stock.\nCash sales are recorded in the cash book, and sales of fixed assets are recorded in the general journal.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-075169",
+    "subject": "Principles of Accounts",
+    "year": "2025",
+    "question": "Capital expenditure is the",
+    "options": {
+      "A": "extra capital paid in by the proprietor",
+      "B": "money spend on buying goods for resale",
+      "C": "money spend on acquiring fixed assets",
+      "D": "cost of running a business"
+    },
+    "answer": "C",
+    "explanation": "Capital expenditure is money spent on buying or improving fixed assets like land, buildings, and equipment. It includes costs to acquire new assets or extend the life of existing ones, such as repairing a building’s roof.\n So, it means money spent on acquiring fixed assets.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-075171",
+    "subject": "Principles of Accounts",
+    "year": "2025",
+    "question": "Which of the following is not a real account?",
+    "options": {
+      "A": "Patent account",
+      "B": "Motor Vehicle account",
+      "C": "Building account",
+      "D": "Furniture account"
+    },
+    "answer": "A",
+    "explanation": "A real account relates to assets and liabilities (except personal accounts) and is carried forward each year. Examples include Building account and Motor Vehicle account. In contrast, a nominal account records income, expenses, losses, or gains, like the Patent account.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-075173",
+    "subject": "Principles of Accounts",
+    "year": "2025",
+    "question": "In preparing a profit and loss account, a decrease in provision for doubtful debts accounts is treated as",
+    "options": {
+      "A": "income",
+      "B": "current assets",
+      "C": "expenses",
+      "D": "current liability"
+    },
+    "answer": "A",
+    "explanation": "In the profit and loss account, a decrease in provision for doubtful debts is treated as income. This happens because it means fewer bad debts are expected than previously estimated, so the difference is recorded as income.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-075180",
+    "subject": "Principles of Accounts",
+    "year": "2025",
+    "question": "The balance sheet as at 31st December, 2014, will show",
+    "options": {
+      "A": "current liability of ₦400",
+      "B": "current liability of ₦600",
+      "C": "current asset of ₦600",
+      "D": "current asset of ₦400"
+    },
+    "answer": "D",
+    "explanation": "The balance sheet as at 31st December, 2014, will show the amount of rent that has been prepaid and is yet to be used. This is the rent prepaid at the end of the year, which is ₦400",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "image": "/img/q/d8665090d869827dd97c.png"
+  },
+  {
+    "id": "acco-075181",
+    "subject": "Principles of Accounts",
+    "year": "2025",
+    "question": "A financial plan of action expressed in monetary terms is known as",
+    "options": {
+      "A": "warrant",
+      "B": "consolidated fund",
+      "C": "imprest",
+      "D": "budget"
+    },
+    "answer": "D",
+    "explanation": "A budget is a financial plan expressed in money or other units (like products or labor hours) for a specific period, usually one year, made in advance to guide business activities.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-075183",
+    "subject": "Principles of Accounts",
+    "year": "2025",
+    "question": "When the going concern concept is no longer applicable, the fixed assets are recorded at their",
+    "options": {
+      "A": "realizable value",
+      "B": "revalued amount",
+      "C": "gross value",
+      "D": "net book value"
+    },
+    "answer": "A",
+    "explanation": "The going concern concept assumes a business will keep operating indefinitely. If the business is closing, assets are recorded at their realizable value—the amount they can be sold for—not their original cost.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-075186",
+    "subject": "Principles of Accounts",
+    "year": "2025",
+    "question": "Use the following information to answer this question\n Rent for 2014 chargeable to the profit and loss account is",
+    "options": {
+      "A": "₦3,400",
+      "B": "₦3,000",
+      "C": "₦4,000",
+      "D": "₦2,800"
+    },
+    "answer": "A",
+    "explanation": "The rent for 2014 chargeable to the profit and loss account is calculated by adding the rent paid during the year to the rent prepaid at the beginning of the year and then subtracting the rent prepaid at the end of the year. This gives us ₦3,200 + ₦600 - ₦400 = ₦3,400.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "image": "/img/q/197c0bf3a07c0f47819b.png"
+  },
+  {
+    "id": "acco-075189",
+    "subject": "Principles of Accounts",
+    "year": "2025",
+    "question": "The process of distributing shares to successful applicants is",
+    "options": {
+      "A": "allocation",
+      "B": "application",
+      "C": "allotment",
+      "D": "apportionment"
+    },
+    "answer": "C",
+    "explanation": "Allotment is the process of distributing shares to successful applicants.\n Allocation means assigning resources for specific purposes.\n Apportionment means dividing something proportionally.\n Application is the formal request for shares.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-075191",
+    "subject": "Principles of Accounts",
+    "year": "2025",
+    "question": "One of the components of factory overhead is",
+    "options": {
+      "A": "raw materials consumed",
+      "B": "depreciation of plant and machinery",
+      "C": "manufacturing wages",
+      "D": "carriage inwards"
+    },
+    "answer": "B",
+    "explanation": "Factory overheads are indirect manufacturing costs like depreciation of plant and machinery, utilities, rent, and indirect labor.\n Raw materials and manufacturing wages are direct costs, while carriage inwards is a cost of transporting raw materials, not overhead.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-075192",
+    "subject": "Principles of Accounts",
+    "year": "2025",
+    "question": "Which of the following is a primary source of entry into the debtors ledger?",
+    "options": {
+      "A": "Sales invoices",
+      "B": "Suppliers invoices",
+      "C": "Payment vouchers",
+      "D": "Returns outward notes"
+    },
+    "answer": "A",
+    "explanation": "The correct answer is *A. Sales invoices*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "acco-075195",
+    "subject": "Principles of Accounts",
+    "year": "2025",
+    "question": "Resources owned and controlled by a business are classified as",
+    "options": {
+      "A": "capital",
+      "B": "liabilities",
+      "C": "drawings",
+      "D": "assets"
+    },
+    "answer": "D",
+    "explanation": "Assets are resources owned and controlled by a business that have value. They can be tangible (physical things like buildings and equipment) or intangible (non-physical things like trademarks and patents).",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-071344",
+    "subject": "Principles of Accounts",
+    "year": "2024",
+    "question": "The amount by which assets exceeds liabilities is",
+    "options": {
+      "A": "capital",
+      "B": "premium",
+      "C": "bonus",
+      "D": "provision"
+    },
+    "answer": "A",
+    "explanation": "Owner's equity (also known as shareholder's equity or capital) represents the remaining value that belongs to the company's owners after all liabilities are settled. It essentially reflects the net worth of the business from th owners' perspective.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-071345",
+    "subject": "Principles of Accounts",
+    "year": "2024",
+    "question": "Goods bought on credit are first entered in the",
+    "options": {
+      "A": "cash book",
+      "B": "journal proper",
+      "C": "sales day book",
+      "D": "purchases day book"
+    },
+    "answer": "D",
+    "explanation": "The purchases day book is a subsidiary book specifically designed to record all credit purchases made by a company. It chronologically logs details like the date, supplier name, invoice number, description of goods, and amount of the purchase. This information is then summarized and posted to the purchases account in the genera ledger at the end of the accounting period.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-071346",
+    "subject": "Principles of Accounts",
+    "year": "2024",
+    "question": "An example of fictitious assets is",
+    "options": {
+      "A": "stock",
+      "B": "overdraft",
+      "C": "goodwill",
+      "D": "profit"
+    },
+    "answer": "C",
+    "explanation": "Fictitious assets are intangible assets that do not have a physical form and lack inherent value. They represent deferred expenses or prepaid costs that provide benefits over future periods. For example: Preliminary Expense: Discount on Issue of Shares, Goodwill etc.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-071347",
+    "subject": "Principles of Accounts",
+    "year": "2024",
+    "question": "A public limited liability company can get additional fund through the issue of",
+    "options": {
+      "A": "cheque",
+      "B": "accumulated fund",
+      "C": "consolidated fund",
+      "D": "debenture"
+    },
+    "answer": "D",
+    "explanation": "Issuing debentures allows a PLC to raise capital from investors. Debentures are essentially loans provided by investors to the company. The company promises to repay the principal amount borrowed along with interest a a predetermined rate. Debenture holders are creditors of the company, ranking higher than shareholders in term of claims on the company's assets in case of liquidation.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-071349",
+    "subject": "Principles of Accounts",
+    "year": "2024",
+    "question": "Tolu purchased a machine for #6,000 on credit. The effect is to debit.. supplier\nand credit the account of the",
+    "options": {
+      "A": "machinery",
+      "B": "creditor",
+      "C": "cash",
+      "D": "debtor"
+    },
+    "answer": "A",
+    "explanation": "When Tolu purchases a machine on credit, the accounting entries reflect the following:\nDebit: Machinery (#6,000)\nCredit: Supplier (#6,000)\nHere's why:\nDebit: A debit increases an asset account. In this case, \"Machinery\" is an asset account that represents the new equipment Tolu acquired.\n Credit: A credit increases a liability account. Since Tolu purchases the machine on credit, they now owe money\nto the supplier. The \"Supplier\" account is a liability account that reflects this debt.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-071350",
+    "subject": "Principles of Accounts",
+    "year": "2024",
+    "question": "An amount paid in cash to John is Dr to John and Cr to",
+    "options": {
+      "A": "bank",
+      "B": "debtors",
+      "C": "cash",
+      "D": "capital"
+    },
+    "answer": "C",
+    "explanation": "Dr to John: This signifies an increase in John's account balance. John could be an owner, an employee, or another type of payee.\nCr to Cash: This indicates a decrease in the cash account balance since cash is being paid out.\nWhile John's account has a debit balance because it increases his receivables, the cash account is credited because cash is leaving the business.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-071351",
+    "subject": "Principles of Accounts",
+    "year": "2024",
+    "question": "A commission of #5000 to a sales manager was debited to debtors account. This is an error of",
+    "options": {
+      "A": "commission",
+      "B": "principle",
+      "C": "original entry",
+      "D": "compensation"
+    },
+    "answer": "B",
+    "explanation": "This type of error occurs when a fundamental accounting rule or concept is violated. In this case, debiting a commission (an expense) to the debtors account (an asset account) goes against the basic principles of double- entry bookkeeping. Debtors accounts represent money owed by customers, and commissions are not related to customer debts.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-071352",
+    "subject": "Principles of Accounts",
+    "year": "2024",
+    "question": "The following accounts have debit balances except",
+    "options": {
+      "A": "share premium",
+      "B": "rents and rates",
+      "C": "return inwards",
+      "D": "advertising"
+    },
+    "answer": "A",
+    "explanation": "Share premium is different. When a company issues shares at a price exceeding their par value, the excess amount is recorded as a credit balance in the share premium account. It represents additional capital received from shareholders beyond the face value of the shares.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-071353",
+    "subject": "Principles of Accounts",
+    "year": "2024",
+    "question": "In government accounting, money allocated to each head and sub-heads is referred to as",
+    "options": {
+      "A": "allocation",
+      "B": "imprest",
+      "C": "vote",
+      "D": "float"
+    },
+    "answer": "C",
+    "explanation": "In government budgeting, funds are authorized for spending through a voting process. Each government department or agency submits a budget request, which is then debated and approved (or voted on) by the legislature. The approved amounts for each department's programs and activities become the official votes that they can spend from.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-071354",
+    "subject": "Principles of Accounts",
+    "year": "2024",
+    "question": "The following are causes of discrepancies between the cash book and the bank statement balances except",
+    "options": {
+      "A": "errors",
+      "B": "bank charges",
+      "C": "standing order",
+      "D": "bank deposit"
+    },
+    "answer": "D",
+    "explanation": "A bank deposit typically wouldn't cause a discrepancy; rather, it would lead to an increase in both the cash book and bank statement balances. Therefore, it is not a cause of discrepancies between the two balances.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-071355",
+    "subject": "Principles of Accounts",
+    "year": "2024",
+    "question": "Pending the location of an error, the difference in the Trial Balance is posted to a __",
+    "options": {
+      "A": "control",
+      "B": "profit and loss appropriation",
+      "C": "profit and loss",
+      "D": "suspense"
+    },
+    "answer": "D",
+    "explanation": "When a trial balance doesn't balance (meaning the total debits don't equal the total credits), there's an error somewhere in the accounting records. Until the error is identified and corrected, accountants use a suspense account to temporarily hold the difference.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-071356",
+    "subject": "Principles of Accounts",
+    "year": "2024",
+    "question": "The term \"set off\" in control account is also called",
+    "options": {
+      "A": "brought forward",
+      "B": "contra entry",
+      "C": "direct transfer",
+      "D": "bad debt"
+    },
+    "answer": "B",
+    "explanation": "This refers to a single journal entry that records a transaction affecting two accounts with opposite balances. In control accounts, a \"set off\" achieves this by using a contra entry to reconcile the balances between a control account and its corresponding subsidiary ledger (e.g., sales ledger control account vs. individual customer accounts).",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-071357",
+    "subject": "Principles of Accounts",
+    "year": "2024",
+    "question": "Rent accrued at the end of an accounting period is a",
+    "options": {
+      "A": "current asset",
+      "B": "fixed asset",
+      "C": "current liability",
+      "D": "capital"
+    },
+    "answer": "C",
+    "explanation": "Rent accrued: This refers to the expense incurred for using an asset (property, equipment, etc.) for a period, ever though the rent payment hasn't been made yet.\nCurrent liability: A current liability is a short-term financial obligation that a company expects to settle within one year or the operating cycle (whichever is longer). Rent accrued falls under this category because it's a debt that needs to be paid to the landlord soon.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-071358",
+    "subject": "Principles of Accounts",
+    "year": "2024",
+    "question": "Suppliers accounts are found in the",
+    "options": {
+      "A": "private",
+      "B": "purchase",
+      "C": "nominal",
+      "D": "general"
+    },
+    "answer": "B",
+    "explanation": "The purchase ledger is a subsidiary ledger that records all transactions related to purchases made from supplier on credit. Each supplier has a dedicated account in the purchase ledger.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-071359",
+    "subject": "Principles of Accounts",
+    "year": "2024",
+    "question": "An example of accounts in the nominal ledger is",
+    "options": {
+      "A": "debtors",
+      "B": "drawings",
+      "C": "creditors",
+      "D": "machineries"
+    },
+    "answer": "B",
+    "explanation": "The nominal ledger, also sometimes called the general ledger, is the main book of accounts used in a double- entry bookkeeping system. It records all the financial transactions of a business during an accounting period. These transactions are categorized into different types of accounts.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-071360",
+    "subject": "Principles of Accounts",
+    "year": "2024",
+    "question": "Which of the following is an example of a device that can be used for input, storage, and output in a computer system?",
+    "options": {
+      "A": "Central processing unit (CPU)",
+      "B": "Keyboard",
+      "C": "USB flash drive",
+      "D": "Monitor"
+    },
+    "answer": "C",
+    "explanation": "USB flash drive: In contrast to the other options, a USB flash drive can function in all three ways: Input: Data can be transferred from the flash drive to the computer's storage (e.g., copying files).\nStorage: The flash drive itself can store data portably.\nOutput: Data stored on the flash drive can be accessed and displayed on the computer (e.g., opening documents).",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-071361",
+    "subject": "Principles of Accounts",
+    "year": "2024",
+    "question": "Shares issued free of charge to existing shareholders based on their previous holdings is __ issue",
+    "options": {
+      "A": "accrued",
+      "B": "premium",
+      "C": "floating",
+      "D": "bonus"
+    },
+    "answer": "D",
+    "explanation": "A bonus issue is a way for a company to reward existing shareholders by distributing additional shares to them at no cost. The number of bonus shares received by each shareholder is typically proportional to their existing shareholding.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-071362",
+    "subject": "Principles of Accounts",
+    "year": "2024",
+    "question": "The document used in making lodgments into a current account is",
+    "options": {
+      "A": "paying in -slip",
+      "B": "cheque book",
+      "C": "pass book",
+      "D": "credit card"
+    },
+    "answer": "A",
+    "explanation": "A paying-in slip, also sometimes called a deposit slip, is a crucial document used when making deposits into a current account, especially for cash and cheques.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-071363",
+    "subject": "Principles of Accounts",
+    "year": "2024",
+    "question": "The return on debenture holding is",
+    "options": {
+      "A": "share bonus",
+      "B": "interest",
+      "C": "net profit",
+      "D": "dividend"
+    },
+    "answer": "B",
+    "explanation": "Debentures are essentially loans that a company issues to investors. In return for investing in the debenture, the investor receives periodic interest payments at a predetermined rate. This interest is a fixed obligation of the company, regardless of its profitability.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-071364",
+    "subject": "Principles of Accounts",
+    "year": "2024",
+    "question": "Issue of prospectus is an invitation to the Public to",
+    "options": {
+      "A": "register a company",
+      "B": "liquidate a company",
+      "C": "redeem all outstanding shares",
+      "D": "subscribe for share"
+    },
+    "answer": "D",
+    "explanation": "A prospectus is a formal legal document that provides detailed information about a company's financial condition, its plans for the future, and the risks involved in investing.\nThe primary purpose of issuing a prospectus is to attract potential investors to buy (subscribe for) shares of the company's stock.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-071365",
+    "subject": "Principles of Accounts",
+    "year": "2024",
+    "question": "When shares are over-subscribed, directors may decide to scale down the number of shareholding by alloting shares at ___",
+    "options": {
+      "A": "discount",
+      "B": "par",
+      "C": "premium",
+      "D": "prorata"
+    },
+    "answer": "D",
+    "explanation": "This method distributes shares proportionally to the number of shares applied for by each investor. For example\nif an investor applied for 100 shares and the overall subscription is 200% (twice the offered amount), they migh receive a prorated allocation of 50 shares (100 shares requested / 2 (oversubscription factor) = 50 shares allocated).",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-071366",
+    "subject": "Principles of Accounts",
+    "year": "2024",
+    "question": "A list of all debit and credit balances from the ledger accounts are made in the",
+    "options": {
+      "A": "cash book",
+      "B": "trial balance",
+      "C": "balance sheet",
+      "D": "profit and loss account"
+    },
+    "answer": "B",
+    "explanation": "A trial balance is a worksheet that summarizes the ending balances of all ledger accounts after a specific accounting period. It lists each account title and its corresponding debit or credit balance.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-071367",
+    "subject": "Principles of Accounts",
+    "year": "2024",
+    "question": "The net worth of a business is the",
+    "options": {
+      "A": "bank loan",
+      "B": "capital",
+      "C": "asset",
+      "D": "debenture"
+    },
+    "answer": "B",
+    "explanation": "Owner's Equity/Capital is a term signifies the claim that the owners have on the company's net assets. It's essentially the difference between the company's assets and liabilities.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-071368",
+    "subject": "Principles of Accounts",
+    "year": "2024",
+    "question": "Prime cost consist of direct material and ___ cost",
+    "options": {
+      "A": "overhead",
+      "B": "direct",
+      "C": "indirect",
+      "D": "factory"
+    },
+    "answer": "B",
+    "explanation": "Prime cost refers to the direct costs associated with producing a good. These are costs that can be easily traced and directly linked to each unit of production. It consists of direct materials, direct labour and direct cost.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-071369",
+    "subject": "Principles of Accounts",
+    "year": "2024",
+    "question": "The amount paid by the buyer of a business which is sold as going concern is",
+    "options": {
+      "A": "purchase consideration",
+      "B": "conversion fees",
+      "C": "consolidation fees",
+      "D": "premium fees"
+    },
+    "answer": "A",
+    "explanation": "Purchase consideration is the amount that's received by the vendor company (Seller) for the assets and liabilities takeover by the purchasing company in exchange for cash or in other forms, such as issuing shares or other securities.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-071370",
+    "subject": "Principles of Accounts",
+    "year": "2024",
+    "question": "The basic accounting equation is",
+    "options": {
+      "A": "Assets Liabilities = Owner's Equity",
+      "B": "Assets + Expenses = Liabilities + Equity",
+      "C": "Assets + Liabilities = Owner's Equity",
+      "D": "Revenue - Expenses = Profit"
+    },
+    "answer": "C",
+    "explanation": "Assets + Liabilities = Owner's Equity. This equation is the foundation of double-entry bookkeeping and ensures that a company's financial statements are balanced. Let's break down the equation:\nAssets: These are the resources a company owns, such as cash, inventory, property, and equipment. Liabilities: These are the company's debts or financial obligations that need to be repaid.\nOwner's Equity (also called Shareholders' Equity): This represents the owners' claim on the company's assets after all liabilities are settled. It's essentially the difference between the company's assets and liabilities.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-071371",
+    "subject": "Principles of Accounts",
+    "year": "2024",
+    "question": "The chief accounting officer of the Federation is",
+    "options": {
+      "A": "Auditor General",
+      "B": "Minister of Economic Planning",
+      "C": "Chief Accountant",
+      "D": "Accountant General"
+    },
+    "answer": "D",
+    "explanation": "The Accountant General of the Federation is the head of the Office of the Accountant General of the Federation (OAGF), which is the treasury of the Federal Republic of Nigeria. They are responsible for overseeing the government's receipts and payments, ensuring proper accounting practices, and managing the Federation Account.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-071477",
+    "subject": "Principles of Accounts",
+    "year": "2024",
+    "question": "The ledger containing the accounts of debtors and creditors is",
+    "options": {
+      "A": "impersonal",
+      "B": "personal",
+      "C": "nominal",
+      "D": "real"
+    },
+    "answer": "B",
+    "explanation": "Personal accounts represent people or entities with whom a business has transactions. This includes debtors (who owe money to the business) and creditors (to whom the business owes money).",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-071478",
+    "subject": "Principles of Accounts",
+    "year": "2024",
+    "question": "#\n Stock 1/1/09: Raw materials\n 2000\n Work-in-progress\n 5000\n Stock 31/12/09: Raw materials\n 500\n Work-in-progress\n 4000\n Raw materials purchased\n 18000\n Direct labour\n 7500\n Direct expenses\n 3000\n Factory expenses\n 10000\n The raw materials available for production is ___",
+    "options": {
+      "A": "18,500",
+      "B": "#20,000",
+      "C": "#19,500",
+      "D": "#38,000"
+    },
+    "answer": "D",
+    "explanation": "Raw materials available: Opening Stock + Raw materials purchased Raw materials available: #20,000+ #18,000\nRaw materials available: #38,000",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-071479",
+    "subject": "Principles of Accounts",
+    "year": "2024",
+    "question": "#\n Stock 1/1/09: Raw materials\n 20000\n Work-in-progress\n 5000\n Stock 31/12/09: Raw materials\n 500\n Work in progress\n 4000\n Raw materials purchased\n 18000\n Direct labour\n 7500\n Direct expenses\n 3000\n Factory expenses\n 10000\n The value of raw materials consumed is",
+    "options": {
+      "A": "#18,500",
+      "B": "#19,500",
+      "C": "#26,000",
+      "D": "#37,500"
+    },
+    "answer": "D",
+    "explanation": "Raw materials consumed = Opening stock of raw materials + Raw materials purchased - Closing stock of raw materials\n= 20,000+ 18,000 - 500\n= 38,00-500\n= 37,500",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-071480",
+    "subject": "Principles of Accounts",
+    "year": "2024",
+    "question": "Which of the following bodies regulates accounting practices in Nigeria?",
+    "options": {
+      "A": "NIT",
+      "B": "NIB",
+      "C": "EFCC",
+      "D": "ANAN"
+    },
+    "answer": "D",
+    "explanation": "In Nigeria, there are two main professional accountancy associations with regulatory power:\nInstitute of Chartered Accountants of Nigeria (ICAN): This is the older and more widely recognized body. Association of National Accountants of Nigeria (ANAN): This is another recognized professional accountancy body.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-071481",
+    "subject": "Principles of Accounts",
+    "year": "2024",
+    "question": "Which of the following is a written acknowledgement of a loan to a company?",
+    "options": {
+      "A": "debt",
+      "B": "retained profit",
+      "C": "reserve",
+      "D": "debenture"
+    },
+    "answer": "D",
+    "explanation": "A debenture is a written acknowledgement of a loan that a company has taken. It represents a long-term debt instrument issued by a company or a government entity to raise funds. Debentures are typically issued to investors or lenders who provide funds to the company in exchange for interest payments and eventual repayment of the principal amount.\nDebentures are usually secured by the assets of the company, and they outline the terms and conditions of the loan, including the interest rate, repayment schedule, and any other specific provisions.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-071482",
+    "subject": "Principles of Accounts",
+    "year": "2024",
+    "question": "A method that is beneficial for tax purposes in inflationary times is?",
+    "options": {
+      "A": "LIFO",
+      "B": "SAP",
+      "C": "FIFO",
+      "D": "WAP"
+    },
+    "answer": "A",
+    "explanation": "This method assumes the last items purchased are the first ones sold. It can result in a higher COGS during periods of inflation, potentially leading to lower reported profits. LIFO can be beneficial for tax purposes in inflationary times.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-071483",
+    "subject": "Principles of Accounts",
+    "year": "2024",
+    "question": "Which of the following is a subsidiary book as well as a ledger?",
+    "options": {
+      "A": "purchases day book",
+      "B": "returns outward book",
+      "C": "general journal",
+      "D": "cash book"
+    },
+    "answer": "D",
+    "explanation": "A cash book serves as both a subsidiary book and a ledger. It is a subsidiary book because it records all cash and bank transactions of a business in a chronological order. It includes details of cash receipts and cash payments, as well as bank deposits and withdrawals. The cash book acts as a primary record for cash and bank transaction before they are posted to the general ledger.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-071484",
+    "subject": "Principles of Accounts",
+    "year": "2024",
+    "question": "The reward given to debenture holder is",
+    "options": {
+      "A": "interest",
+      "B": "dividend",
+      "C": "profit",
+      "D": "premium"
+    },
+    "answer": "A",
+    "explanation": "Debentures are long-term debt instruments issued by companies to raise funds. Debenture holders are the creditors of the company, and they receive regular interest payments as a reward for lending their money to the company.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-071485",
+    "subject": "Principles of Accounts",
+    "year": "2024",
+    "question": "Ordinary shares are also known as",
+    "options": {
+      "A": "net worth",
+      "B": "equity",
+      "C": "loan",
+      "D": "reserve"
+    },
+    "answer": "B",
+    "explanation": "Ordinary shares, also known as common shares or equity shares, represent ownership in a company. When individuals or investors purchase ordinary shares, they become shareholders and have ownership rights in the company.\nEquity refers to the ownership interest or residual claim on the assets of a company after deducting liabilities. Ordinary shares represent the equity portion of a company's capital structure, and shareholders who hold ordinary shares have voting rights and the potential to receive dividends.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-071486",
+    "subject": "Principles of Accounts",
+    "year": "2024",
+    "question": "A person who prepares, analyses and interprets financial statements is known as a/an",
+    "options": {
+      "A": "cashier",
+      "B": "book keeper",
+      "C": "accountant",
+      "D": "analyst"
+    },
+    "answer": "C",
+    "explanation": "An accountant reviews and analyses financial records, keeping track of a company's or individual's income, expenditures, and tax liabilities. An accountant may also be involved in project planning, cost analysis, auditing, and financial decision-making.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-071487",
+    "subject": "Principles of Accounts",
+    "year": "2024",
+    "question": "Peripherals are used in computer to describe",
+    "options": {
+      "A": "inputs, output and storage devices",
+      "B": "computer types",
+      "C": "method of inputting data",
+      "D": "computer functions"
+    },
+    "answer": "A",
+    "explanation": "Peripherals in computing refer to the devices or components that are connected to a computer system to provide input, output, and storage capabilities. These devices expand the functionality of the computer and enable users to interact with it.\nExamples of peripherals include keyboards, mice, monitors, printers, scanners, speakers, external hard drives, USB drives, and network adapters. These devices allow users to input data into the computer, receive output from the computer, and store data for later use.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-071488",
+    "subject": "Principles of Accounts",
+    "year": "2024",
+    "question": "When manufactured goods are transferred to the trading account at the market price, the difference is credited to the",
+    "options": {
+      "A": "manufacturing account",
+      "B": "balance sheet",
+      "C": "trading account",
+      "D": "profit and loss account"
+    },
+    "answer": "D",
+    "explanation": "When manufactured goods are transferred to the trading account at the market price, the difference between the cost of production and the market price is known as the profit or loss on manufacturing.\nTo account for this difference, it is credited to the profit and loss account. If the market price is higher than the cost of production, it results in a profit, which is credited to the profit and loss account. Conversely, if the marke price is lower than the cost of production, it results in a loss, which is also credited to the profit and loss\naccount.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-071489",
+    "subject": "Principles of Accounts",
+    "year": "2024",
+    "question": "An equipment costing #9,000 has an estimated residual value of #900, and is depreciated at 10% per annum. Using the straight-line method, what is the depreciation charge for the second year?",
+    "options": {
+      "A": "#810",
+      "B": "#900",
+      "C": "#990",
+      "D": "#1,000"
+    },
+    "answer": "A",
+    "explanation": "To calculate depreciation using the straight-line method, you can use the formula:\nDepreciation Expense = (Cost of Asset - Residual Value) / Useful Life\nGiven:\nCost of the equipment = 9,000 Residual value = 900\nDepreciation rate = 10%\nUseful life = 10 years (since the depreciation rate is 10%)\nFirst, calculate the annual depreciation:\nDepreciation Expense = (9,000 - 900) / 10\n= 8,100 / 10\n= 810\nTherefore, the depreciation charge for the second year would still be #810.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-071490",
+    "subject": "Principles of Accounts",
+    "year": "2024",
+    "question": "An equipment costing # 9,000 has an estimated residual value of #900, and is depreciated at 10% per annum. What is the depreciation charge for the three using diminishing balance method?",
+    "options": {
+      "A": "#990",
+      "B": "#900",
+      "C": "#729",
+      "D": "#810"
+    },
+    "answer": "C",
+    "explanation": "Net Book Value at the beginning of Year 2 = Original cost - Depreciation charge for Year 1\nYear 1 depreciation charge = Original cost x Depreciation rate\n= #9,000 x 10%\n= #900\nNet Book Value at the beginning of Year 2 = #9,000 - #900\n= #8,100\nNow, we can calculate the depreciation charge for Year 2 using the diminishing balance method:\nDepreciation charge for Year 2 = Net Book Value at the beginning of Year 2 x Depreciation rate = # 8,100 x 10%\n= #810\nFinally, we can calculate the depreciation charge for Year 3 using the same method:\nNet Book Value at the beginning of Year 3 = Net Book Value at the beginning of Year 2 - Depreciation charge for Year 2\n= #8,100 - #810\n= #7,290\nDepreciation charge for Year 3 = Net Book Value at the beginning of Year 3 x Depreciation rate\n= #7,290 x 10%\n= #729",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-071491",
+    "subject": "Principles of Accounts",
+    "year": "2024",
+    "question": "Goodwill is taken into account in partnership business when",
+    "options": {
+      "A": "the business is being dissolved",
+      "B": "the business has good customer relations",
+      "C": "a new partner is admitted",
+      "D": "when the business is making huge profit"
+    },
+    "answer": "C",
+    "explanation": "When a new partner joins the existing partnership, they bring in capital or expertise. The existing goodwill of th business (positive reputation, customer base, etc.) might justify paying the existing partners a premium above the book value of their capital investment. This premium is recorded as goodwill.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-071492",
+    "subject": "Principles of Accounts",
+    "year": "2024",
+    "question": "When discount is allowed, the accounting entry is debit discount allowed account and credit ____ account",
+    "options": {
+      "A": "suspense",
+      "B": "expense",
+      "C": "creditor",
+      "D": "debtor"
+    },
+    "answer": "D",
+    "explanation": "The accounting entry is to debit the discount allowed account and credit the debtor account.\nDiscount Allowed: This account represents the reduction in the selling price of goods or services offered to a customer, typically in exchange for prompt payment or large purchases. Since it reduces the business's revenue, it's debited as an expense.\nDebtor: This account represents the amount owed by a customer to the business for goods or services purchase on credit. When a discount is allowed, the customer's outstanding debt is reduced, so the debtor account is credited.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-071493",
+    "subject": "Principles of Accounts",
+    "year": "2024",
+    "question": "A partner whose liability does not extend beyond the amount of capital contributed by him is known as",
+    "options": {
+      "A": "general partner",
+      "B": "active partner",
+      "C": "limited partner",
+      "D": "legal partner"
+    },
+    "answer": "C",
+    "explanation": "Because of the nature of their interest in a business, silent partners have limited liability that extends only up to the amount of capital they invest in the business.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-071494",
+    "subject": "Principles of Accounts",
+    "year": "2024",
+    "question": "Depriciation is?",
+    "options": {
+      "A": "an appropriation of profit",
+      "B": "estimated life of an asset",
+      "C": "loss in the value of fixed asset",
+      "D": "increase in asset value"
+    },
+    "answer": "C",
+    "explanation": "Depreciation refers to the gradual decrease in the value of a fixed asset over time due to factors such as wear an tear, obsolescence, or passage of time. It represents a decrease in the asset's value rather than an increase. As assets are used or become outdated, their value diminishes, which is reflected as depreciation in the financial statements.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-071495",
+    "subject": "Principles of Accounts",
+    "year": "2024",
+    "question": "Who among the following developed the idea of double entry book-keeping?",
+    "options": {
+      "A": "FrankWood",
+      "B": "Omuya James",
+      "C": "James Lucas",
+      "D": "Francia Luca Pacioli"
+    },
+    "answer": "D",
+    "explanation": "Francia Luca Pacioli, often referred to as Luca Pacioli, is credited with developing the idea of double-entry bookkeeping. He was an Italian mathematician and Franciscan friar who lived during the late 15th and early 16th centuries.\nIn 1494, Pacioli published a book called \"Summa de Arithmetica, Geometria, Proportioni et Proportionalita,” which included a section on bookkeeping. This section introduced the concept of double-entry bookkeeping, which revolutionized the field of accounting.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-071496",
+    "subject": "Principles of Accounts",
+    "year": "2024",
+    "question": "Which of the following is a characteristics of a limited liability company?",
+    "options": {
+      "A": "death of a shareholder dissolves the company",
+      "B": "Owned by the directors",
+      "C": "separated from the owners",
+      "D": "profits are shared equally"
+    },
+    "answer": "C",
+    "explanation": "A limited liability company (LLC) is a business structure that offers the owners (referred to as members) limite liability protection. This means that the personal assets of the owners are separate from the liabilities and debts of the company. The owners' liability is limited to their investment in the company, and their personal assets an generally protected from company obligations.\nThis separation of the company's liabilities from the owners' personal assets is a key characteristic of an LLC. It provides a layer of protection for the owners in case the company faces financial difficulties or legal issues.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-071498",
+    "subject": "Principles of Accounts",
+    "year": "2024",
+    "question": "A method of stock valuation is",
+    "options": {
+      "A": "accural",
+      "B": "owing",
+      "C": "advance",
+      "D": "SAP"
+    },
+    "answer": "D",
+    "explanation": "The Simple Average Price (SAP) method is a stock valuation method where the average cost of all units of stock is calculated and used as the value for inventory. This method takes the total cost of goods available for sale and divides it by the total number of units to determine the average price. The average price is then multiplied by th number of units on hand to calculate the value of the inventory",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-071500",
+    "subject": "Principles of Accounts",
+    "year": "2024",
+    "question": "The opening stock at the beginning of an accounting period represents",
+    "options": {
+      "A": "goods returned from last accounting period",
+      "B": "cost of goods sold",
+      "C": "cost of goods purchased",
+      "D": "goods available for sale"
+    },
+    "answer": "D",
+    "explanation": "The opening stock is essentially a snapshot of the inventory you have on hand at the beginning of a new accounting period, ready to be sold or used in production. It serves as the starting point for your inventory calculations",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-071501",
+    "subject": "Principles of Accounts",
+    "year": "2024",
+    "question": "Where there is no partnership agreement, a partner who advances loan to the partnership is entitled to ____ Interest",
+    "options": {
+      "A": "2%",
+      "B": "15%",
+      "C": "10%",
+      "D": "5%"
+    },
+    "answer": "D",
+    "explanation": "In the absence of a partnership agreement specifying otherwise, a partner who advances a loan to the partnership is typically entitled to interest at the rate prescribed by the laws of the relevant jurisdiction. While this can vary depending on the jurisdiction, a common default rate is 5%.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-071502",
+    "subject": "Principles of Accounts",
+    "year": "2024",
+    "question": "Which of the following is not required in preparing a statement of affairs?",
+    "options": {
+      "A": "fixed assets",
+      "B": "net profit",
+      "C": "accruals",
+      "D": "cash in hand"
+    },
+    "answer": "B",
+    "explanation": "A statement of affairs is a financial statement that provides a snapshot of an organization's financial position at specific point in time. It typically includes information about assets, liabilities, and capital.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-071504",
+    "subject": "Principles of Accounts",
+    "year": "2024",
+    "question": "The permanent memory of a computer is the",
+    "options": {
+      "A": "ROM",
+      "B": "RAM",
+      "C": "ALU",
+      "D": "CPU"
+    },
+    "answer": "A",
+    "explanation": "Read-Only Memory (ROM) is a type of computer memory that stores data and instructions that are permanently written during the manufacturing process. It retains its content even when the computer is powered off or restarted. The data stored in ROM cannot be modified or erased by normal computer operations.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-071505",
+    "subject": "Principles of Accounts",
+    "year": "2024",
+    "question": "The coming together of two sole trading businesses to form a partnership is",
+    "options": {
+      "A": "combination",
+      "B": "acquisition",
+      "C": "amalgamation",
+      "D": "association"
+    },
+    "answer": "C",
+    "explanation": "Amalgamation specifically describes the merging of two or more businesses into a single entity. In this case, the two sole trading businesses would combine their assets, liabilities, and operations to form a new partnership.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-071507",
+    "subject": "Principles of Accounts",
+    "year": "2024",
+    "question": "Which of the following is a function of the operating system of a computer?",
+    "options": {
+      "A": "controls the input and output peripherals",
+      "B": "used to enter data",
+      "C": "has magnetic surface for storage",
+      "D": "used to display data"
+    },
+    "answer": "A",
+    "explanation": "The operating system acts as a bridge between the hardware (physical components) and the software (programs\non a computer. It manages various tasks, including:\nControlling peripheral devices (printers, scanners, etc.)\nManaging memory allocation\nHandling file systems\nProviding a user interface (UI) for interaction\nFacilitating process execution (running programs)",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-071508",
+    "subject": "Principles of Accounts",
+    "year": "2024",
+    "question": "The value of assets on dissolution of partnership is debited to realization account and credited to ___ account",
+    "options": {
+      "A": "bank",
+      "B": "asset",
+      "C": "dissolution",
+      "D": "cash"
+    },
+    "answer": "D",
+    "explanation": "The realization account is used to record the sale of assets and settlement of liabilities during the dissolution process.\nWhen assets are sold, cash is received. This cash is credited to the cash account to reflect the increase in cash holdings.\nUltimately, the goal of dissolution is to convert all assets into cash, settle liabilities, and distribute any remainin cash among the partners according to their profit-sharing ratios.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-071509",
+    "subject": "Principles of Accounts",
+    "year": "2024",
+    "question": "Ifedapo Local Council has the following details for 2008\n #\n Fines\n 5000\n Allocation from state government\n 20000\n Tenement rates\n 10000\n Licences\n 12000\n Hospital beds\n 8000\n Ambulance\n 13000\n Salaries\n 15000\n Vehicles fueling\n 7000\n The council's expenditure was",
+    "options": {
+      "A": "#28,000",
+      "B": "#21,000",
+      "C": "#20,000",
+      "D": "#13,000"
+    },
+    "answer": "B",
+    "explanation": "Capital expenditure = Hospital beds (8000) + Ambulance (13000) = #21,000\nNote that the question is only asking for the value of capital expenditure",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-071510",
+    "subject": "Principles of Accounts",
+    "year": "2024",
+    "question": "Ifedapo Local Council has the following details for 2008\n #\n Fines\n 5000\n Allocation from state government\n 20000\n Tenement rates\n 10000\n Licences\n 12000\n Hospital beds\n 8000\n Ambulance\n 13000\n Salaries\n 15000\n Vehicles fueling\n 7000\n The council's expenditure for the year was",
+    "options": {
+      "A": "#43,000",
+      "B": "#35,000",
+      "C": "#30,000",
+      "D": "#22,000"
+    },
+    "answer": "D",
+    "explanation": "Expenditure:\n#15,000 (Salaries) + #7,000 (Vehicles fueling)\n= #22,000\nNote that the question is only asking for expenditure and not capital or recurrent expenditure.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-071511",
+    "subject": "Principles of Accounts",
+    "year": "2024",
+    "question": "Ifedapo Local Council has the following details for 2008\n #\n Fines\n 5000\n Allocation from state government\n 20000\n Tenement rates\n 10000\n Licences\n 12000\n Hospital beds\n 8000\n Ambulance\n 13000\n Salaries\n 15000\n Vehicles fueling\n 7000\n The Local Council's revenue for 2008 was",
+    "options": {
+      "A": "#47,000",
+      "B": "#37,000",
+      "C": "#42,000",
+      "D": "#27,000"
+    },
+    "answer": "A",
+    "explanation": "Fines: #5,000\nAllocation from state government: #20,000\nTenement rates: #10,000\nLicences: #12,000\nTotal Revenue: # 5,000 + # 20,000 + #10,000 + #12,000 = #47,000",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-071512",
+    "subject": "Principles of Accounts",
+    "year": "2024",
+    "question": "Purchase Ledger Control Account\n #\n #\n Cash paid to debtors\n 15000\n Balance c/d\n 5000\n Bills payable\n 3000\n Purchase journal\n 30000\n Discount receive\n 2500\n Return outward\n 1500\n Sales ledger\n 1200\n Balance c/d\n 11800\n 35000\n 35000\n The item sales ledger #1,200 represents",
+    "options": {
+      "A": "cash paid to supplier",
+      "B": "amount due from suppliers",
+      "C": "cash purchases",
+      "D": "credit purchase"
+    },
+    "answer": "B",
+    "explanation": "The item \"Sales ledger #1,200\" represents the amount due from customers.\nIn the given Purchase Ledger Control Account information, the entry \"Sales ledger\" has a value of #1,200. This entry represents the total value of sales made to customers during the accounting period.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-071513",
+    "subject": "Principles of Accounts",
+    "year": "2024",
+    "question": "Purchase Ledger Control Account\n #\n #\n Cash paid to debtors\n 15000\n Balance c/d\n 5000\n Bills payable\n 3000\n Purchase journal\n 30000\n Discount receive\n 2500\n Return outward\n 1500\n Sales ledger\n 1200\n Balance c/d\n 11800\n 35000\n 35000\n The amount #30,000 represents",
+    "options": {
+      "A": "cash purchases",
+      "B": "cash paid to supplier",
+      "C": "credit purchases",
+      "D": "amount due from supplier"
+    },
+    "answer": "C",
+    "explanation": "In the given Purchase Ledger Control Account information, the entry \"Purchase journal\" has a value of #30,000. This entry represents the total value of purchases made on credit from suppliers during the accounting period.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-071514",
+    "subject": "Principles of Accounts",
+    "year": "2024",
+    "question": "Purchase Ledger Control Account\n #\n #\n Cash paid to debtors\n 15000\n Balance c/d\n 5000\n Bills payable\n 3000\n Purchase journal\n 30000\n Discount receive\n 2500\n Return outward\n 1500\n Sales ledger\n 1200\n Balance c/d\n 11800\n 35000\n 35000\n The balance of #11,800 represents the amount",
+    "options": {
+      "A": "of balance required",
+      "B": "of purchases made",
+      "C": "receivable from creditor",
+      "D": "payable to the creditor"
+    },
+    "answer": "D",
+    "explanation": "A Purchase Ledger Control Account is used to track and summarize the transactions related to purchases made from creditors. The balance on the credit side of the account represents the total purchases made from the creditors, while the balance on the debit side represents the payments made to the creditors.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-071515",
+    "subject": "Principles of Accounts",
+    "year": "2024",
+    "question": "The following extracts are made from the books of Agama Enterprises.\n Motor van (cost)\n 120000\n Life span\n 4 years\n rate of Depreciation\n 40%\n Method of depreciation used is Diminishing Balance The scrap value of the asset at the end of year four is",
+    "options": {
+      "A": "#15,552",
+      "B": "#10,368",
+      "C": "#10,375",
+      "D": "#17,280"
+    },
+    "answer": "B",
+    "explanation": "Year 1:\n Depreciation = (Book value at the beginning of the year) x (Depreciation rate) = (#120,000) x (40%)\n= #48,000\nBook value at the end of Year 1 = Cost - Depreciation\n= #120,000 - #48,000\n= #72,000\nYear 2:\nDepreciation = (Book value at the beginning of the year) x (Depreciation rate) = (#72,000) x (40%)\n= #28,800\nBook value at the end of Year 2 = Book value at the end of Year 1 - Depreciation = #72,000 - #28,800\n= #43,200\nYear 3:\nDepreciation = (Book value at the beginning of the year) x (Depreciation rate) = (#43,200) x (40%)\n= #17,280\nBook value at the end of Year 3 = Book value at the end of Year 2 - Depreciation = #43,200 - #17,280\n= #25,920\nYear 4:\nDepreciation = (Book value at the beginning of the vear) x (Depreciation rate)",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-071516",
+    "subject": "Principles of Accounts",
+    "year": "2024",
+    "question": "The following extracts are made from the books of Agama Enterprises.\n Motor van (cost)\n 120000\n Life span\n 4 years\n rate of Depreciation\n 40%\n Method of depreciation used is Diminishing Balance The depreciation charge for year two is",
+    "options": {
+      "A": "#28,800",
+      "B": "#48,000",
+      "C": "#17,280",
+      "D": "#10,370"
+    },
+    "answer": "A",
+    "explanation": "First, we calculate the depreciation for the first year: Depreciation for year one = Cost x Rate of Depreciation = 120,000 x 40%\n= 48,000\nNext, we calculate the remaining book value after the first year: Book value after year one = Cost - Depreciation for year one\n= 120,000 - 48,000\n= 72,000\nTo calculate the depreciation charge for year two, we apply the rate of depreciation to the remaining book value Depreciation for year two = Remaining book value x Rate of Depreciation\n= 72,000 x 40%\n= 28,800",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-071517",
+    "subject": "Principles of Accounts",
+    "year": "2024",
+    "question": "#\n Stock 1/1/09\n 2200\n Purchases\n 18000\n Sales\n 27000\n Salaries\n 1500\n Rejection in doubtful debts\n 500\n Office expenses\n 1100\n Other expenses\n 1300\n Stock 31/12/09\n 1000\n The cost of goods sold is",
+    "options": {
+      "A": "#21,200",
+      "B": "#20,200",
+      "C": "#19,200",
+      "D": "#18,800"
+    },
+    "answer": "C",
+    "explanation": "Cost of Goods Sold (COGS) = Opening Stock (1-01-2009) + Purchases - Closing Stock (31-12-2009)\nCOGS #2,200+ #18,000 - #1,000\nCOGS #19,200",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-071518",
+    "subject": "Principles of Accounts",
+    "year": "2024",
+    "question": "#\n Stock 1/1/09\n 2200\n Purchases\n 18000\n Sales\n 27000\n Salaries\n 1500\n Rejection in doubtful debts\n 500\n Office expenses\n 1100\n Other expenses\n 1300\n Stock 31/12/09\n 1000\n The net profit is",
+    "options": {
+      "A": "#3,400",
+      "B": "#4,400",
+      "C": "#3,900",
+      "D": "#3,800"
+    },
+    "answer": "A",
+    "explanation": "COGS = #2,200 (Opening Stock) + #18,000 (Purchases) - #1,000 (Closing Stock) COGS\n#19,200\nCalculate the Gross Profit:\nGross Profit = Sales - COGS\nGross Profit = # 27,000 (Sales) - #19,200 (COGS)\nGross Profit = #7,800\nCalculate the Net Profit:\nTotal Operating Expenses = #1,500 + #500 + #1,100 + # 1,300 = # 4,400\nNet Profit = Gross Profit - Operating Expenses\nNet Profit = #7,800 (Gross Profit) - # 4,400 (Operating Expenses)\nNet Profit #3,400\n=",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-071519",
+    "subject": "Principles of Accounts",
+    "year": "2024",
+    "question": "#\n Stock 1/1/09\n 2200\n Purchases\n 18000\n Sales\n 27000\n Salaries\n 1500\n Rejection in doubtful debts\n 500\n Office expenses\n 1100\n Other expenses\n 1300\n Stock 31/12/09\n 1000\n The total expenses is",
+    "options": {
+      "A": "#3,900",
+      "B": "#3,800",
+      "C": "#4,400",
+      "D": "#3,400"
+    },
+    "answer": "A",
+    "explanation": "Total Operating Expenses = #1,500 (Salaries) + #1,100 (Office Expenses) + #1,300 (Other Expenses) Total Operating Expenses = #3,900",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-071520",
+    "subject": "Principles of Accounts",
+    "year": "2024",
+    "question": "#\n #\n Debtors\n 2000\n 6000\n Stock\n 1000\n 1300\n Discount allowed\n 500\n Cash received from debtors\n 10000\n Sales for the year is",
+    "options": {
+      "A": "#14,000",
+      "B": "#10,500",
+      "C": "#14,500",
+      "D": "#16,500"
+    },
+    "answer": "A",
+    "explanation": "Sales for the year = 10,000 +60000 - 2000 = #14,000\nNote that: the question is not asking to prepare a sales ledger but rather, the figure of sales only.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-071521",
+    "subject": "Principles of Accounts",
+    "year": "2024",
+    "question": "The following balances was exgtracted from the books of Oluwalambe Ltd, manufacturer, on 31st December 2007\n Stock of raw materials 1 - 1 - 2007\n 8000\n Purchase of raw materials\n 450000\n Stock of raw materials 31 - 12 - 2007\n 95000\n Direct wages\n 65000\n Indirect wages\n 28000\n Depreciation on plants\n 32000\n Factory rent\n 3500\n Work in progress 1- 1- 2007\n 32500\n Work in progress 31 - 12- 2007\n 37500\n The prime cost is",
+    "options": {
+      "A": "#500,000",
+      "B": "#527,500",
+      "C": "#530,000",
+      "D": "#463,000"
+    },
+    "answer": "A",
+    "explanation": "Prime Cost = Direct Materials Cost + Direct Labor Cost\nDirect Materials Cost (Cost of Raw Materials Consumed): We have already calculated this in the previous question and found it to be #435,000\nPrime Cost = #435,000 (Direct Materials) + #65,000 (Direct Labor)\nPrime Cost = #500,000",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-071522",
+    "subject": "Principles of Accounts",
+    "year": "2024",
+    "question": "The following balances was exgtracted from the books of Oluwalambe Ltd, manufacturer, on 31st December 2007\n Stock of raw materials 1 - 1 - 2007\n 8000\n Purchase of raw materials\n 450000\n Stock of raw materials 31 - 12 - 2007\n 95000\n Direct wages\n 65000\n Indirect wages\n 28000\n Depreciation on plants\n 32000\n Factory rent\n 3500\n Work in progress 1- 1- 2007\n 32500\n Work in progress 31 - 12- 2007\n 37500\n Factory overhead cost is",
+    "options": {
+      "A": "#63,500",
+      "B": "#68,500",
+      "C": "#58,500",
+      "D": "#12,800"
+    },
+    "answer": "A",
+    "explanation": "Factory Overhead Cost = Indirect Wages + Depreciation on Plants + Factory Rent\nFactory Overhead Cost = #28,000 + #32,000 + #3,500\nFactory Overhead Cost = #63,500",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-071523",
+    "subject": "Principles of Accounts",
+    "year": "2024",
+    "question": "The following balances was extracted from the books of Oluwalambe Ltd, manufacturer, on 31st December 2007\n Stock of raw materials 1 - 1 - 2007\n 8000\n Purchase of raw materials\n 450000\n Stock of raw materials 31 - 12 - 2007\n 95000\n Direct wages\n 65000\n Indirect wages\n 28000\n Depreciation on plants\n 32000\n Factory rent\n 3500\n Work in progress 1- 1- 2007\n 32500\n Work in progress 31 - 12- 2007\n 37500\n Cost of goods produced is",
+    "options": {
+      "A": "#520,000",
+      "B": "#530,000",
+      "C": "#558,500",
+      "D": "#559,000"
+    },
+    "answer": "C",
+    "explanation": "Cost of Goods Produced = Prime Cost + Factory Overhead Cost + Opening Work in Progress - Closing Work in Progress\nPrime Cost: #500,000 (from previous question) Factory Overhead Cost: #63,500 (from previous question)\nCost of Goods Produced = #500,000 + #63,500 + #32,500 - #37,500\nCost of Goods Produced = #558,500",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-071524",
+    "subject": "Principles of Accounts",
+    "year": "2024",
+    "question": "The following balances were extracted from the books of Adama Ltd on 31st August 2007\n #\n Sales\n 200000\n Drawings\n 10000\n Land and building\n 70000\n Furniture\n 10000\n Debtors\n 50000\n Creditors\n 35000\n Capital\n 85000\n Bank\n 10000\n General expenses\n 10000\n Stock ( 31-08-2007)\n 10000\n Purchases\n 140000\n Stock (1-09- 2006)\n 20000\n Percentage of net profit to sale is",
+    "options": {
+      "A": "10%",
+      "B": "40%",
+      "C": "30%",
+      "D": "20%"
+    },
+    "answer": "D",
+    "explanation": "Calculate the Cost of Goods Sold (COGS):\nCOGS = Opening Stock (1-09-2006) + Purchases - Closing Stock (31-08-2007)\nCOGS #20,000+ #140,000 - #10,000\n=\nCOGS #150,000\nCalculate the Gross Profit:\nGross Profit = Sales - COGS\nGross Profit = # 200,000 - #150,000\nGross Profit = #50,000\nCalculate the Net Profit:\nNet Profit = Gross Profit - General Expenses Net Profit = #50,000 - #10,000\nNet Profit = #40,000\nCalculate the Net Profit Percentage:\nNet Profit Percentage = (Net Profit / Sales) x 100 Net Profit Percentage = (#40,000 / #200,000) x 100 Net Profit Percentage =20%",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-071525",
+    "subject": "Principles of Accounts",
+    "year": "2024",
+    "question": "The following balances were extracted from the books of Adama Ltd on 31st August 2007\n #\n Sales\n 200000\n Drawings\n 10000\n Land and building\n 70000\n Furniture\n 10000\n Debtors\n 50000\n Creditors\n 35000\n Capital\n 85000\n Bank\n 10000\n General expenses\n 10000\n Stock ( 31-08-2007)\n 10000\n Purchases\n 140000\n Stock (1-09- 2006)\n 20000\n Total fixed assets is",
+    "options": {
+      "A": "#70,000",
+      "B": "#150,000",
+      "C": "#165,000",
+      "D": "#80,000"
+    },
+    "answer": "D",
+    "explanation": "Total Fixed Assets = Land and Building + Furniture\nTotal Fixed Assets = #70,000+ #10,000\nTotal Fixed Assets = #80,000",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-071526",
+    "subject": "Principles of Accounts",
+    "year": "2024",
+    "question": "The following balances were extracted from the books of Adama Ltd on 31st August 2007\n #\n Sales\n 200000\n Drawings\n 10000\n Land and building\n 70000\n Furniture\n 10000\n Debtors\n 50000\n Creditors\n 35000\n Capital\n 85000\n Bank\n 10000\n General expenses\n 10000\n Stock ( 31-08-2007)\n 10000\n Purchases\n 140000\n Stock (1-09- 2006)\n 20000\n The gross profit is",
+    "options": {
+      "A": "#40,000",
+      "B": "#50,000",
+      "C": "#70,000",
+      "D": "#60,000"
+    },
+    "answer": "B",
+    "explanation": "Calculate the Cost of Goods Sold (COGS):\n-\nCOGS = Opening Stock (1-09-2006) + Purchases - Closing Stock (31-08-2007)\nCOGS = # 20,000 + #140,000 - #10,000\n=\nCOGS #150,000\nCalculate the Gross Profit:\nGross Profit = Sales - COGS\nGross Profit = # 200,000 - #150,000\nGross Profit = #50,000",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-071527",
+    "subject": "Principles of Accounts",
+    "year": "2024",
+    "question": "The following balances were extracted from the books of Adama Ltd on 31st August 2007\n #\n Sales\n 200000\n Drawings\n 10000\n Land and building\n 70000\n Furniture\n 10000\n Debtors\n 50000\n Creditors\n 35000\n Capital\n 85000\n Bank\n 10000\n General expenses\n 10000\n Stock ( 31-08-2007)\n 10000\n Purchases\n 140000\n Stock (1-09- 2006)\n 20000\n The current ratio is",
+    "options": {
+      "A": "3:1",
+      "B": "2:1",
+      "C": "1:1",
+      "D": "1.2:1"
+    },
+    "answer": "B",
+    "explanation": "Calculate Total Current Assets:\nTotal Current Assets = Debtors + Stock + Bank\nTotal Current Assets = #50,000+ #10,000 + #10,000\nTotal Current Assets = #70,000\nCalculate the Current Ratio (assuming #35,000 current liabilities): Current Ratio = Total Current Assets / Current Liabilities\nCurrent Ratio = #70,000/ #35,000\nCurrent Ratio = 2/1",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-071528",
+    "subject": "Principles of Accounts",
+    "year": "2024",
+    "question": "The following balances were extracted from the books of Onuoha, a trader on 31st December 2005\n Audit fee\n 12000\n General expenses\n 30000\n Purchases\n 70000\n Commission paid\n 30000\n Stock (1 - 01 - 2005)\n 10000\n Stock ( 31 - 12 - 2005)\n 15000\n Sales\n 120000\n The gross profit is",
+    "options": {
+      "A": "#35,000",
+      "B": "#45,000",
+      "C": "#55,000",
+      "D": "#25,000"
+    },
+    "answer": "C",
+    "explanation": "Calculate the Cost of Goods Sold (COGS): COGS = Opening Stock (1-01-2005) + Purchases - Closing Stock (31-12-2005) COGS = #10,000 + #70,000 - #15,000 COGS = #65,000\nCalculate the Gross Profit: Gross Profit = Sales - COGS Gross Profit = #120,000 - #65,000 Gross Profit = #55,000",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-068200",
+    "subject": "Principles of Accounts",
+    "year": "2023",
+    "question": "The following are importance of branch account except",
+    "options": {
+      "A": "it allows fraud and wastage of resources",
+      "B": "it assist the organization to determine the performance of a branch manager",
+      "C": "it enable the organization to determine the branch that is making either profit or loss",
+      "D": "it allows proper control over the branch by the head office"
+    },
+    "answer": "A",
+    "explanation": "The importance and objectives of branch account are:\n- to access the performance of the branches\n- to prevent wastage\n- to prevent fraud and other malpractices\n- to ascertain the profit or loss for each branch",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-068201",
+    "subject": "Principles of Accounts",
+    "year": "2023",
+    "question": "The use of three column cash book is determined by",
+    "options": {
+      "A": "trade discount",
+      "B": "cash transaction",
+      "C": "bank transaction",
+      "D": "cash discount"
+    },
+    "answer": "D",
+    "explanation": "The cash discount is allowed for prompt payment of an account or for payment within a specified period of time. It is divided into discount allowed and discount received.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-068203",
+    "subject": "Principles of Accounts",
+    "year": "2023",
+    "question": "The authority warrant issued prior to the approval of the appropriate bill at the begining of the year",
+    "options": {
+      "A": "contigencies",
+      "B": "reserved expenditure warrant",
+      "C": "annual general warrant",
+      "D": "provisional general warrant"
+    },
+    "answer": "D",
+    "explanation": "Provisional general warrant is used to release fund for the payment of emolument and other services before the budget is approved. It will be in operation for four months.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-068204",
+    "subject": "Principles of Accounts",
+    "year": "2023",
+    "question": "The following appears in the trading account except",
+    "options": {
+      "A": "carriage inward",
+      "B": "opening stock",
+      "C": "carriage outward",
+      "D": "sales"
+    },
+    "answer": "C",
+    "explanation": "Carriage outward is an expenses and it does not appear in the trading account but appears in the profit and loss account.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-068205",
+    "subject": "Principles of Accounts",
+    "year": "2023",
+    "question": "₦\n Debtors opening\n 4000\n Debtors closing\n 1500\n Cash received from debtors\n 8500\n Bad debts written off\n 350\n Discount allowed\n 500\n Discount received\n 1000\n What is the amount of sales for the year?",
+    "options": {
+      "A": "₦6850",
+      "B": "₦6650",
+      "C": "₦3850",
+      "D": "₦1550"
+    },
+    "answer": "A",
+    "explanation": "The amount of sales for the year is calculated using the formula: Opening Debtors + Sales - Cash received from debtors - Closing Debtors + Bad debts written off + Discount allowed - Discount received. Plugging in the given values, we get: 4000 + Sales - 8500 - 1500 + 350 + 500 - 1000 = Sales. Solving for Sales, we get Sales = 6850.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-068206",
+    "subject": "Principles of Accounts",
+    "year": "2023",
+    "question": "The principle of double entry developed from the axioms of accounting equation is given as",
+    "options": {
+      "A": "Liabilties + Equity = Net assets",
+      "B": "Assets + Equity = Liabilities",
+      "C": "Liabilities + Equity = Assets",
+      "D": "Assets + Liability = Equity"
+    },
+    "answer": "C",
+    "explanation": "The accounting equation states that:\n- Capital( Equity) = Assets - Liabilities\n- Assets = Capital (Equity) - Liabilties\n- Liabilties = Assets - Capital (Equity)\n- Equity(Capital ) = Assets",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-068207",
+    "subject": "Principles of Accounts",
+    "year": "2023",
+    "question": "A part of public company's profit belonging to the shareholders is",
+    "options": {
+      "A": "right issue",
+      "B": "bonus",
+      "C": "dividends",
+      "D": "public issue"
+    },
+    "answer": "C",
+    "explanation": "Dividends are a part of a public company's profit that is distributed to shareholders. It is a way for companies to distribute a portion of their earnings back to their shareholders. Public issue, bonus, and right issue are not parts of a company's profit that belong to the shareholders.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-068208",
+    "subject": "Principles of Accounts",
+    "year": "2023",
+    "question": "Accounting entry for dissolution expenses is",
+    "options": {
+      "A": "Dr : Partnership account ;Cr: Realization account",
+      "B": "Dr: Revaluation account; Cr: Partnership account",
+      "C": "Dr: Realization account; Cr: Cash account",
+      "D": "Dr: Partners current account; Cr: Realization account"
+    },
+    "answer": "C",
+    "explanation": "When dissolution expenses are paid, the Realization account is debited because it represents the expenses related to the dissolution of the partnership. The Cash account is credited because cash is going out of the business to pay for these expenses. Hence, the correct accounting entry is 'Dr: Realization account; Cr: Cash account'.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-068209",
+    "subject": "Principles of Accounts",
+    "year": "2023",
+    "question": "One of the options below is not the source of income for non - profit organization",
+    "options": {
+      "A": "ordinary shares",
+      "B": "donations",
+      "C": "subscription/dues",
+      "D": "entrance fees"
+    },
+    "answer": "C",
+    "explanation": "Subscription is the contribution made by the members to the club or society at regular intervals. It can be paid by members in advance or in arrears.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-068210",
+    "subject": "Principles of Accounts",
+    "year": "2023",
+    "question": "Which of these is the main source document for recording cash paid into bank?",
+    "options": {
+      "A": "invoice",
+      "B": "credit note",
+      "C": "cheque book",
+      "D": "pay-in-slip"
+    },
+    "answer": "D",
+    "explanation": "A pay-in-slip is a bank deposit that is used to deposit money into a bank account. It includes information such as date, account number, amount to be paid etc.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-068213",
+    "subject": "Principles of Accounts",
+    "year": "2023",
+    "question": "#\n Stock Jan 1\n 2600\n Purchases\n 4000\n Carriage inwards\n 500\n Sales\n 9000\n Carriage outwards\n 500\n Determine the net profit",
+    "options": {
+      "A": "#4,000",
+      "B": "#4,500",
+      "C": "#5,000",
+      "D": "#1,400"
+    },
+    "answer": "D",
+    "explanation": "Cost of goods sold = 2600 + 4000 + 500\n= 7100\nGross profit = 9000 - 7100\n= 1900\nTherefore, Net profit = Gross profit - Expenses\n= 1900 - 500\n= ₦1400",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-068215",
+    "subject": "Principles of Accounts",
+    "year": "2023",
+    "question": "Subscription in advance is treated in the balance sheet as a",
+    "options": {
+      "A": "fixed asset",
+      "B": "long term liability",
+      "C": "current asset",
+      "D": "current liability"
+    },
+    "answer": "D",
+    "explanation": "Subscription in advance is the sum of money prepaid by the members of club representing their dues for next year. It is treated as a liability in the balance sheet.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-068218",
+    "subject": "Principles of Accounts",
+    "year": "2023",
+    "question": "₦\n Balance as per cash book\n 5467\n Uncredited cheques\n 4410\n Unpresented cheques\n 19404\n The balance as per bank statement is",
+    "options": {
+      "A": "₦20,461",
+      "B": "₦21,091",
+      "C": "₦21,109",
+      "D": "₦19,021"
+    },
+    "answer": "A",
+    "explanation": "The balance as per bank statement is calculated by adding the balance as per cash book and the unpresented cheques then subtracting the uncredited cheques. Therefore, the balance as per bank statement is ₦5467 + ₦19404 - ₦4410 = ₦20,461. Unpresented cheques are cheques that have been issued by a company but have not yet cleared through the bank. Uncredited cheques are cheques that have been received by a company but have not yet cleared through the bank.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-068220",
+    "subject": "Principles of Accounts",
+    "year": "2023",
+    "question": "When goods are received from head office, head office will be credited while",
+    "options": {
+      "A": "sales will be debited",
+      "B": "requisition will be debited",
+      "C": "issue will be debited",
+      "D": "purchases will be debited"
+    },
+    "answer": "D",
+    "explanation": "Goods received from head office\nAccounting entries:\nDr: Purchase account\nCr: Head office current account",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-068221",
+    "subject": "Principles of Accounts",
+    "year": "2023",
+    "question": "Changes in the profit sharing ratio may occur as a result of\nI. skill contributed by partners\nII. health status\nIII. old age\nIV. Intangible asset increase",
+    "options": {
+      "A": "I, III and IV",
+      "B": "I and III",
+      "C": "I, II and III",
+      "D": "I, II and IV"
+    },
+    "answer": "C",
+    "explanation": "Change in profit sharing ratio may occur as a result of the following:\n- changes in skill contributed by partners\n- ill health\n- old age",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-068222",
+    "subject": "Principles of Accounts",
+    "year": "2023",
+    "question": "Given:\nI. Cash refunds\nII. Debit note issued\nIII. Dishnoured cheque\nIV. Purchases\nThe item on the credit side of purchase ledger control account includes",
+    "options": {
+      "A": "I, II and IV only",
+      "B": "I and IV only",
+      "C": "I and II only",
+      "D": "I, II and III only"
+    },
+    "answer": "B",
+    "explanation": "The item on the credit side of the purchase control account or total creditor control account are: purchase (credit), cash refunds, discount withdrawn, debit note received.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-068224",
+    "subject": "Principles of Accounts",
+    "year": "2023",
+    "question": "Given:\nI. It records subscription in arrears\nII. Payments of liabilities is effected\nIII. The account does not show if cash payment is revenue or capital expenditure\nIV. It performs the same function as cash book\nThe features of receipts and payment account includes:",
+    "options": {
+      "A": "III and IV",
+      "B": "I, II and IV",
+      "C": "II, III and IV",
+      "D": "I, II and III"
+    },
+    "answer": "C",
+    "explanation": "The features are:\n- include capital and revenue items\n- accruals and prepayments are not included\n- it is a real account\n- only actual receipts and payments are recorded\n- balance represent cash in hand",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-068225",
+    "subject": "Principles of Accounts",
+    "year": "2023",
+    "question": "Which of the following is used to service all operations of government?",
+    "options": {
+      "A": "general reserve fund",
+      "B": "consolidated revenue fund",
+      "C": "special operational fund",
+      "D": "consolidated reserve fund"
+    },
+    "answer": "B",
+    "explanation": "Consolidate revenue fund shows the total income derived by the government from all the sources of revenue.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-068226",
+    "subject": "Principles of Accounts",
+    "year": "2023",
+    "question": "The effect of transaction when cash is paid into the bank is?",
+    "options": {
+      "A": "bank balance decrease and cash balance increase",
+      "B": "cash balance decrease and bank balance increase",
+      "C": "bank balance decrease and cash balance decrease",
+      "D": "cash balance increase and bank balance increase"
+    },
+    "answer": "B",
+    "explanation": "When cash is paid into the bank, the cash balance decreases because you are taking cash out of your possession and depositing it into the bank. On the other hand, your bank balance increases because you are adding money to your bank account. Therefore, the effect of the transaction is that the cash balance decreases and the bank balance increases.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-068228",
+    "subject": "Principles of Accounts",
+    "year": "2023",
+    "question": "Which of these is not a subsidiary books?",
+    "options": {
+      "A": "sales day book",
+      "B": "purchase day book",
+      "C": "credit note",
+      "D": "return inward day book"
+    },
+    "answer": "C",
+    "explanation": "The subsidiary book is a book of original entr or prime entry which consists of: purchases day book, sales day book, returns inwards day book, returns outward day book, cash book, journal, petty cash book.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-068232",
+    "subject": "Principles of Accounts",
+    "year": "2023",
+    "question": "Salaries in arrears is treated in the balance sheet as a",
+    "options": {
+      "A": "current asset",
+      "B": "current liability",
+      "C": "long term liability",
+      "D": "fixed asset"
+    },
+    "answer": "B",
+    "explanation": "Salaries in arreas is an unpaid salary with amount due from the past. It is treated as current liabilities in the balance sheet.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-068234",
+    "subject": "Principles of Accounts",
+    "year": "2023",
+    "question": "Capital for a profit making organization is generated through",
+    "options": {
+      "A": "gift",
+      "B": "donation",
+      "C": "shares",
+      "D": "subscription"
+    },
+    "answer": "C",
+    "explanation": "Shares can be issued to the public for subscription. A lot of money can be raised to finance the operation of the business through the issue of new shares to members of the public.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-068235",
+    "subject": "Principles of Accounts",
+    "year": "2023",
+    "question": "One of the options below have the same features as the profit and loss account in non-profit organization",
+    "options": {
+      "A": "non profit account",
+      "B": "profit and loss account",
+      "C": "income and expenditure account",
+      "D": "receipts and payment account"
+    },
+    "answer": "C",
+    "explanation": "The income and expenditure account shows the summary of revenue and running costs of a non-profit making organization. It follows the same principles as the profit and loss account of a trading concern.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-068237",
+    "subject": "Principles of Accounts",
+    "year": "2023",
+    "question": "₦\n Plant and Machinery\n 190000\n Motor Vehicle\n 170000\n Stock\n 60000\n Current Liabilities\n 50000\n Purchase consideration\n 40000\n The goodwill is?",
+    "options": {
+      "A": "₦110,000",
+      "B": "₦30,000",
+      "C": "₦90,000",
+      "D": "₦80,000"
+    },
+    "answer": "B",
+    "explanation": "Goodwill = Purchase consideration - value of assets\nTotal value of assets = 190,000 + 170,000 + 60,000 - (50,000)\n= 370,000\nTherefore, Goodwill = 400,000 - 370,000\n= ₦30,000",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-068238",
+    "subject": "Principles of Accounts",
+    "year": "2023",
+    "question": "Which of these is not method of stock valuation?",
+    "options": {
+      "A": "FIFO method",
+      "B": "Base method",
+      "C": "Standard method",
+      "D": "LIFO method"
+    },
+    "answer": "C",
+    "explanation": "The methods of stock valuation are: FIFO, LIFO, Weighted Average Price Method, Simple Average Price Method, Base stock method.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-068239",
+    "subject": "Principles of Accounts",
+    "year": "2023",
+    "question": "An evidence of payment issued to a government ministry by a revenue collector is",
+    "options": {
+      "A": "treasury card",
+      "B": "payment voucher",
+      "C": "treasury receipt",
+      "D": "receipt voucher"
+    },
+    "answer": "D",
+    "explanation": "Receipt voucher are documents used for acknowledgement the receipt of public revenue. They must be issued out anytime revenue is collected by government ministries.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-068240",
+    "subject": "Principles of Accounts",
+    "year": "2023",
+    "question": "The account where the profit are distributed to the partner in their profit sharing ratio in partnership",
+    "options": {
+      "A": "appropriation account",
+      "B": "profit and loss account",
+      "C": "balance sheet",
+      "D": "trading account"
+    },
+    "answer": "A",
+    "explanation": "For a partnership, the primary purpose of the appropriation account is to show how profits are distributed among the partners.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-068241",
+    "subject": "Principles of Accounts",
+    "year": "2023",
+    "question": "The main purpose of transaction file is?",
+    "options": {
+      "A": "to record assets and liabilities",
+      "B": "to update income and expenses",
+      "C": "to make organization decision",
+      "D": "to update master files"
+    },
+    "answer": "D",
+    "explanation": "A transaction file is used to hold data during transaction processing. The file is later used to update the master file and audit daily, weekly or monthly transactions.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-068242",
+    "subject": "Principles of Accounts",
+    "year": "2023",
+    "question": "A double entry for a transaction that offsets one amount against another on both sides of the cashbook is a",
+    "options": {
+      "A": "original entry",
+      "B": "contract entry",
+      "C": "prime entry",
+      "D": "contra entry"
+    },
+    "answer": "D",
+    "explanation": "Contra entry shows that cash has been withdrawn from the office and deposited in the bank or withdrawals of cash from bank for office use. Contra entries affect both cash and bank accounts.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-068244",
+    "subject": "Principles of Accounts",
+    "year": "2023",
+    "question": "When starting with the cash book balance in preparing the bank reconciliation statement, the followings are added except",
+    "options": {
+      "A": "uncredited cheque",
+      "B": "credit transfer",
+      "C": "dividend",
+      "D": "unpresented cheque"
+    },
+    "answer": "A",
+    "explanation": "When starting with balanace as per cash book, unpresented cheques, dividend, credit transfers are added while uncredited cheques, bank charges, dishonoured cheuqes, standing order are substracted.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-068247",
+    "subject": "Principles of Accounts",
+    "year": "2023",
+    "question": "Discount allowed is enjoyed by",
+    "options": {
+      "A": "managers",
+      "B": "customers",
+      "C": "staff of the company",
+      "D": "suppliers"
+    },
+    "answer": "B",
+    "explanation": "Discount allowed is allowed by a firm to its customers when they pay their accounts quickly or promptly.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-068248",
+    "subject": "Principles of Accounts",
+    "year": "2023",
+    "question": "In manufacturing, depreciation of office machine is charged to",
+    "options": {
+      "A": "trading account",
+      "B": "balance sheet",
+      "C": "appropriation account",
+      "D": "profit and loss account"
+    },
+    "answer": "D",
+    "explanation": "Depreciation of office machine equipment is an administration expenses. Administration expenses comprises of cost of accounting and secretarial work.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-068249",
+    "subject": "Principles of Accounts",
+    "year": "2023",
+    "question": "₦\n ₦\n Bal. b/f\n 3,250\n Bal. b/f.\n 215\n Sales\n 19,075\n Bank\n 16,387.50\n Dishonoured cheque\n 625\n Discount\n 862.50\n Stopped cheque\n 250\n Returns inwards\n 325\n Bal c/d\n 230\n Set off\n 900\n Bal c/d\n 4740\n 23,430\n 23430\n Bal b/d\n 4740\n Bal b/d\n 230\n Dr. Sales Ledger Control Account . Cr\n The amount ₦16,378.50 described as \"Bank\" represents",
+    "options": {
+      "A": "receipts from trade debtors only",
+      "B": "cash sales for the month including discount",
+      "C": "receipts from all debtors of the business",
+      "D": "cash sales for the month excluding discount"
+    },
+    "answer": "C",
+    "explanation": "Cheques received source is from bank/cash book. Therefore, the bank represent the receipts from all the debtors of the business. Since the account contains transactions related to all the trade receivable ( of all the debtors) in the business.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-068250",
+    "subject": "Principles of Accounts",
+    "year": "2023",
+    "question": "Dr. Sales Ledger Control Account . Cr\n ₦\n ₦\n Bal b/f\n 3,250\n Bal b/f\n 125\n Sales\n 19,075\n Bank\n 16,387.50\n Dishonoured cheque\n 625\n Discount\n 862.50\n Stopped cheque\n 250\n Returns inwards\n 325\n Bal c/d\n 230\n Set off\n 900\n Bal c/d\n 4740\n 23430\n 23430\n Bal b/d\n 4740\n Bal b/d\n 230\n The amount ₦19,075 represents",
+    "options": {
+      "A": "the double entry for the total sales account",
+      "B": "total sales for the month",
+      "C": "credit sales",
+      "D": "cash sales for the month"
+    },
+    "answer": "C",
+    "explanation": "The amount ₦19,075 represents credit sales. In the Sales Ledger Control Account, the 'Sales' line item typically represents credit sales made during the period. Cash sales would usually be recorded directly in the bank or cash account, not in the sales ledger control account. The sales ledger control account is used to record transactions with credit customers, including sales, payments, returns and discounts.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-068251",
+    "subject": "Principles of Accounts",
+    "year": "2023",
+    "question": "An advantage of FIFO method of stock valuation is that",
+    "options": {
+      "A": "it is calculated at the end of the year",
+      "B": "its flow of cost is in sequence with the flow of stock",
+      "C": "it is progressive in nature",
+      "D": "it serves as a control during inflation"
+    },
+    "answer": "B",
+    "explanation": "One of the advantages of FIFO method is that the stock received first will be issued out first thereby reducing the problem of deterioration or obsolesence and also items are issued in order of receipt therefore, it is realistic.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-068252",
+    "subject": "Principles of Accounts",
+    "year": "2023",
+    "question": "When expenses are paid on behalf of the venture, the accounting entries is to debit",
+    "options": {
+      "A": "expenses account and credit bank account",
+      "B": "bank account and credit joint venture account",
+      "C": "joint venture account and credit bank account",
+      "D": "joint venture account and credit expenses account"
+    },
+    "answer": "C",
+    "explanation": "Expenditure paid on bahalf of joint venture\nAccountint entries:\nDr: Joint venture account\nCr: Bank account",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-068253",
+    "subject": "Principles of Accounts",
+    "year": "2023",
+    "question": "The discount column on the left-hand side of cash book represents a discount",
+    "options": {
+      "A": "received from a debtor",
+      "B": "allowed to a creditor",
+      "C": "allowed to a debtor",
+      "D": "received from a creditor"
+    },
+    "answer": "C",
+    "explanation": "The discount on the left hand side is known as discount allowed and it is given by a firm to its customers when they pay their accounts quickly or promptly.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-068254",
+    "subject": "Principles of Accounts",
+    "year": "2023",
+    "question": "Goodwill can be introduced when",
+    "options": {
+      "A": "the business suffers high loss",
+      "B": "the business is being expanded",
+      "C": "the partnership experience super profit",
+      "D": "a new member is admitted"
+    },
+    "answer": "D",
+    "explanation": "The circumstances giving rise to the ascertainment of goodwill are:\n- admission of a new partner\n- change in profit sharing ratio\n- death or retirement of a partner\n- the business has been purchased\n- dissolution of a business",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-068255",
+    "subject": "Principles of Accounts",
+    "year": "2023",
+    "question": "Which fund is used to meet unforeseen or urgent expenditure",
+    "options": {
+      "A": "special fund",
+      "B": "contigencies fund",
+      "C": "general reserve fund",
+      "D": "consolidated reserve fund"
+    },
+    "answer": "B",
+    "explanation": "Contigency fund is established by the constitution of 1979 to take care of any nation disaster or unforeseen circumstances.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-068256",
+    "subject": "Principles of Accounts",
+    "year": "2023",
+    "question": "Given:\nI. Settlement of debts\nII. Cessation of business\nIII. Introduction of assets\nIV. Disposal of assets\nWhich of these constitutes dissolution of partnership?",
+    "options": {
+      "A": "I,II and III only",
+      "B": "I,II and IV only",
+      "C": "II and IV only",
+      "D": "II and III and IV only"
+    },
+    "answer": "B",
+    "explanation": "Bankruptcy of a partner, illegality of object of the business, expiration of the time given, non performance of the business, admission of a new partner, withdrawal or retirement of partners give rise to dissolution of partnership.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-068329",
+    "subject": "Principles of Accounts",
+    "year": "2023",
+    "question": "Bello withdraws cash from bank to office, this is called ---------- entry",
+    "options": {
+      "A": "credit",
+      "B": "contra",
+      "C": "double",
+      "D": "debit"
+    },
+    "answer": "B",
+    "explanation": "Contra entry is an entry which is recorded to reverse or offset an entry on the other side of an account. If a debit entry is recorded in an account, it will be recorded on the credit side and vice-versa.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-068330",
+    "subject": "Principles of Accounts",
+    "year": "2023",
+    "question": "Which of the following is recorded in the folio column of the journal?",
+    "options": {
+      "A": "particulars of transactions",
+      "B": "date of entries",
+      "C": "all credit and cash sales transactions",
+      "D": "amount of money posted"
+    },
+    "answer": "A",
+    "explanation": "The folio shows the page of a ledger to which a transactions is posted. It also helps in identifying where the transaction is recorded in ledger.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-068331",
+    "subject": "Principles of Accounts",
+    "year": "2023",
+    "question": "Dairo and Segun are in partnership sharing profits and losses in the ratio 2:3 respectively. The information below relates to their business for the year ended 31st December, 2018.\n Drawings:\n ₦\n Dairo\n 12000\n Segun\n 18000\n Capital\n Dairo\n 120000\n Segun\n 60000\n - Interest on drawings 10%\n- Interest on capital 5%\n- Profit for the year ₦36,000\n- Salary: Segun ₦10,000\nThe interest on Dairo's drawings is",
+    "options": {
+      "A": "₦1,600",
+      "B": "₦1,200",
+      "C": "₦1,400",
+      "D": "₦1,800"
+    },
+    "answer": "B",
+    "explanation": "The interest on Dairo's drawings is calculated by multiplying the amount of his drawings (₦12,000) by the interest rate on drawings (10%). This gives us ₦1,200.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-068332",
+    "subject": "Principles of Accounts",
+    "year": "2023",
+    "question": "Dairo and Segun are in partnership sharing profits and losses in the ratio 2:3 respectively. The information below relates to their business for the year ended 31st December, 2018.\n Drawings:\n ₦\n Dairo\n 12000\n Segun\n 18000\n Capital:\n Dairo\n 120000\n Segun\n 60000\n - Interest on drawings 10%\n- Interest on capital 5%\n- Profit for the year ₦36,000\n- Salary: Segun ₦10,000\nSegun's share of profit is",
+    "options": {
+      "A": "₦12,000",
+      "B": "₦21,400",
+      "C": "₦14,600",
+      "D": "₦16,400"
+    },
+    "answer": "A",
+    "explanation": "Interest on drawings = 10%\n- Dairo = 10% x 12,0000\n= ₦1200\n- Segun = 10% x 18,000\n= ₦1800\nInterest on capital = 5%\n- Dairo = 5% x 120,000\n= ₦6,000\n- Segun = 5% x 60,000\n=₦3,000\nSalary: segun = ₦10,000\nSegun's share of profit = (Net profit + int on drawings) - ( int on capital + segun salary )\n= (36000 + 1200 + 1800) - ( 6000 + 3000 + 10000)\n= 39000 - 19000\n= 20,000\nTotal ratio = 2+ 3\n= 5\nTherefore, Segun share of profit = 3 /5 x 20000\n= ₦12,000",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-068333",
+    "subject": "Principles of Accounts",
+    "year": "2023",
+    "question": "Which of the following is prepared to ascertain the trader's capital under incomplete records?",
+    "options": {
+      "A": "statement of affairs",
+      "B": "statement of capital and liabilites",
+      "C": "statement of complete records",
+      "D": "income statement"
+    },
+    "answer": "A",
+    "explanation": "The statement of affairs is prepared to ascertain both the opening and closing capital of the business. The statement of affairs is smiliar to the balance sheet.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-068334",
+    "subject": "Principles of Accounts",
+    "year": "2023",
+    "question": "In the absence of a partnership agreement, a loan given to the partnership by a partner attracts interest of",
+    "options": {
+      "A": "7 $$\\frac{1} {2}$$ %",
+      "B": "5%",
+      "C": "15%",
+      "D": "10%"
+    },
+    "answer": "B",
+    "explanation": "Where there is no agreement betwen the partners, the following must applied:\n- there is no interest on capital\n- no salary for partners acting in the business\n- no interest to be charged on drawings\n- profit and loss are to be shared equally\n- 5% interest a year on loans made by partners in excess of the agreed capitals\n- no partners may introduce a new person without the consent of all existing partners",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-068335",
+    "subject": "Principles of Accounts",
+    "year": "2023",
+    "question": "The journal has the following headings except",
+    "options": {
+      "A": "date",
+      "B": "debit",
+      "C": "discount",
+      "D": "credit"
+    },
+    "answer": "C",
+    "explanation": "The journal has debit, credit, date, particulars and folio. It is use to show narration in which the entries are posted to the ledgers.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-068336",
+    "subject": "Principles of Accounts",
+    "year": "2023",
+    "question": "The part of capital issued only at the time of liquidation of the company is",
+    "options": {
+      "A": "issued capital",
+      "B": "called-up capital",
+      "C": "paid-up capital",
+      "D": "reserved capital"
+    },
+    "answer": "D",
+    "explanation": "A company may reserve a portion of its uncalled capital to be called only in the event of winding up of the company. Such uncalled amount is called 'Reserve Capital' of the company. It is available only for the creditors on winding up of the company.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "acco-068337",
+    "subject": "Principles of Accounts",
+    "year": "2023",
+    "question": "Which of the following is not charged to manufacturing account?",
+    "options": {
+      "A": "raw materials",
+      "B": "factory wages",
+      "C": "direct expenses",
+      "D": "distribution expenses"
+    },
+    "answer": "D",
+    "explanation": "Distribution expenses covers the cost of warehousing, transport, material handling and control of finished goods from the moment. It is not charged to manufacturing account.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  }
+]

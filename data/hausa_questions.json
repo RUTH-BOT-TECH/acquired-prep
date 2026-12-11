@@ -1,0 +1,3232 @@
+[
+  {
+    "id": "haus-075927",
+    "subject": "Hausa",
+    "year": "2025",
+    "question": "Hausa tana cikin wace rukuni na harsuna?",
+    "options": {
+      "A": "Indo-European",
+      "B": "Afro-Asiatic",
+      "C": "Bantu",
+      "D": "Niger-Congo"
+    },
+    "answer": "B",
+    "explanation": "Hausa belongs to the Chadic branch of the Afro-Asiatic language family.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-075928",
+    "subject": "Hausa",
+    "year": "2025",
+    "question": "Me ake kira \"Rubutun Ajami\"?",
+    "options": {
+      "A": "Rubutun Larabci",
+      "B": "Rubutun Faransanci",
+      "C": "Rubutun Yarbanci",
+      "D": "Rubutun Turanci"
+    },
+    "answer": "A",
+    "explanation": "Ajami is the Arabic script used to write Hausa before the adoption of the Latin alphabet.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-075930",
+    "subject": "Hausa",
+    "year": "2025",
+    "question": "Me ake nufi da \"zube\" a cikin adabin Hausa?",
+    "options": {
+      "A": "Bako",
+      "B": "Waka",
+      "C": "Labari rubutacce",
+      "D": "Wasan kwaikwayo"
+    },
+    "answer": "C",
+    "explanation": "Zube refers to written prose, as opposed to poetry or drama.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-075931",
+    "subject": "Hausa",
+    "year": "2025",
+    "question": "Read the passage and answer questions below.\n\"Akwai wani yaro mai suna Umar, wanda ke zaune a garin Funtua. Umar na da sha'awar karatu sosai, musamman kimiyya. Duk da\ncewa iyayensa ba su da karfi, suna dagewa wajen tallafa masa domin cimma burinsa. Kullum yana zuwa makaranta da wuri, yana\nkuma taimaka wa malamansa. Ranar wata gasa ta kimiyya, Umar ya lashe kyauta ta farko. Wannan ya sa aka yaba masa a\nmakarantar gaba ɗaya.\"\n Mene ne Umar ke sha'awa sosai?",
+    "options": {
+      "A": "Kasuwanci",
+      "B": "Noma",
+      "C": "Kwallon kafa",
+      "D": "Kimiyya"
+    },
+    "answer": "D",
+    "explanation": "The passage clearly mentions that Umar is especially interested in kimiyya, which means \"science.\"",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-075933",
+    "subject": "Hausa",
+    "year": "2025",
+    "question": "Read the passage and answer questions below.\n\"Akwai wani yaro mai suna Umar, wanda ke zaune a garin Funtua. Umar na da sha'awar karatu sosai, musamman kimiyya. Duk da\ncewa iyayensa ba su da karfi, suna dagewa wajen tallafa masa domin cimma burinsa. Kullum yana zuwa makaranta da wuri, yana\nkuma taimaka wa malamansa. Ranar wata gasa ta kimiyya, Umar ya lashe kyauta ta farko. Wannan ya sa aka yaba masa a\nmakarantar gaba daya.\"\nMe ya sa iyayen Umar ke goyon bayansa?",
+    "options": {
+      "A": "Don su ba shi aure",
+      "B": "Saboda su malamai ne",
+      "C": "Saboda suna da arziƙi",
+      "D": "Saboda suna so ya ci gaba"
+    },
+    "answer": "D",
+    "explanation": "Despite being poor, Umar's parents support him to help him succeed - showing their commitment to his progress.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-075935",
+    "subject": "Hausa",
+    "year": "2025",
+    "question": "Read the passage and answer questions below.\n\"Akwai wani yaro mai suna Umar, wanda ke zaune a garin Funtua. Umar na da sha'awar karatu sosai, musamman kimiyya. Duk da\ncewa iyayensa ba su da karfi, suna dagewa wajen tallafa masa domin cimma burinsa. Kullum yana zuwa makaranta da wuri, yana\nkuma taimaka wa malamansa. Ranar wata gasa ta kimiyya, Umar ya lashe kyauta ta farko. Wannan ya sa aka yaba masa a\nmakarantar gaba daya.\"\nWane hali Umar ke nuna a makaranta?",
+    "options": {
+      "A": "Girman kai",
+      "B": "Taimako",
+      "C": "Kasala",
+      "D": "Tawaye"
+    },
+    "answer": "B",
+    "explanation": "The passage states that Umar helps his teachers, which shows that he is helpful.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-075937",
+    "subject": "Hausa",
+    "year": "2025",
+    "question": "Read the passage and answer questions below.\n\"Akwai wani yaro mai suna Umar, wanda ke zaune a garin Funtua. Umar na da sha'awar karatu sosai, musamman kimiyya. Duk da\ncewa iyayensa ba su da karfi, suna dagewa wajen tallafa masa domin cimma burinsa. Kullum yana zuwa makaranta da wuri, yana\nkuma taimaka wa malamansa. Ranar wata gasa ta kimiyya, Umar ya lashe kyauta ta farko. Wannan ya sa aka yaba masa a\nmakarantar gaba ɗaya.\"\nMe Umar ya samu bayan gasar kimiyya?",
+    "options": {
+      "A": "Korewa",
+      "B": "Sauyawa makaranta",
+      "C": "Kyauta",
+      "D": "Hukunci"
+    },
+    "answer": "C",
+    "explanation": "Umar won the first prize, which indicates he was rewarded - kyauta.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-075938",
+    "subject": "Hausa",
+    "year": "2025",
+    "question": "Read the passage and answer questions below.\n\"Akwai wani yaro mai suna Umar, wanda ke zaune a garin Funtua. Umar na da sha'awar karatu sosai, musamman kimiyya. Duk da\ncewa iyayensa ba su da karfi, suna dagewa wajen tallafa masa domin cimma burinsa. Kullum yana zuwa makaranta da wuri, yana\nkuma taimaka wa malamansa. Ranar wata gasa ta kimiyya, Umar ya lashe kyauta ta farko. Wannan ya sa aka yaba masa a\nmakarantar gaba daya.\"\nDaga wane gari Umar ya fito?",
+    "options": {
+      "A": "Gusau",
+      "B": "Kano",
+      "C": "Funtua",
+      "D": "Katsina"
+    },
+    "answer": "C",
+    "explanation": "The passage directly states that he lives in Funtua town.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-075939",
+    "subject": "Hausa",
+    "year": "2025",
+    "question": "\"Littafin ______ne.\" Wace kalma ce take nuna mallaka?",
+    "options": {
+      "A": "nawa",
+      "B": "SU",
+      "C": "shi",
+      "D": "ka"
+    },
+    "answer": "A",
+    "explanation": "\"Nawa\" means \"mine\" and functions as a possessive pronoun",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-075940",
+    "subject": "Hausa",
+    "year": "2025",
+    "question": "Ma'anar bakake masu murya ita ce -",
+    "options": {
+      "A": "Haruffan kowane lokaci",
+      "B": "Haruffan guda biyu a wuri ɗaya",
+      "C": "Haruffan da ba sa da sauti",
+      "D": "Haruffan da ke da sauti"
+    },
+    "answer": "D",
+    "explanation": "Bakake masu murya are voiced consonants - sounds pronounced with vocal cord vibration.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-075949",
+    "subject": "Hausa",
+    "year": "2025",
+    "question": "A jimla \"Mu tafi gida\", wace kalma ce take nuna mai aiwatar da aiki?",
+    "options": {
+      "A": "Tafi",
+      "B": "Ba wata",
+      "C": "Mu",
+      "D": "Gida"
+    },
+    "answer": "C",
+    "explanation": "Mu is the subject pronoun meaning \"we\" - it shows who is performing the action.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-075951",
+    "subject": "Hausa",
+    "year": "2025",
+    "question": "\"Sun karanta littafi.\" Wace kalma ce abin aiki (object)?",
+    "options": {
+      "A": "Sun karanta",
+      "B": "Littafi",
+      "C": "Sun",
+      "D": "Karanta"
+    },
+    "answer": "B",
+    "explanation": "\"Littafi\" is the direct object in the sentence being read.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-075952",
+    "subject": "Hausa",
+    "year": "2025",
+    "question": "'Mai doki ya yi dokin barawo\" yana nufin me?",
+    "options": {
+      "A": "Taimakawa ba tare da sani ba",
+      "B": "Hukunci",
+      "C": "Wauta",
+      "D": "Gaskiya"
+    },
+    "answer": "A",
+    "explanation": "The proverb implies unknowingly supporting someone with bad intentions.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-075953",
+    "subject": "Hausa",
+    "year": "2025",
+    "question": "Wane jigo ne ya fi fitowa a cikin In Da So Da Kauna?",
+    "options": {
+      "A": "Kishi",
+      "B": "Kiyayya",
+      "C": "Ramawa",
+      "D": "Soyayya"
+    },
+    "answer": "D",
+    "explanation": "The novel explores themes of love and emotional conflict - so and kauna both relate to love.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-075954",
+    "subject": "Hausa",
+    "year": "2025",
+    "question": "\"Yarinya mai kyau ce.\" Wace ce jimla mai suna?",
+    "options": {
+      "A": "Yarinya",
+      "B": "Yarinya mai kyau",
+      "C": "Ce",
+      "D": "Mai kyau"
+    },
+    "answer": "B",
+    "explanation": "This is a complete noun phrase: a noun and its modifier.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-075955",
+    "subject": "Hausa",
+    "year": "2025",
+    "question": "\"Ya kamata kowa ya yi aiki tukuru.\" Wannan jimla na nuna -",
+    "options": {
+      "A": "Damuwa",
+      "B": "Shawara ko nasiha",
+      "C": "Rashin kulawa",
+      "D": "Horo"
+    },
+    "answer": "B",
+    "explanation": "This is an advisory or motivational statement suggesting that everyone should work hard.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-075956",
+    "subject": "Hausa",
+    "year": "2025",
+    "question": "\"Mu_____cin abinci.\"",
+    "options": {
+      "A": "ci",
+      "B": "ka",
+      "C": "na",
+      "D": "ke"
+    },
+    "answer": "A",
+    "explanation": "The verb ci complements the subject pronoun mu (we).",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-075957",
+    "subject": "Hausa",
+    "year": "2025",
+    "question": "\"Biri ya dauki kaza ya gudu\" misali ne na me?",
+    "options": {
+      "A": "Karin magana",
+      "B": "Baka",
+      "C": "Wasan kwaikwayo",
+      "D": "Baƙo"
+    },
+    "answer": "D",
+    "explanation": "This is a riddle, known as bako in Hausa oral tradition - designed to stimulate thinking through metaphorical statements.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-075958",
+    "subject": "Hausa",
+    "year": "2025",
+    "question": "\"Gidan nan babba ne.\" Mene ne bayanin magana?",
+    "options": {
+      "A": "Gidan nan",
+      "B": "Babbane",
+      "C": "Gidan",
+      "D": "Ne"
+    },
+    "answer": "B",
+    "explanation": "It is the predicate - the part that gives information about the subject.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-075960",
+    "subject": "Hausa",
+    "year": "2025",
+    "question": "Wace kalma ke nuna jam'in magana?",
+    "options": {
+      "A": "Su",
+      "B": "Ta",
+      "C": "Shi",
+      "D": "Ya"
+    },
+    "answer": "A",
+    "explanation": "Su is the plural form of the third-person pronoun.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-075961",
+    "subject": "Hausa",
+    "year": "2025",
+    "question": "Wanne salo ne ya fi yawa a cikin wakokin Hausa?",
+    "options": {
+      "A": "Tunanin zuciya",
+      "B": "Aunar magana",
+      "C": "Maimaitawa",
+      "D": "Washe-washe"
+    },
+    "answer": "C",
+    "explanation": "Repetition is a dominant stylistic feature in Hausa poetry for emphasis and rhythm.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-075962",
+    "subject": "Hausa",
+    "year": "2025",
+    "question": "Ma'anar kalmar gajiya ita ce -",
+    "options": {
+      "A": "Kasala",
+      "B": "Jin daɗi",
+      "C": "Lura",
+      "D": "Natsuwa"
+    },
+    "answer": "A",
+    "explanation": "Gajiya means tiredness or exhaustion, and kasala conveys a similar idea of weariness or fatigue.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-075963",
+    "subject": "Hausa",
+    "year": "2025",
+    "question": "\"Kada ka yi magana.\" Wane irin jimla ce wannan?",
+    "options": {
+      "A": "Jimlar bayani",
+      "B": "Jimlar umarni",
+      "C": "Jimlar mamaki",
+      "D": "Jimlar tambaya"
+    },
+    "answer": "B",
+    "explanation": "It is an imperative sentence - expressing a command.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-075964",
+    "subject": "Hausa",
+    "year": "2025",
+    "question": "Wanne ne ya dace da \"Yara sun ... \"?",
+    "options": {
+      "A": "Zo",
+      "B": "Zo ne",
+      "C": "Zo da",
+      "D": "Zo su"
+    },
+    "answer": "A",
+    "explanation": "Yara sun zo is a complete and grammatically correct simple sentence.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-075965",
+    "subject": "Hausa",
+    "year": "2025",
+    "question": "Haruffan murya (vowel sounds) a harshen Hausa nawa ne?",
+    "options": {
+      "A": "6",
+      "B": "5",
+      "C": "7",
+      "D": "9"
+    },
+    "answer": "D",
+    "explanation": "Hausa has nine vowel phonemes, which include both short and long vowel sounds.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-075966",
+    "subject": "Hausa",
+    "year": "2025",
+    "question": "\"Ina son________\" Wacce kalma za ta cika gibin?",
+    "options": {
+      "A": "Karatu",
+      "B": "Tsawo",
+      "C": "Gashi",
+      "D": "Doki"
+    },
+    "answer": "A",
+    "explanation": "The sentence \"Ina son karatu\" means \"I love studying,\" which is a complete and meaningful expression.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-075967",
+    "subject": "Hausa",
+    "year": "2025",
+    "question": "Wa ne ya taka rawa wajen kirkira tsarin rubutun Hausa na zamani?",
+    "options": {
+      "A": "Malaman Larabci",
+      "B": "Manoman Arewa",
+      "C": "Daliban makarantun boko",
+      "D": "Mishinoni na Biritaniya"
+    },
+    "answer": "D",
+    "explanation": "British missionaries played a major role in the development and standardisation of Hausa orthography using Roman letters.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-075968",
+    "subject": "Hausa",
+    "year": "2025",
+    "question": "\"Ali ya sayi keke.\" Wace irin jimla ce wannan?",
+    "options": {
+      "A": "Jimlar tambaya",
+      "B": "Jimla mai sauki",
+      "C": "Jimla mai tarin bayanai",
+      "D": "Jimla mai rassa"
+    },
+    "answer": "B",
+    "explanation": "It's a simple sentence with one subject, one verb, and one object.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-075969",
+    "subject": "Hausa",
+    "year": "2025",
+    "question": "Akasin tsoro shi ne",
+    "options": {
+      "A": "Jarumta",
+      "B": "Duhu",
+      "C": "Karfi",
+      "D": "Fushi"
+    },
+    "answer": "A",
+    "explanation": "The opposite of fear (tsoro) is courage (jarumta), both representing emotional extremes.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-075970",
+    "subject": "Hausa",
+    "year": "2025",
+    "question": "\"Shiru kamar mako\" yana nufin -",
+    "options": {
+      "A": "Hayaniya",
+      "B": "Farin ciki",
+      "C": "Fushi",
+      "D": "Tsananin shiru"
+    },
+    "answer": "D",
+    "explanation": "The phrase means \"extremely quiet,\" with mako symbolizing a long period of silence.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-075982",
+    "subject": "Hausa",
+    "year": "2025",
+    "question": "\"Zan je makaranta gobe in Allah ya so.\" Me \"in Allah ya so\" ke nufi?",
+    "options": {
+      "A": "Kalmar sharaɗi",
+      "B": "Sashin lokaci",
+      "C": "Faďakarwa",
+      "D": "Kalmar sha'awa"
+    },
+    "answer": "A",
+    "explanation": "It shows a conditional meaning - \"if God wills\" in the phrase.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-075984",
+    "subject": "Hausa",
+    "year": "2025",
+    "question": "\"Waka da kida\" ana amfani da su ne wajen me?",
+    "options": {
+      "A": "Karatu",
+      "B": "Bikin gargajiya",
+      "C": "Barci",
+      "D": "Cin abinci"
+    },
+    "answer": "B",
+    "explanation": "Traditional songs and instruments in Hausa culture are commonly used during cultural ceremonies.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-075986",
+    "subject": "Hausa",
+    "year": "2025",
+    "question": "Ma'anar karin magana \"Hannu daya baya daukar jinka\" ita ce -",
+    "options": {
+      "A": "Ba a iya cin nasara kai kaɗai",
+      "B": "Wani ba ya son taimako",
+      "C": "Karfi yana a hannu",
+      "D": "Ba a iya daukar kaya da hannu guda"
+    },
+    "answer": "A",
+    "explanation": "The proverb means one person cannot succeed alone; teamwork or support is necessary.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-075988",
+    "subject": "Hausa",
+    "year": "2025",
+    "question": "\"Ina da kudi amma_______ba su da komai.\"",
+    "options": {
+      "A": "kai",
+      "B": "su",
+      "C": "mu",
+      "D": "ni"
+    },
+    "answer": "B",
+    "explanation": "Su refers to \"they\" - maintaining subject-verb agreement.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-075990",
+    "subject": "Hausa",
+    "year": "2025",
+    "question": "Su_______zuwa kasuwa.\" Wace kalma ta dace?",
+    "options": {
+      "A": "ke",
+      "B": "ka",
+      "C": "kan",
+      "D": "na"
+    },
+    "answer": "C",
+    "explanation": "Kan is used for habitual actions - \"They usually go to the market.\"",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-075991",
+    "subject": "Hausa",
+    "year": "2025",
+    "question": "Idon Matambayi yana daga cikin wane nau'i na adabi?",
+    "options": {
+      "A": "Wasan kwaikwayo",
+      "B": "Waka",
+      "C": "Makala",
+      "D": "Labari"
+    },
+    "answer": "D",
+    "explanation": "Idon Matambayi is a narrative prose, that is, a novel or labari.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-075992",
+    "subject": "Hausa",
+    "year": "2025",
+    "question": "Wa ya rubuta Ruwan Bagaja?",
+    "options": {
+      "A": "Ado Ahmad Gidan Dabino",
+      "B": "Alhaji Abubakar Imam",
+      "C": "Abubakar Gimba",
+      "D": "Sa'adu Zungur"
+    },
+    "answer": "B",
+    "explanation": "This is a well-known classic Hausa novel written by Abubakar Imam.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-075994",
+    "subject": "Hausa",
+    "year": "2025",
+    "question": "Wace kalma ce ke da alaka da ilimi?",
+    "options": {
+      "A": "Abinci",
+      "B": "Barci",
+      "C": "Karatu",
+      "D": "Kuďi"
+    },
+    "answer": "C",
+    "explanation": "Karatu (study/reading) is directly linked to ilimi (knowledge or education).",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-075996",
+    "subject": "Hausa",
+    "year": "2025",
+    "question": "Wane salo ne ya fi dacewa da karin magana a Hausance?",
+    "options": {
+      "A": "Sauki da zurfi",
+      "B": "Rashin ma'ana",
+      "C": "Dogon bayani",
+      "D": "Maimaici"
+    },
+    "answer": "A",
+    "explanation": "Hausa proverbs are known for their simplicity of form but depth of meaning.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-075997",
+    "subject": "Hausa",
+    "year": "2025",
+    "question": "Menene manufar tatsuniya a al'adar Hausawa?",
+    "options": {
+      "A": "Nishaďi kaɗai",
+      "B": "Koyar da dabi'a",
+      "C": "Karfafa karya",
+      "D": "Koya lalaci"
+    },
+    "answer": "B",
+    "explanation": "Folktales in Hausa culture are traditionally used to pass moral lessons to younger generations.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-076186",
+    "subject": "Hausa",
+    "year": "2025",
+    "question": "Wadanne daga cikin wadannan kalmomi ne masu ma'anar kusanci?",
+    "options": {
+      "A": "Gida - Gari",
+      "B": "Tsoho - Yaro",
+      "C": "Gida - Daki",
+      "D": "Kasuwa - Gona"
+    },
+    "answer": "C",
+    "explanation": "\"Gida\" da \"daki\" suna da alaka ta kusanci wurare a gida.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-076187",
+    "subject": "Hausa",
+    "year": "2025",
+    "question": "Wane salo ne ke bayyana a jumlar nan: *Kamar yadda ruwan sama ke gangarowa, haka hawaye ke zubowa daga idonsa *?",
+    "options": {
+      "A": "Wuya",
+      "B": "Alamta",
+      "C": "Tatsuniya",
+      "D": "Kwatanci"
+    },
+    "answer": "D",
+    "explanation": "The sentence uses comparative style to show similarity or contrast.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-076188",
+    "subject": "Hausa",
+    "year": "2025",
+    "question": "Kalmar da ke nuni da halin rashin adalci ita ce -",
+    "options": {
+      "A": "Tausayi",
+      "B": "Gaskiya",
+      "C": "Duniya",
+      "D": "Cin hanci"
+    },
+    "answer": "D",
+    "explanation": "Cin hanci yana nuni da halin rashin gaskiya ko rashin adalci a cikin al'umma.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-076189",
+    "subject": "Hausa",
+    "year": "2025",
+    "question": "Wane nau'i ne kalmar *karatu* take a jumla: *Ina son karatu sosai *?",
+    "options": {
+      "A": "Mai dauke da suna",
+      "B": "Aiki",
+      "C": "Sifa",
+      "D": "Suna"
+    },
+    "answer": "D",
+    "explanation": "\"Karatu\" here is a noun because it names an activity or thing.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-076190",
+    "subject": "Hausa",
+    "year": "2025",
+    "question": "Wane jigo ne mafi rinjaye a cikin littafin 'Ruwan Bagaja' na Abubakar Imam?",
+    "options": {
+      "A": "Fushin iyaye",
+      "B": "Neman magani",
+      "C": "Harkar kasuwanci",
+      "D": "Soyayya"
+    },
+    "answer": "B",
+    "explanation": "Jigon littafin 'Ruwan Bagaja' shi ne neman magani da kuma gwagwarmayar rayuwa.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-076191",
+    "subject": "Hausa",
+    "year": "2025",
+    "question": "Wace kalma ce ke ɗauke da harafi mai ƙarfi (emphatic)?",
+    "options": {
+      "A": "Baki",
+      "B": "Gida",
+      "C": "Kofa",
+      "D": "Fari"
+    },
+    "answer": "C",
+    "explanation": "Kofa na dauke da harafin emphatic 'K' wanda ke da sauti mai karfi a Hausa.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-076192",
+    "subject": "Hausa",
+    "year": "2025",
+    "question": "Wace irin waka ce ake rerawa a bukukuwan aure?",
+    "options": {
+      "A": "Wakar soyayya",
+      "B": "Wakar yankan rago",
+      "C": "Wakar daka shinkafa",
+      "D": "Wakar taya murna"
+    },
+    "answer": "D",
+    "explanation": "A bukukuwan aure, ana rerawa wakokin taya murna domin nuna farin ciki da goyon baya.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-076193",
+    "subject": "Hausa",
+    "year": "2025",
+    "question": "Wane yanayi ne ke cikin karin magana \"Zomo ya fi barewa da gudu, sai dai ya fi ta jin tsoro\"?",
+    "options": {
+      "A": "Fahimta da hujja",
+      "B": "Gaskiya da barna",
+      "C": "Kiyayya",
+      "D": "Fadakarwa da ban dariya"
+    },
+    "answer": "D",
+    "explanation": "This proverb uses humour to deliver a moral about fear limiting potential.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-076194",
+    "subject": "Hausa",
+    "year": "2025",
+    "question": "Wace irin waka ce ke amfani da abubuwan kida da rawa?",
+    "options": {
+      "A": "Wakar Fada",
+      "B": "Wakar Zamani",
+      "C": "Wakar Baka",
+      "D": "Wakar Gargajiya"
+    },
+    "answer": "D",
+    "explanation": "Wakar gargajiya tana amfani da kida da rawa domin isar da sao.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-076195",
+    "subject": "Hausa",
+    "year": "2025",
+    "question": "Me ya sa Aliyu ke ganin ya kamata a dawo da sana'o'in gargajiya?",
+    "options": {
+      "A": "Don bunkasa tattalin arziki",
+      "B": "Don samun aiki a birni",
+      "C": "Don rage zaman banza",
+      "D": "Don a koyar da su a makaranta"
+    },
+    "answer": "A",
+    "explanation": "Aliyu ya fahimci cewa dawo da sanaʼo'in gargajiya zai taimaka wajen bunkasa tattalin arziki.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-076196",
+    "subject": "Hausa",
+    "year": "2025",
+    "question": "Menene aikin bako a adabin Hausa?",
+    "options": {
+      "A": "Fadakar da yara cikin wasa",
+      "B": "Kara yawan waƙoƙi",
+      "C": "Samun labari na gaskiya",
+      "D": "Taimakawa wajen cin abinci"
+    },
+    "answer": "A",
+    "explanation": "Bako (riddle) is a form of playful oral literature aimed at educating children indirectly.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-076197",
+    "subject": "Hausa",
+    "year": "2025",
+    "question": "Wace kalma ce ke nuna wurin da abin ke faruwa a jimla: 'Yara suna wasa a filin makaranta'?",
+    "options": {
+      "A": "Yara",
+      "B": "Filin makaranta",
+      "C": "A",
+      "D": "Wasa"
+    },
+    "answer": "B",
+    "explanation": "'Filin makaranta' na nuni da wurin da yara ke wasa, shi ya sa kalma ce mai nuna wuri.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-076199",
+    "subject": "Hausa",
+    "year": "2025",
+    "question": "Wadanne ne nau'ikan nau'in labari na tatsuniya?",
+    "options": {
+      "A": "Zamani da tarihi",
+      "B": "Al'amura da abubuwa",
+      "C": "Kwakwalwa da almara",
+      "D": "Wasanni da waka"
+    },
+    "answer": "C",
+    "explanation": "Tatsuniya has types like folklore and fable in Hausa culture.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-076201",
+    "subject": "Hausa",
+    "year": "2025",
+    "question": "Wane yanayi ne kalmar *karya* ke nuni da shi?",
+    "options": {
+      "A": "Gaskiya",
+      "B": "Aiki",
+      "C": "Halayya",
+      "D": "Abinci"
+    },
+    "answer": "C",
+    "explanation": "\"karya\" halayya ce mara kyau wadda ba ta dace a yi ba.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-076202",
+    "subject": "Hausa",
+    "year": "2025",
+    "question": "Wace ka'ida ce ke sa kalmomi su sauya fasali a cikin nahawun Hausa?",
+    "options": {
+      "A": "Tsarin jumla",
+      "B": "Ka'idar girmamawa",
+      "C": "Ka'idar sarrafa kalmomi",
+      "D": "Tsarin lafazi"
+    },
+    "answer": "C",
+    "explanation": "A cikin nahawun Hausa, ka'idar sarrafa kalmomi (morphology) tana nuna yadda kalma ke iya sauyawa ta hanyar kari ko sauyin\nsassa. Wannan ya hada da karin kari, gyaran tushen kalma, da dai sauransu. Wannan ke sa kalma daya ta zama suna, aiki, ko siffa\nbisa ga yadda aka tsara ta. Saboda haka, Zabi D ne daidai.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-076203",
+    "subject": "Hausa",
+    "year": "2025",
+    "question": "Wani tsarin waƙa ke nuna maimaitawa don jaddada magana?",
+    "options": {
+      "A": "Salo na boye magana",
+      "B": "Wakar aure",
+      "C": "Salo na maimaitawa",
+      "D": "Gajeriyar waka"
+    },
+    "answer": "C",
+    "explanation": "Maimaitawa (repetition) is a common poetic device in Hausa oral traditions to emphasise meaning.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-076204",
+    "subject": "Hausa",
+    "year": "2025",
+    "question": "Jimlar 'Mun kammala aikin kafin yamma' tana nuni da -",
+    "options": {
+      "A": "Aiki da ake yi yanzu",
+      "B": "Aiki da ya wuce",
+      "C": "Aiki da za a yi",
+      "D": "Aiki mara tabbas"
+    },
+    "answer": "B",
+    "explanation": "Jimlar na nuni da aiki da aka riga aka kammala kafin wani lokaci - yamma.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-076206",
+    "subject": "Hausa",
+    "year": "2025",
+    "question": "Wane salo ne ya fi fitowa a cikin wakokin Aminu Ala?",
+    "options": {
+      "A": "Salo na kwatanci",
+      "B": "Salo na ban dariya",
+      "C": "Salo na gargadi",
+      "D": "Salo na siyasa"
+    },
+    "answer": "C",
+    "explanation": "Wakokin Aminu Ala sun fi ɗauke da gargaɗi da nasiha.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-076207",
+    "subject": "Hausa",
+    "year": "2025",
+    "question": "Wace kalma ce ke aiki a matsayin 'sunan aiki' a cikin jimlar: 'Yaro ya gudu'?",
+    "options": {
+      "A": "A",
+      "B": "Ya",
+      "C": "Yaro",
+      "D": "Gudu"
+    },
+    "answer": "D",
+    "explanation": "'Gudu' ita ce kalmar da ke nuni da aikin da yaron ya yi - wanda ke zama sunan aiki (verb).",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-076208",
+    "subject": "Hausa",
+    "year": "2025",
+    "question": "Me yasa Amina ta ki komawa makaranta bayan hutu?",
+    "options": {
+      "A": "Saboda tana da aiki a gida",
+      "B": "Saboda ta yi fushi da malamai",
+      "C": "Saboda ta samu sabon aiki",
+      "D": "Saboda ba ta da kudin komawa"
+    },
+    "answer": "D",
+    "explanation": "An bayyana cewa Amina ba ta da kudin komawa makaranta, shi ya sa ta i komawa bayan hutu.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-076209",
+    "subject": "Hausa",
+    "year": "2025",
+    "question": "Menene manufar karin magana: *Ruwa baya tsami banza *?",
+    "options": {
+      "A": "Babu abin damuwa",
+      "B": "Ruwa yakan tsami",
+      "C": "Komai yana da dalili",
+      "D": "Ruwa na da amfani"
+    },
+    "answer": "C",
+    "explanation": "Manufar ita ce, duk abin da ya faru yana da dalili.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-076210",
+    "subject": "Hausa",
+    "year": "2025",
+    "question": "Wace waka ce ake rerawa lokacin haihuwa a gargajiyar Hausa?",
+    "options": {
+      "A": "Wakar shan ruwan azumi",
+      "B": "Wakar yankan ruwa",
+      "C": "Wakar tarbar jariri",
+      "D": "Wakar tashi tsaye"
+    },
+    "answer": "C",
+    "explanation": "Traditional birth songs (wakar tarbar jariri) celebrate new life and are part of Hausa oral customs.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-076211",
+    "subject": "Hausa",
+    "year": "2025",
+    "question": "Wane nau'in karin magana ne: *Gabas ta gabas, yamma bata hana ta *?",
+    "options": {
+      "A": "Karin magana mai ban dariya",
+      "B": "Karin magana mai kwatanci",
+      "C": "Karin magana mai nasiha",
+      "D": "Karin magana mai gargaɗi"
+    },
+    "answer": "B",
+    "explanation": "Wannan karin magana na nuna kwatancin hali ko yanayi ne.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-076212",
+    "subject": "Hausa",
+    "year": "2025",
+    "question": "A wane hali ne ake amfani da karin magana: *Komai nisan jifa kasa zai sauka *?",
+    "options": {
+      "A": "Lokacin baƙin ciki",
+      "B": "Lokacin gargaɗi",
+      "C": "Lokacin nasara",
+      "D": "Lokacin farin ciki"
+    },
+    "answer": "B",
+    "explanation": "Ana amfani da wannan karin magana ne wajen gargadi cewa duk wani hali zai canza.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-076213",
+    "subject": "Hausa",
+    "year": "2025",
+    "question": "Wace kalma ce ke nuni da wurin da ake zuwa?",
+    "options": {
+      "A": "Kasuwa",
+      "B": "Dawo",
+      "C": "Zauna",
+      "D": "Tafi"
+    },
+    "answer": "A",
+    "explanation": "\"Kasuwa\" wuri ne da mutane ke zuwa don sayayya da sayarwa.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-076214",
+    "subject": "Hausa",
+    "year": "2025",
+    "question": "Wace kalma ce ba suna ba ce a jumlar nan: *Ali ya sayi sabuwar mota *?",
+    "options": {
+      "A": "ya",
+      "B": "Ali",
+      "C": "sayi",
+      "D": "mota"
+    },
+    "answer": "A",
+    "explanation": "'ya' ba suna ba ne; shi ne ɗan aiki (mai nuna wanda ya aikata abu).",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-076215",
+    "subject": "Hausa",
+    "year": "2025",
+    "question": "Read the passage carefully and answer the questions that follow:\nKaranta wannan bangare na labari sosai kafin ka amsa tambayoyin daga 1 zuwa 5:\n\"A lokacin da Nasiru ya baro kauyen su zuwa birni domin neman ilimi, bai san cewa rayuwa za ta sauya masa ba. A kauye, Nasiru\nya saba da zaman lafiya da taimakon juna. Amma a birni, ya gamu da sabani iri-iri. A kwana na farko a makarantar kwana, aka\nsace masa jakar tufafi. Wannan ya sa ya zauna cikin damuwa har ya kasa fita zuwa aji. Malam Isyaku, shugaban dalibai, ne ya\nlura da halin da Nasiru ke ciki. Ya kira shi, ya ji labarinsa, sannan ya ba shi sabbin kaya da littattafai. Wannan kyakkyawan aiki\nya karfafa Nasiru har ya fara samun sabbin abokai. Bayan shekara uku, Nasiru ya kammala karatu cikin girmamawa, ya kuma\ndawo kauyensu don ya kafa makaranta ta kansa.\"\n Me ya sa Nasiru ya bar kauyensu?",
+    "options": {
+      "A": "Domin neman ilimi",
+      "B": "Domin neman kuɗi",
+      "C": "Don samun lafiya",
+      "D": "Don ya je kasuwa"
+    },
+    "answer": "A",
+    "explanation": "The passage opens by stating that Nasiru left his village to pursue education - that is, for academic purposes.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-076216",
+    "subject": "Hausa",
+    "year": "2025",
+    "question": "Read the passage carefully and answer the questions that follow:\nKaranta wannan bangare na labari sosai kafin ka amsa tambayoyin daga 1 zuwa 5:\n\"A lokacin da Nasiru ya baro kauyen su zuwa birni domin neman ilimi, bai san cewa rayuwa za ta sauya masa ba. A kauye, Nasiru\nya saba da zaman lafiya da taimakon juna. Amma a birni, ya gamu da sabani iri-iri. A kwana na farko a makarantar kwana, aka\nsace masa jakar tufafi. Wannan ya sa ya zauna cikin damuwa har ya kasa fita zuwa aji. Malam Isyaku, shugaban dalibai, ne ya\nlura da halin da Nasiru ke ciki. Ya kira shi, ya ji labarinsa, sannan ya ba shi sabbin kaya da littattafai. Wannan kyakkyawan aiki\nya karfafa Nasiru har ya fara samun sabbin abokai. Bayan shekara uku, Nasiru ya kammala karatu cikin girmamawa, ya kuma\ndawo kauyensu don ya kafa makaranta ta kansa.\"\n Wani abu ne ya faru da Nasiru a kwanakin farko a birni?",
+    "options": {
+      "A": "Ya rasa hanyar komawa gida",
+      "B": "An sace masa kaya",
+      "C": "Ya gamu da tsohon abokinsa",
+      "D": "An yanke masa jiki"
+    },
+    "answer": "B",
+    "explanation": "It says his bag was stolen (aka sace masa jakar tufafi), which caused him distress early in his city life.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-076217",
+    "subject": "Hausa",
+    "year": "2025",
+    "question": "Karanta wannan bangare na labari sosai kafin ka amsa tambayoyin daga 1 zuwa 5:\n\"A lokacin da Nasiru ya baro kauyen su zuwa birni domin neman ilimi, bai san cewa rayuwa za ta sauya masa ba. A kauye, Nasiru\nya saba da zaman lafiya da taimakon juna. Amma a birni, ya gamu da sabani iri-iri. A kwana na farko a makarantar kwana, aka\nsace masa jakar tufafi. Wannan ya sa ya zauna cikin damuwa har ya kasa fita zuwa aji. Malam Isyaku, shugaban dalibai, ne ya\nlura da halin da Nasiru ke ciki. Ya kira shi, ya ji labarinsa, sannan ya ba shi sabbin kaya da littattafai. Wannan kyakkyawan aiki\nya karfafa Nasiru har ya fara samun sabbin abokai. Bayan shekara uku, Nasiru ya kammala karatu cikin girmamawa, ya kuma\ndawo kauyensu don ya kafa makaranta ta kansa.\"\n Wane hali Nasiru ya saba da shi a kauye?",
+    "options": {
+      "A": "Fada da hassada",
+      "B": "Lafiya da taimakon juna",
+      "C": "Kisan kai da kiyayya",
+      "D": "Raini da ha'inci"
+    },
+    "answer": "B",
+    "explanation": "Nasiru grew up used to a peaceful and cooperative environment - that is, lafiya da taimakon juna.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-076220",
+    "subject": "Hausa",
+    "year": "2025",
+    "question": "Read the passage carefully and answer the questions that follow:\nKaranta wannan bangare na labari sosai kafin ka amsa tambayoyin daga 1 zuwa 5:\n\"A lokacin da Nasiru ya baro kauyen su zuwa birni domin neman ilimi, bai san cewa rayuwa za ta sauya masa ba. A kauye, Nasiru\nya saba da zaman lafiya da taimakon juna. Amma a birni, ya gamu da sabani iri-iri. A kwana na farko a makarantar kwana, aka\nsace masa jakar tufafi. Wannan ya sa ya zauna cikin damuwa har ya kasa fita zuwa aji. Malam Isyaku, shugaban dalibai, ne ya\nlura da halin da Nasiru ke ciki. Ya kira shi, ya ji labarinsa, sannan ya ba shi sabbin kaya da littattafai. Wannan kyakkyawan aiki\nya karfafa Nasiru har ya fara samun sabbin abokai. Bayan shekara uku, Nasiru ya kammala karatu cikin girmamawa, ya kuma\ndawo kauyensu don ya kafa makaranta ta kansa.\"\n Ta yaya Malam Isyaku ya taimaki Nasiru?",
+    "options": {
+      "A": "Ya ba shi sabbin kaya da littattafai",
+      "B": "Ya kai shi asibiti",
+      "C": "Ya bashi kudin mota",
+      "D": "Ya fitar da shi daga makaranta"
+    },
+    "answer": "A",
+    "explanation": "Malam Isyaku noticed his condition and responded by giving him replacement clothes and books - which helped him settle in.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-076221",
+    "subject": "Hausa",
+    "year": "2025",
+    "question": "Read the passage carefully and answer the questions that follow:\nKaranta wannan bangare na labari sosai kafin ka amsa tambayoyin daga 1 zuwa 5:\n\"A lokacin da Nasiru ya baro kauyen su zuwa birni domin neman ilimi, bai san cewa rayuwa za ta sauya masa ba. A kauye, Nasiru\nya saba da zaman lafiya da taimakon juna. Amma a birni, ya gamu da sabani iri-iri. A kwana na farko a makarantar kwana, aka\nsace masa jakar tufafi. Wannan ya sa ya zauna cikin damuwa har ya kasa fita zuwa aji. Malam Isyaku, shugaban dalibai, ne ya\nlura da halin da Nasiru ke ciki. Ya kira shi, ya ji labarinsa, sannan ya ba shi sabbin kaya da littattafai. Wannan kyakkyawan aiki\nya karfafa Nasiru har ya fara samun sabbin abokai. Bayan shekara uku, Nasiru ya kammala karatu cikin girmamawa, ya kuma\ndawo kauyensu don ya kafa makaranta ta kansa.\"\n Me Nasiru ya yi bayan kammala karatu?",
+    "options": {
+      "A": "Ya buɗe makaranta a kauye",
+      "B": "Ya koma kasuwanci",
+      "C": "Ya koma birni",
+      "D": "Ya tafi hutu"
+    },
+    "answer": "A",
+    "explanation": "After graduating, Nasiru returned to his village and founded a school - indicating his commitment to give back to his community",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-076222",
+    "subject": "Hausa",
+    "year": "2025",
+    "question": "Kalmar *madalla* tana nufin:",
+    "options": {
+      "A": "Godiya",
+      "B": "Tuna",
+      "C": "Yabo",
+      "D": "Zargi"
+    },
+    "answer": "C",
+    "explanation": "\"Madalla\" kalma ce ta yabo wacce ke nuna gamsuwa sosai.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-076223",
+    "subject": "Hausa",
+    "year": "2025",
+    "question": "Wane bangare na harshe ne kalmar *dadi *?",
+    "options": {
+      "A": "Suna",
+      "B": "Kari",
+      "C": "Aiki",
+      "D": "Sifa"
+    },
+    "answer": "D",
+    "explanation": "\"Dadi\" is an adjective because it describes the quality of something.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-076224",
+    "subject": "Hausa",
+    "year": "2025",
+    "question": "Wane daga cikin waɗannan bai shafi adabin baka ba?",
+    "options": {
+      "A": "Rubutacciyar waka",
+      "B": "Zambo",
+      "C": "Tatsuniya",
+      "D": "Karin magana"
+    },
+    "answer": "A",
+    "explanation": "Rubutacciyar waka adabin zamani ce, ba adabin baka ba.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-076225",
+    "subject": "Hausa",
+    "year": "2025",
+    "question": "Wace jumla ce ke nuna aiki dadi ne?",
+    "options": {
+      "A": "Ta dauki kaya",
+      "B": "Ya karanta littafi",
+      "C": "Sun gina gida",
+      "D": "Ina jin dadin karatu"
+    },
+    "answer": "D",
+    "explanation": "Jumlar ta nuna dadin da ake samu daga yin aiki tukuru sosai.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-076226",
+    "subject": "Hausa",
+    "year": "2025",
+    "question": "Wace kalma ce ke nuna lokaci a jumlar nan: *Zan tafi gobe *?",
+    "options": {
+      "A": "gobe",
+      "B": "Zan",
+      "C": "tafi",
+      "D": "Ina"
+    },
+    "answer": "A",
+    "explanation": "\"Gobe\" indicates time; it refers to the day after today.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-076227",
+    "subject": "Hausa",
+    "year": "2025",
+    "question": "Menene ma'anar 'tsangwama' a cikin Hausa?",
+    "options": {
+      "A": "Girman kai",
+      "B": "Tsangwama",
+      "C": "Kiyayya",
+      "D": "Cin zarafi"
+    },
+    "answer": "D",
+    "explanation": "Tsangwama na nufin cin zarafi ko nuna wariya ga wani.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-076228",
+    "subject": "Hausa",
+    "year": "2025",
+    "question": "\"Goron Sallah\" yana cikin wane nau'in adabi?",
+    "options": {
+      "A": "Tatsuniya",
+      "B": "Adabin baka",
+      "C": "Adabin Turanci",
+      "D": "Adabin zamani"
+    },
+    "answer": "B",
+    "explanation": "It's an oral tradition, part of communal practices where symbolic gifts like goro are exchanged.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-076229",
+    "subject": "Hausa",
+    "year": "2025",
+    "question": "Menene gwaninta na marubucin littafin *Ruwan Bagaja *?",
+    "options": {
+      "A": "Tsoro da mamaki",
+      "B": "Nasiha da ilmantarwa",
+      "C": "Ban dariya da nishadi",
+      "D": "Dabara da karfin hali"
+    },
+    "answer": "B",
+    "explanation": "Littafin *Ruwan Bagaja* yana dauke da nasihohi da ilmantarwa.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-073410",
+    "subject": "Hausa",
+    "year": "2024",
+    "question": "Ware bare dangane da jam'i a tambaya ta 32 da ta 33.",
+    "options": {
+      "A": "Katifa",
+      "B": "Takarda",
+      "C": "Korama",
+      "D": "Littafi"
+    },
+    "answer": "D",
+    "explanation": "Which of the following is a plural noun?\nLittafi (Littafi is the plural form of Littaf, meaning \"books\". Katifa is a singular noun, Korama is not a correct plural form, Takarda is a singular noun, and Wasika is a singular noun)",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-073413",
+    "subject": "Hausa",
+    "year": "2024",
+    "question": "Damukowa mutum ne wanda irin halayensa ne suka sa ake kiransa da wannan suna. Domin yana da kinibibi, da gulma, da keta da rashin mutunci da rashin ganin kimar kowa. Kuma yana kiwon dabbobi kamar jakai da rakuma da rakuma da tumakai da kaji har da shanu. Asali garin Damukowa shi ne Gunu wanda idan za a je garin sai an keta dazuzzuka da rafuka, kuma ana cin karo da dabbobin daji kamar birai d: kuraye da macizai da giwaye amma babu damisa da zaki. Idan damina ta sauka Mai unguwar Gunu kan umurci jama'a da su d'aure dabbobinsu don kar su yi barnar amfanin gonarsu kamar masara da dawa da gyada da wake amma ban da auduga domin ba sa noma ta. Nan ne fa Damukowa kan nuna halayensa na rashin ga umurnin Mai unguwa na kin daure dabbobinsa. Idan dabbobinsa sun yi barna a gonakin mutane yakan bijire wa dogaran da suka zo kama shi har ya sa a yi musu duka du keta musu tufafi, har ma da ji musu ciwo. Garin Gunu na makwabtaka da Shakwatu da Gwada da Badum da Akope. Cikin mutanen wadannan garuruwa akwai maharba da masunta da makiyaya da manoma amma babu madora.\nDuk wadannan halayen Damukowa ne in ban daDamukowa mutum ne wanda irin halayensa ne suka sa ake kiransa da wannan suna. Domin yana da kinibibi, da gulma, da keta da rashin mutunci da rashin ganin kimar kowa. Kuma yana kiwon dabbobi kamar jakai da rakuma da rakuma da tumakai da kaji har da shanu. Asali garin Damukowa shi ne Gunu wanda idan za a je garin sai an keta dazuzzuka da rafuka, kuma ana cin karo da dabbobin daji kamar birai d: kuraye da macizai da giwaye amma babu damisa da zaki. Idan damina ta sauka Mai unguwar Gunu kan umurci jama'a da su d'aure dabbobinsu don kar su yi barnar amfanin gonarsu kamar masara da dawa da gyada da wake amma ban da auduga domin ba sa noma ta. Nan ne fa Damukowa kan nuna halayensa na rashin ga umurnin Mai unguwa na kin daure dabbobinsa. Idan dabbobinsa sun yi barna a gonakin mutane yakan bijire wa dogaran da suka zo kama shi har ya sa a yi musu duka du keta musu tufafi, har ma da ji musu ciwo. Garin Gunu na makwabtaka da Shakwatu da Gwada da Badum da Akope. Cikin mutanen wadannan garuruwa akwai maharba da masunta da makiyaya da manoma amma babu madora.\nDuk wadannan halayen Damukowa ne in ban da",
+    "options": {
+      "A": "kinibibi",
+      "B": "barna",
+      "C": "keta",
+      "D": "gulma"
+    },
+    "answer": "B",
+    "explanation": "Damukowa mutum ne wanda irin halayensa ne suka sa ake kiransa da wannan suna. Domin yana da kinibibi, da gulma, da keta da rashin mutunci da rashin ganin kimar kowa. Kuma yana kiwon dabbobi kamar jakai da rakuma da rakuma da tumakai da kaji har da shanu. Asali garin Damukowa shi ne Gunu wanda idan za a je garin sai an keta dazuzzuka da rafuka, kuma ana cin karo da dabbobin daji kamar birai d: kuraye da macizai da giwaye amma babu damisa da zaki. Idan damina ta sauka Mai unguwar Gunu kan umurci jama'a da su d'aure dabbobinsu don kar su yi barnar amfanin gonarsu kamar masara da dawa da gyada da wake amma ban da auduga domin ba sa noma ta. Nan ne fa Damukowa kan nuna halayensa na rashin ga umurnin Mai unguwa na kin daure dabbobinsa. Idan dabbobinsa sun yi barna a gonakin mutane yakan bijire wa dogaran da suka zo kama shi har ya sa a yi musu duka du keta musu tufafi, har ma da ji musu ciwo. Garin Gunu na makwabtaka da Shakwatu da Gwada da Badum da Akope. Cikin mutanen wadannan garuruwa akwai maharba da masunta da makiyaya da manoma amma babu madora.\nDuk wadannan halayen Damukowa ne in ban da",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-073414",
+    "subject": "Hausa",
+    "year": "2024",
+    "question": "Damukowa mutum ne wanda irin halayensa ne suka sa ake kiransa da wannan suna. Domin yana da kinibibi, da gulma, da keta da rashin mutunci da rashin ganin kimar kowa. Kuma yana kiwon dabbobi kamar jakai da rakuma da rakuma da tumakai da kaji har da shanu. Asali garin Damukowa shi ne Gunu wanda idan za a je garin sai an keta dazuzzuka da rafuka, kuma ana cin karo da dabbobin daji kamar birai da kuraye da macizai da giwaye amma babu damisa da zaki. Idan damina ta sauka Mai unguwar Gunu kan umurci jama'a da su d'aure dabbobinsu don kar su yi barnar amfanin gonarsu kamar masara da dawa da gyada da wake amma ban da auduga domin ba sa noma ta. Nan ne fa Damukowa kan nuna halayensa na rashin ga umurnin Mai unguwa na kin daure dabbobinsa. Idan dabbobinsa sun yi barna a gonakin mutane yakan bijire wa dogaran da suka zo kama shi har ya sa a yi musu duka du keta musu tufafi, har ma da ji musu ciwo. Garin Gunu na makwabtaka da Shakwatu da Gwada da Badum da Akope. Cikin mutanen wadannan garuruwa akwai maharba da masunta da makiyaya da manoma amma babu madora.Damukowa yana kiwon wadannan dabbobi in ban da.",
+    "options": {
+      "A": "jakai",
+      "B": "rakuma",
+      "C": "macizai",
+      "D": "kaji"
+    },
+    "answer": "C",
+    "explanation": "Damukowa keeps all of these animals except: Answer: macizai (Macizai are wild animals, and Damukowa does not keep them. He keeps jakai (donkeys), kaji (horses), rakuma (camels), and shanu (cows)",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-073415",
+    "subject": "Hausa",
+    "year": "2024",
+    "question": "Damukowa mutum ne wanda irin halayensa ne suka sa ake kiransa da wannan suna. Domin yana da kinibibi, da gulma, da keta da rashin mutunci da rashin ganin kimar kowa. Kuma yana kiwon dabbobi kamar jakai da rakuma da rakuma da tumakai da kaji har da shanu. Asali garin Damukowa shi ne Gunu wanda idan za a je garin sai an keta dazuzzuka da rafuka, kuma ana cin karo da dabbobin daji kamar birai di kuraye da macizai da giwaye amma babu damisa da zaki. Idan damina ta sauka Mai unguwar Gunu kan umurci jama'a da su d'aure dabbobinsu don kar su yi barnar amfanin gonarsu kamar masara da dawa da gyada da wake amma ban da auduga domin ba sa noma ta. Nan ne fa Damukowa kan nuna halayensa na rashin ga umurnin Mai unguwa na kin daure dabbobinsa. Idan dabbobinsa sun yi barna a gonakin mutane yakan bijire wa dogaran da suka zo kama shi har ya sa a yi musu duka du keta musu tufafi, har ma da ji musu ciwo. Garin Gunu na makwabtaka da Shakwatu da Gwada da Badum da Akope. Cikin mutanen wadannan garuruwa akwai maharba da masunta da makiyaya da manoma amma babu madora.Wane abu ne mutanen garin Gunu ba su nomawa?",
+    "options": {
+      "A": "Dawa",
+      "B": "Gyada",
+      "C": "Auduga",
+      "D": "Masara"
+    },
+    "answer": "C",
+    "explanation": "What crop do people in Gunu not farm? Answer: Auduga (Auduga is the crop that people in Gunu do not farm. The other options - Dawa (beans), Gyada (groundnuts), Masara (maize), and Wake (rice) - are all crops that they farm)",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-073416",
+    "subject": "Hausa",
+    "year": "2024",
+    "question": "Damukowa mutum ne wanda irin halayensa ne suka sa ake kiransa da wannan suna. Domin yana da kinibibi, da gulma, da keta da rashin mutunci da rashin ganin kimar kowa. Kuma yana kiwon dabbobi kamar jakai da rakuma da rakuma da tumakai da kaji har da shanu. Asali garin Damukowa shi ne Gunu wanda idan za a je garin sai an keta dazuzzuka da rafuka, kuma ana cin karo da dabbobin daji kamar birai da kuraye da macizai da giwaye amma babu damisa da zaki. Idan damina ta sauka Mai unguwar Gunu kan umurci jama'a da su d'aure dabbobinsu don kar su yi barnar amfanin gonarsu kamar masara da dawa da gyada da wake amma ban da auduga domin ba sa noma ta. Nan ne fa Damukowa kan nuna halayensa na rashin ga umurnin Mai unguwa na kin daure dabbobinsa. Idan dabbobinsa sun yi barna a gonakin mutane yakan bijire wa dogaran da suka zo kama shi har ya sa a yi musu duka du keta musu tufafi, har ma da ji musu ciwo. Garin Gunu na makwabtaka da Shakwatu da Gwada da Badum da Akope. Cikin mutanen wadannan garuruwa akwai maharba da masunta da makiyaya da manoma amma babu madora.Ware bare.",
+    "options": {
+      "A": "Makiyaya",
+      "B": "Maharba",
+      "C": "Manoma",
+      "D": "Madora"
+    },
+    "answer": "D",
+    "explanation": "Madora (Madora are not found in these towns. The other options - Maharba (hunters), Makiyaya (herders), Manoma (farmers), and Masunta (traders) - are all found in these towns)",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-073417",
+    "subject": "Hausa",
+    "year": "2024",
+    "question": "Damukowa mutum ne wanda irin halayensa ne suka sa ake kiransa da wannan suna. Domin yana da kinibibi, da gulma, da keta da rashin mutunci da rashin ganin kimar kowa. Kuma yana kiwon dabbobi kamar jakai da rakuma da rakuma da tumakai da kaji har da shanu. Asali garin Damukowa shi ne Gunu wanda idan za a je garin sai an keta dazuzzuka da rafuka, kuma ana cin karo da dabbobin daji kamar birai di kuraye da macizai da giwaye amma babu damisa da zaki. Idan damina ta sauka Mai unguwar Gunu kan umurci jama'a da su d'aure dabbobinsu don kar su yi barnar amfanin gonarsu kamar masara da dawa da gyada da wake amma ban da auduga domin ba sa noma ta. Nan ne fa Damukowa kan nuna halayensa na rashin ga umurnin Mai unguwa na kin daure dabbobinsa. Idan dabbobinsa sun yi barna a gonakin mutane yakan bijire wa dogaran da suka zo kama shi har ya saa yi musu duka du keta musu tufafi, har ma da ji musu ciwo. Garin Gunu na makwabtaka da Shakwatu da Gwada da Badum da Akope. Cikin mutanen wadannan garuruwa akwai maharba da masunta da makiyaya da manoma amma babu madora Damukowa ya fito daga",
+    "options": {
+      "A": "Akope",
+      "B": "Gwada",
+      "C": "Badum",
+      "D": "Gunu"
+    },
+    "answer": "D",
+    "explanation": "Damukowa comes from: Answer: Gunu (Damukowa comes from Gunu, which is his hometown)",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-073420",
+    "subject": "Hausa",
+    "year": "2024",
+    "question": "Ana amfani da d'afin - una wajen jam'in duk wadannam in ban da",
+    "options": {
+      "A": "rafi",
+      "B": "hula",
+      "C": "rumfa",
+      "D": "riga"
+    },
+    "answer": "A",
+    "explanation": "The prefix \"una-\" is used to form the plural of all of the following except: Answer: rafi (Rafi is an exception, as it forms its plural with the prefix \"ri-\" instead of \"una-\". The other options - hula, riga, rumfa, and shago - all form their plurals with the prefix \"una-\")",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-073421",
+    "subject": "Hausa",
+    "year": "2024",
+    "question": "Kande ita ce wadda aka haifa bayan",
+    "options": {
+      "A": "mata",
+      "B": "mutuwar uwarta",
+      "C": "D\nmutuwar ubanta",
+      "D": "maza"
+    },
+    "answer": "D",
+    "explanation": "According to the passage, (Kande is a name given to a child born after three or more girls, maza means boys in Hausa)",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-073422",
+    "subject": "Hausa",
+    "year": "2024",
+    "question": "Wakili ya auri wata farar yarinya.\" Kalmar da aka ja wa lay.............",
+    "options": {
+      "A": "sifa",
+      "B": "aikatau",
+      "C": "bayanau",
+      "D": "suna"
+    },
+    "answer": "B",
+    "explanation": "The verb in the sentence \"Wakili ya_auri wata farar yarinya\" is: Answer: aikatau (Aikatau means \"verb\", and in this sentence, the verb is \"auri\", which means \"to marry\". Bayanau is a modifier, sifa is an adjective, suna is a noun, and wakilin suna is a possessive pronoun)",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-073423",
+    "subject": "Hausa",
+    "year": "2024",
+    "question": "'Baba na cin abinci yanzu.' Kalmar suna a wannan jimla ita ce",
+    "options": {
+      "A": "Baba",
+      "B": "cin",
+      "C": "abinci",
+      "D": "na"
+    },
+    "answer": "A",
+    "explanation": "What is the noun in the sentence \"Baba na cin abinci yanzu\"? Answer: Baba (Baba is the noun, which means \"father\". Abinci is a noun, cin is verb, na is a possessive pronoun, and yanzu is an adverb)",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-073425",
+    "subject": "Hausa",
+    "year": "2024",
+    "question": "Fati ta ga akuya wadda ta shanye ruwa.\" Wannan jimla",
+    "options": {
+      "A": "sarkakkiya",
+      "B": "nufatau",
+      "C": "sassauka",
+      "D": "korau"
+    },
+    "answer": "C",
+    "explanation": "The sentence \"Fati ta ga akuya wadda ta shanye ruwa\" is an example of: Answer: sassauka (Sassauka means a relative clause, which is the correct answer. Korau refers to a subordinate clause, nufatau is a noun phrase, sarkakkiya is an adverbial phrase, and umurtau is not a relevant term)",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-073427",
+    "subject": "Hausa",
+    "year": "2024",
+    "question": "Duk wad'annan sunan gagara-kirga ne in ban da.",
+    "options": {
+      "A": "toka",
+      "B": "ruwa",
+      "C": "itace",
+      "D": "suma"
+    },
+    "answer": "C",
+    "explanation": "Which of the following is not a liquid noun? Answer: itace (Itace is a solid noun, while the other options are liquid nouns)",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-073431",
+    "subject": "Hausa",
+    "year": "2024",
+    "question": "\"Awakai sun fita gida da gudu.\" Kalmar aikatau a wannan jimla ita ce",
+    "options": {
+      "A": "awakai",
+      "B": "da",
+      "C": "gida",
+      "D": "fita"
+    },
+    "answer": "D",
+    "explanation": "The verb in the sentence \"Awakai sun fita gida da gudu\" is: Answer: fita (Fita is the verb in the sentence, which means \"to go out\". Awakai is the subject, da is a preposition, gida means \"home\", and sun is an auxiliary verb)",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-073432",
+    "subject": "Hausa",
+    "year": "2024",
+    "question": "Gano kalmar bayanau.",
+    "options": {
+      "A": "ci",
+      "B": "Karkashi",
+      "C": "yi",
+      "D": "shaka"
+    },
+    "answer": "C",
+    "explanation": "Identify the modifier in the sentence. Answer: Yi (Yi is the modifier, which indicates the verb \"to do\". Ci is a verb, Karkashi is a noun, Shaka is a noun, and Zo is a verb)",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-073435",
+    "subject": "Hausa",
+    "year": "2024",
+    "question": "'Wani saurayi fari yana shara. Aikatau a wannan jimla ita ce",
+    "options": {
+      "A": "fari",
+      "B": "saurayi",
+      "C": "shara",
+      "D": "yana"
+    },
+    "answer": "D",
+    "explanation": "What is the verb in the sentence \"Wani saurayi fari yana shara\"? Answer: yana (Yana is the verb, which means \"is\". Fari is an adjective, saurayi is a noun, shara is a noun, and wani is an adjective)",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-073462",
+    "subject": "Hausa",
+    "year": "2024",
+    "question": "Fassara wadannan:\nHeadmaster.",
+    "options": {
+      "A": "Shugaban aji.",
+      "B": "Shugaban 'yan mata.",
+      "C": "Shugaban d'alibai.",
+      "D": "Shugaban makaranta"
+    },
+    "answer": "D",
+    "explanation": "Shugaban makaranta (Headmaster means the principal of a school)",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-073463",
+    "subject": "Hausa",
+    "year": "2024",
+    "question": "Fassara wadannan: Students' Union.",
+    "options": {
+      "A": "Kungiyar direbobi",
+      "B": "Kungiyar dalibai",
+      "C": "Kungiyar malamai",
+      "D": "Kungiyar ma'aikata"
+    },
+    "answer": "B",
+    "explanation": "Kungiyar dalibai (Students' Union means the students' association)",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-073464",
+    "subject": "Hausa",
+    "year": "2024",
+    "question": "Fassara wadannan: They bought a new umbrella. Sun..........................lema.",
+    "options": {
+      "A": "bata",
+      "B": "kawo",
+      "C": "sayo",
+      "D": "yaga"
+    },
+    "answer": "C",
+    "explanation": "sayo (They bought a new umbrella translates to \"Sun sayo sabuwar lema\")",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-073465",
+    "subject": "Hausa",
+    "year": "2024",
+    "question": "Fassara wadannan: I am thirsty.",
+    "options": {
+      "A": "Ina jin barci",
+      "B": "Ina jin jiri",
+      "C": "Ina jin gajiya",
+      "D": "Ina jin yunwa"
+    },
+    "answer": "D",
+    "explanation": "Ina jin yunwa (I am thirsty translates to \"Ina jin yunwa)",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-073466",
+    "subject": "Hausa",
+    "year": "2024",
+    "question": "Fassara wadannan: Where is the bag?",
+    "options": {
+      "A": "Ina jakar?",
+      "B": "Ina ludayin?",
+      "C": "Ina akushin?",
+      "D": "Ina kwanon?"
+    },
+    "answer": "A",
+    "explanation": "Ina jakar? (Where is the bag? translates to \"Ina jakar?\")",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-073467",
+    "subject": "Hausa",
+    "year": "2024",
+    "question": "Karanta wadannan labarai, sannan ka amsa tambayoyin da ke biye da su. Hausawa sukan sami suna daga lokaci ko hali korana ko yanayi ko faruwar wani abu. Alalmisali,idan aka haifi yaro a wani lokaci kamar, dare sai akira shi 'Dandare, in kuwa da hantsi ne sai akira shi Nahantsi ko Magawata idan an haife shi a farkon wata. ko Ciwake idan lokacin ana cin wake, ko Damina idan ana ruwan sama. Idan kuwa aka haifi yaro a wata rana sai a ba shi Suna da irin wannan ranar, kamar Danliti ko Attine,ko Tanimu ga wanda aka haifa ran Litinin, idan kuwa Talata ce akan kira yaro da suna Dantala.ko Taku ko Lantana ko Talatu. Haka kuma Laraba ko Larai. Alhamis kuwa Lami ko Danlami Najuma ko Danjuma da Juma ko Jummai suneya'yan Juma'a. Dan Asabe ko Asabe ko Assibi ko Subdu su ne aka haifa ran Asabar. Akwai kuma sunayen da ake sa wa yaro dangane da halayyar da aka haife shi a ciki. Misali: Talle wanda uwarsa ta mutu lokacin haihuwa ko Audi wanda ubansa ya mutu yana ciki. Idan kuwa aka haifi namiji bayan 'ya'ya mata uku ko fiye shi ne Mato, ko Delu ko Kande ko Dela ga wadda ta biyo maza da yawa. Gambo kuwa wanda aka haifa bayan tagwaye.\nYaron da aka haifa lokacin ruwan sama shi ne",
+    "options": {
+      "A": "Magawata",
+      "B": "Ciwake",
+      "C": "Dandare",
+      "D": "Damina"
+    },
+    "answer": "D",
+    "explanation": "Damina (Damina is a name given to a child born during rainfall).\nNote: Ciwake is a name given to a child that is born during a meal. Dandare is a name given to a child that is born at night. Magawata is a name given to a child that is born in the first day of the month. Nahantsi is a Hausa name given to a child born during a period of ease or\ncomfort.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-073468",
+    "subject": "Hausa",
+    "year": "2024",
+    "question": "Karanta wadannan labarai, sannan ka amsa tambayoyin da ke biye da su. Hausawa sukan sami suna daga lokaci ko hali korana ko yanayi ko faruwar wani abu. Alalmisali,idan aka haifi yaro a wani lokaci kamar, dare sai akira shi 'Dandare, in kuwa da hantsi ne sai akira shi Nahantsi ko Magawata idan an haife shi a farkon wata. ko Ciwake idan lokacin ana cin wake, ko Damina idan ana ruwan sama. Idan kuwa aka haifi yaro a wata rana sai a ba shi Suna da irin wannan ranar, kamar Danliti ko Attine,ko Tanimu ga wanda aka haifa ran Litinin, idan kuwa Talata ce akan kira yaro da suna Dantala.ko Taku ko Lantana ko Talatu. Haka kuma Laraba ko Larai. Alhamis kuwa Lami ko Danlami Najuma ko Danjuma da Juma ko Jummai suneya'yan Juma'a. Dan Asabe ko Asabe ko Assibi ko Subdu su ne aka haifa ran Asabar. Akwai kuma sunayen da ake sa wa yaro dangane da halayyar da aka haife shi a ciki. Misali: Talle wanda uwarsa ta mutu lokacin haihuwa ko Audi wanda ubansa ya mutu yana ciki. Idan kuwa aka haifi namiji bayan 'ya'ya mata uku ko fiye shi ne Mato, ko Delu ko Kande ko Dela ga wadda ta biyo maza da yawa. Gambo kuwa wanda aka haifa bayan tagwaye.Ana kiran yarinya da suna Subdu idan an haife ta ranar",
+    "options": {
+      "A": "Asabar",
+      "B": "Alhamis",
+      "C": "Litinin",
+      "D": "Laraba"
+    },
+    "answer": "A",
+    "explanation": "The correct option is Asabar which means Saturday. Asabar (Subdu is a name given to a child born on Saturday) Note: Alhamis means Thursday in Hausa. Laraba means Wednesday. Litinin means Monday. Talata means Tuesday.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-073469",
+    "subject": "Hausa",
+    "year": "2024",
+    "question": "Karanta wadannan labarai, sannan ka amsa tambayoyin da ke biye da su. Hausawa sukan sami suna daga lokaci ko hali korana ko yanayi ko faruwar wani abu. Alalmisali,idan aka haifi yaro a wani lokaci kamar, dare sai akira shi 'Dandare, in kuwa da hantsi ne sai akira shi Nahantsi ko Magawata idan an haife shi a farkon wata. ko Ciwake idan lokacin ana cin wake, ko Damina idan ana ruwan sama. Idan kuwa aka haifi yaro a wata rana sai a ba shi Suna da irin wannan ranar, kamar Danliti ko Attine,ko Tanimu ga wanda aka haifa ran Litinin, idan kuwa Talata ce akan kira yaro da suna Dantala.ko Taku ko Lantana ko Talatu. Haka kuma Laraba ko Larai. Alhamis kuwa Lami ko Danlami Najuma ko Danjuma da Juma ko Jummai suneya'yan Juma'a. Dan Asabe ko Asabe ko Assibi ko Subdu su ne aka haifa ran Asabar. Akwai kuma sunayen da ake sa wa yaro dangane da halayyar da aka haife shi a ciki. Misali: Talle wanda uwarsa ta mutu lokacin haihuwa ko Audi wanda ubansa ya mutu yana ciki. Idan kuwa aka haifi namiji bayan 'ya'ya mata uku ko fiye shi ne Mato, ko Delu ko Kande ko Dela ga wadda ta biyo maza da yawa. Gambo kuwa wanda aka haifa bayan tagwaye.Lantana ita ce aka haifa ranar",
+    "options": {
+      "A": "Juma'a",
+      "B": "Laraba",
+      "C": "Alhamis",
+      "D": "Litinin"
+    },
+    "answer": "D",
+    "explanation": "(Lantana is a name given to a child born on Sunday, Litinin means Sunday in Hausa)",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-073470",
+    "subject": "Hausa",
+    "year": "2024",
+    "question": "Karanta wadannan labarai, sannan ka amsa tambayoyin da ke biye da su. Hausawa sukan sami suna daga lokaci ko hali korana ko yanayi ko faruwar wani abu. Alalmisali,idan aka haifi yaro a wani lokaci kamar, dare sai akira shi 'Dandare, in kuwa da hantsi ne sai akira shi Nahantsi ko Magawata idan an haife shi a farkon wata. ko Ciwake idan lokacin ana cin wake, ko Damina idan ana ruwan sama. Idan kuwa aka haifi yaro a wata rana sai a ba shi Suna da irin wannan ranar, kamar Danliti ko Attine,ko Tanimu ga wanda aka haifa ran Litinin, idan kuwa Talata ce akan kira yaro da suna Dantala.ko Taku ko Lantana ko Talatu. Haka kuma Laraba ko Larai. Alhamis kuwa Lami ko Danlami Najuma ko Danjuma da Juma ko Jummai suneya'yan Juma'a. Dan Asabe ko Asabe ko Assibi ko Subdu su ne aka haifa ran Asabar. Akwai kuma sunayen da ake sa wa yaro dangane da halayyar da aka haife shi a ciki. Misali: Talle wanda uwarsa ta mutu lokacin haihuwa ko Audi wanda ubansa ya mutu yana ciki. Idan kuwa aka haifi namiji bayan 'ya'ya mata uku ko fiye shi ne Mato, ko Delu ko Kande ko Dela ga wadda ta biyo maza da yawa. Gambo kuwa wanda aka haifa bayan tagwaye.Duk wadannan sunayen lokaci ne in ban da",
+    "options": {
+      "A": "Ciwake",
+      "B": "Dandare",
+      "C": "Magawata",
+      "D": "Altine"
+    },
+    "answer": "D",
+    "explanation": "Altine is not among the name given to a child that is born at a specific time. Other options are names given to a child that is born at a specific time.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-073472",
+    "subject": "Hausa",
+    "year": "2023",
+    "question": "Ware bare dangane da sunayen yanka.",
+    "options": {
+      "A": "Danlami",
+      "B": "Balarabe",
+      "C": "Audu",
+      "D": "Danladi"
+    },
+    "answer": "B",
+    "explanation": "Which of the following names is not a nickname? Answer: Balarabe (Balarabe is a full name, while the other options - Audu, Danladi, Danlami, and Mutum- are all nicknames)",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-073519",
+    "subject": "Hausa",
+    "year": "2023",
+    "question": "'Fati ta dafa abinci'.\nKalmar 'dafa' a wannan jimla ......... ce.",
+    "options": {
+      "A": "aikatau",
+      "B": "bayanau",
+      "C": "suna",
+      "D": "sifa"
+    },
+    "answer": "A",
+    "explanation": "The correct answer is aikatau. The word \"dafa\" in the sentence is a verb (aikatau), specifically a cooking verb meaning \"to cook\" or \"to\nprepare\". In the sentence, \"dafa\" is describing the action of cooking, which is a verb. The other options - bayanau (adverb), sifa (adjective)\nsuna (noun), and wakilin suna (pronoun) - do not fit the context of the word \"dafa\" in the sentence. Therefore, the correct answer is A.\naikatau.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-073520",
+    "subject": "Hausa",
+    "year": "2023",
+    "question": "Da malalaci da mayaudari duk malalaciya ce uwarsu.\nKalmomin sifa nawa ne a cikin wannan jimla?",
+    "options": {
+      "A": "Uku",
+      "B": "Hudu",
+      "C": "Biyu",
+      "D": "Biyar"
+    },
+    "answer": "A",
+    "explanation": "How many adjectives are in the sentence \"Da malalaci da mayaudari duk malalaciya ce uwarsu\"? Answer: Uku (There are three adjectives il\nthe sentence: malalaci, mayaudari, and malalaciya. Biyu means two, Hudu means four, Biyar means five, and Shida means six)",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-073522",
+    "subject": "Hausa",
+    "year": "2023",
+    "question": "'Ni da kai da su duk dogaye ne.'\nWakilin suna nawa ne a wannan jimla?",
+    "options": {
+      "A": "Biyu",
+      "B": "Uku",
+      "C": "Biyar",
+      "D": "Hudu"
+    },
+    "answer": "B",
+    "explanation": "The correct answer is Uku.\nThe question is asking how many nouns are in the sentence. The sentence is \"Ni da kai da su duk dogaye ne\" which means \"I, you, and the'\nare all happy\". There are three nouns in the sentence: \"Ni\" (I), \"kai\" (you), and \"su\" (they). Therefore, the correct answer is Uku (three).",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-073525",
+    "subject": "Hausa",
+    "year": "2023",
+    "question": "Mutane sun tafi da Bello\".\nKalmar da aka ja wa layi na iya d'aukar\n A\n kai\n B\n shi\n C\n mu\n D\n ku",
+    "options": {
+      "A": "kai",
+      "B": "shi",
+      "C": "mu",
+      "D": "ku"
+    },
+    "answer": "B",
+    "explanation": "The correct answer is shi.\nThe sentence \"Mutane sun tafi da Bello\" means \"People have gone with Bello\". The word \"shi\" is a pronoun that means \"him\" or \"it\", and i\nis used to indicate possession or association. In this sentence, \"shi\" is used to indicate that Bello is the one with whom the people have\ngone. Therefore, the correct answer is shi. The word \"shi\" is often used in Hausa to indicate possession or association, similar to the word\n\"his\" or \"him\" in English. For example: \"shi na tafi\" means \"he has gone\", and \"shi ya dauki\" means \"he took it\".",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-073574",
+    "subject": "Hausa",
+    "year": "2023",
+    "question": "Gano jimla korau a wad'annan.",
+    "options": {
+      "A": "Kar ka zo gobe",
+      "B": "Ya zo jiya\nC",
+      "C": "Ta iya kitso",
+      "D": "Ta yi zugu"
+    },
+    "answer": "A",
+    "explanation": "Which of the following is a feminine noun? Answer: Mota (Mota is a feminine noun, while the other options are masculine nouns)\nIdentify the sentence with a subordinate clause. Answer: A. Kar ka zo gobe (This sentence contains a subordinate clause, while the other\noptions do not)",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-073621",
+    "subject": "Hausa",
+    "year": "2023",
+    "question": "Ware bare daga wadannan",
+    "options": {
+      "A": "Launi-launi",
+      "B": "Ayari-ayari",
+      "C": "Kungiya-Rungiya",
+      "D": "Garke-garke"
+    },
+    "answer": "D",
+    "explanation": "The correct answer is Garke-garke.\nThe question is asking which of the options is not a duplicative word. Duplicative words are words that repeat a syllable or a sequence of\nsyllables, often to emphasize or intensify the meaning. The options are examples of reduplicative words in Hausa, while \"Garke-garke\", is\nnot a valid word in Hausa. Therefore, the correct answer is Garke-garke.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-073639",
+    "subject": "Hausa",
+    "year": "2023",
+    "question": "Duk wadannan kalmomin bayanau ne in ban da",
+    "options": {
+      "A": "dama",
+      "B": "gefe",
+      "C": "gobe",
+      "D": "gida"
+    },
+    "answer": "D",
+    "explanation": "The correct answer is gida.\nThe question is asking which of the options is not an adverb (bayanau). Gida is a noun meaning \"house\" or \"home\", while the other option\n- dama (right), gefe (side), gobe (tomorrow), and sama (up/above) - are all adverbs in Hausa. Therefore, the correct answer is gida, as it is\nthe only noun among the options.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-073641",
+    "subject": "Hausa",
+    "year": "2023",
+    "question": "AUNA FAHIMTAInstruction: Karanta wadannan labaral, sannan ka amaa tambayoyin da ke biye da su.\nKasuwar Gwari babbar kasuwa ce, da ke a garin Minna wacce take makwabtaka da Bosso da Paiko da Kuta da kuma Bida. Kasuwar na da\nsassa daban-dabam da suka had'a da; sashen 'yan tireda da na kayan abinci da kayan gwari da 'yan kifi da 'yan gwangwan da sauransu.\nKasuwar ta yi daura da layin dogo daga bangaren arewa, wanda ya taso daga garin Legas ya ratsa garuruwan Ilorin da Wushishi da Jebba\nda Mokwa har zuwa Minna. Amma a Bangaren kudu ta yi makwabtaka da kamfanin Janhol. Idan mutum na bukatar lemu ko kankana ko\nayaba ko tuffa ko gwanda sai ka tafi sashen kayan gwari. A sashen 'yan tireda kuwa, nan ake samun kayan kwalliya irin su;man shafawa da\nman gasbi da gazal da jagira da hoda da turare da sauransu. Amma a sashen 'yan kifi nan ake samun ire-iren kifaye daban-dabam irin su;\nkaraya da tarwada da giwa da karfasa da kawara da sauransu, d'anyu da\nbusassu da bandarsu.\nLayin jirgi ya ratsa wad'annan garuruwa in ban da",
+    "options": {
+      "A": "Paiko",
+      "B": "Mokwa",
+      "C": "Jebba",
+      "D": "Ilorin"
+    },
+    "answer": "A",
+    "explanation": "Layin jirgi ya ratsa wad'annan garuruwa in ban da ... (The railway passes through which towns except ... ) Answer Paiko. According to the\npassage, the railway passes through towns like Ilorin, Wushishi, Jebba, Mokwa, and Minna, but not Paiko.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-073642",
+    "subject": "Hausa",
+    "year": "2023",
+    "question": "Instruction: Karanta wadannan labaral, sannan ka amaa tambayoyin da ke biye da su.\nKasuwar Gwari babbar kasuwa ce, da ke a garin Minna wacce take makwabtaka da Bosso da Paiko da Kuta da kuma Bida. Kasuwar na da\nsassa daban-dabam da suka had'a da; sashen 'yan tireda da na kayan abinci da kayan gwari da 'yan kifi da 'yan gwangwan da sauransu.\nKasuwar ta yi daura da layin dogo daga bangaren arewa, wanda ya taso daga garin Legas ya ratsa garuruwan Ilorin da Wushishi da Jebba\nda Mokwa har zuwa Minna. Amma a Bangaren kudu ta yi makwabtaka da kamfanin Janhol. Idan mutum na bukatar lemu ko kankana ko\nayaba ko tuffa ko gwanda sai ka tafi sashen kayan gwari. A sashen 'yan tireda kuwa, nan ake samun kayan kwalliya irin su;man shafawa da\nman gasbi da gazal da jagira da hoda da turare da sauransu. Amma a sashen 'yan kifi nan ake samun ire-iren kifaye daban-dabam irin su;\nkaraya da tarwada da giwa da karfasa da kawara da sauransu, d'anyu da\nbusassu da bandarsu. Kasuwar Gwari ta yi makwabtaka da .......... a bangaren kudu.",
+    "options": {
+      "A": "garin Bosso",
+      "B": "garin Kuta",
+      "C": "garin Paiko",
+      "D": "kamfanin Janhol"
+    },
+    "answer": "D",
+    "explanation": "Kasuwar Gwari ta yi makwabtaka da ... (Kasuwar Gwari borders with ... ) Answer: kamfanin Janhol. The passage states that Kasuwar Gwari\nborders with Janhol company in the south.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-073643",
+    "subject": "Hausa",
+    "year": "2023",
+    "question": "Instruction: Karanta wadannan labaral, sannan ka amaa tambayoyin da ke biye da su.\nKasuwar Gwari babbar kasuwa ce, da ke a garin Minna wacce take makwabtaka da Bosso da Paiko da Kuta da kuma Bida. Kasuwar na da\nsassa daban-dabam da suka had'a da; sashen 'yan tireda da na kayan abinci da kayan gwari da 'yan kifi da 'yan gwangwan da sauransu.\nKasuwar ta yi daura da layin dogo daga bangaren arewa, wanda ya taso daga garin Legas ya ratsa garuruwan Ilorin da Wushishi da Jebba\nda Mokwa har zuwa Minna. Amma a Bangaren kudu ta yi makwabtaka da kamfanin Janhol. Idan mutum na bukatar lemu ko kankana ko\nayaba ko tuffa ko gwanda sai ka tafi sashen kayan gwari. A sashen 'yan tireda kuwa, nan ake samun kayan kwalliya irin su;man shafawa da\nman gasbi da gazal da jagira da hoda da turare da sauransu. Amma a sashen 'yan kifi nan ake samun ire-iren kifaye daban-dabam irin su;\nkaraya da tarwada da giwa da karfasa da kawara da sauransu, d'anyu da\nbusassu da bandarsu. Duk wad'annan kayan gwari ne in ban da",
+    "options": {
+      "A": "kankana",
+      "B": "Lemu",
+      "C": "Karfasa",
+      "D": "ayaba"
+    },
+    "answer": "C",
+    "explanation": "Duk wad'annan kayan gwari ne in ban da ... (All of these are types of goods except ... ). Answer: Karfasa\nThe passage mentions that Kasuwar Gwari has various sections, including the section for goods like lemu, kankana, ayaba, tuffa, and\ngwanda, but Karfasa is not among them. Instead, Karfasa is mentioned as a type of fish in the section for fish (sashen 'yan kifi).",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-073644",
+    "subject": "Hausa",
+    "year": "2023",
+    "question": "Instruction: Karanta wadannan labaral, sannan ka amaa tambayoyin da ke biye da su.\nKasuwar Gwari babbar kasuwa ce, da ke a garin Minna wacce take makwabtaka da Bosso da Paiko da Kuta da kuma Bida. Kasuwar na da\nsassa daban-dabam da suka had'a da; sashen 'yan tireda da na kayan abinci da kayan gwari da 'yan kifi da 'yan gwangwan da sauransu.\nKasuwar ta yi daura da layin dogo daga bangaren arewa, wanda ya taso daga garin Legas ya ratsa garuruwan Ilorin da Wushishi da Jebba\nda Mokwa har zuwa Minna. Amma a Bangaren kudu ta yi makwabtaka da kamfanin Janhol. Idan mutum na bukatar lemu ko kankana ko\nayaba ko tuffa ko gwanda sai ka tafi sashen kayan gwari. A sashen 'yan tireda kuwa, nan ake samun kayan kwalliya irin su;man shafawa da\nman gasbi da gazal da jagira da hoda da turare da sauransu. Amma a sashen 'yan kifi nan ake samun ire-iren kifaye daban-dabam irin su;\nkaraya da tarwada da giwa da karfasa da kawara da sauransu, d'anyu da\nbusassu da bandarsu. A sashen 'yan tireda ake samun",
+    "options": {
+      "A": "Karaya",
+      "B": "lemu",
+      "C": "gwanda",
+      "D": "jagira"
+    },
+    "answer": "D",
+    "explanation": "A sashen 'yan tireda ake samun ... (In the section for tireda, you can find ... ). Answer: jagira. According to the passage, in the section for\ntireda (sashen 'yan tireda), you can find goods like man shafawa, man gasbi, gazal, jagira, hoda, and turare.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-073645",
+    "subject": "Hausa",
+    "year": "2023",
+    "question": "Instruction: Karanta wadannan labaral, sannan ka amaa tambayoyin da ke biye da su.\nKasuwar Gwari babbar kasuwa ce, da ke a garin Minna wacce take makwabtaka da Bosso da Paiko da Kuta da kuma Bida. Kasuwar na da\nsassa daban-dabam da suka had'a da; sashen 'yan tireda da na kayan abinci da kayan gwari da 'yan kifi da 'yan gwangwan da sauransu.\nKasuwar ta yi daura da layin dogo daga bangaren arewa, wanda ya taso daga garin Legas ya ratsa garuruwan Ilorin da Wushishi da Jebba\nda Mokwa har zuwa Minna. Amma a Bangaren kudu ta yi makwabtaka da kamfanin Janhol. Idan mutum na bukatar lemu ko kankana ko\nayaba ko tuffa ko gwanda sai ka tafi sashen kayan gwari. A sashen 'yan tireda kuwa, nan ake samun kayan kwalliya irin su;man shafawa da\nman gasbi da gazal da jagira da hoda da turare da sauransu. Amma a sashen 'yan kifi nan ake samun ire-iren kifaye daban-dabam irin su;\nkaraya da tarwada da giwa da karfasa da kawara da sauransu, d'anyu da\nbusassu da bandarsu. Ana samun Rawara a sashen",
+    "options": {
+      "A": "kayan abinci",
+      "B": "'yan kifi",
+      "C": "'yan gwangwan",
+      "D": "kayan gwari"
+    },
+    "answer": "B",
+    "explanation": "Ana samun Rawara a sashen ... (You can find Rawara in the section for ... ). Answer: 'yan kifi. The passage mentions that various types of fish\nincluding karaya, tarwada, giwa, karfasa, kawara, and rawara, can be found in the section for fish (sashen 'yan kifi).",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-073646",
+    "subject": "Hausa",
+    "year": "2023",
+    "question": "Wace ce ta yi tafiya jiya\nWannan jimlar ............ ce",
+    "options": {
+      "A": "korewa",
+      "B": "bayani",
+      "C": "tambayau",
+      "D": "Karfafawa"
+    },
+    "answer": "C",
+    "explanation": "What type of sentence is \"Wace ce ta yi tafiya jiya\"? Answer: Tambayau (Tambayau means \"interrogative sentence\", which is the correct\nanswer. Bayani is an exposition, korewa is a negation, karfafawa is an intensification, and umurtau is not a relevant term)",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-073647",
+    "subject": "Hausa",
+    "year": "2023",
+    "question": "Kwatancen kamannin abubuwa ko motsinsu shi ne asalin kalmomi a harshe in ji ra'in'",
+    "options": {
+      "A": "Ding-Dong",
+      "B": "Bow-Wow",
+      "C": "Ajiyar Allah",
+      "D": "Hasumayar Babila"
+    },
+    "answer": "D",
+    "explanation": "Hasumayar Babila (The Confusion of Tongues). The quote is referring to the biblical story of the Tower of Babel, where God confused the\nlanguage of humans so they could no longer understand each other. The phrase \"Kwatancen kamannin abubuwa\" means \"the confusion of\ntongues\".",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-073648",
+    "subject": "Hausa",
+    "year": "2023",
+    "question": "\"Audu ya hau keke sabo jiya.\"\nKalmomin suna nawa ne a cikin wannan jimla?",
+    "options": {
+      "A": "Biyu",
+      "B": "Uku",
+      "C": "Hudu",
+      "D": "Biyar"
+    },
+    "answer": "A",
+    "explanation": "The correct answer is Biyu. The question is asking how many nouns are in the sentence. The sentence \"Audu ya hau keke sabo jiya\"\ncontains two nouns: \"Audu\" (a person's name) and \"keke\" (a bicycle). Therefore, the correct answer is Biyu (two). Note that \"sabo\" is an\nadjective modifying the noun \"keke\", and \"jiya\" is an adverb indicating the time of the action, so they are not counted as nouns.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-073649",
+    "subject": "Hausa",
+    "year": "2023",
+    "question": "Fito da suna gagara-kirga",
+    "options": {
+      "A": "Wando",
+      "B": "Garke",
+      "C": "Yashi",
+      "D": "Ayari"
+    },
+    "answer": "C",
+    "explanation": "The correct answer is Yashi.\nThe question is asking which of the options is a common name (suna gagara-kirga) in Hausa culture. Yashi is a common Hausa name, while\nthe other options - Ayari, Garke, Wando, and Zaiki - are not typically used as names in Hausa culture. Therefore, the correct answer is Yashi.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-073650",
+    "subject": "Hausa",
+    "year": "2023",
+    "question": "Babban aikin da bayanau ke yi a cikin jimla shi ne karin bayani a kan",
+    "options": {
+      "A": "sifa",
+      "B": "aikatau",
+      "C": "dirka",
+      "D": "suna"
+    },
+    "answer": "B",
+    "explanation": "The correct answer is aikatau.\nExplanation: Bayanau (object) plays a crucial role in a sentence by receiving the action of the verb (aikatau). In other words, the main\nfunction of an object in a sentence is to receive the action or effect of the verb. For example, in the sentence \"Audu ya ci karamin\" (Audu\nate the food), \"karamin\" (food) is the object receiving the action of the verb \"ci\" (ate). Therefore, the correct answer is aikatau.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-073651",
+    "subject": "Hausa",
+    "year": "2023",
+    "question": "Sifa' a nahawu na nufin kalmar da ke karin bayani a kan",
+    "options": {
+      "A": "bayanau",
+      "B": "suna.",
+      "C": "suna",
+      "D": "adadi B. aikatau"
+    },
+    "answer": "C",
+    "explanation": "The correct answer is suna.\nIn Hausa grammar, \"sifa\" refers to an adjective, which is a word that gives more information about a noun (suna). Adjectives describe or\nmodify nouns, indicating their qualities, properties, or characteristics. For example, \"karamin\" (small) is an adjective that describes the\nnoun \"yaro\" (boy), giving more information about the boy's size. Therefore, the correct answer is E. suna, as sifa (adjective) gives more\ninformation about a noun (suna).",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-073653",
+    "subject": "Hausa",
+    "year": "2023",
+    "question": "\"Wata akuya baka ta haifi tagwaye\".\nKalmar aikatau a wannan jimla ita ce",
+    "options": {
+      "A": "tagwaye",
+      "B": "akuya",
+      "C": "haifi",
+      "D": "baka"
+    },
+    "answer": "C",
+    "explanation": "The correct answer is haifi.\nThe question is asking which word is the verb (aikatau) in the sentence. In the sentence \"Wata akuya baka ta haifi tagwaye\", \"haifi\" is the\nverb meaning \"gave birth\" or \"had\", while the other options - akuya (goat), baka (your), tagwaye (twins), and wata (a/she) - are all nouns\nor pronouns. Therefore, the correct answer is haifi, as it is the verb describing the action in the sentence.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-073655",
+    "subject": "Hausa",
+    "year": "2023",
+    "question": "Wakili ya auri wata farar yarinya.\"\nKalmar da aka ja wa layi ........... ce.",
+    "options": {
+      "A": "bayanau",
+      "B": "aikatau",
+      "C": "suna",
+      "D": "sifa"
+    },
+    "answer": "B",
+    "explanation": "The verb in the sentence \"Wakili ya_auri_wata farar yarinya\" is: Answer: aikatau (Aikatau means \"verb\", and in this sentence, the verb is\n\"auri\", which means \"to marry\". Bayanau is a modifier, sifa is an adjective, suna is a noun, and wakilin suna is a possessive pronoun)",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-073656",
+    "subject": "Hausa",
+    "year": "2023",
+    "question": "\"Shehu ya harbi zomo fari\"\nFito da sifa daga wannan jimlar.",
+    "options": {
+      "A": "ya",
+      "B": "Harbi",
+      "C": "Shehu",
+      "D": "Fari"
+    },
+    "answer": "D",
+    "explanation": "The correct answer is Fari.\nIn the sentence \"Shehu ya harbi zomo fari\", \"Fari\" is an adjective (sifa) describing the noun \"zomo\" (horse). It means \"white\" and gives\nmore information about the horse's color. Therefore, the correct answer is Fari, as it is the adjective in the sentence.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-073657",
+    "subject": "Hausa",
+    "year": "2023",
+    "question": "Duk wad'annan misalam kalmomi umurtau ne in ban da",
+    "options": {
+      "A": "kwanta",
+      "B": "tashi",
+      "C": "tafi",
+      "D": "d'azu"
+    },
+    "answer": "D",
+    "explanation": "The correct answer is d'azu. The question is asking which of the options is not an imperative (umurtau) verb. D'azu is a verb in the\nprohibitive form, meaning \"don't go\" or \"don't do\", whereas the other options - kwanta (lie down), tafi (go), tashi (stand up), and zauna (si\ndown) - are all imperative verbs, used to give commands or instructions. Therefore, the correct answer is d'azu, as it is the only\nprohibitive verb among the options.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-073658",
+    "subject": "Hausa",
+    "year": "2023",
+    "question": "Jam'in\nBoyayye - Boyayyu.\nKorarre -",
+    "options": {
+      "A": "Korarruwa",
+      "B": "Korarru",
+      "C": "Korarriya",
+      "D": "Korarra"
+    },
+    "answer": "B",
+    "explanation": "The plural form of \"Korarre\" is: Answer: Korarru (Korarru is the correct plural form of Korarre. Korarriya, Korarra, Korarruwa, and\nKoraye are not the correct plural forms)",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-073659",
+    "subject": "Hausa",
+    "year": "2023",
+    "question": "'Marin shi aka yi yau da rana.\nWakilin suna a wannan jimla shi ne",
+    "options": {
+      "A": "da",
+      "B": "yau",
+      "C": "shi",
+      "D": "aka"
+    },
+    "answer": "C",
+    "explanation": "The pronoun in the sentence \"Marin shi aka yi yau da rana\" is: Answer: shi (Shi is the pronoun, which means \"him\" or \"it\". Aka is an auxiliar\nverb, da is a preposition, yau means \"yesterday\", and yi means \"to do\")",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-073660",
+    "subject": "Hausa",
+    "year": "2023",
+    "question": "Jimla mai goyo daidai take da",
+    "options": {
+      "A": "korau",
+      "B": "nufatau",
+      "C": "sassauka",
+      "D": "hard'ad'd'iya"
+    },
+    "answer": "C",
+    "explanation": "The correct answer is sassauka.\nThe question is asking which of the options is related to a sentence with a balanced structure. \"Sassauka\" refers to a balanced or\nsymmetrical sentence, where the two parts of the sentence have a similar structure and balance each other out. This is often achieved\nthrough the use of parallelism, where similar grammatical structures are used in both parts of the sentence. Therefore, the correct answe\nis sassauka.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-073661",
+    "subject": "Hausa",
+    "year": "2023",
+    "question": "Bayanau a nahawu na nufin kalmar da ke Karin bayani a kan",
+    "options": {
+      "A": "adadi",
+      "B": "sifa",
+      "C": "jam'i",
+      "D": "aikatau"
+    },
+    "answer": "D",
+    "explanation": "In grammar, a modifier (bayanau) is a word that gives more information about: Answer: aikatau (Aikatau means \"verb\", and a modifier give!\nmore information about the verb. Adadi means \"number\", jam'i means \"plural\", sifa means \"adjective\", and suna means \"name\")",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-073662",
+    "subject": "Hausa",
+    "year": "2023",
+    "question": "'Malam ya sayi mota shudiya jiya'.\nFito da sifa daga wannan jimlar.",
+    "options": {
+      "A": "Shud'iya",
+      "B": "Jiya",
+      "C": "Mota",
+      "D": "Malam"
+    },
+    "answer": "A",
+    "explanation": "The adjective in the sentence \"Malam ya sayi mota shudiya jiya\" is: Answer: Shud'iya (Shud'iya is the adjective modifying the noun mota,\nmeaning \"new\". Jiya means \"yesterday\", Malam is the subject, mota means \"car\", and sayi means \"to buy\")",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-073663",
+    "subject": "Hausa",
+    "year": "2023",
+    "question": "Wace jimla ce ba ta d'auke da aikatau?",
+    "options": {
+      "A": "Malam ya tafi",
+      "B": "Binta ta haihu",
+      "C": "Kande doguwa ce",
+      "D": "Akuya ta mutu"
+    },
+    "answer": "C",
+    "explanation": "The correct answer is Kande doguwa ce.\nThe question is asking which sentence does not have a verb (aikatau). Option \"Kande doguwa ce\", is a sentence that describes a state of\nbeing, but it does not contain a verb. \"Kande\" is a noun (a type of food), \"doguwa\" is an adjective (sweet), and \"ce\" is a copula (is), but\nthere is no verb in this sentence. The other options all contain verbs: \"mutu\" (die), \"haihu\" (give birth), \"tafi\" (go), and \"karanta\" (read).\nTherefore, the correct answer is Kande doguwa ce.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-073664",
+    "subject": "Hausa",
+    "year": "2023",
+    "question": "Fito da wakilin suna na biyu, namiji, tilo",
+    "options": {
+      "A": "ni",
+      "B": "ke",
+      "C": "kai",
+      "D": "ita"
+    },
+    "answer": "A",
+    "explanation": "The correct answer is Shi.\nThe question is asking for the second-person singular masculine pronoun, which is \"Shi\" in Hausa. The second-person singular masculine\npronoun is used to refer to a male person being addressed, similar to \"you\" in English. The other options - Ita (her), Kai (you, plural), Ke\n(you, feminine), Ni (I) - do not fit this description, making \"Shi\" the correct answer.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-073665",
+    "subject": "Hausa",
+    "year": "2023",
+    "question": "\"Tafi ka d'auko ruwa a rijiya\"\nWannan misali ne na jimla",
+    "options": {
+      "A": "bayanau",
+      "B": "umurtau",
+      "C": "korau",
+      "D": "Karfafau"
+    },
+    "answer": "B",
+    "explanation": "The correct answer is umurtau.\nThe sentence \"Tafi ka d'auko ruwa a rijiya\" is a command or instruction, which is a characteristic of \"umurtau\" (imperative) sentences.\nImperative sentences are used to give orders, instructions, or commands, and they typically start with a verb in the imperative form, as il\nthis sentence. Therefore, the correct answer is umurtau.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-073668",
+    "subject": "Hausa",
+    "year": "2023",
+    "question": "Ware sunan da ba gama-gari ba.",
+    "options": {
+      "A": "Dabba",
+      "B": "Kwaro",
+      "C": "Kungiya",
+      "D": "Mutum"
+    },
+    "answer": "D",
+    "explanation": "The correct answer is Mutum.\nThe question is asking which of the options is not a common name. Mutum is a common noun meaning \"person\" in Hausa, not a proper\nname. The other options - Dabba, Kungiya, Kwaro, and Tsuntsu - are all proper names, making Mutum the one that is not a common name.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-073722",
+    "subject": "Hausa",
+    "year": "2022",
+    "question": "'Aliyu yana cin abinci kuma yana surutu'. Kalmar mahadi a nan ita ce.",
+    "options": {
+      "A": "kuma",
+      "B": "abinci",
+      "C": "Aliyu",
+      "D": "ci."
+    },
+    "answer": "A",
+    "explanation": "The correct answer is *A. kuma*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "haus-073723",
+    "subject": "Hausa",
+    "year": "2022",
+    "question": "Tsamo kalmar wakilin suna mutunm na biyu namiji kurma tilo",
+    "options": {
+      "A": "Ni",
+      "B": "Kai",
+      "C": "Shi",
+      "D": "Mu"
+    },
+    "answer": "C",
+    "explanation": "The correct answer is *C. Shi*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "haus-073724",
+    "subject": "Hausa",
+    "year": "2022",
+    "question": "Newspaper vendors\nZa a iya fassara wannan da masu",
+    "options": {
+      "A": "rubuta jaridu",
+      "B": "sayar da jaridu",
+      "C": "buga jarida",
+      "D": "neman labarai"
+    },
+    "answer": "B",
+    "explanation": "The correct answer is *B. sayar da jaridu*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "haus-073725",
+    "subject": "Hausa",
+    "year": "2022",
+    "question": "Jam'in kalmomin 'kwando da kezaʼ na karewa da dafin ........ da",
+    "options": {
+      "A": "-una-ji",
+      "B": "aye-oyi",
+      "C": "-obi-ra",
+      "D": "-uka-ai"
+    },
+    "answer": "A",
+    "explanation": "The correct answer is *A. -una-ji*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "haus-073726",
+    "subject": "Hausa",
+    "year": "2022",
+    "question": "Kawo sunan wannan alamar da ke cikin baka (-)",
+    "options": {
+      "A": "Alamar dakatawa",
+      "B": "Alamar tambaya",
+      "C": "Karan d'ori",
+      "D": "Baka biyu"
+    },
+    "answer": "C",
+    "explanation": "The correct answer is *C. Karan d'ori*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "haus-073728",
+    "subject": "Hausa",
+    "year": "2022",
+    "question": "The students are hardworking.\nDaidai yake da; daliban na da",
+    "options": {
+      "A": "kokari",
+      "B": "fushi",
+      "C": "aiki",
+      "D": "hankali"
+    },
+    "answer": "A",
+    "explanation": "The correct answer is *A. kokari*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "haus-073729",
+    "subject": "Hausa",
+    "year": "2022",
+    "question": "She washed her school uniform.\nFassarar wannan ita ce\nTa wanke.\n............ makaranta",
+    "options": {
+      "A": "kayan",
+      "B": "takalmin",
+      "C": "jakar",
+      "D": "rigar"
+    },
+    "answer": "A",
+    "explanation": "The correct answer is *A. kayan*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "haus-073730",
+    "subject": "Hausa",
+    "year": "2022",
+    "question": "Ware bare",
+    "options": {
+      "A": "Handa",
+      "B": "Hanka",
+      "C": "Lebba.",
+      "D": "Ganda"
+    },
+    "answer": "C",
+    "explanation": "The correct answer is *C. Lebba.*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "haus-073731",
+    "subject": "Hausa",
+    "year": "2022",
+    "question": "Wanne ne aka rubuta daidai?",
+    "options": {
+      "A": "Nakan",
+      "B": "Ya kan",
+      "C": "Na kan",
+      "D": "Yake"
+    },
+    "answer": "A",
+    "explanation": "The correct answer is *A. Nakan*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "haus-073732",
+    "subject": "Hausa",
+    "year": "2022",
+    "question": "\"Zauna, kuma ka yi shiru' Wannan misali ne na jimla",
+    "options": {
+      "A": "bayyanau",
+      "B": "umurtau",
+      "C": "Korau",
+      "D": "tabbatau"
+    },
+    "answer": "B",
+    "explanation": "The correct answer is *B. umurtau*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "haus-073733",
+    "subject": "Hausa",
+    "year": "2022",
+    "question": "Tsinin harshe da hanka kan hade su saki wajen furta",
+    "options": {
+      "A": "/g/",
+      "B": "/n/",
+      "C": "/m/",
+      "D": "/b/"
+    },
+    "answer": "A",
+    "explanation": "The correct answer is *A. /g/*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "haus-073734",
+    "subject": "Hausa",
+    "year": "2022",
+    "question": "He bought a new book.\nZa a iya fassara wannan da: Ya ........ sabon littafi",
+    "options": {
+      "A": "sayo",
+      "B": "aro",
+      "C": "kyautar da",
+      "D": "bayar da"
+    },
+    "answer": "A",
+    "explanation": "The correct answer is *A. sayo*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "haus-073735",
+    "subject": "Hausa",
+    "year": "2022",
+    "question": "Ana amfani da ganda wajen furta",
+    "options": {
+      "A": "/h/",
+      "B": "/m/",
+      "C": "/y/",
+      "D": "/d/"
+    },
+    "answer": "D",
+    "explanation": "The correct answer is *D. /d/*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "haus-073736",
+    "subject": "Hausa",
+    "year": "2022",
+    "question": "Kalmar tilo na nufin abu",
+    "options": {
+      "A": "da yawa",
+      "B": "babba",
+      "C": "kadan",
+      "D": "daya"
+    },
+    "answer": "D",
+    "explanation": "The correct answer is *D. daya*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "haus-073737",
+    "subject": "Hausa",
+    "year": "2022",
+    "question": "Ware bare dangane da suna.",
+    "options": {
+      "A": "Rafi",
+      "B": "Shara",
+      "C": "Kwano",
+      "D": "Gida"
+    },
+    "answer": "B",
+    "explanation": "The correct answer is *B. Shara*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "haus-073738",
+    "subject": "Hausa",
+    "year": "2022",
+    "question": "Human Rights Watch\nFassarar wannan ita ce\nKungiyar kula da ------- 'Dan' Adam.",
+    "options": {
+      "A": "hakkin",
+      "B": "lokaci",
+      "C": "tarbiyyar",
+      "D": "tanhin"
+    },
+    "answer": "A",
+    "explanation": "The correct answer is *A. hakkin*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "haus-073740",
+    "subject": "Hausa",
+    "year": "2022",
+    "question": "Mene ne amfanin baka biyu?",
+    "options": {
+      "A": "Cikakkiyar dakatawa",
+      "B": "Karin bayani",
+      "C": "Nuna tambaya",
+      "D": "Jeranta bayanı"
+    },
+    "answer": "B",
+    "explanation": "The correct answer is *B. Karin bayani*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "haus-073741",
+    "subject": "Hausa",
+    "year": "2022",
+    "question": "Inshaʼ in da ake zayyana wa mai karatu hoton abu a zuciyarsaʼ shi ne",
+    "options": {
+      "A": "labari",
+      "B": "hujjatau",
+      "C": "muhawara",
+      "D": "siffatau"
+    },
+    "answer": "A",
+    "explanation": "The correct answer is *A. labari*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "haus-073742",
+    "subject": "Hausa",
+    "year": "2022",
+    "question": "Ware bare dangane da sakin layi",
+    "options": {
+      "A": "Rufe magana",
+      "B": "Jeranta hujjoji",
+      "C": "Jeranta tunani",
+      "D": "Kulla jawabi"
+    },
+    "answer": "A",
+    "explanation": "The correct answer is *A. Rufe magana*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "haus-073743",
+    "subject": "Hausa",
+    "year": "2022",
+    "question": "Ware bare dangane da wasika.",
+    "options": {
+      "A": "Kwanan wata",
+      "B": "Kanu",
+      "C": "Adireshi",
+      "D": "Musu"
+    },
+    "answer": "D",
+    "explanation": "The correct answer is *D. Musu*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "haus-073745",
+    "subject": "Hausa",
+    "year": "2022",
+    "question": "Fito da sifa a wadannan kalmomi.",
+    "options": {
+      "A": "Yaro",
+      "B": "Fari",
+      "C": "Karkashi",
+      "D": "Gobe"
+    },
+    "answer": "B",
+    "explanation": "kashi\" (which means \"cough\"), \"Yaro\" (which means \"boy\" or \"youth\"), and \"Zarto\" (which is not a valid Hausa\nd with the adjective \"Fito\".",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-073746",
+    "subject": "Hausa",
+    "year": "2022",
+    "question": "INSHA'I\n\"Tsakanin likita da malamin makaranta wa ya fi muhimmanci ga jama'a\". Wannan misali ne na insha'in",
+    "options": {
+      "A": "musu",
+      "B": "bayani",
+      "C": "labari",
+      "D": "muhawara"
+    },
+    "answer": "D",
+    "explanation": "The correct answer is *D. muhawara*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "haus-073747",
+    "subject": "Hausa",
+    "year": "2022",
+    "question": "Wani harshe ne a harabar tafkin Chadi ya haifar da harshen Hausa in ji ra'in",
+    "options": {
+      "A": "Hasumiyar babila",
+      "B": "Hausa bakwai",
+      "C": "Habasha",
+      "D": "Ajiyar Allah"
+    },
+    "answer": "A",
+    "explanation": "They confused the language of humans, so they could no longer understand each other. This story is often used to\nent languages.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-073749",
+    "subject": "Hausa",
+    "year": "2022",
+    "question": "Wata yarinya siririya ta zo' Fito da kalımar sifa a wanian jirnlar.",
+    "options": {
+      "A": "Wata",
+      "B": "Siriya",
+      "C": "Yarinya",
+      "D": "Ta"
+    },
+    "answer": "B",
+    "explanation": "The correct answer is *B. Siriya*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "haus-073750",
+    "subject": "Hausa",
+    "year": "2022",
+    "question": "Wane baki ne ba bahanke ba?",
+    "options": {
+      "A": "/z/",
+      "B": "/m/",
+      "C": "/d/",
+      "D": "/g/"
+    },
+    "answer": "A",
+    "explanation": "Therefore, the correct answer is /z/",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-073751",
+    "subject": "Hausa",
+    "year": "2022",
+    "question": "FASSARA\nFirst aid box",
+    "options": {
+      "A": "Akwatin taimako",
+      "B": "Akwatin agajin gaggaw",
+      "C": "Akwatin farkon agaji.",
+      "D": "Agajin akwatin farko"
+    },
+    "answer": "A",
+    "explanation": "The correct answer is *A. Akwatin taimako*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "haus-073752",
+    "subject": "Hausa",
+    "year": "2022",
+    "question": "Babana ya sayo mani karamar mota ja\nKalmomin sifa nawa za a samu?",
+    "options": {
+      "A": "Uku",
+      "B": "Hudu",
+      "C": "Shida",
+      "D": "Daya"
+    },
+    "answer": "D",
+    "explanation": "The correct answer is one, \"small\" (karamar).\nUku), four (Hudu), six (Shida), and seven (Bakwai), are incorrect.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-073754",
+    "subject": "Hausa",
+    "year": "2022",
+    "question": "'Yadda ake kunun zaki' misali n insha'in",
+    "options": {
+      "A": "siffatau",
+      "B": "muhawara",
+      "C": "labari",
+      "D": "bayani"
+    },
+    "answer": "A",
+    "explanation": "The correct answer is *A. siffatau*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "haus-073756",
+    "subject": "Hausa",
+    "year": "2022",
+    "question": "Ambaliyar ruwan ke da wuya, sai ta yi awon gaba da wasu gadaje da katifu da akwatuna har ma da asabari. Amma ban da burgami da\ngafaka da zabirar Tanko, saboda suna rataye a sama. Sai kuma turmi da randunan matarsa su ma kuwa nauyinsu ne ya hana ruwa ya yi\nawon gaba da su. Haka kuma dawarsa da geronsa na kulle ne a rumbu, wannan shi ne dalilin da ya hana ruwa awon gaba da su. Har ila yau\nTanko ya kuma tsira da dawaki da shanu da tumaki da agwagi saboda sun iya ruwa, baka zalika ya tsira da darninsa domin ya yi masa kafi\nmai kyau. Amma makwabcinsa Jikan Dara ya yi hasara matuka, saboda ruwa ya yi awon gaba da jakunansa kakaf, domin su ba gwanayen\niya ruwa ba ne. Yanzu haka idan ka je Zuguru, za ka tarar da jamaʼa kungiya-kungiya suna tururuwa zuwa gidan Tanko don yi masa jaje,\nsaboda kirkinsa da taimakon da yake yi wa jama'a. Amma makwabcinsa Jikan Dara sai tir jama'a ke yi masa, musamman Bala da 'Dan'\numma da 'Dantata domin su tsararrakinsa ne, sun kuma fi kowa sanin rashin kirkinsa ..\nBurgami da gafaka da zabira sun tsira daga ambaliya saboda.",
+    "options": {
+      "A": "iya ruwansu",
+      "B": "Kafi mai kyau",
+      "C": "nauyinsu",
+      "D": "suna kulle a rumbu"
+    },
+    "answer": "D",
+    "explanation": "The correct answer is *D. suna kulle a rumbu*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "haus-073757",
+    "subject": "Hausa",
+    "year": "2022",
+    "question": "Ambaliyar ruwan ke da wuya, sai ta yi awon gaba da wasu gadaje da katifu da akwatuna har ma da asabari. Amma ban da burgami da\ngafaka da zabirar Tanko, saboda suna rataye a sama. Sai kuma turmi da randunan matarsa su ma kuwa nauyinsu ne ya hana ruwa ya yi\nawon gaba da su. Haka kuma dawarsa da geronsa na kulle ne a rumbu, wannan shi ne dalilin da ya hana ruwa awon gaba da su. Har ila yau\nTanko ya kuma tsira da dawaki da shanu da tumaki da agwagi saboda sun iya ruwa, baka zalika ya tsira da darninsa domin ya yi masa kafi\nmai kyau. Amma makwabcinsa Jikan Dara ya yi hasara matuka, saboda ruwa ya yi awon gaba da jakunansa kakaf, domin su ba gwanayen\niya ruwa ba ne. Yanzu haka idan ka je Zuguru, za ka tarar da jama'a kungiya-kungiya suna tururuwa zuwa gidan Tanko don yi masa jaje,\nsaboda kirkinsa da taimakon da yake yi wa jama'a. Amma makwabcinsa Jikan Dara sai tir jama'a ke yi masa, musamman Bala da 'Dan'\numma da 'Dantata domin su tsararrakinsa ne, sun kuma fi kowa sanin rashin kirkinsa. .Wane ne marar kirki?",
+    "options": {
+      "A": "Bala",
+      "B": "Jikan Dara",
+      "C": "'Dan'umma",
+      "D": "Dantata"
+    },
+    "answer": "B",
+    "explanation": "The correct answer is *B. Jikan Dara*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "haus-073758",
+    "subject": "Hausa",
+    "year": "2022",
+    "question": "Ambaliyar ruwan ke da wuya, sai ta yi awon gaba da wasu gadaje da katifu da akwatuna har ma da asabari. Amma ban da burgami da\ngafaka da zabirar Tanko, saboda suna rataye a sama. Sai kuma turmi da randunan matarsa su ma kuwa nauyinsu ne ya hana ruwa ya yi\nawon gaba da su. Haka kuma dawarsa da geronsa na kulle ne a rumbu, wannan shi ne dalilin da ya hana ruwa awon gaba da su. Har ila yau\nTanko ya kuma tsira da dawaki da shanu da tumaki da agwagi saboda sun iya ruwa, baka zalika ya tsira da darninsa domin ya yi masa kafi\nmai kyau. Amma makwabcinsa Jikan Dara ya yi hasara matuka, saboda ruwa ya yi awon gaba da jakunansa kakaf, domin su ba gwanayen\niya ruwa ba ne. Yanzu haka idan ka je Zuguru, za ka tarar da jama'a kungiya-kungiya suna tururuwa zuwa gidan Tanko don yi masa jaje,\nsaboda kirkinsa da taimakon da yake yi wa jama'a. Amma makwabcinsa Jikan Dara sai tir jama'a ke yi masa, musamman Bala da 'Dan'\numma da 'Dantata domin su tsararrakinsa ne, sun kuma fi kowa sanin rashin kirkinsa. .Wane ne jama'a ke yi wa jaje saboda kirkinsa?",
+    "options": {
+      "A": "Dantata",
+      "B": "'Dan'umma",
+      "C": "Bala",
+      "D": "Jikan Dira"
+    },
+    "answer": "D",
+    "explanation": "The correct answer is *D. Jikan Dira*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "haus-073759",
+    "subject": "Hausa",
+    "year": "2022",
+    "question": "Ambaliyar ruwan ke da wuya, sai ta yi awon gaba da wasu gadaje da katifu da akwatuna har ma da asabari. Amma ban da burgami da\ngafaka da zabirar Tanko, saboda suna rataye a sama. Sai kuma turmi da randunan matarsa su ma kuwa nauyinsu ne ya hana ruwa ya yi\nawon gaba da su. Haka kuma dawarsa da geronsa na kulle ne a rumbu, wannan shi ne dalilin da ya hana ruwa awon gaba da su. Har ila yau\nTanko ya kuma tsira da dawaki da shanu da tumaki da agwagi saboda sun iya ruwa, baka zalika ya tsira da darninsa domin ya yi masa kafi\nmai kyau. Amma makwabcinsa Jikan Dara ya yi hasara matuka, saboda ruwa ya yi awon gaba da jakunansa kakaf, domin su ba gwanayen\niya ruwa ba ne. Yanzu haka idan ka je Zuguru, za ka tarar da jama'a kungiya-kungiya suna tururuwa zuwa gidan Tanko don yi masa jaje,\nsaboda kirkinsa da taimakon da yake yi wa jama'a. Amma makwabcinsa Jikan Dara sai tir jama'a ke yi masa, musamman Bala da 'Dan'\numma da 'Dantata domin su tsararrakinsa ne, sun kuma fi kowa sanin rashin kirkinsa. .Duk wad'annan dabbobin sun iya ruwa in banda",
+    "options": {
+      "A": "jakuna",
+      "B": "dawaki",
+      "C": "agwagi",
+      "D": "shanu"
+    },
+    "answer": "A",
+    "explanation": "The correct answer is *A. jakuna*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "haus-073760",
+    "subject": "Hausa",
+    "year": "2022",
+    "question": "Ambaliyar ruwan ke da wuya, sai ta yi awon gaba da wasu gadaje da katifu da akwatuna har ma da asabari. Amma ban da burgami da\ngafaka da zabirar Tanko, saboda suna rataye a sama. Sai kuma turmi da randunan matarsa su ma kuwa nauyinsu ne ya hana ruwa ya yi\nawon gaba da su. Haka kuma dawarsa da geronsa na kulle ne a rumbu, wannan shi ne dalilin da ya hana ruwa awon gaba da su. Har ila yau\nTanko ya kuma tsira da dawaki da shanu da tumaki da agwagi saboda sun iya ruwa, baka zalika ya tsira da darninsa domin ya yi masa kafi\nmai kyau. Amma makwabcinsa Jikan Dara ya yi hasara matuka, saboda ruwa ya yi awon gaba da jakunansa kakaf, domin su ba gwanayen\niya ruwa ba ne. Yanzu haka idan ka je Zuguru, za ka tarar da jama'a kungiya-kungiya suna tururuwa zuwa gidan Tanko don yi masa jaje,\nsaboda kirkinsa da taimakon da yake yi wa jama'a. Amma makwabcinsa Jikan Dara sai tir jama'a ke yi masa, musamman Bala da 'Dan'\numma da 'Dantata domin su tsararrakinsa ne, sun kuma fi kowa sanin rashin kirkinsa. .Ruwa ya yi awon gaba da wad'annan in ban da",
+    "options": {
+      "A": "Asabari",
+      "B": "Randuna",
+      "C": "Gadaje",
+      "D": "Akwatuna"
+    },
+    "answer": "B",
+    "explanation": "The correct answer is *B. Randuna*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "haus-073761",
+    "subject": "Hausa",
+    "year": "2022",
+    "question": "Tsamo wakilin suna mutum na daya kurma tilo",
+    "options": {
+      "A": "Ke",
+      "B": "Ni",
+      "C": "Kai",
+      "D": "Mu"
+    },
+    "answer": "C",
+    "explanation": "The correct answer is *C. Kai*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "haus-073682",
+    "subject": "Hausa",
+    "year": "2021",
+    "question": "First aid box",
+    "options": {
+      "A": "Agajin akwatin farko",
+      "B": "Akwatin farkon agaji.",
+      "C": "Akwatin taimako",
+      "D": "Akwatin agajin gaggawa."
+    },
+    "answer": "C",
+    "explanation": "The correct answer is Akwatin taimako because a first aid box is translated as Akwatin taimako in Hausa.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-073683",
+    "subject": "Hausa",
+    "year": "2021",
+    "question": "\"Wani yaro fari ya rubuta jarabawa jiya. Kalmar da aka ja wa layi.......... ce\"",
+    "options": {
+      "A": "bayanau",
+      "B": "aikatau",
+      "C": "suna",
+      "D": "sifa"
+    },
+    "answer": "D",
+    "explanation": "Sifa. \"A certain white boy wrote the exam yesterday.\" The word that was described as an adjective is sifa.\n In English, the sentence would be:\n \"A certain white boy wrote the exam yesterday.\"\n The word \"sifa\" means \"adjective\" or \"descriptive word\", used to describe a noun or pronoun. In this sentence, \"fari\" (meaning \"white\") is an adjective used to describe the noun \"yaro\" (meaning \"boy\").",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-073684",
+    "subject": "Hausa",
+    "year": "2021",
+    "question": "Tsamo wakilin suna na daya kurma tilo",
+    "options": {
+      "A": "Ni",
+      "B": "Ke",
+      "C": "Mu",
+      "D": "Kai"
+    },
+    "answer": "D",
+    "explanation": "Kai. The question is asking about the pronoun used to refer to oneself in Hausa, and the answer is Kai.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-073685",
+    "subject": "Hausa",
+    "year": "2021",
+    "question": "'Aliyu yana cin abinci kuma yana surutu'. Kalmar mahadi a nan ce.",
+    "options": {
+      "A": "ci",
+      "B": "Aliyu",
+      "C": "kuma",
+      "D": "abinci"
+    },
+    "answer": "C",
+    "explanation": "kuma.\n \"Aliyu is eating food and also drinking.\" The conjunction used in this sentence is kuma. In English, the sentence would be:\n \"Aliyu is eating food and also drinking.\"\n The word \"kuma\" is a conjunction that means \"and\" or \"also\", used to connect two clauses or phrases.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-073686",
+    "subject": "Hausa",
+    "year": "2021",
+    "question": "Wace jimla ce ba ta d'auke da sifa?",
+    "options": {
+      "A": "Huhu-huhu yake sayar da goronsa.",
+      "B": "Koriyar mota ta fi.",
+      "C": "Rigar da ta kone baka ce.",
+      "D": "Nan-nan ya kasa kai damin dawa"
+    },
+    "answer": "D",
+    "explanation": "Which sentence does not contain an adjective? Answer: Nan-nan ya kasa kai damin dawa (This sentence does not contain an adjective, while the other options do)",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-073687",
+    "subject": "Hausa",
+    "year": "2021",
+    "question": "Newspaper vendors\n Za a iya fassara wannnan da masu",
+    "options": {
+      "A": "neman labarai",
+      "B": "sayar da jaridu",
+      "C": "rubuta jaridu",
+      "D": "buga jarida"
+    },
+    "answer": "B",
+    "explanation": "The correct answer is sayar da jaridu because newspaper vendors are translated as masu sayar da jaridu in Hausa.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-073688",
+    "subject": "Hausa",
+    "year": "2021",
+    "question": "Dalidai yake da; daliban na da",
+    "options": {
+      "A": "kokari",
+      "B": "hankali",
+      "C": "aiki",
+      "D": "fushi"
+    },
+    "answer": "A",
+    "explanation": "The correct answer is kokari.\n The correct translation of the sentence \"The students are hardworking\" in Hausa is \"Daliban na da kokari\". Here, \"daliban\" means \"students\", \"na da\" is a verb phrase that means \"are\" or \"have\", and \"kokari\" means \"hard work\" or \"hardworking\".",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-073689",
+    "subject": "Hausa",
+    "year": "2021",
+    "question": "'Malam ya sayi mota shudiya jiya'.\n Fito da sifa daga gaban wannnan jimlar.",
+    "options": {
+      "A": "Shud'iya",
+      "B": "Malam",
+      "C": "Mota",
+      "D": "Jiya"
+    },
+    "answer": "A",
+    "explanation": "The adjective in the sentence \"Malam ya sayi mota shudiya jiya\" is: Answer: Shud'iya (Shud'iya is the adjective modifying the noun mota, meaning \"new\". Jiya means \"yesterday\", Malam is the subject, mota means \"car\", and sayi means \"to buy\")",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-073690",
+    "subject": "Hausa",
+    "year": "2021",
+    "question": "'Audu ya fadi a rigingine'.\n Bayanau a nan shi ne",
+    "options": {
+      "A": "fadi",
+      "B": "Audu",
+      "C": "a rigingine",
+      "D": "ya fadi"
+    },
+    "answer": "C",
+    "explanation": "The modifier in the sentence \"Audu ya fadi a rigingine\" is: Answer: a rigingine (A rigingine is the modifier, indicating the location where the action of the verb \"fadi\" occurred. Audu is the subject, fadi means \"to fall\", and ya is an auxiliary verb)",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-073691",
+    "subject": "Hausa",
+    "year": "2021",
+    "question": "'Marin shi aka yi yau da rana.\n Wakilin suna a wannnan jimla shi ne",
+    "options": {
+      "A": "da",
+      "B": "shi",
+      "C": "yau",
+      "D": "aka"
+    },
+    "answer": "B",
+    "explanation": "The pronoun in the sentence \"Marin shi aka yi yau da rana\" is: Answer: shi (Shi is the pronoun, which means \"him\" or \"it\". Aka is an auxiliary verb, da is a preposition, yau means \"yesterday\", and yi means \"to do\")",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-073692",
+    "subject": "Hausa",
+    "year": "2021",
+    "question": "Ware bare dangane da sa sunayen yanka.",
+    "options": {
+      "A": "Danlami",
+      "B": "Danladi",
+      "C": "Balarabe",
+      "D": "Audu"
+    },
+    "answer": "C",
+    "explanation": "Which of the following names is not a nickname? Answer: Balarabe (Balarabe is a full name, while the other options - Audu, Danladi, Danlami, and Mutum - are all nicknames)",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-073693",
+    "subject": "Hausa",
+    "year": "2021",
+    "question": "Wakilin suna na biyu, mace kuma tilo ita ce",
+    "options": {
+      "A": "ita",
+      "B": "ku",
+      "C": "ke",
+      "D": "kai"
+    },
+    "answer": "A",
+    "explanation": "The second person singular feminine possessive pronoun is: Answer: ita (Ita is the correct answer, as it is the second person singular feminine possessive pronoun. Kai is a masculine possessive pronoun, ke is a contraction, ku is a masculine object pronoun, and ni is a first-person singular possessive pronoun.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-073694",
+    "subject": "Hausa",
+    "year": "2021",
+    "question": "He bought a new book.\n Za a iya fassara wannnan da: Ya....... sabon littafi",
+    "options": {
+      "A": "aro",
+      "B": "bayar da",
+      "C": "sayo",
+      "D": "kyautar da"
+    },
+    "answer": "C",
+    "explanation": "The correct answer is sayo because \"he bought a new book\" is translated as Ya sayo sabon littafi in Hausa.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-073695",
+    "subject": "Hausa",
+    "year": "2021",
+    "question": "Ware bare dangane da jam'i a tambaya ta",
+    "options": {
+      "A": "Wasa",
+      "B": "Mota",
+      "C": "Dodo",
+      "D": "Sako"
+    },
+    "answer": "B",
+    "explanation": "Which of the following is a feminine noun? Answer: Mota (Mota is a feminine noun, while the other options are masculine nouns)",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-073696",
+    "subject": "Hausa",
+    "year": "2021",
+    "question": "Wanne ne ba sunan yanka ba?",
+    "options": {
+      "A": "Najeriya",
+      "B": "Abuja",
+      "C": "Gambo",
+      "D": "Audu"
+    },
+    "answer": "C",
+    "explanation": "Which of the following names is not a nickname? Answer: Gambo (Gambo is a full name, while the other options - Abuja, Audu, Najeriya, an Takalmi - are all nicknames)",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-073697",
+    "subject": "Hausa",
+    "year": "2021",
+    "question": "Wace ce ta yi tafiya jiya\n Wannan jimla......... ce",
+    "options": {
+      "A": "tambayau",
+      "B": "Karfafawa",
+      "C": "bayani",
+      "D": "korewa"
+    },
+    "answer": "A",
+    "explanation": "What type of sentence is \"Wace ce ta yi tafiya jiya\"? Answer: Tambayau (Tambayau means \"interrogative sentence\", which is the correct answer. Bayani is an exposition, korewa is a negation, karfafawa is emphatic, and umurtau is not a relevant term)",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-073698",
+    "subject": "Hausa",
+    "year": "2021",
+    "question": "School billboard. Allon",
+    "options": {
+      "A": "Sanarwar Makaranta",
+      "B": "nuna makaranta",
+      "C": "rubutun makaranta.",
+      "D": "rubutun yaran makaranta."
+    },
+    "answer": "B",
+    "explanation": "The correct answer is nuna makaranta because a school billboard is translated as allon nuna makaranta in Hausa.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-073699",
+    "subject": "Hausa",
+    "year": "2021",
+    "question": "Ware bare dangane da jinsi.",
+    "options": {
+      "A": "Gida",
+      "B": "Mota",
+      "C": "Fata",
+      "D": "Hula"
+    },
+    "answer": "B",
+    "explanation": "Mota. The question is asking about the name of a letter in the Hausa alphabet, and the answer is Mota.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-073700",
+    "subject": "Hausa",
+    "year": "2021",
+    "question": "Human Rights Watch\n Fassarar wannnan ita ce ________ 'Dan' Adam.",
+    "options": {
+      "A": "lokacin",
+      "B": "tarbiyyar",
+      "C": "hakkin",
+      "D": "tanhin"
+    },
+    "answer": "C",
+    "explanation": "The correct answer is hakkin because Human Rights Watch is translated as Kungiyar kula da hakkin 'Dan' Adam in Hausa.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-073701",
+    "subject": "Hausa",
+    "year": "2021",
+    "question": "Da malalaci da mayaudari duk malalaciya ce uwarsu.\n Kalmomin sifa su nawa ne a cikin wannnan jimla?",
+    "options": {
+      "A": "Uku",
+      "B": "Hudu",
+      "C": "Biyar",
+      "D": "Biyu"
+    },
+    "answer": "A",
+    "explanation": "How many adjectives are in the sentence \"Da malalaci da mayaudari duk malalaciya ce uwarsu\"? Answer: Uku (There are three adjectives in the sentence: malalaci, mayaudari, and malalaciya. Biyu means two, Hudu means four; Biyar means five, and Shida means six)",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-073703",
+    "subject": "Hausa",
+    "year": "2021",
+    "question": "\"Zauna, kuma ka yi shiru\" Wannnan misali ne na jimla",
+    "options": {
+      "A": "bayyanau",
+      "B": "Korewa",
+      "C": "tabbatau",
+      "D": "umurtau"
+    },
+    "answer": "D",
+    "explanation": "umurtau. The question is asking about the type of sentence that gives a command or instruction in Hausa, and the answer is umurtau (meaning \"imperative sentence\").",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-073704",
+    "subject": "Hausa",
+    "year": "2021",
+    "question": "Kalmar da aka ja wa layi..........ce.",
+    "options": {
+      "A": "bayanau",
+      "B": "suna",
+      "C": "sifa",
+      "D": "aikatau"
+    },
+    "answer": "D",
+    "explanation": "The verb in the sentence \"Wakili ya. auri. wata farar yarinya\" is: Answer: aikatau (Aikatau means \"verb\", and in this sentence, the verb is \"auri\", which means \"to marry\". Bayanau is a modifier, sifa is an adjective, suna is a noun, and wakilin suna is a possessive pronoun)",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-073705",
+    "subject": "Hausa",
+    "year": "2021",
+    "question": "She washed her school uniform.\n Fassarar wannnan ita ce\n Ta wanke.......... makaranta",
+    "options": {
+      "A": "jakar",
+      "B": "rigar",
+      "C": "kayan",
+      "D": "takalmin"
+    },
+    "answer": "C",
+    "explanation": "The correct answer is kayan. The correct translation of the sentence \"She washed her school uniform\" in Hausa is \"Ta wanke kayan makaranta\". Here, \"kayan\" means \"uniform\" or \"clothing\", and \"makaranta\" means \"school\". So, the correct answer is kayan.\n Here's a breakdown of the translation:\n \"Ta\" means \"she\"\n \"wanke\" means \"washed\"\n \"kayan\" means \"uniform\" or \"clothing\"\n \"makaranta\" means \"school\"",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-073706",
+    "subject": "Hausa",
+    "year": "2021",
+    "question": "Fito da wakilin suna na uku kuma jam'i.",
+    "options": {
+      "A": "Ku",
+      "B": "Ita",
+      "C": "Mu",
+      "D": "Su"
+    },
+    "answer": "D",
+    "explanation": "The third person plural possessive pronoun is: Answer: Su (Su is the correct answer, as it is the third person plural possessive pronoun. Ita is second person singular feminine, Ku is second person singular masculine, mu is first person plural, and shi is third person singular masculine.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-073707",
+    "subject": "Hausa",
+    "year": "2021",
+    "question": "Gano jimla kora wa wad'annan.",
+    "options": {
+      "A": "Ta yi zugum",
+      "B": "Ya zo jiya",
+      "C": "Ta iya kitso",
+      "D": "Kar ka zo gobe"
+    },
+    "answer": "D",
+    "explanation": "Identify the sentence with a subordinate clause. Answer: Kar ka zo gobe (This sentence contains a subordinate clause, while the other options do not)",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-073708",
+    "subject": "Hausa",
+    "year": "2021",
+    "question": "Wata yarinya siririya ta zo.' Fito da kalmar sifa a wannan jimlar.",
+    "options": {
+      "A": "Yarinya",
+      "B": "Ta",
+      "C": "Siriya",
+      "D": "Wata"
+    },
+    "answer": "C",
+    "explanation": "A Siriya. The question is asking about the adjective used to describe a girl in Hausa, and the answer is Siriya (meaning \"beautiful\").",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-073709",
+    "subject": "Hausa",
+    "year": "2021",
+    "question": "Tsamo kalmar wakilin suna mutum na biyu namiji kurma tilo",
+    "options": {
+      "A": "Kai",
+      "B": "Mu",
+      "C": "Ni",
+      "D": "Shi"
+    },
+    "answer": "D",
+    "explanation": "Shi. The question is asking about the pronoun used to refer to a second-person singular male in Hausa, and the answer is Shi.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-073710",
+    "subject": "Hausa",
+    "year": "2021",
+    "question": "Wace jimla ce ke dauke da bayanau?",
+    "options": {
+      "A": "Audu ya ci nama.",
+      "B": "Akuyar Bello ta mutu.",
+      "C": "Jamila ta iya tuwo.",
+      "D": "Keken Gambo kore ne."
+    },
+    "answer": "B",
+    "explanation": "Which sentence contains a modifier? Answer: Akuyar Bello ta mutu (The sentence contains the modifier \"Akuyar\", which gives more information about the verb \"mutu\". The other options do not contain modifiers)",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-073711",
+    "subject": "Hausa",
+    "year": "2021",
+    "question": "AUNA FAHIMTA\n Karantar wadannan labarai, sannan ka amsa tambayoyin da ke biye da su.\n Hausawa sukan sami suna daga lokaci ko hali korana ko yanayi ko faruwar wani abu. Alal misali,idan aka haifi yaro a wani lokaci kamar, dare sai akira shi 'Dandare, in kuwa da hantsi ne sai akira shi 'Nahantsi ko Magawata idan an haife shi a farkon wata. ko Ciwake idan lokacin ana cin wake, ko Damina idan ana ruwan sama.\n Idan kuwa aka haifi yaro a wata rana sai a ba shi Suna da irin wannnan ranar; kamar Danliti ko Attine,ko Tanimu ga wanda aka haifa ran Litinin, idan kuwa Talata ce akan kira yaro da suna Dantala,ko Taku ko Lantana ko Talatu. Haka kuma Laraba ko Larai. Alhamis kuwa Lam ko Danlami.\n Najuma ko Danjuma da Juma ko Jummai suney'an Juma'a. Dan Asabe ko Asabe ko Assibi ko Subdu su ne aka haifa ran Asabar.\n Akwai kuma sunayen da ake sa wa yaro dangane da halayyar da aka haife shi a ciki. Misali: Talle wanda uwarsa ta mutu lokacin haihuwa ga Audi wanda ubansa ya mutu yana ciki. Idan kuwa aka haifi namiji bayan 'ya'ya mata uku ko fiye shi ne Mato, ko Delu ko Kande ko ko Dela wadda ta biyo maza da yawa. Gambo kuwa wanda aka haifa bayan tagwaye.\n Yaron da aka haifi lokacin ruwan sama shi ne",
+    "options": {
+      "A": "Damina",
+      "B": "Dandare",
+      "C": "Ciwake",
+      "D": "Magawata"
+    },
+    "answer": "A",
+    "explanation": "Damina (Damina is a name given to a child born during rainfall).\n Note: Ciwake is a name given to a child that is born during a meal. Dandare is a name given to a child that is born at night. Magawata is a name given to a child that is born in the first day of the month. Nahantsi is a Hausa name given to a child born during a period of ease or comfort.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-073712",
+    "subject": "Hausa",
+    "year": "2021",
+    "question": "AUNA FAHIMTA\n Karantar wadannan labarai, sannan ka amsa tambayoyin da ke biye da su.\n Hausawa sukan sami suna daga lokaci ko hali korana ko yanayi ko faruwar wani abu. Alalmisali,idan aka haifi yaro a wani lokaci kamar, dare sai akira shi 'Dandare, in kuwa da hantsi ne sai akira shi 'Nahantsi ko Magawata idan an haife shi a farkon wata. ko Ciwake idan lokacin ana cin wake, ko Damina idan ana ruwan sama.\n Idan kuwa aka haifi yaro a wata rana sai a ba shi Suna da irin wannnan ranar; kamar Danliti ko Attine,ko Tanimu ga wanda aka haifa ran Litinin, idan kuwa Talata ce akan kira yaro da suna Dantala,ko Taku ko Lantana ko Talatu. Haka kuma Laraba ko Larai. Alhamis kuwa Lam ko Danlami.\n Najuma ko Danjuma da Juma ko Jummai suney'an Juma'a. Dan Asabe ko Asabe ko Assibi ko Subdu su ne aka haifa ran Asabar.\n Akwai kuma sunayen da ake sa wa yaro dangane da halayyar da aka haife shi a ciki. Misali: Talle wanda uwarsa ta mutu lokacin haihuwa ko Audi wanda ubansa ya mutu yana ciki. Idan kuwa aka haifi namiji bayan 'ya'ya mata uku ko fiye shi ne Mato, ko Delu ko Kande ko ko Dela wadda ta biyo maza da yawa. Gambo kuwa wanda aka haifa bayan tagwaye.\n Yaron da aka haifi lokacin ruwan sama shi ne",
+    "options": {
+      "A": "Asabar",
+      "B": "Laraba",
+      "C": "Litinin",
+      "D": "Alhamis"
+    },
+    "answer": "A",
+    "explanation": "The correct option is Asabar, which means Saturday. Asabar (Subdu is a name given to a child born on Saturday)\n Note: Alhamis means Thursday in Hausa. Laraba means Wednesday. Litinin means Monday. Talata means Tuesday.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "haus-073713",
+    "subject": "Hausa",
+    "year": "2021",
+    "question": "AUNA FAHIMTA\n Karantar wadannan labarai, sannan ka amsa tambayoyin da ke biye da su.\n Hausawa sukan sami suna daga lokaci ko hali korana ko yanayi ko faruwar wani abu. Alalmisali,idan aka haifi yaro a wani lokaci kamar, dare sai akira shi 'Dandare, in kuwa da hantsi ne sai akira shi 'Nahantsi ko Magawata idan an haife shi a farkon wata. ko Ciwake idan lokacin ana cin wake, ko Damina idan ana ruwan sama.\n Idan kuwa aka haifi yaro a wata rana sai a ba shi Suna da irin wannnan ranar; kamar Danliti ko Attine,ko Tanimu ga wanda aka haifa ran Litinin, idan kuwa Talata ce akan kira yaro da suna Dantala,ko Taku ko Lantana ko Talatu. Haka kuma Laraba ko Larai. Alhamis kuwa Lam ko Danlami.\n Najuma ko Danjuma da Juma ko Jummai suney'an Juma'a. Dan Asabe ko Asabe ko Assibi ko Subdu su ne aka haifa ran Asabar.\n Akwai kuma sunayen da ake sa wa yaro dangane da halayyar da aka haife shi a ciki. Misali: Talle wanda uwarsa ta mutu lokacin haihuwa ko Audi wanda ubansa ya mutu yana ciki. Idan kuwa aka haifi namiji bayan 'ya'ya mata uku ko fiye shi ne Mato, ko Delu ko Kande ko ko Dela wadda ta biyo maza da yawa. Gambo kuwa wanda aka haifa bayan tagwaye.Ana kiran yarinya da suna Subdu idan an haife ta ranar",
+    "options": {
+      "A": "Litinin",
+      "B": "Juma'a",
+      "C": "Alhamis",
+      "D": "Laraba"
+    },
+    "answer": "A",
+    "explanation": "(Lantana is a name given to a child born on Sunday, Litinin means Sunday in Hausa)",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  }
+]

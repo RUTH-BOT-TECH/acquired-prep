@@ -1,0 +1,401 @@
+'use strict';
+
+/**
+ * AceUTME end-to-end API tests.
+ * Runs against generated fixtures + a temporary SQLite database.
+ *   npm test
+ */
+const { test, before, after } = require('node:test');
+const assert = require('node:assert');
+const fs = require('node:fs');
+const path = require('node:path');
+const os = require('node:os');
+const { execFileSync } = require('node:child_process');
+
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'aceutme-test-'));
+const fixtures = path.join(tmp, 'data');
+execFileSync(process.execPath, [path.join(__dirname, 'makeFixtures.js'), fixtures, '8']);
+
+process.env.DATA_DIR = fixtures;
+process.env.DB_DIR = path.join(tmp, 'db');
+process.env.STORAGE_DRIVER = 'sqlite';
+process.env.BOT_API_KEY = '';
+process.env.FREE_QUESTIONS_PER_DAY = '20';
+process.env.PAYSTACK_SECRET_KEY = '';
+
+const app = require('../server/index');
+const questions = require('../server/lib/questions');
+const { SUBJECTS } = require('../server/lib/subjects');
+
+let server;
+let base;
+
+before(async () => {
+  server = app.listen(0);
+  await new Promise((r) => server.once('listening', r));
+  base = `http://127.0.0.1:${server.address().port}`;
+});
+
+after(() => {
+  server.close();
+  fs.rmSync(tmp, { recursive: true, force: true });
+});
+
+const api = async (method, url, body) => {
+  const res = await fetch(base + url, {
+    method,
+    headers: { 'Content-Type': 'application/json' },
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  return { status: res.status, body: await res.json() };
+};
+
+const PHONE = '2348031234567';
+
+/** fetch that remembers Set-Cookie, so we can act as a signed-in student. */
+function sessionClient() {
+  let cookie = null;
+  return async (method, url, body) => {
+    const res = await fetch(base + url, {
+      method,
+      headers: {
+        'Content-Type': 'application/json',
+        ...(cookie ? { cookie } : {}),
+      },
+      body: body ? JSON.stringify(body) : undefined,
+    });
+    const set = res.headers.getSetCookie ? res.headers.getSetCookie() : [];
+    if (set.length) cookie = set.map((c) => c.split(';')[0]).join('; ');
+    return { status: res.status, body: await res.json() };
+  };
+}
+
+/* ---------------------------- question bank --------------------------- */
+
+test('all 25 subject files load', () => {
+  const stats = questions.getStats();
+  assert.strictEqual(stats.subjectsWithQuestions, 25);
+  assert.ok(stats.total >= 25 * 5, `expected at least 125 questions, got ${stats.total}`);
+});
+
+test('every subject returns well-formed A–D questions', () => {
+  for (const s of SUBJECTS) {
+    const q = questions.randomQuestion(s.name);
+    assert.ok(q, `${s.name} has questions`);
+    assert.deepStrictEqual(Object.keys(q.options).sort(), ['A', 'B', 'C', 'D']);
+    assert.ok(['A', 'B', 'C', 'D'].includes(q.answer));
+    assert.ok(q.options[q.answer], 'answer letter points at a real option');
+  }
+});
+
+test('every subject JSON file is named per the spec', () => {
+  const expected = [
+    'english', 'mathematics', 'physics', 'chemistry', 'biology', 'economics', 'government',
+    'geography', 'literature', 'commerce', 'accounts', 'agric', 'history', 'crs', 'irs',
+    'computer', 'yoruba', 'igbo', 'hausa', 'french', 'arabic', 'art', 'music',
+    'home_economics', 'physical_education',
+  ];
+  const missing = expected.filter((f) => !fs.existsSync(path.join(fixtures, `${f}_questions.json`)));
+  assert.deepStrictEqual(missing, []);
+});
+
+/* ------------------------------ endpoints ---------------------------- */
+
+test('GET /health reports 25 subjects', async () => {
+  const { status, body } = await api('GET', '/health');
+  assert.strictEqual(status, 200);
+  assert.strictEqual(body.questions.subjectsWithQuestions, 25);
+  assert.strictEqual(body.storage, 'sqlite');
+});
+
+test('GET /subjects lists all 25 with counts and groups', async () => {
+  const { status, body } = await api('GET', '/subjects');
+  assert.strictEqual(status, 200);
+  assert.strictEqual(body.totalSubjects, 25);
+  assert.strictEqual(body.subjects.length, 25);
+  assert.strictEqual(body.compulsory, 'English');
+  for (const g of ['Science', 'Commercial', 'Arts', 'Languages']) {
+    assert.ok(body.byGroup[g]?.length, `group ${g} present`);
+  }
+});
+
+test('GET /question hides answer and explanation', async () => {
+  const { status, body } = await api('GET', '/question?subject=chemistry');
+  assert.strictEqual(status, 200);
+  assert.strictEqual(body.question.answer, undefined);
+  assert.strictEqual(body.question.explanation, undefined);
+});
+
+test('GET /question works for every one of the 25 subjects', async () => {
+  for (const s of SUBJECTS) {
+    const { status, body } = await api('GET', `/question?subject=${encodeURIComponent(s.name)}`);
+    assert.strictEqual(status, 200, s.name);
+    assert.strictEqual(body.question.subject, s.name);
+  }
+});
+
+test('subject aliases work (bio, lit, agric, phe, maths)', async () => {
+  const cases = { bio: 'Biology', lit: 'Literature in English', agric: 'Agricultural Science', phe: 'Physical & Health Education', maths: 'Mathematics' };
+  for (const [alias, expected] of Object.entries(cases)) {
+    const { body } = await api('GET', `/question?subject=${alias}`);
+    assert.strictEqual(body.question.subject, expected, alias);
+  }
+});
+
+test('POST /answer grades and scores', async () => {
+  const q = questions.randomQuestion('Economics');
+  const ok = await api('POST', '/answer', { phone: PHONE, question_id: q.id, answer: q.answer });
+  assert.strictEqual(ok.body.correct, true);
+  assert.ok(ok.body.explanation.length > 10);
+  assert.ok(ok.body.scoring.points >= 10);
+});
+
+test('POST /answer ignores client-supplied correctness', async () => {
+  const q = questions.randomQuestion('Physics');
+  const wrong = ['A', 'B', 'C', 'D'].find((l) => l !== q.answer);
+  const { body } = await api('POST', '/answer', {
+    phone: PHONE, question_id: q.id, answer: wrong, correct: true, is_correct: true,
+  });
+  assert.strictEqual(body.correct, false, 'server must grade, not the client');
+});
+
+test('POST /user/register captures name + selected subjects', async () => {
+  const { status, body } = await api('POST', '/user/register', {
+    phone: '08099887766',
+    name: 'Amaka',
+    subjects: ['Mathematics', 'Physics', 'Chemistry'],
+  });
+  assert.strictEqual(status, 201);
+  assert.strictEqual(body.user.phone, '2348099887766');
+  assert.deepStrictEqual(body.user.subjects.sort(), ['Chemistry', 'Mathematics', 'Physics']);
+});
+
+test('GET /user/score reports progress + countdown', async () => {
+  const { status, body } = await api('GET', `/user/score?phone=${PHONE}`);
+  assert.strictEqual(status, 200);
+  assert.ok(body.progress.answered >= 2);
+  assert.ok(body.exam.daysLeft > 0);
+});
+
+test('GET /user/progress returns per-subject report + whatsapp text', async () => {
+  const { status, body } = await api('GET', `/user/progress?phone=${PHONE}`);
+  assert.strictEqual(status, 200);
+  assert.ok(Array.isArray(body.perSubject));
+  assert.ok(body.last7Days.length === 7);
+  assert.ok(body.whatsapp_text.includes('Progress Report'));
+  assert.ok(body.summary.accuracy >= 0);
+});
+
+test('POST /user/score/update applies delta', async () => {
+  const before = await api('GET', `/user/score?phone=${PHONE}`);
+  const { body } = await api('POST', '/user/score/update', { phone: PHONE, delta: 15 });
+  assert.strictEqual(body.user.score, before.body.user.score + 15);
+});
+
+test('GET /daily-question stable, answer hidden by default', async () => {
+  const a = await api('GET', '/daily-question?subject=government');
+  const b = await api('GET', '/daily-question?subject=government');
+  assert.strictEqual(a.body.question.id, b.body.question.id);
+  assert.strictEqual(a.body.answer, undefined);
+  const withAnswer = await api('GET', '/daily-question?subject=government&answer=true');
+  assert.ok(withAnswer.body.answer);
+});
+
+test('GET /leaderboard is ranked and masks phones', async () => {
+  const { body } = await api('GET', '/leaderboard');
+  assert.ok(body.leaderboard.length >= 1);
+  assert.ok(body.whatsapp_text.includes('Leaderboard'));
+  for (const e of body.leaderboard) assert.ok(!/^234/.test(e.phone));
+  const scores = body.leaderboard.map((e) => e.score);
+  assert.deepStrictEqual(scores, [...scores].sort((a, b) => b - a));
+});
+
+test('POST /payment/verify rejects unknown reference cleanly', async () => {
+  const { status, body } = await api('POST', '/payment/verify', { reference: 'nope_123456' });
+  assert.ok([400, 402, 503].includes(status), `status ${status}`);
+  assert.strictEqual(body.ok, false);
+});
+
+test('GET /payment/status returns a premium flag', async () => {
+  const { status, body } = await api('GET', `/payment/status?phone=${PHONE}`);
+  assert.strictEqual(status, 200);
+  assert.strictEqual(body.premium, false);
+  assert.strictEqual(body.price, 1000);
+});
+
+/* --------------------------- unit behaviour -------------------------- */
+
+test('phone normalisation handles every Nigerian format', () => {
+  const { normalisePhone } = require('../server/lib/utils');
+  const expected = '2348031234567';
+  for (const input of ['2348031234567', '+2348031234567', '08031234567', '8031234567',
+    '2348031234567@c.us', 'whatsapp:+2348031234567', '234 803 123 4567']) {
+    assert.strictEqual(normalisePhone(input), expected, input);
+  }
+  assert.throws(() => normalisePhone('12345'));
+});
+
+test('streak: same day, consecutive day, gap', () => {
+  const { applyStreak } = require('../server/lib/scoring');
+  const u = { streak: 0, last_answer_date: null };
+  applyStreak(u, '2027-01-01');
+  assert.strictEqual(u.streak, 1);
+  applyStreak(u, '2027-01-01');
+  assert.strictEqual(u.streak, 1);
+  applyStreak(u, '2027-01-02');
+  assert.strictEqual(u.streak, 2);
+  applyStreak(u, '2027-01-05');
+  assert.strictEqual(u.streak, 1);
+});
+
+test('bot engine: onboarding → subject → answer → score flow', async () => {
+  const { handleIncoming } = require('../server/lib/botEngine');
+  const phone = '2347011122233';
+
+  const hi = await handleIncoming(phone, 'Hi');
+  assert.match(hi.text, /Welcome to \*AceUTME/);
+
+  const name = await handleIncoming(phone, 'Tunde');
+  assert.match(name.text, /Tunde/);
+  assert.match(name.text, /Mathematics/);
+
+  const pick = await handleIncoming(phone, '1 3 4');
+  assert.match(pick.text, /English/);
+
+  const q = questions.randomQuestion('Mathematics');
+  const store = await require('../server/store').getStore();
+  const user = await store.getUser(phone);
+  user.session = { subject: q.subject, questionId: q.id, updatedAt: Date.now() };
+  await store.saveUser(user);
+
+  const answer = await handleIncoming(phone, q.answer);
+  assert.match(answer.text, /Correct|Oops/);
+
+  const score = await handleIncoming(phone, 'SCORE');
+  assert.match(score.text, /Your AceUTME Stats/);
+  assert.match(score.text, /Days to JAMB/);
+
+  const progress = await handleIncoming(phone, 'PROGRESS');
+  assert.match(progress.text, /Progress Report/);
+
+  const top = await handleIncoming(phone, 'TOP');
+  assert.match(top.text, /AceUTME Leaderboard/);
+
+  const upgrade = await handleIncoming(phone, 'UPGRADE');
+  assert.match(upgrade.text, /Go Premium for ₦1,000/);
+});
+
+/* ------------------- no-repeat practice selection --------------------- */
+
+test('a signed-in student never repeats a question until the pool is done', async () => {
+  const student = sessionClient();
+  const signup = await student('POST', '/auth/signup', {
+    name: 'Repeat Test',
+    phone: '2348091112223',
+    password: 'repeat123',
+  });
+  assert.strictEqual(signup.status, 201);
+
+  const seen = new Set();
+  for (let i = 0; i < 6; i++) {
+    const { status, body } = await student('GET', '/question?answer=true&subject=Physics');
+    assert.strictEqual(status, 200);
+    assert.strictEqual(body.meta.fresh, true, 'served question should be new to the student');
+    assert.ok(!seen.has(body.question.id), `question ${body.question.id} was served twice`);
+    seen.add(body.question.id);
+
+    await student('POST', '/answer', { question_id: body.question.id, answer: 'A' });
+  }
+  assert.strictEqual(seen.size, 6);
+});
+
+test('remaining counts down as the student works through a subject', async () => {
+  const student = sessionClient();
+  await student('POST', '/auth/signup', {
+    name: 'Counter Test',
+    phone: '2348091112224',
+    password: 'repeat123',
+  });
+
+  const first = await student('GET', '/question?answer=true&subject=History');
+  const start = first.body.meta.remaining;
+
+  for (let i = 0; i < 3; i++) {
+    const { body } = await student('GET', '/question?answer=true&subject=History');
+    await student('POST', '/answer', { question_id: body.question.id, answer: 'C' });
+  }
+
+  const after = await student('GET', '/question?answer=true&subject=History');
+  assert.ok(after.body.meta.remaining < start,
+    `remaining should fall: started ${start}, now ${after.body.meta.remaining}`);
+});
+
+test('?random=true ignores history — used by the home-page preview', async () => {
+  const student = sessionClient();
+  await student('POST', '/auth/signup', {
+    name: 'Random Test',
+    phone: '2348091112225',
+    password: 'repeat123',
+  });
+
+  const { status, body } = await student('GET', '/question?subject=Biology&random=true');
+  assert.strictEqual(status, 200);
+  assert.strictEqual(body.meta.remaining, null, 'random picks carry no pool metadata');
+  assert.ok(body.question.id);
+});
+
+test('POST /answer credits the session cookie, not just body.phone', async () => {
+  const student = sessionClient();
+  await student('POST', '/auth/signup', {
+    name: 'Credit Test',
+    phone: '2348091112226',
+    password: 'repeat123',
+  });
+
+  const { body: q } = await student('GET', '/question?answer=true&subject=Commerce');
+  const { status, body } = await student('POST', '/answer', {
+    question_id: q.question.id,
+    answer: q.question.answer,
+  });
+
+  assert.strictEqual(status, 200);
+  assert.strictEqual(body.correct, true);
+  assert.ok(body.scoring, 'a correct answer from a signed-in student must be scored');
+  assert.ok(body.user, 'the response must carry the updated student record');
+
+  const me = await student('GET', '/auth/me');
+  assert.ok(me.body.user.score > 0, `score should have gone up, got ${me.body.user.score}`);
+});
+
+test('anonymous practice is still graded but never saved', async () => {
+  const q = await api('GET', '/question?answer=true&subject=Biology');
+  const res = await api('POST', '/answer', {
+    question_id: q.body.question.id,
+    answer: 'A',
+  });
+  assert.strictEqual(res.status, 200);
+  assert.strictEqual(res.body.scoring, null, 'no phone and no session → nothing is persisted');
+});
+
+test('a mock exam never repeats a question', async () => {
+  const student = sessionClient();
+  await student('POST', '/auth/signup', {
+    name: 'Mock Test', phone: '2348091112227', password: 'repeat123',
+  });
+  const { status, body } = await student('POST', '/mock/start', {
+    subjects: ['English', 'Biology', 'Physics', 'Chemistry'],
+    count: 40,
+  });
+  assert.strictEqual(status, 200);
+  const ids = body.questions.map((q) => q.id);
+  assert.strictEqual(new Set(ids).size, ids.length, 'mock paper contained a duplicate question');
+  // fixtures hold 8 questions per subject, so the paper is capped by the bank
+  assert.ok(ids.length >= 30, `expected a near-full paper, got ${ids.length}`);
+  assert.ok(ids.length <= 40);
+});
+
+test('404 handler returns friendly JSON', async () => {
+  const { status, body } = await api('GET', '/nope');
+  assert.strictEqual(status, 404);
+  assert.strictEqual(body.ok, false);
+});

@@ -1,0 +1,961 @@
+[
+  {
+    "id": "musi-079595",
+    "subject": "Music",
+    "year": "2026",
+    "question": "The melody in the score above modulates to its",
+    "options": {
+      "A": "relative minor",
+      "B": "subdominant",
+      "C": "relative major",
+      "D": "dominant"
+    },
+    "answer": "A",
+    "explanation": "Firstly, identify the Starting Key: The score shows a treble clef with one flat (B flat) in the key signature, which indicates F major (or D minor). The melody begins on C, moves up to E, and steps down to D in the first measure, followed by (B flat ) and A in the second measure. This outlines the tonic triad of F major (F-A-C).\n Secondly, identify the Accidental: At the end of the second measure, there is a C sharp leading directly into a dotted half note on D in the final measure.\n Thirdly, determine the New Key: In the key of F major, D minor is the relative minor key (sharing the same key signature of one flat). The C sharp acts as the raised 7th scale degree (the leading tone) in D harmonic minor, resolving directly to the new tonic D.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "image": "/img/q/a510182ad5dfbe15207c.png"
+  },
+  {
+    "id": "musi-076287",
+    "subject": "Music",
+    "year": "2025",
+    "question": "The song entitled Swing Low, Sweet Chariot is an example of a",
+    "options": {
+      "A": "tango",
+      "B": "cha-cha-cha",
+      "C": "bolero",
+      "D": "negro spiritual"
+    },
+    "answer": "D",
+    "explanation": "'Swing Low, Sweet Chariot' is an example of a negro spiritual. Negro spirituals are a type of religious song associated with African-American Christians during the era of slavery in the United States.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "musi-076288",
+    "subject": "Music",
+    "year": "2025",
+    "question": "The English word for vivace is",
+    "options": {
+      "A": "slow",
+      "B": "sustained",
+      "C": "fast and lively",
+      "D": "slow and steady"
+    },
+    "answer": "C",
+    "explanation": "The English translation for the Italian term 'vivace' is 'fast and lively'. In music, 'vivace' is used as a direction to performers. It is an Italian musical term that means lively or brisk.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "musi-076290",
+    "subject": "Music",
+    "year": "2025",
+    "question": "The classical blues usually consist of",
+    "options": {
+      "A": "8 bars",
+      "B": "16 bars",
+      "C": "32 bars",
+      "D": "12 bars"
+    },
+    "answer": "D",
+    "explanation": "The classical blues usually consist of 12 bars. The 12-bar blues is one of the most prominent chord progressions in popular music, featuring a distinctive form in lyrics, phrase, chord structure, and duration.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "musi-076293",
+    "subject": "Music",
+    "year": "2025",
+    "question": "The song entitled Can We Chill? Was composed by",
+    "options": {
+      "A": "50 Cents",
+      "B": "Ne-Yo",
+      "C": "Dr Dre",
+      "D": "Usher"
+    },
+    "answer": "B",
+    "explanation": "The song \"Can We Chill?\" was composed by Ne-Yo. Ne-Yo is an American singer, songwriter, record producer, actor, and dancer who gained fame for his songwriting abilities when he penned his 2004 hit \"Let Me Love You\" for singer Mario.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "musi-076296",
+    "subject": "Music",
+    "year": "2025",
+    "question": "The passage, when transposed 3&frac12; tones up, will be in the key of",
+    "options": {
+      "A": "B major",
+      "B": "G major",
+      "C": "C major",
+      "D": "F major"
+    },
+    "answer": "B",
+    "explanation": "The correct answer is G major. Transposition involves moving a piece of music up or down in pitch by a specific interval.\n Identify the Original Key: The passage has no sharps or flats in the key signature and starts/ends on the note C, indicating it is in C major.\n Calculate the Interval: An interval of 3&frac12; tones (or 7 semitones) is a Perfect 5th.\n Transpose: Moving a Perfect 5th up from C major (C D → E → F → G) lands on G major.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "image": "/img/q/90196dc4006eb84157ca.png"
+  },
+  {
+    "id": "musi-076297",
+    "subject": "Music",
+    "year": "2025",
+    "question": "When transposed up a tone, the passage will be in the key of",
+    "options": {
+      "A": "G major",
+      "B": "A major",
+      "C": "F major",
+      "D": "D major"
+    },
+    "answer": "D",
+    "explanation": "The passage will be in the key of D major after transposition.\n Identify the original key: The musical score has no sharps or flats in the key signature and follows a scale pattern that centers on C, identifying the original key as C major. 2. Determine the transposition interval: The question asks to transpose the passage \"up a tone\" (which is the same as a major second).\n Calculate the new key: Moving up one full tone from C lands on the note D. Therefore, a passage originally in C major becomes D major when transposed up a tone.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "image": "/img/q/9bd0da2045e23ed856cd.png"
+  },
+  {
+    "id": "musi-076300",
+    "subject": "Music",
+    "year": "2025",
+    "question": "The correct sol-fa notation for the passage is",
+    "options": {
+      "A": "2/4 s : s | m : r | d . r : t | d : - ||",
+      "B": "2/4 s : s | m : -. r | d . r : t₁ | d : - ||",
+      "C": "2/4 s : s | m : -. r | d . r : t | d : - ||",
+      "D": "2/4 s : s | m : -. r | d : t₁ | d : - ||"
+    },
+    "answer": "B",
+    "explanation": "The melody is in G Major, where the note G is the tonic (d). The melody begins on D, which is the fifth degree of the scale, represented as s (so).\n Measure 1: Two crotchets on D translate to s : s.\n Measure 2: A dotted crotchet B and a quaver A translate to m : -. r (mi and re).\n Measure 3: The quaver G and A followed by a crotchet F# translate to d . r : t₁ (do, re, and the leading tone ti below the tonic). * Measure 4: The final crotchet G is the tonic d.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "image": "/img/q/cb48d21b2fc9d5f5b153.png"
+  },
+  {
+    "id": "musi-076302",
+    "subject": "Music",
+    "year": "2025",
+    "question": "The Ekpo masquerade is common among the",
+    "options": {
+      "A": "Eggon",
+      "B": "Ibibio",
+      "C": "Agatu",
+      "D": "Urhobo"
+    },
+    "answer": "B",
+    "explanation": "The Ekpo masquerade is common among the Ibibio people. Masquerades are a part of traditional African religions and are often associated with spiritual and cultural events.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "musi-076314",
+    "subject": "Music",
+    "year": "2025",
+    "question": "Which of the following musicians contributed greatly to the development of reggae music?",
+    "options": {
+      "A": "Kofi Olomide",
+      "B": "Awilo Logomba",
+      "C": "Manu Dibango.",
+      "D": "Lucky Dube"
+    },
+    "answer": "D",
+    "explanation": "Lucky Dube was a South African musician who played a major role in the development of reggae music. His music was influenced by the Rastafarian movement and he was known for his politically charged lyrics.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "musi-076324",
+    "subject": "Music",
+    "year": "2025",
+    "question": "The song entitled Adara was composed by",
+    "options": {
+      "A": "Sasha",
+      "B": "Olu Maintain",
+      "C": "Alex",
+      "D": "Weird MC"
+    },
+    "answer": "A",
+    "explanation": "\"Adara\" is a hit song by the Nigerian rapper and singer Sasha P (born Anthonia Yetunde Alabi). Known as the \"First Lady of Nigerian Hip Hop,\" she released this track to significant acclaim, blending soulful vocals with uplifting lyrics.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "musi-048067",
+    "subject": "Music",
+    "year": "2018",
+    "question": "kwaa Mensah was the leader of the",
+    "options": {
+      "A": "Fanti Trio",
+      "B": "Accra Orchestra",
+      "C": "Ghana Combo",
+      "D": "Jazz Kings"
+    },
+    "answer": "A",
+    "explanation": "The correct answer is *A. Fanti Trio*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "musi-048068",
+    "subject": "Music",
+    "year": "2018",
+    "question": "Which of the following wrote compositions using the atonal style?",
+    "options": {
+      "A": "Stravinsky",
+      "B": "Schoenberg",
+      "C": "Schubert",
+      "D": "Smetana"
+    },
+    "answer": "B",
+    "explanation": "The correct answer is *B. Schoenberg*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "musi-048069",
+    "subject": "Music",
+    "year": "2018",
+    "question": "The italian term pizzicato means",
+    "options": {
+      "A": "pointed",
+      "B": "plucked",
+      "C": "pushed",
+      "D": "painted"
+    },
+    "answer": "B",
+    "explanation": "The correct answer is *B. plucked*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "musi-048070",
+    "subject": "Music",
+    "year": "2018",
+    "question": "The Romantic period is between",
+    "options": {
+      "A": "1820 and 1890",
+      "B": "1820 and 1895",
+      "C": "1780 and 1898",
+      "D": "1820 and 1875"
+    },
+    "answer": "C",
+    "explanation": "The correct answer is *C. 1780 and 1898*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "musi-048071",
+    "subject": "Music",
+    "year": "2018",
+    "question": "Note B in the key of D major is the",
+    "options": {
+      "A": "submediant",
+      "B": "mediant",
+      "C": "dominant",
+      "D": "subdominant"
+    },
+    "answer": "A",
+    "explanation": "The correct answer is *A. submediant*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "musi-048072",
+    "subject": "Music",
+    "year": "2018",
+    "question": "The English word for vivac is",
+    "options": {
+      "A": "slow",
+      "B": "sustained",
+      "C": "slow and steady",
+      "D": "fast and lively"
+    },
+    "answer": "D",
+    "explanation": "The correct answer is *D. fast and lively*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "musi-048073",
+    "subject": "Music",
+    "year": "2018",
+    "question": "Gulum is an example of",
+    "options": {
+      "A": "an indiophone",
+      "B": "a chordophone",
+      "C": "an aerophone",
+      "D": "a membranophone"
+    },
+    "answer": "B",
+    "explanation": "The correct answer is *B. a chordophone*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "musi-048074",
+    "subject": "Music",
+    "year": "2018",
+    "question": "Sing ye choirs of angels\n Sing to God on high\n The text above is best represented in",
+    "options": {
+      "A": "m:m|m:f|s:-|m:-|f:f|r:t|d:-|-:-||",
+      "B": "m.m:-.m|m:f|s:s.f|m:s|f:f|r:t|d:-II",
+      "C": "m:m.m|m:f:s|s:-:|m:-:-|f:f:f|r:-:t|d:-:-||",
+      "D": "m:m.m|m:f|s:-.s|m:-m|f:f:f|r:t:r:t|d:-|-:-||"
+    },
+    "answer": "A",
+    "explanation": "The correct answer is *A. m:m|m:f|s:-|m:-|f:f|r:t|d:-|-:-||*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "musi-048075",
+    "subject": "Music",
+    "year": "2018",
+    "question": "The Ars Nova and Ars Antiqua belong to the",
+    "options": {
+      "A": "Romantic Period",
+      "B": "Baroque period",
+      "C": "Classical period",
+      "D": "Medieval period"
+    },
+    "answer": "D",
+    "explanation": "The correct answer is *D. Medieval period*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "musi-048076",
+    "subject": "Music",
+    "year": "2018",
+    "question": "We are H.A.P.P.Y is a Nigerian",
+    "options": {
+      "A": "praising song",
+      "B": "marching song",
+      "C": "art song",
+      "D": "work song"
+    },
+    "answer": "B",
+    "explanation": "The correct answer is *B. marching song*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "musi-048077",
+    "subject": "Music",
+    "year": "2018",
+    "question": "Rock The Party is a hit song by",
+    "options": {
+      "A": "Danny Young",
+      "B": "Big Bamo",
+      "C": "Dijnee",
+      "D": "D'banj"
+    },
+    "answer": "D",
+    "explanation": "The correct answer is *D. D'banj*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "musi-048078",
+    "subject": "Music",
+    "year": "2018",
+    "question": "Which of the following musicians contributed greatly ro the development of",
+    "options": {
+      "A": "Manu Dibango",
+      "B": "Awilo Logomba",
+      "C": "Kofi Olomide",
+      "D": "Lucky Dube"
+    },
+    "answer": "D",
+    "explanation": "The correct answer is *D. Lucky Dube*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "musi-048079",
+    "subject": "Music",
+    "year": "2018",
+    "question": "The Ekpo mesquerade is common among the",
+    "options": {
+      "A": "Eggon",
+      "B": "Urhobo",
+      "C": "Agatu",
+      "D": "Ibibio"
+    },
+    "answer": "D",
+    "explanation": "The correct answer is *D. Ibibio*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "musi-048080",
+    "subject": "Music",
+    "year": "2018",
+    "question": "The cassical blues usually consist of",
+    "options": {
+      "A": "32 bars",
+      "B": "8 bars",
+      "C": "16 bars",
+      "D": "12 bars"
+    },
+    "answer": "D",
+    "explanation": "The correct answer is *D. 12 bars*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "musi-048081",
+    "subject": "Music",
+    "year": "2018",
+    "question": "The cadence in the chord progression above is",
+    "options": {
+      "A": "perfect",
+      "B": "deceptive",
+      "C": "imperfect",
+      "D": "plagal"
+    },
+    "answer": "C",
+    "explanation": "The correct answer is *C. imperfect*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "image": "/img/q/b030f6d9c406847529e1.png",
+    "needs_explanation": true
+  },
+  {
+    "id": "musi-048082",
+    "subject": "Music",
+    "year": "2018",
+    "question": "The chord progression in the passage above is",
+    "options": {
+      "A": "la - iib - Vc - Ib",
+      "B": "Ia - Vb - Va - Ia",
+      "C": "Ia - Va -Va - Ia",
+      "D": "Ib - Vb - Ivc - Ia"
+    },
+    "answer": "C",
+    "explanation": "The correct answer is *C. Ia - Va -Va - Ia*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "image": "/img/q/aea25f4e55df06b2b319.png",
+    "needs_explanation": true
+  },
+  {
+    "id": "musi-048083",
+    "subject": "Music",
+    "year": "2018",
+    "question": "Mamman Shata is associated with",
+    "options": {
+      "A": "duma music",
+      "B": "tandu music",
+      "C": "goge music",
+      "D": "kalangu music"
+    },
+    "answer": "D",
+    "explanation": "The correct answer is *D. kalangu music*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "musi-048084",
+    "subject": "Music",
+    "year": "2018",
+    "question": "The diatonic interval in the score above is",
+    "options": {
+      "A": "an augmented 6th",
+      "B": "diminished 6th",
+      "C": "a major 6th",
+      "D": "a minor 6th"
+    },
+    "answer": "C",
+    "explanation": "The correct answer is *C. a major 6th*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "image": "/img/q/2c0c7f8dd8c2aed2ea83.png",
+    "needs_explanation": true
+  },
+  {
+    "id": "musi-048085",
+    "subject": "Music",
+    "year": "2018",
+    "question": "The musical form of the Nigerian National Anthem is",
+    "options": {
+      "A": "responsorial",
+      "B": "stanzaic",
+      "C": "ternary",
+      "D": "stanzaic"
+    },
+    "answer": "D",
+    "explanation": "The correct answer is *D. stanzaic*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "musi-048086",
+    "subject": "Music",
+    "year": "2018",
+    "question": "i.ii.\n iii. iv.\n Which of the following scores is an anticipation?",
+    "options": {
+      "A": "i",
+      "B": "ii",
+      "C": "iii",
+      "D": "iv"
+    },
+    "answer": "B",
+    "explanation": "The correct answer is *B. ii*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "musi-048087",
+    "subject": "Music",
+    "year": "2018",
+    "question": "The passage above, the treble and the alto are moving in",
+    "options": {
+      "A": "contrary motion",
+      "B": "parallel motion",
+      "C": "similar motion",
+      "D": "oblique motion"
+    },
+    "answer": "D",
+    "explanation": "The correct answer is *D. oblique motion*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "image": "/img/q/754ed6960a184bf11446.png",
+    "needs_explanation": true
+  },
+  {
+    "id": "musi-048088",
+    "subject": "Music",
+    "year": "2018",
+    "question": "The combination of a string quartet is",
+    "options": {
+      "A": "2 violins, 1 cello and 1 double bass",
+      "B": "2 violins, 1 viola and 1 cello",
+      "C": "2 violins, 1 viola and 1 double bass",
+      "D": "1 violins, 2 violas and 1 cello"
+    },
+    "answer": "B",
+    "explanation": "The correct answer is *B. 2 violins, 1 viola and 1 cello*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "musi-048089",
+    "subject": "Music",
+    "year": "2018",
+    "question": "The score above is meant for the",
+    "options": {
+      "A": "viola",
+      "B": "violin",
+      "C": "guiltar",
+      "D": "cello"
+    },
+    "answer": "A",
+    "explanation": "The correct answer is *A. viola*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "image": "/img/q/fcea8957ae6e1d0bc341.png",
+    "needs_explanation": true
+  },
+  {
+    "id": "musi-048090",
+    "subject": "Music",
+    "year": "2018",
+    "question": "i. ii.\n iii iv.",
+    "options": {
+      "A": "i",
+      "B": "ii",
+      "C": "iii",
+      "D": "iv"
+    },
+    "answer": "C",
+    "explanation": "The correct answer is *C. iii*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "musi-048091",
+    "subject": "Music",
+    "year": "2018",
+    "question": "Missa Brevis was composed by",
+    "options": {
+      "A": "Palestina",
+      "B": "G.F Handel",
+      "C": "Monteverdi",
+      "D": "J.S Bach"
+    },
+    "answer": "A",
+    "explanation": "The correct answer is *A. Palestina*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "musi-048092",
+    "subject": "Music",
+    "year": "2018",
+    "question": "The Eki-gene is a cultural dance among the people of",
+    "options": {
+      "A": "Bayelsa",
+      "B": "Delta State",
+      "C": "River State",
+      "D": "Edo State"
+    },
+    "answer": "A",
+    "explanation": "The correct answer is *A. Bayelsa*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "musi-048093",
+    "subject": "Music",
+    "year": "2018",
+    "question": "Which of the following instruments are aerophones?",
+    "options": {
+      "A": "Molo, Komo Kukuma",
+      "B": "Bata, bembe and shantu",
+      "C": "Kaho, popolo and ekutu",
+      "D": "Ogene, oyo and ekpili"
+    },
+    "answer": "C",
+    "explanation": "The correct answer is *C. Kaho, popolo and ekutu*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "musi-048094",
+    "subject": "Music",
+    "year": "2018",
+    "question": "The song entited can we chill? was composed by",
+    "options": {
+      "A": "Usher",
+      "B": "Dr.Dre",
+      "C": "Ne - yo",
+      "D": "50 Cents"
+    },
+    "answer": "C",
+    "explanation": "The correct answer is *C. Ne - yo*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "musi-048095",
+    "subject": "Music",
+    "year": "2018",
+    "question": "Umoja is a traditional dance group from",
+    "options": {
+      "A": "South Africa",
+      "B": "Ivory coast",
+      "C": "Togo",
+      "D": "Nigeria"
+    },
+    "answer": "A",
+    "explanation": "The correct answer is *A. South Africa*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "musi-048096",
+    "subject": "Music",
+    "year": "2018",
+    "question": "The song entitled Swing Low, Swing Chariot is an example of a",
+    "options": {
+      "A": "cha-cha-cha",
+      "B": "bolero",
+      "C": "tango",
+      "D": "negro spiritual"
+    },
+    "answer": "D",
+    "explanation": "The correct answer is *D. negro spiritual*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "musi-048097",
+    "subject": "Music",
+    "year": "2018",
+    "question": "The quality of the triad above is",
+    "options": {
+      "A": "augmented",
+      "B": "minor",
+      "C": "diminished",
+      "D": "major"
+    },
+    "answer": "A",
+    "explanation": "The correct answer is *A. augmented*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "image": "/img/q/f5f24899a16395b2e8ec.png",
+    "needs_explanation": true
+  },
+  {
+    "id": "musi-048098",
+    "subject": "Music",
+    "year": "2018",
+    "question": "The triad above is in its",
+    "options": {
+      "A": "third inversion",
+      "B": "second inversion",
+      "C": "first inversion",
+      "D": "root position"
+    },
+    "answer": "C",
+    "explanation": "The correct answer is *C. first inversion*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "image": "/img/q/a4698d507f9f7fc62a2c.png",
+    "needs_explanation": true
+  },
+  {
+    "id": "musi-048099",
+    "subject": "Music",
+    "year": "2018",
+    "question": "is equivalent to",
+    "options": {
+      "A": "16 demisemiquavers",
+      "B": "14 demisemiquavers",
+      "C": "15 demisemiquavers",
+      "D": "13 demisemiquavers"
+    },
+    "answer": "A",
+    "explanation": "The correct answer is *A. 16 demisemiquavers*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "image": "/img/q/9e28b66679047b036bf7.png",
+    "needs_explanation": true
+  },
+  {
+    "id": "musi-048100",
+    "subject": "Music",
+    "year": "2018",
+    "question": "The passage, when transposed 3$$\\frac{1}{2}$$ tones up, will be in the key of",
+    "options": {
+      "A": "C major",
+      "B": "B major",
+      "C": "G major",
+      "D": "F major"
+    },
+    "answer": "C",
+    "explanation": "The correct answer is *C. G major*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "image": "/img/q/d644b1070c3d2b162646.png",
+    "has_math": true,
+    "needs_explanation": true
+  },
+  {
+    "id": "musi-048101",
+    "subject": "Music",
+    "year": "2018",
+    "question": "The pitch in the stave above sounds the same as",
+    "options": {
+      "A": "E flat",
+      "B": "E",
+      "C": "D flat",
+      "D": "D"
+    },
+    "answer": "D",
+    "explanation": "The correct answer is *D. D*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "image": "/img/q/a83bda69257258594c53.png",
+    "needs_explanation": true
+  },
+  {
+    "id": "musi-048102",
+    "subject": "Music",
+    "year": "2018",
+    "question": "The melody in the score above is in the key of",
+    "options": {
+      "A": "d minor",
+      "B": "g minor",
+      "C": "D major",
+      "D": "A major"
+    },
+    "answer": "C",
+    "explanation": "The correct answer is *C. D major*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "image": "/img/q/179ec9bcc1578d4e07d8.png",
+    "needs_explanation": true
+  },
+  {
+    "id": "musi-048103",
+    "subject": "Music",
+    "year": "2018",
+    "question": "Martellato means",
+    "options": {
+      "A": "pinched",
+      "B": "hammered",
+      "C": "blasted",
+      "D": "punched"
+    },
+    "answer": "B",
+    "explanation": "The correct answer is *B. hammered*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "musi-048104",
+    "subject": "Music",
+    "year": "2018",
+    "question": "Allemande is a dance in",
+    "options": {
+      "A": "$$\\frac{3}{4}$$ time",
+      "B": "$$\\frac{4}{4}$$ time",
+      "C": "$$\\frac{3}{2}$$ time",
+      "D": "$$\\frac{6}{4}$$ time"
+    },
+    "answer": "B",
+    "explanation": "The correct answer is *B. $$\\frac{4}{4}$$ time*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "musi-048105",
+    "subject": "Music",
+    "year": "2018",
+    "question": "I call it love is a hit song by",
+    "options": {
+      "A": "Lionel Richie",
+      "B": "Kelvin Lyttle",
+      "C": "Steve Wonder",
+      "D": "Issac Hayes"
+    },
+    "answer": "A",
+    "explanation": "The correct answer is *A. Lionel Richie*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "musi-048106",
+    "subject": "Music",
+    "year": "2018",
+    "question": "The time signature for the tune above is",
+    "options": {
+      "A": "$$\\frac{3}{2}$$",
+      "B": "$$\\frac22$$",
+      "C": "$$\\frac{3}{4}$$",
+      "D": "$$\\frac{2}{4}$$"
+    },
+    "answer": "C",
+    "explanation": "The correct answer is *C. $$\\frac{3}{4}$$*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "image": "/img/q/b0944d6f28f360c98abc.png",
+    "needs_explanation": true
+  },
+  {
+    "id": "musi-048107",
+    "subject": "Music",
+    "year": "2018",
+    "question": "The song entiled Adara was composed by",
+    "options": {
+      "A": "Weird MC",
+      "B": "Olu Maintain",
+      "C": "Sasha",
+      "D": "Alex"
+    },
+    "answer": "C",
+    "explanation": "The correct answer is *C. Sasha*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "musi-048108",
+    "subject": "Music",
+    "year": "2018",
+    "question": "Special words that are said to have magical effects are referred to as",
+    "options": {
+      "A": "heaving",
+      "B": "whistling",
+      "C": "recitative",
+      "D": "incantation"
+    },
+    "answer": "D",
+    "explanation": "The correct answer is *D. incantation*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "musi-048109",
+    "subject": "Music",
+    "year": "2018",
+    "question": "The folk symphony is a nationalistic work by",
+    "options": {
+      "A": "Akin Euba",
+      "B": "Fela Sowande",
+      "C": "Bode Omojola",
+      "D": "Ayo Bankole"
+    },
+    "answer": "B",
+    "explanation": "The correct answer is *B. Fela Sowande*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  },
+  {
+    "id": "musi-048110",
+    "subject": "Music",
+    "year": "2018",
+    "question": "The correct barring of the rhythm above is\n i. ii.\n iii. iv.",
+    "options": {
+      "A": "i",
+      "B": "ii.",
+      "C": "iii",
+      "D": "iv"
+    },
+    "answer": "A",
+    "explanation": "The correct answer is *A. i*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "image": "/img/q/0bb73fa90b88677fb96b.png",
+    "needs_explanation": true
+  },
+  {
+    "id": "musi-048111",
+    "subject": "Music",
+    "year": "2018",
+    "question": "The Griots of Senegambia are examples of",
+    "options": {
+      "A": "palace musicians",
+      "B": "wandering musicians",
+      "C": "cult musicians",
+      "D": "village musicians"
+    },
+    "answer": "B",
+    "explanation": "The correct answer is *B. wandering musicians*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME",
+    "needs_explanation": true
+  }
+]

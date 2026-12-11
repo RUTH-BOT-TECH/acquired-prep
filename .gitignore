@@ -1,0 +1,22 @@
+# dependencies
+node_modules/
+
+# local databases — production data lives in Supabase
+db/*.sqlite
+db/*.sqlite-journal
+db/*.sqlite-wal
+db/*.sqlite-shm
+
+# runtime artifacts
+.runtime/
+.vercel/
+*.log
+
+# editor / OS
+.DS_Store
+.vscode/
+.idea/
+
+# local env
+.env
+.env.local

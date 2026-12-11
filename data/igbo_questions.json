@@ -1,0 +1,3202 @@
+[
+  {
+    "id": "igbo-075025",
+    "subject": "Igbo",
+    "year": "2025",
+    "question": "Omenuko bu ụdị akwụkwọ kedu?",
+    "options": {
+      "A": "Akụkọ ifo",
+      "B": "Akụkọ ebere",
+      "C": "Akụkọ ndụ",
+      "D": "Egwu"
+    },
+    "answer": "D",
+    "explanation": "Omenuko is a biographical narrative - a story based on the life of a real historical figure.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-075027",
+    "subject": "Igbo",
+    "year": "2025",
+    "question": "Gịnị ka mkpuruokwu kp na gb na-anochite anya?",
+    "options": {
+      "A": "Uda abụọ",
+      "B": "Uda dị iche iche",
+      "C": "Mkparita ụka",
+      "D": "Ndụmọdụ"
+    },
+    "answer": "B",
+    "explanation": "kp and gb are examples of double consonants - they are distinctive phonemes in Igbo.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-075083",
+    "subject": "Igbo",
+    "year": "2025",
+    "question": "Kedu n'ime ndị a bụ ụdị mgbasa akụkọ nʼasụsụ Igbo?",
+    "options": {
+      "A": "Egwu egwu",
+      "B": "Akụkọ ihe mere eme",
+      "C": "Akụkọ ifo",
+      "D": "Ibu amuma"
+    },
+    "answer": "C",
+    "explanation": "Akuko ifo (folktales) are common forms of oral literature used to teach morals and entertain.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-075085",
+    "subject": "Igbo",
+    "year": "2025",
+    "question": "Kedu ihe a na-akpọ mpụta asụsụ Igbo mbụ e bipụtara?",
+    "options": {
+      "A": "Nchikota Igbo",
+      "B": "Ako na Uche",
+      "C": "Akwụkwọ Nsọ",
+      "D": "Akwụkwọ Ọtụtụ"
+    },
+    "answer": "C",
+    "explanation": "The Bible (Akwukwo Nso) was the first printed book in Igbo, translated by Rev. Dennis in 1913.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-075088",
+    "subject": "Igbo",
+    "year": "2025",
+    "question": "Gịnị bụ ebumnobi egwu omenala n'Igbo?",
+    "options": {
+      "A": "Įkwado ezinaụlọ",
+      "B": "Įkwado ndị agha",
+      "C": "Įmụta banyere ụmụ nwoke",
+      "D": "Įkọ akụkọ ndụ mmadụ"
+    },
+    "answer": "A",
+    "explanation": "Traditional songs often reinforce family values, responsibilities, and societal expectations.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-075089",
+    "subject": "Igbo",
+    "year": "2025",
+    "question": "Read the passage below and answer the questions.\nỤbọchị ụfọdụ n'ime ndụ mmadụ nwere ike gbanwee ndụ ya kpamkpam. Nke a mere nʼụbọchị Adaeze gara ụlọ akwụkwọ n'isi\nututu, ọ chotara obere nwa na-ebe akwa n'akuku osisi ukwu. Ọ juru anya, n'ihi na e nweghị onye dị nso. O wee kpọọ ndị uwe ojii,\nha kpọrọ nwa ahụ gaa ụlọ ụmụaka.\nMgbe e mesiri, a choputara na nwa ahu bu nwa nne ya nwuru n'ihe mberede, ebe nna ya gbahapuru ya. Adaeze bidoro ileta nwa\nahụ mgbe niile, na-eweta ya uwe na nri. Mgbe ọ gbasịrị ụlọ akwụkwọ mahadum, ọ ri̱ọrọ ụlọ ụmụaka ka ha nye ya nwa ahụ ka ọ\nlekọta ya.\nAdaeze mechara were nwa ahụ dị ka nwa ya, wee kuziere ya ihe nile o kwesiri ima. Ọ mechara buru dokita n'obodo ha. N'ezie,\notu ihe e mere n'amaghị ama nwere ike bute ọgaranya nʼọdịnihu.\n Kedu ihe Adaeze hụrụ nʼụtụtụ?",
+    "options": {
+      "A": "Ego",
+      "B": "Nwa na-ebe akwa",
+      "C": "Ụmụ akwụkwọ na-agba ọsọ",
+      "D": "Ụlọ dara ada"
+    },
+    "answer": "B",
+    "explanation": "Adaeze found a crying child under a tree, which surprised her and triggered the main events of the story.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-075092",
+    "subject": "Igbo",
+    "year": "2025",
+    "question": "&Ograve;nye kwadoro Adaeze n'ime akuko a?",
+    "options": {
+      "A": "Nna ya",
+      "B": "Ndị uwe ojii",
+      "C": "Onye nkuzi ya",
+      "D": "Nwanne ya nwoke"
+    },
+    "answer": "B",
+    "explanation": "She contacted the police who took the child to an orphanage. This is a key event showing her responsible nature.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-075094",
+    "subject": "Igbo",
+    "year": "2025",
+    "question": "Ginị mere nne na nna nwa ahụ?",
+    "options": {
+      "A": "Ha zitere nwa ha nʼụlọ akwụkwọ",
+      "B": "Ha kwagara obodo ọzọ",
+      "C": "Ha gbara alukwaghịm",
+      "D": "Nne ya nwụrụ, nna ya gbapurụ"
+    },
+    "answer": "D",
+    "explanation": "The mother died in an accident and the father abandoned the child, leaving them helpless.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-075095",
+    "subject": "Igbo",
+    "year": "2025",
+    "question": "Gịnị mere Adaeze ji ri̱ọ ụlọ ụmụaka?",
+    "options": {
+      "A": "Ka ha were nwa ahụ pụo",
+      "B": "Ka o nwee ike lekota nwa ahụ",
+      "C": "Ka e mee ya odeakwụkwọ",
+      "D": "Ka ha kwụọ ya ụgwọ"
+    },
+    "answer": "B",
+    "explanation": "She requested custody so she could take care of the child as her own.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-075097",
+    "subject": "Igbo",
+    "year": "2025",
+    "question": "Kedu isiokwu a na-akuziri nʼakụkọ a?",
+    "options": {
+      "A": "Įma mma",
+      "B": "Obi ebere na inye aka",
+      "C": "Ųjọ na egwu",
+      "D": "Ọrụ ugbo"
+    },
+    "answer": "B",
+    "explanation": "The story teaches compassion and how one act of kindness can positively change a life.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-075098",
+    "subject": "Igbo",
+    "year": "2025",
+    "question": "Kedu ụdị udaa a na-eji kwuo okwu Igbo?",
+    "options": {
+      "A": "Udaolu na udandị",
+      "B": "Udabe na udade",
+      "C": "Udafu na udabe",
+      "D": "Udamu na udakpọ"
+    },
+    "answer": "A",
+    "explanation": "Igbo has voiced (udaolu) and voiceless (udandi) sounds - important for phonology.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-075099",
+    "subject": "Igbo",
+    "year": "2025",
+    "question": "Kedu ihe okwu ije pụtara?",
+    "options": {
+      "A": "Įgụ akwụkwọ",
+      "B": "Įrụ ọrụ",
+      "C": "Įga nʼụzọ",
+      "D": "Įgba ọsọ"
+    },
+    "answer": "C",
+    "explanation": "Ije means walking or journey - an act of moving from one place to another.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-075103",
+    "subject": "Igbo",
+    "year": "2025",
+    "question": "Kedu n'ime ndị a bụ abụ ọdịnala Igbo?",
+    "options": {
+      "A": "Egwu rap",
+      "B": "Egwu jazz",
+      "C": "Egwu ekpili",
+      "D": "Egwu reggae"
+    },
+    "answer": "C",
+    "explanation": "Egwu ekpili is a native Igbo musical genre involving string instruments and proverbs.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-075104",
+    "subject": "Igbo",
+    "year": "2025",
+    "question": "&Ograve;nye bụ onye Igbo mbụ dere akwụkwọ ede?",
+    "options": {
+      "A": "Elechi Amadi",
+      "B": "Nnamdi Azikiwe",
+      "C": "Chinua Achebe",
+      "D": "Pita Nwana"
+    },
+    "answer": "D",
+    "explanation": "Pita Nwana authored Omenuko, the first known Igbo novel.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-075106",
+    "subject": "Igbo",
+    "year": "2025",
+    "question": "\"Anyi ga-alu ọrụ echi.\" Kedu okwu na-egosi oge?",
+    "options": {
+      "A": "Echi",
+      "B": "Ọrụ",
+      "C": "Anyi",
+      "D": "Ga-alụ"
+    },
+    "answer": "A",
+    "explanation": "Echi is the time marker - it indicates that the action will happen tomorrow.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-075108",
+    "subject": "Igbo",
+    "year": "2025",
+    "question": "Kedu n'ime ndị a bụ ihe atụ okwu mmalite?",
+    "options": {
+      "A": "Ka",
+      "B": "Maka",
+      "C": "N'elu",
+      "D": "Gaa"
+    },
+    "answer": "A",
+    "explanation": "Ka is a subordinating conjunction - often used to introduce subjunctive clauses.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-075110",
+    "subject": "Igbo",
+    "year": "2025",
+    "question": "\"Į chọghị iga?\" Kedu ụdị ajujụ a?",
+    "options": {
+      "A": "Ajujụ okwu asị",
+      "B": "Ajuju gwụchara",
+      "C": "Ajụjụ mmeghe",
+      "D": "Ajujụ n'ezie"
+    },
+    "answer": "A",
+    "explanation": "This is a rhetorical question - the speaker doesn't expect an answer.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-075112",
+    "subject": "Igbo",
+    "year": "2025",
+    "question": "Kedu ihe okwu ọkụkọ na-akọ?\n .",
+    "options": {
+      "A": "Ụlọ",
+      "B": "Nkwu",
+      "C": "Ụgbọ ala",
+      "D": "Anụmanụ"
+    },
+    "answer": "D",
+    "explanation": "Okuko is a domestic bird - specifically, a hen - common in Igbo culture.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-075114",
+    "subject": "Igbo",
+    "year": "2025",
+    "question": "\"Nwaanyi ahu juru anya.\" Kedu ihe juru anya putara?",
+    "options": {
+      "A": "Nwetara mmeri",
+      "B": "Nwee ihe ijuanya",
+      "C": "Na-esi nri",
+      "D": "Kọrọ akọrọ"
+    },
+    "answer": "B",
+    "explanation": "Juru anya means \"was surprised\" - experiencing amazement.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-075115",
+    "subject": "Igbo",
+    "year": "2025",
+    "question": "\"E jiri ya mee àjà\" putara -",
+    "options": {
+      "A": "A tụfuru ya n'efu",
+      "B": "A zulitere ya elu",
+      "C": "A kpochiri ya",
+      "D": "E gosiri ya ekele"
+    },
+    "answer": "A",
+    "explanation": "This idiomatic expression means something or someone was sacrificed or wasted.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-075117",
+    "subject": "Igbo",
+    "year": "2025",
+    "question": "Gịnị bụ ọrụ ilu Igbo?",
+    "options": {
+      "A": "Idu ndú n'egwuregwu",
+      "B": "Įkọ akụkọ ifo",
+      "C": "Įgwa ụmụaka akụkọ",
+      "D": "Įkụziri mmadụ ihe nʼụzọ dị mkpirikpi"
+    },
+    "answer": "D",
+    "explanation": "Proverbs serve to teach lessons in concise and memorable ways - they're compact wisdom.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-075118",
+    "subject": "Igbo",
+    "year": "2025",
+    "question": "Kedu ihe e ji ama ezigbo agwa n'akwụkwọ edere?",
+    "options": {
+      "A": "Akụ ya",
+      "B": "Aha ya",
+      "C": "Omume ya",
+      "D": "Ncheta"
+    },
+    "answer": "C",
+    "explanation": "A character's traits in literature are often revealed through their actions (omume ya).",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-075121",
+    "subject": "Igbo",
+    "year": "2025",
+    "question": "\"M ga-eri nri echi.\" Kedu n'ime okwu a bụ okwu oge?",
+    "options": {
+      "A": "Ga-eri",
+      "B": "M",
+      "C": "Echi",
+      "D": "Nri"
+    },
+    "answer": "C",
+    "explanation": "Echi indicates time - it tells us when the action will happen.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-075122",
+    "subject": "Igbo",
+    "year": "2025",
+    "question": "\"Ụmụ nwoke na-agba ọsọ.\" Kedu n'ime okwu a bụ isiokwu?",
+    "options": {
+      "A": "Nwoke",
+      "B": "Na-agba",
+      "C": "Ụmụ nwoke",
+      "D": "Ọsọ"
+    },
+    "answer": "C",
+    "explanation": "Umu nwoke (the boys) is the subject of the sentence.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-075124",
+    "subject": "Igbo",
+    "year": "2025",
+    "question": "\"A jụrụ m ajujụ abụọ.\" Kedu ihe a jurụ pụtara?",
+    "options": {
+      "A": "A kwụọ m ụgwọ",
+      "B": "Ejiri aka\nA jụọ m\nEbe m gara",
+      "C": "A jụọ m",
+      "D": "Ebe m gara"
+    },
+    "answer": "C",
+    "explanation": "\"A juru\" is passive in Igbo and means \"I was asked.\"",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-075125",
+    "subject": "Igbo",
+    "year": "2025",
+    "question": "Kedu n'ime ndị a bụ isiokwu a na-ahụkarį n'akwụkwọ Igbo edere?",
+    "options": {
+      "A": "Ųgbọala",
+      "B": "Įhụnanya, agwa ọma, na nkà mmụta ndụ",
+      "C": "Įgba bọọlụ",
+      "D": "Ugbọelu"
+    },
+    "answer": "B",
+    "explanation": "Common themes in Igbo literature include love, moral conduct, and life lessons.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-075128",
+    "subject": "Igbo",
+    "year": "2025",
+    "question": "\"Ọ lere m anya.\" Kedu ihe l&egrave;r&egrave; pụtara?",
+    "options": {
+      "A": "Were",
+      "B": "Nye",
+      "C": "Tufuo",
+      "D": "Lelee"
+    },
+    "answer": "D",
+    "explanation": "Lere is the past form of lee (to look) - it means looked at.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-075130",
+    "subject": "Igbo",
+    "year": "2025",
+    "question": "Kedu ihe mkpọpụta uda pụtara?",
+    "options": {
+      "A": "Įkpọ ya nꞌetiti",
+      "B": "Įkpọ ya nʼala",
+      "C": "Įkpọ ya n'olu",
+      "D": "Įkpọ ya nʼike"
+    },
+    "answer": "C",
+    "explanation": "This refers to vocal pronunciation - producing a sound through the mouth/vocal tract.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-075131",
+    "subject": "Igbo",
+    "year": "2025",
+    "question": "\"Ọ gara ahịa, zutara akwa.\" Kedu ụdịokwu a?",
+    "options": {
+      "A": "Okwu mmalite",
+      "B": "Okwu abuo gbakwunyere",
+      "C": "Okwu ome ihe",
+      "D": "Okwu ekweghi"
+    },
+    "answer": "B",
+    "explanation": "This is a compound sentence - combining two actions using a comma or conjunction.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-075133",
+    "subject": "Igbo",
+    "year": "2025",
+    "question": "Gịnị na-eme ka mgbasa akụkọ bụrụ nke Igbo n'ezie?",
+    "options": {
+      "A": "Ọkpụkpọ nku",
+      "B": "Okwu mmalite na mmechi",
+      "C": "Mmachibido",
+      "D": "Egwu na agba"
+    },
+    "answer": "B",
+    "explanation": "Igbo folktales typically begin and end with traditional formulas to frame the story.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-075134",
+    "subject": "Igbo",
+    "year": "2025",
+    "question": "\"Ha na-egwu egwu n'ụlọ.\" Gịnị bụ \"n'ụlọ\"?",
+    "options": {
+      "A": "Okwu ngbanwe",
+      "B": "Ihe omume",
+      "C": "Okwu ndenye",
+      "D": "Aha"
+    },
+    "answer": "C",
+    "explanation": "N'ulo is a prepositional phrase showing location - \"in the house\".",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-075135",
+    "subject": "Igbo",
+    "year": "2025",
+    "question": "Akuku okwu oge gara aga na-asukarį dika -",
+    "options": {
+      "A": "Tense gara aga",
+      "B": "Mgbakwunye",
+      "C": "Ntụpọ",
+      "D": "Nchọcha"
+    },
+    "answer": "A",
+    "explanation": "This refers to past tense - oge gara aga is used to describe actions that already happened.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-075137",
+    "subject": "Igbo",
+    "year": "2025",
+    "question": "\"Ana m eri nri.\" Kedu ihe \"ana\" na-egosi?",
+    "options": {
+      "A": "Oge a",
+      "B": "Oge ga-abịa",
+      "C": "Oge niile",
+      "D": "Oge gara aga"
+    },
+    "answer": "A",
+    "explanation": "Ana marks an action happening now - present progressive tense.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-075139",
+    "subject": "Igbo",
+    "year": "2025",
+    "question": "\"Onye o bula nwere ike imeta ihe.\" Kedu ihe onye ọ bula putara?",
+    "options": {
+      "A": "Otụtụ mmadụ",
+      "B": "Mmadụ ọ bụla",
+      "C": "Ọtụtụ ụmụaka",
+      "D": "Ụmụ nwoke"
+    },
+    "answer": "B",
+    "explanation": "Onye o bula is an indefinite pronoun meaning \"any person\".",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-075140",
+    "subject": "Igbo",
+    "year": "2025",
+    "question": "N'akwụkwọ edere, kedu ihe a na-akpọ isiokwu a na-ekwu maka ya?",
+    "options": {
+      "A": "Nkebiokwu",
+      "B": "Nkọwa",
+      "C": "Isiokwu",
+      "D": "Mmụo"
+    },
+    "answer": "C",
+    "explanation": "Isiokwu refers to the central theme or main idea of a literary work.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-075141",
+    "subject": "Igbo",
+    "year": "2025",
+    "question": "Kedu ihe na- putara n'okwu \"na-ar\"?",
+    "options": {
+      "A": "Ntụziaka",
+      "B": "Oge a",
+      "C": "Nke gara aga",
+      "D": "Aha"
+    },
+    "answer": "B",
+    "explanation": "The prefix na- marks the present continuous tense in Igbo grammar.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-075143",
+    "subject": "Igbo",
+    "year": "2025",
+    "question": "Kedu n'ime akwụkwọ ndị a bụ akwụkwọ Igbo mbụ e dere?",
+    "options": {
+      "A": "Omenuko",
+      "B": "Akwụkwọ Nsọ",
+      "C": "Akụkọ Uwa",
+      "D": "Efuru"
+    },
+    "answer": "A",
+    "explanation": "Omenuko, written by Pita Nwana in 1933, is considered the first novel written in Igbo.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-075144",
+    "subject": "Igbo",
+    "year": "2025",
+    "question": "\"Ike agwula m\" putara -",
+    "options": {
+      "A": "Anoghị m ike",
+      "B": "Atụrụ m ụjọ",
+      "C": "Agbaji m",
+      "D": "Echetaghị m"
+    },
+    "answer": "A",
+    "explanation": "The speaker is expressing fatigue - \"I am tired\" or \"I am no longer strong\".",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-075145",
+    "subject": "Igbo",
+    "year": "2025",
+    "question": "\"Ụgbọala ahụ dị ukwuu.\" Kedu okwu a na-eji kọwaa aha?",
+    "options": {
+      "A": "Dị",
+      "B": "Ụgbọala",
+      "C": "Ukpụ",
+      "D": "Ahụ"
+    },
+    "answer": "A",
+    "explanation": "Dị is a copula verb used to describe qualities or states in Igbo.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-075147",
+    "subject": "Igbo",
+    "year": "2025",
+    "question": "\"Aga m aga ahia echi.\" Kedu n'ime okwu a bụ okwu omume?",
+    "options": {
+      "A": "Aga",
+      "B": "Aha",
+      "C": "Echi",
+      "D": "Ọdịiche"
+    },
+    "answer": "A",
+    "explanation": "Aga is the verb \"to go\" in its future form - it shows action.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-075700",
+    "subject": "Igbo",
+    "year": "2025",
+    "question": "Kedu ụdị okwu bụ ꞌgakwuru'?",
+    "options": {
+      "A": "Vọb",
+      "B": "Ntụrụndụ",
+      "C": "Nkuzi",
+      "D": "Aha"
+    },
+    "answer": "A",
+    "explanation": "\"Gakwuru\" is a verb formed from \"ga\" (future marker) and \"kwuru\" (speak).",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-075701",
+    "subject": "Igbo",
+    "year": "2025",
+    "question": "Obidiya choputara na ...",
+    "options": {
+      "A": "Ya bụ nwunye nke abụọ",
+      "B": "Ezinulo di ya anaghi anabata ya",
+      "C": "Di ya na-egbu ya",
+      "D": "Ọ bụ nwaanyị ndọcha"
+    },
+    "answer": "B",
+    "explanation": "The drama shows the struggle of being rejected by in-laws.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-075702",
+    "subject": "Igbo",
+    "year": "2025",
+    "question": "N'akwukwo \"Ukwa ruo oge ya, o daa,\" onye dere ya bụ ...",
+    "options": {
+      "A": "Dike Chukwumerije",
+      "B": "Tony Ubesie",
+      "C": "Arinze Madu",
+      "D": "Chika Okeke"
+    },
+    "answer": "B",
+    "explanation": "Tony Ubesie is a famous Igbo writer known for his prose works.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-075703",
+    "subject": "Igbo",
+    "year": "2025",
+    "question": "A na-akokari umuaka akukọ n'oge ...",
+    "options": {
+      "A": "Ehihie",
+      "B": "Ųbọchị ekeresimesi",
+      "C": "Ụtụtụ",
+      "D": "Anyasị"
+    },
+    "answer": "D",
+    "explanation": "Folktales are mostly told in the evenings - \"Anyasị.\"",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-075704",
+    "subject": "Igbo",
+    "year": "2025",
+    "question": "Tugharia: \"He went to the farm.\"",
+    "options": {
+      "A": "Ọ gara n'ụlọ ahịa",
+      "B": "Ọ gara n'ụlọ ugbo",
+      "C": "Ọ gara n'ụlọ",
+      "D": "Ọ gara n'ụlọ akwụkwọ"
+    },
+    "answer": "B",
+    "explanation": "The Igbo word for \"farm\" is \"ulo ugbo,\" meaning farming place.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-075705",
+    "subject": "Igbo",
+    "year": "2025",
+    "question": "Kedu ihe e ji n'ala Igbo egosi nkwanye &ugrave;gw&ugrave; n'oge izu ozu?",
+    "options": {
+      "A": "Įtụ aja",
+      "B": "Ibu ọnụ",
+      "C": "Igba egwu",
+      "D": "Įkpọ ọkpọ"
+    },
+    "answer": "A",
+    "explanation": "\"Itu aja\" (pouring of libation) is part of showing respect in Igbo funerals.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-075706",
+    "subject": "Igbo",
+    "year": "2025",
+    "question": "\"Anya ube ruru\" putara ...",
+    "options": {
+      "A": "Onye nwere oke mmalite",
+      "B": "Onye a ga-atụ uche",
+      "C": "Onye mịrị amị",
+      "D": "Onye ekwesiri imefu ego"
+    },
+    "answer": "A",
+    "explanation": "The phrase refers to a person who has reached maturity or a rightful stage.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-075707",
+    "subject": "Igbo",
+    "year": "2025",
+    "question": "Onye bụ onye isi agwa n'akwụkwọ a?",
+    "options": {
+      "A": "Ifeoma",
+      "B": "Ikenna",
+      "C": "Uche",
+      "D": "Ukachukwu"
+    },
+    "answer": "D",
+    "explanation": "Ukachukwu is the central/main character in the novel.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-075708",
+    "subject": "Igbo",
+    "year": "2025",
+    "question": "Read the passage below and answer the questionsthat follow.\n tụtụ ọma abịala n'ime ụlọ Ezebuilo. Ụmụnne ya niile anọ na ya nʼime ime ụlọ. Nna ha nwụrụ afọ atọ gara aga, ugbu a, a na-atụ\nmkpebi nke &ograve;nye ga-achikota ihe fere obele. O nwere nnukwu ihe isi ike, n'ihi na otu n'ime umunne ya, Agbawodike, achoghį ka e\nmee mkpebi. O sịrị na ọ bụ ya kacha ochie, ya ekwesịghị i̱jụ arịrịọ.\n Kedu ihe kpatara nzuko dị n'ulo Ezebuilo?",
+    "options": {
+      "A": "Įkwado mmemme ezumike",
+      "B": "Įtụ mkpebi onye ga-achịkọta ihe fere obele",
+      "C": "Įkọwa akụ na ụba",
+      "D": "Įkụ nne ha ala"
+    },
+    "answer": "B",
+    "explanation": "The passage clearly states they are discussing who will inherit or manage the family property (\"ihe fere obele\").",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-075709",
+    "subject": "Igbo",
+    "year": "2025",
+    "question": "Read the passage below and answer the questionsthat follow.\n Utụtụ oma abiala n'ime ụlọ Ezebuilo. mụnne ya niile anọ na ya n'ime ime ụlọ. Nna ha nwụrụ afọ atọ gara aga, ugbu a, a na-atụ\nmkpebi nke &ograve;nye ga-achikota ihe fere obele. O nwere nnukwu ihe isi ike, n'ihi na otu n'ime umunne ya, Agbawodike, achogh ka e\nmee mkpebi. O sịrị na ọ bụ ya kacha ochie, ya ekwesịghị i̱jụ arịrịọ.\n Kedu ihe Agbawodike kwuru?",
+    "options": {
+      "A": "Na ya chọrọ ka a kpọọ ndị ntorobịa",
+      "B": "Na ọ chọro ikwughachi ihe nna ha kwuru",
+      "C": "Na ọ kacha ochie, ya kwesịghị i̱jụ arịrịọ",
+      "D": "Na ya chọrọ ka e buru ya ụzọ"
+    },
+    "answer": "C",
+    "explanation": "Agbawodike insists on not begging because he is the eldest, implying seniority should automatically give him authority.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-075710",
+    "subject": "Igbo",
+    "year": "2025",
+    "question": "Read the passage below and answer the questionsthat follow.\n Ụtụtụ ọma abiala n'ime ụlọ Ezebuilo. mụnne ya niile anọ na ya nʼime ime ụlọ. Nna ha nwụrụ afọ atọ gara aga, ugbu a, a na-atụ\nmkpebi nke &ograve;nye ga-achikota ihe fere obele. O nwere nnukwu ihe isi ike, n'ihi na otu n'ime umunne ya, Agbawodike, achoghį ka e\nmee mkpebi. O sịrị na ọ bụ ya kacha ochie, ya ekwesịghị ijụ arịri̱ọ.\nNna Ezebuilo nwụrụ ...",
+    "options": {
+      "A": "Afọ abụọ gara ag",
+      "B": "Afo ato gara aga",
+      "C": "Afo ise gara aga",
+      "D": "N'oge mgbụsị akwụkwọ"
+    },
+    "answer": "B",
+    "explanation": "The passage says \"Nna ha nwuru afo ato gara aga\" - their father died three years ago.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-075712",
+    "subject": "Igbo",
+    "year": "2025",
+    "question": "Read the passage below and answer the questions that follow.\n Ụtụtụ ọma abịala n'ime ụlọ Ezebuilo. Ụmụnne ya niile anọ na ya nʼime ime ụlọ. Nna ha nwụrụ afọ atọ gara aga, ugbu a, a na-atụ\nmkpebi nke &ograve;nye ga-achikota ihe fere obele. O nwere nnukwu ihe isi ike, n'ihi na otu n'ime umunne ya, Agbawodike, achoghį ka e\nmee mkpebi. O siri na ọ bụ ya kacha ochie, ya ekwesighi iju aririọ.\nOlee ot&uacute; ha si mee mkpebi?",
+    "options": {
+      "A": "A maghị",
+      "B": "Site n'itinye aka",
+      "C": "Site n'ịtụ mkpebi ọnụ",
+      "D": "Site n'ịkụ nzọ"
+    },
+    "answer": "A",
+    "explanation": "The passage does not indicate how the decision will be made, just that there is disagreement.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-075713",
+    "subject": "Igbo",
+    "year": "2025",
+    "question": "Read the passage below and answer the questions that follow.\n Ụtụtụ ọma abiala n'ime ụlọ Ezebuilo. Ụmụnne ya niile anọ na ya n'ime ime ụlọ. Nna ha nwụrụ afọ atọ gara aga, ugbu a, a na-atụ\nmkpebi nke &ograve;nye ga-achikota ihe fere obele. O nwere nnukwu ihe isi ike, n'ihi na otu n'ime umunne ya, Agbawodike, achọghį ka e\nmee mkpebi. O sịrị na ọ bụ ya kacha ochie, ya ekwesi̱ghị ijụ arịrịọ.\nKedu ihe kpatara esemokwu dị n'etiti ụmụnne?",
+    "options": {
+      "A": "Įkpọrọ ihe",
+      "B": "Ọnụ ahịa ụlọ",
+      "C": "Ego",
+      "D": "Mmeri n'ihe nketa"
+    },
+    "answer": "D",
+    "explanation": "The conflict arose because of inheritance and leadership of family matters.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-075714",
+    "subject": "Igbo",
+    "year": "2025",
+    "question": "Isiokwu nke \"Ụkwa ruo oge ya, ọ daa\" bụ ...",
+    "options": {
+      "A": "Nzukọ ezinụlọ",
+      "B": "Mmegbu na ndọrọ ndọro ochịchị",
+      "C": "Įlụ nwanyị",
+      "D": "Ijegharị nʼobodo"
+    },
+    "answer": "B",
+    "explanation": "The book addresses political injustice and social issues.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-075715",
+    "subject": "Igbo",
+    "year": "2025",
+    "question": "A na-ejikarį ilu mee ihe na ...",
+    "options": {
+      "A": "Abụ",
+      "B": "Akụkọ ifo",
+      "C": "Akwụkwọ ọgụgụ",
+      "D": "Akụkọ akụkọ"
+    },
+    "answer": "B",
+    "explanation": "Proverbs are common in folktales and oral traditions to express wisdom.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-075716",
+    "subject": "Igbo",
+    "year": "2025",
+    "question": "\"Ọ riri nri.\" - kedu ụdị okwu 'riri'?",
+    "options": {
+      "A": "Ajụjụ",
+      "B": "Vọb",
+      "C": "Aha",
+      "D": "Ntụziaka"
+    },
+    "answer": "B",
+    "explanation": "\"riri\" (ate) is a verb indicating an action in the past.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-075717",
+    "subject": "Igbo",
+    "year": "2025",
+    "question": "\"Agwọ gbagburu ọchụ ... \" pụtara:",
+    "options": {
+      "A": "Nwanyị jurụ alụ",
+      "B": "Ezigbo onye aghụghọ",
+      "C": "Onye enyi na-amaghị",
+      "D": "Ihe ọjọọ emewo"
+    },
+    "answer": "D",
+    "explanation": "It signifies that trouble has happened or danger struck.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-075718",
+    "subject": "Igbo",
+    "year": "2025",
+    "question": "\"M na-akụ egwu.\" - Kedu okwu na-eme atụmatụ oge?",
+    "options": {
+      "A": "Egwu",
+      "B": "M",
+      "C": "Akwu",
+      "D": "Na-akụ"
+    },
+    "answer": "D",
+    "explanation": "\"na-aku\" indicates continuous tense - present progressive.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-075719",
+    "subject": "Igbo",
+    "year": "2025",
+    "question": "Akụkọ ifo kacha akpọrọ ihe na ...",
+    "options": {
+      "A": "Įgụ akwụkwọ",
+      "B": "Įkwado nri",
+      "C": "Įzụlite agwa",
+      "D": "Įmepụta ego"
+    },
+    "answer": "C",
+    "explanation": "Folktales aim to build good character and morals in listeners.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-075720",
+    "subject": "Igbo",
+    "year": "2025",
+    "question": "N'egwuregwu \"Obidiya,\" kedu isiokwu dị mkpa?",
+    "options": {
+      "A": "Įlụ nwaanyị",
+      "B": "Mmegbu ụmụ nwanyị",
+      "C": "Ọgụ n'etiti obodo",
+      "D": "Egwu egwu"
+    },
+    "answer": "B",
+    "explanation": "\"Obidiya\" discusses gender roles and oppression in the novel.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-075741",
+    "subject": "Igbo",
+    "year": "2025",
+    "question": "Egwu \"Nkwa Umuagbogho\" a na-egwu ya n'oge ...",
+    "options": {
+      "A": "Alụmdi na nwunye",
+      "B": "Įgba afa",
+      "C": "Egwu egwu",
+      "D": "Įgba egwu nʼụlọ akwụkwọ"
+    },
+    "answer": "A",
+    "explanation": "\"Nkwa Umuagbogho\" is a traditional maiden dance performed at weddings.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-075742",
+    "subject": "Igbo",
+    "year": "2025",
+    "question": "Ọkpukpu nwunye putara ...",
+    "options": {
+      "A": "Ọrịa",
+      "B": "Ezi nwanyi",
+      "C": "Ųmụaka",
+      "D": "Nwa agbọghọ"
+    },
+    "answer": "B",
+    "explanation": "\"Ọkpukpu nwunye\" means a virtuous or ideal woman in Igbo.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-075743",
+    "subject": "Igbo",
+    "year": "2025",
+    "question": "Kedu ụdị okwu bụ 'n'ụlọ'?",
+    "options": {
+      "A": "Aha",
+      "B": "Vọb",
+      "C": "Mpụta okwu",
+      "D": "Ntụala"
+    },
+    "answer": "C",
+    "explanation": "\"n'ulo\" is a prepositional phrase (preposition + noun), indicating location.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-075745",
+    "subject": "Igbo",
+    "year": "2025",
+    "question": "Gịnị ka okwu \"ncheta\" pụtara?",
+    "options": {
+      "A": "Mmegharị",
+      "B": "Nzukọ",
+      "C": "Ichefu",
+      "D": "Ihe eji echeta ihe"
+    },
+    "answer": "D",
+    "explanation": "\"Ncheta\" refers to remembrance or something used to recall events.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-075746",
+    "subject": "Igbo",
+    "year": "2025",
+    "question": "Akụkọ abụ Igbo na-akọkarị ...",
+    "options": {
+      "A": "Ọmụmụ nwa",
+      "B": "Ọkụkọ na mgbụnwụ",
+      "C": "Ọdịbendị",
+      "D": "Okwukwe"
+    },
+    "answer": "C",
+    "explanation": "Igbo poetry often centres on culture and heritage.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-075747",
+    "subject": "Igbo",
+    "year": "2025",
+    "question": "Onye dere \"Obidiya\"?",
+    "options": {
+      "A": "Godfrey Udechukwu",
+      "B": "I.N.C. Aniebo",
+      "C": "Zulu Sofola",
+      "D": "Nkem Nwankwo"
+    },
+    "answer": "A",
+    "explanation": "Godfrey Udechukwu is the author of the novel \"Obidiya.\"",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-075748",
+    "subject": "Igbo",
+    "year": "2025",
+    "question": "A na-ejikar abu Igbo eme ihe n'oge ...",
+    "options": {
+      "A": "Ime ụlọ",
+      "B": "Ezumike",
+      "C": "Emume omenala",
+      "D": "Mmụọ ọkụ"
+    },
+    "answer": "C",
+    "explanation": "Traditional poetry is mostly performed and enjoyed during festivals.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-075749",
+    "subject": "Igbo",
+    "year": "2025",
+    "question": "Kedu n'ime ndi a bu nsupe?",
+    "options": {
+      "A": "Įda mba",
+      "B": "Įkpọ ọkpọ",
+      "C": "Įkụ aka nʼụkwụ",
+      "D": "Įma aka"
+    },
+    "answer": "C",
+    "explanation": "\"Įkụ aka n'ukwu\" is idiomatic and means pleading or begging.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-075750",
+    "subject": "Igbo",
+    "year": "2025",
+    "question": "\"Uche\" pụtara ...",
+    "options": {
+      "A": "Ego",
+      "B": "Echiche",
+      "C": "Ụgbọ",
+      "D": "Akụkụ"
+    },
+    "answer": "B",
+    "explanation": "The Igbo word \"uche\" means \"thought\" or \"mind\" in English.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-075751",
+    "subject": "Igbo",
+    "year": "2025",
+    "question": "A na-eme \"igo ofo\" mgbe ...",
+    "options": {
+      "A": "A na-akpọ asịrį",
+      "B": "A mụrụ nwa",
+      "C": "A guchara akwụkwọ",
+      "D": "A na-achọsi eziokwu"
+    },
+    "answer": "D",
+    "explanation": "\"Igo ofo\" is performed to assert truth and purity in Igbo culture.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-075752",
+    "subject": "Igbo",
+    "year": "2025",
+    "question": "N'omenala Igbo, onye na-akpo mmiri ara ehi n'oge alụmdi na nwunye bụ ...",
+    "options": {
+      "A": "Onye na-ahụ maka omenaala",
+      "B": "Nne nwunye",
+      "C": "Nna nwunye",
+      "D": "Nwanne nwanyị"
+    },
+    "answer": "C",
+    "explanation": "The father of the bride often performs this ritual.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-075753",
+    "subject": "Igbo",
+    "year": "2025",
+    "question": "Kedu n'ime ndị a abụghị ihe a na-ahụ nʼakụkọ ifo Igbo?",
+    "options": {
+      "A": "Ųgbọelu",
+      "B": "Ndị mmadụ",
+      "C": "Anụmanụ na-asụ okwu",
+      "D": "Mmụo"
+    },
+    "answer": "A",
+    "explanation": "\"Ugboelu\" (airplane) is modern and unrelated to traditional folktales.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-075754",
+    "subject": "Igbo",
+    "year": "2025",
+    "question": "Tugharia asusų Bekee a n'Igbo: \"The child is sleeping.\"",
+    "options": {
+      "A": "Nwa ahụ na-anụ mmiri",
+      "B": "Nwa ahụ na-ehi ụra",
+      "C": "Nwa ahụ na-eri nri",
+      "D": "Nwa ahụ na-asa ahụ"
+    },
+    "answer": "B",
+    "explanation": "The Igbo phrase for \"sleeping\" is \"na-ehi ra\" in English.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-075755",
+    "subject": "Igbo",
+    "year": "2025",
+    "question": "\"Ugo chara acha ... \"",
+    "options": {
+      "A": "Na-adọta anya",
+      "B": "Na-adoba uche",
+      "C": "Na-ebunye akwụkwọ",
+      "D": "Na-ezobe n'ụlọ"
+    },
+    "answer": "A",
+    "explanation": "\"Ugo chara acha na-adota anya\" refers to something excellent or outstanding.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-075756",
+    "subject": "Igbo",
+    "year": "2025",
+    "question": "Kedu ihe a na-akpo \"akuko ifo\" n'asusu Bekee?",
+    "options": {
+      "A": "Folktale",
+      "B": "Tale",
+      "C": "Myth",
+      "D": "Story"
+    },
+    "answer": "A",
+    "explanation": "\"Akuko ifo\" is a folktale - a traditional story, often with animals or ancestors.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-075757",
+    "subject": "Igbo",
+    "year": "2025",
+    "question": "\"Ife ka ndụ\" pụtara ...",
+    "options": {
+      "A": "Ọ dịghị ihe dị mkpa",
+      "B": "Eziokwu ka mma",
+      "C": "Ụgwọ mmadụ dị egwu",
+      "D": "Ụzọ anyị si ebi ndụ dị mkpa"
+    },
+    "answer": "D",
+    "explanation": "It expresses deep philosophical thoughts and reflections on life.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-075758",
+    "subject": "Igbo",
+    "year": "2025",
+    "question": "Kedu ihe putara: A na-awu akpukpo anu ekpe, a na-atu aka nri n'elu ya.",
+    "options": {
+      "A": "A naghị eme onye ukwu ihe",
+      "B": "A naghị atụ aka nʼihi obi ọjọọ",
+      "C": "Onye ka ibu na-ewere isi",
+      "D": "A na-ele mmadụ anya n'aka ekpe"
+    },
+    "answer": "B",
+    "explanation": "The proverb means one should not judge or accuse unfairly.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-075759",
+    "subject": "Igbo",
+    "year": "2025",
+    "question": "Kedu nʼime ndị a bụ abụ e ji agbasa ozi?",
+    "options": {
+      "A": "Abụ įlụ",
+      "B": "Abụ ala aja",
+      "C": "Abụ egwu egwu",
+      "D": "Abụ ọkụkọ"
+    },
+    "answer": "A",
+    "explanation": "Marriage songs are used to convey social messages.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-075760",
+    "subject": "Igbo",
+    "year": "2025",
+    "question": "\"Akwukwo\" bụ ụdị aha ...",
+    "options": {
+      "A": "Nkpuru",
+      "B": "Nke a na-apughị igu",
+      "C": "Nkọwa nke ihe",
+      "D": "Nkọwa"
+    },
+    "answer": "D",
+    "explanation": "The word \"akwukwo\" (book) is a concrete noun in Igbo language.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-075761",
+    "subject": "Igbo",
+    "year": "2025",
+    "question": "Gini bu nkowa ziri ezi nke \"ujo\"?",
+    "options": {
+      "A": "Ndụ",
+      "B": "Įhụnanya",
+      "C": "Egwu",
+      "D": "Iwe"
+    },
+    "answer": "C",
+    "explanation": "The Igbo word \"ujo\" translates to \"fear\" in English language.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073437",
+    "subject": "Igbo",
+    "year": "2024",
+    "question": "Zaa ajuju a\n Mkparitaụka a, o di n'etiti mmadụ ole?",
+    "options": {
+      "A": "Ato",
+      "B": "Abụọ",
+      "C": "Anọ",
+      "D": "Ise"
+    },
+    "answer": "B",
+    "explanation": "How many people are in the conversation? Abụọ. There are two people in the conversation, Adaugo and Nnedi.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073438",
+    "subject": "Igbo",
+    "year": "2024",
+    "question": "Zaa ajuju a\n Ndi kparitara uka a bụ",
+    "options": {
+      "A": "Nnedi na Uchechi",
+      "B": "Adaugo na Nnedi",
+      "C": "Adaugo na Uchechi",
+      "D": "Chika na Nnedi"
+    },
+    "answer": "B",
+    "explanation": "Who are the people conversing? Adaugo na Nnedi. Adaugo and Nnedi are the two people conversing.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073439",
+    "subject": "Igbo",
+    "year": "2024",
+    "question": "Zaa ajuju a\n Kedu onye gbara onye nke mbụ n'ule sekond taam?",
+    "options": {
+      "A": "Nnedi",
+      "B": "Chika",
+      "C": "Adaugo",
+      "D": "Uchechi"
+    },
+    "answer": "D",
+    "explanation": "Uchechi. The question asks, \"Who came first in the second term?\" According to the conversation, Uchechi came first in the second term, so the correct option is Uchechi.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073440",
+    "subject": "Igbo",
+    "year": "2024",
+    "question": "Zaa ajuju a\n Onye nke ole ka Uchechi na-agbabu? Onye nke​​​​​​​",
+    "options": {
+      "A": "isii",
+      "B": "ato",
+      "C": "ise",
+      "D": "ano"
+    },
+    "answer": "C",
+    "explanation": "What position did Uchechi take? Onye nke ise. Uchechi took the fifth position",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073441",
+    "subject": "Igbo",
+    "year": "2024",
+    "question": "Zaa ajuju a\n Gịnị mere Uchechi ji gbaa onye nke mbụ?",
+    "options": {
+      "A": "maara akwụkwọ",
+      "B": "gụrụ akwụkwọ nke ukwuu.",
+      "C": "nwere",
+      "D": "maghị akwụkwọ"
+    },
+    "answer": "B",
+    "explanation": "Why did Uchechi come first? gụrụ akwụkwọ nke ukwuu. Uchechi came first because she studied hard.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073442",
+    "subject": "Igbo",
+    "year": "2024",
+    "question": "Zaa ajuju a\n Onye nke ole ka Chika gbaziiri ugbu a? Onye nke",
+    "options": {
+      "A": "ise",
+      "B": "ano",
+      "C": "abuo",
+      "D": "ato"
+    },
+    "answer": "D",
+    "explanation": "What position did Chika take? Onye nke ato. Chika took the third position.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073444",
+    "subject": "Igbo",
+    "year": "2024",
+    "question": "Zaa ajuju a\n Kedu onye si zuo \"Igbo for Learners\"?",
+    "options": {
+      "A": "Onyeisiuloakwụkwọ ha",
+      "B": "Enyi ha",
+      "C": "Nne ha",
+      "D": "Onyenkuzi ha"
+    },
+    "answer": "D",
+    "explanation": "Who wrote \"Igbo for Learners\"? Onyenkuzi ha. Their teacher wrote \"Igbo for Learners\".",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073445",
+    "subject": "Igbo",
+    "year": "2024",
+    "question": "​​​​​​Zaa ajuju a\n Ego ole ka a na-ere akwụkwọ a? Nari naira",
+    "options": {
+      "A": "abụọ",
+      "B": "anọ",
+      "C": "atọ",
+      "D": "ise"
+    },
+    "answer": "B",
+    "explanation": "How much does the book cost? Nari naira anọ. The book costs four hundred naira.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073446",
+    "subject": "Igbo",
+    "year": "2024",
+    "question": "Zaa ajuju a\n Onye ka nna ya nyere ego zuo akwụkwọ a?​​​​​​​",
+    "options": {
+      "A": "Adaugo",
+      "B": "Nnedi",
+      "C": "Chika",
+      "D": "Uchechi"
+    },
+    "answer": "B",
+    "explanation": "Who gave Nnedi money to buy the book? Nna ya. Nnedi's father gave her money to buy the book.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073447",
+    "subject": "Igbo",
+    "year": "2024",
+    "question": "Zaa ajuju a\n Ego ole ka nna ya nyere ya zuo akwụkwọ a? Nari naira",
+    "options": {
+      "A": "Ise",
+      "B": "Asaa",
+      "C": "Ano",
+      "D": "Isii"
+    },
+    "answer": "A",
+    "explanation": "How much money did Nnedi's father give her? Nari naira ise. Nnedi's father gave her five hundred naira.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073448",
+    "subject": "Igbo",
+    "year": "2024",
+    "question": "​​​​​Zaa ajụjụ a\n Ụmụ ole ka Adiele mụtara? Ụmụ",
+    "options": {
+      "A": "atọ",
+      "B": "abụọ",
+      "C": "anọ",
+      "D": "isii"
+    },
+    "answer": "D",
+    "explanation": "How many children did Adiele have? isii. Adiele had six children in total, four with Nneamaka and two with Akuọma.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073449",
+    "subject": "Igbo",
+    "year": "2024",
+    "question": "​​​​​​Zaa ajụjụ a.\n Gịnị bụ akaọrụ Adiele?",
+    "options": {
+      "A": "Izu ahịa",
+      "B": "Ikpu ụzụ",
+      "C": "Ọrụụgbọ",
+      "D": "Nkụzi"
+    },
+    "answer": "C",
+    "explanation": "What is Adiele's occupation? Ọrụụgbọ. Adiele is a farmer.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073450",
+    "subject": "Igbo",
+    "year": "2024",
+    "question": "​​​​​​Zaa ajụjụ a.\n Aha obodo ha bụ",
+    "options": {
+      "A": "Akaeze",
+      "B": "Awka",
+      "C": "Imo",
+      "D": "Abia"
+    },
+    "answer": "A",
+    "explanation": "What is the name of Adiele's town? Akaeze. Adiele is from Akaeze",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073451",
+    "subject": "Igbo",
+    "year": "2024",
+    "question": "Zaa ajụjụ a.\n Olee aha steeti Adiele na ezinaụlọ ya?",
+    "options": {
+      "A": "Anambra",
+      "B": "Imo",
+      "C": "Akaeze",
+      "D": "Abia"
+    },
+    "answer": "D",
+    "explanation": "Which state is Adiele from? Abia. Adiele is from Abia State",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073452",
+    "subject": "Igbo",
+    "year": "2024",
+    "question": "​​​​​​Zaa ajụjụ a\n Adiele ọ lụrụ nwạanyị ọle?",
+    "options": {
+      "A": "Anọ",
+      "B": "Ise",
+      "C": "Atọ",
+      "D": "Abụọ"
+    },
+    "answer": "D",
+    "explanation": "How many wives does Adiele have? Abụọ. Adiele has two wives, Nneamaka and Akuọma.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073453",
+    "subject": "Igbo",
+    "year": "2024",
+    "question": "Zaa ajụjụ a\n Aha nwunye ya nke abụọ bụ",
+    "options": {
+      "A": "Ngozi",
+      "B": "Chikere",
+      "C": "Nneamaka",
+      "D": "Akuọma"
+    },
+    "answer": "D",
+    "explanation": "What is the name of Adiele's second wife? Answer: Akuọma.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073454",
+    "subject": "Igbo",
+    "year": "2024",
+    "question": "​​​​​​Zaa ajụjụ a\n Kedu ihe Nneamaka na-arụ? Ọrụ",
+    "options": {
+      "A": "nkuzi",
+      "B": "igwe",
+      "C": "dokinta",
+      "D": "nọọsụ"
+    },
+    "answer": "D",
+    "explanation": "What is Nneamaka's occupation? Answer: D. nọọsụ. Nneamaka is also a farmer.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073455",
+    "subject": "Igbo",
+    "year": "2024",
+    "question": "​​​​​​Zaa ajụjụ a\n Ọlee nke esoghị n'ụmụ Nneamaka ebe a?",
+    "options": {
+      "A": "Ngọzi",
+      "B": "Akuọma",
+      "C": "Ụgọnna",
+      "D": "Chikere"
+    },
+    "answer": "B",
+    "explanation": "Who is not among Nneamaka's children? Akuọma. Akuọma is Adiele's second wife, not Nneamaka's child.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073456",
+    "subject": "Igbo",
+    "year": "2024",
+    "question": "​​​​​​Zaa ajụjụ a\n Họpụta nke na-esoghị n'ihe Akuọma na-akọpụta.",
+    "options": {
+      "A": "Ede",
+      "B": "Akpụ",
+      "C": "Akwụkwọ nri",
+      "D": "Osikapa"
+    },
+    "answer": "D",
+    "explanation": "What does Akuọma trade? Ede. Akuọma trades in various foodstuffs, including vegetables (ede).",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073457",
+    "subject": "Igbo",
+    "year": "2024",
+    "question": "Zaa ajụjụ a\n Ụmụnwạanyị ọle ka Akuọma mụtara?",
+    "options": {
+      "A": "Abụọ",
+      "B": "Atọ",
+      "C": "Anọ",
+      "D": "Ise"
+    },
+    "answer": "A",
+    "explanation": "How many children did Akuọma have? Abụọ. Akuọma had two children",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073531",
+    "subject": "Igbo",
+    "year": "2023",
+    "question": "Họpụta steeti na-esoghị n'ala Igbo ebe a",
+    "options": {
+      "A": "Imo",
+      "B": "Anambra",
+      "C": "Abịa",
+      "D": "Ebonyi"
+    },
+    "answer": "B",
+    "explanation": "The correct answer is Anambra. Họpụta steeti na-esoghị n'ala Igbo means \"Which state is the headquarters of th Igbo nation?\" in Igbo language. Anambra State is considered the cultural and political hub of the Igbo people, an it is home to many important Igbo cultural and historical sites.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073533",
+    "subject": "Igbo",
+    "year": "2023",
+    "question": "Ude na-agu ............",
+    "options": {
+      "A": "akwụkwọ",
+      "B": "nri",
+      "C": "ụra",
+      "D": "akwa"
+    },
+    "answer": "A",
+    "explanation": "The correct answer is akwụkwọ. \"Ude na-agụ akwụkwọ\" is a complete sentence in Igbo, which means \"Ude is reading a book\". Here's a breakdown of the other options: - A. akwa means \"cloth\" in Igbo. - C. n'i is a prepositi meaning \"with\" and \"and\" in Igbo. - D. ụra means \"marriage\" or \"wedding\" in Igbo - E. ụzọ means \"road\" or \"par in Igbo. So, the correct answer is akwụkwọ, which is the Igbo word for \"book\".",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073547",
+    "subject": "Igbo",
+    "year": "2023",
+    "question": "Write 120 in Igbo. Ọtụ narị na.",
+    "options": {
+      "A": "iri abụọ na efu",
+      "B": "iri abụọ",
+      "C": "iri",
+      "D": "abụọ"
+    },
+    "answer": "B",
+    "explanation": "The correct answer is iri abụọ. In Igbo, \"iri abụọ\" means \"twenty\", ọtụ narị means \"one hundred\" hence 120 means \"ọtụ narị na iri abụọ\".",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073556",
+    "subject": "Igbo",
+    "year": "2023",
+    "question": "Ehee ka i na-aga?",
+    "options": {
+      "A": "Ha na-abịa",
+      "B": "Anyị na-aga njem",
+      "C": "Mụ na ha na-aga njem",
+      "D": "Ana m aga akwụkwọ"
+    },
+    "answer": "B",
+    "explanation": "The correct answer is Anyị na-aga njem. The question \"Ebee ka i na-aga?\" means \"Where are you going?\" in Igb The correct response is \"Anyị na-aga njem\", which means \"We are going on a journey\" or \"We are traveling\".",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073557",
+    "subject": "Igbo",
+    "year": "2023",
+    "question": "Choose the correct response to each of the following questions. Kedu maka nne gị?",
+    "options": {
+      "A": "Ha dị mma",
+      "B": "Ọ dị mma",
+      "C": "Anyị dị mma",
+      "D": "Ọ mara mma"
+    },
+    "answer": "B",
+    "explanation": "The correct answer is Ha dị mma. The question \"Kedu maka nne gị?\" means \"How is your mother?\" in Igbo. Th correct response is \"Ha dị mma\", which means \"She is fine\" or \"She is well\". Note: Igbo language has different forms of address and agreement, and the correct response depends on the speaker's relationship with the person being asked and the person being referred to (in this case, the mother).",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073558",
+    "subject": "Igbo",
+    "year": "2023",
+    "question": "Choose the correct response to each of the following questions. Ụlọ ole ka nna gị nwere?",
+    "options": {
+      "A": "Nna m nwere ụlọ abụọ",
+      "B": "M nwere ụlọ abụọ",
+      "C": "Anyị nwere ya anọ",
+      "D": "Ha nwere ụlọ anọ"
+    },
+    "answer": "A",
+    "explanation": "The correct answer is Nna m nwere ụlọ abụọ. The question \"Ụlọ ọle ka nna gị nwere?\" means \"How many hous does your father have?\" in Igbo. The correct response is \"Nna m nwere ụlọ abụọ\", which means \"My father has two houses\".",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073559",
+    "subject": "Igbo",
+    "year": "2023",
+    "question": "Choose the correct response to each of the following questions. Afọ ọle ka ị gbara ugbu a?",
+    "options": {
+      "A": "Agbara m afọ iri",
+      "B": "Ha gbara afọ isi",
+      "C": "Ọ gbara afọ iri",
+      "D": "Ọ gbara afọ"
+    },
+    "answer": "B",
+    "explanation": "The correct answer is Ha gbara afọ isii. The question \"Afọ ọle ka ị gbara ugbu a?\" means \"How old are you now?\" in Igbo. The correct response is \"Ha gbara afọ isii\", which means \"I am six years old\".",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073560",
+    "subject": "Igbo",
+    "year": "2023",
+    "question": "Choose the correct response to each of the following questions. Ọlee aha ụlọakwụkwọ ụnu?",
+    "options": {
+      "A": "Ọ gụchara na GSS",
+      "B": "Ụlọakwụkwọ ụnu bụ GSS",
+      "C": "GSS bụ ụlọakwụkwọ ya",
+      "D": "Aha ụlọakwụkwọ anyị bụ GSS."
+    },
+    "answer": "B",
+    "explanation": "The question \"Ọlee aha ụlọakwụkwọ ụnu?\" means \"What is the name of your school?\" in Igbo. The correct response is \"Ụlọakwụkwọ ụnu bụ GSS\", which means \"The name of your school is GSS\" (assuming the speaker w referring to the person being asked).",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073563",
+    "subject": "Igbo",
+    "year": "2023",
+    "question": "Choose the correct response to each of the following questions. What name is Agwọ called in English?",
+    "options": {
+      "A": "Crocodile",
+      "B": "Snake",
+      "C": "Python",
+      "D": "Lizard"
+    },
+    "answer": "B",
+    "explanation": "The correct answer is \"Agwọ\" is the Igbo word for \"snake\". Rat is Oke. Goat is ewu. Elephant is enyị. Rabbit is oọ yibo. Monkey is enwe. Cat is Nwamba, etc.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073567",
+    "subject": "Igbo",
+    "year": "2023",
+    "question": "Choose the correct response to each of the following questions. What name is scorpion called in Igbo?",
+    "options": {
+      "A": "Ahụhụ",
+      "B": "Agwọ",
+      "C": "Awo",
+      "D": "Akpị"
+    },
+    "answer": "D",
+    "explanation": "The correct answer is Akpị. \"Akpị\" is the Igbo word for \"scorpion\".",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073569",
+    "subject": "Igbo",
+    "year": "2023",
+    "question": "Choose the correct response to each of the following questions. How do you greet somebody who is returning from a journey in Igbo?",
+    "options": {
+      "A": "Ndewo",
+      "B": "Ndọ",
+      "C": "Daalụ",
+      "D": "Ịjẹ ọma"
+    },
+    "answer": "A",
+    "explanation": "The correct answer is Ndewo. \"Ndewo\" is a common greeting in Igbo, used to welcome someone who has returned from a journey. It roughly translates to \"Welcome back\" or \"You have returned well\". Nnọọ means hell Ndọ means sorry. Ịjẹ ọma means safe journey. Daalụ means goodbye or well done.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073571",
+    "subject": "Igbo",
+    "year": "2023",
+    "question": "​​​​​​​Choose the correct response to each of the following questions. How do you greet someone who is working?",
+    "options": {
+      "A": "Ndewo",
+      "B": "Daalụ",
+      "C": "Ịjẹ ọma",
+      "D": "Jisie ike"
+    },
+    "answer": "D",
+    "explanation": "The correct answer is Jisie ike. \"Jisie ike\" is a common greeting in Igbo, used to encourage and acknowledge someone who is working or engaged in an activity. It roughly translates to \"Use your strength\" or \"May your strength be sufficient for the task\".",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073575",
+    "subject": "Igbo",
+    "year": "2023",
+    "question": "Choose the correct response to each of the following questions. Ana m eri nri. Translate this sentence to English",
+    "options": {
+      "A": "We were eating",
+      "B": "I am eating food",
+      "C": "They are eating food",
+      "D": "I am dancing for food"
+    },
+    "answer": "B",
+    "explanation": "The correct answer is I am eating food. \"Ana m eri nri\" is an Igbo sentence that translates to \"I am eating food\" English.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073576",
+    "subject": "Igbo",
+    "year": "2023",
+    "question": "​​​​​​Choose the correct response to each of the following questions. Ha na-eri nri. \"Ha\" n'ahiriokwu a bụ",
+    "options": {
+      "A": "aha",
+      "B": "nnochiahịa",
+      "C": "mbuuzo",
+      "D": "njụajụjụ"
+    },
+    "answer": "B",
+    "explanation": "The question asks to identify the part of speech to which \"Ha\" belongs. \"Ha\" means \"they\", hence, it is a pronoun (Nnochiahịa).",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073577",
+    "subject": "Igbo",
+    "year": "2023",
+    "question": "Choose the correct response to each of the following questions. Ụzọ adireesi ọle ka leta anamachọọrọ nwere?",
+    "options": {
+      "A": "Anọ",
+      "B": "Ọtụ",
+      "C": "Atọ",
+      "D": "Abụọ"
+    },
+    "answer": "D",
+    "explanation": "The question says how many addresses does a formal letter have? The answer is two (abụọ).",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073579",
+    "subject": "Igbo",
+    "year": "2023",
+    "question": "Choose the correct response to each of the following questions. Ọlee the one hundred and fifty pụtara n'Igbo? Ọtụ narị na",
+    "options": {
+      "A": "Iri ise na ise",
+      "B": "Iri ise",
+      "C": "Ise",
+      "D": "Iri na ise"
+    },
+    "answer": "B",
+    "explanation": "Ọtụ is \"one\" and \"narị\" is hundred; iri is \"ten\" and ise is \"five\". Ọtụ narị means \"one hundred\". Iri ise means \"fifty\". Hence, 150 in Igbo is Ọtụ narị na iri ise. Note that \"na\" is a conjunction in Igbo which means \"and\".",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073583",
+    "subject": "Igbo",
+    "year": "2023",
+    "question": "​​​​​​Choose the correct response to each of the following questions. Ọtụ puku, narị abụọ na anọ pụtar",
+    "options": {
+      "A": "1,402",
+      "B": "1,204",
+      "C": "1,040",
+      "D": "1,002"
+    },
+    "answer": "B",
+    "explanation": "Ọtụ puku means \"one thousand\"; narị abụọ means \"two hundred\" and anọ means \"four\".",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073585",
+    "subject": "Igbo",
+    "year": "2023",
+    "question": "Choose the correct response to each of the following questions. Ọlee the \"one million\" pụtara n'asụsụ Igbo?",
+    "options": {
+      "A": "Ọtụ nde",
+      "B": "Ọtụ ijeri",
+      "C": "Ọtụ narị",
+      "D": "Ọtụ puku"
+    },
+    "answer": "A",
+    "explanation": "1 million in Igbo is Ọtụ nde. Ọtụ is \"one\" and nde is \"million\".",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073586",
+    "subject": "Igbo",
+    "year": "2023",
+    "question": "Choose the correct response to each of the following questions. Gịnị ka 2/4 pụtara n'Igbo?",
+    "options": {
+      "A": "Anọ n'ime abụọ",
+      "B": "Ọtụ n'ime anọ",
+      "C": "Abụọ n'ime anọ",
+      "D": "Abụọ n'elu anọ"
+    },
+    "answer": "C",
+    "explanation": "2/4 can be expressed as \"2 out of 4\" which in Igbo means \"Abụọ n'ime anọ\".",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073588",
+    "subject": "Igbo",
+    "year": "2023",
+    "question": "Choose the correct response to each of the following questions. Ọtụ n'ime anọ pụtara",
+    "options": {
+      "A": "2/4",
+      "B": "1/4",
+      "C": "3/4",
+      "D": "1/2"
+    },
+    "answer": "B",
+    "explanation": "Since Ọtụ is 1 and anọ is 4, \"ọtụ n'ime anọ\" means 1 out of 4.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073590",
+    "subject": "Igbo",
+    "year": "2023",
+    "question": "​​​​​​Choose the correct response to each of the following questions. Gịnị ka a na-akpọ ship n'Igbo?",
+    "options": {
+      "A": "Ụgbọ mmiri",
+      "B": "Ụgbọoloko",
+      "C": "Ụgbọ ala",
+      "D": "Ụgbọelu"
+    },
+    "answer": "A",
+    "explanation": "Ship in Igbo is Ụgbọ mmiri. Ụgbọ ala is car. Ụgbọ elu is aeroplane. Ụgbọ ọlọkọ is train.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073591",
+    "subject": "Igbo",
+    "year": "2023",
+    "question": "Choose the correct response to each of the following questions. Kedu ihe nzụ pụtara n'asụsụ bekee?",
+    "options": {
+      "A": "Chalk",
+      "B": "Duster",
+      "C": "Pencil",
+      "D": "Chalkboard"
+    },
+    "answer": "A",
+    "explanation": "The question can be translated as \"What is nzụ in English Language?\". Nzụ means chalk.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073593",
+    "subject": "Igbo",
+    "year": "2023",
+    "question": "Choose the correct response to each of the following questions. Ọlee nke bụ nnochiahịa ebe a? Ha zụtara ewụ ọcha ụnyaahụ. Ọjị",
+    "options": {
+      "A": "Ewụ",
+      "B": "ụnyaahụ",
+      "C": "ọcha",
+      "D": "ụnyaahụ"
+    },
+    "answer": "D",
+    "explanation": "\"Ọlee nke bụ nnochiahịa ebe a\" means \"which one is the pronoun?\". \"Ha zụtara ewụ ọcha ụnyaahụ\" means \"They bought a white goat yesterday\".",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073764",
+    "subject": "Igbo",
+    "year": "2022",
+    "question": "Which is the Igbo staple food?",
+    "options": {
+      "A": "Garri (gba)",
+      "B": "Rice (osikapa)",
+      "C": "Cassava (akpụ)",
+      "D": "Beans (agwa)"
+    },
+    "answer": "C",
+    "explanation": "Cassava, also known as akpụ in Igbo, is the staple food of the Igbo people. Cassava is a root crop that is widely cultivated and consumed in Igboland. It is a versatile food that can be prepared in various ways, including boiling, roasting, and processing into flour for making fufu, a traditional Igbo dish.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073768",
+    "subject": "Igbo",
+    "year": "2022",
+    "question": "Kedu nke bụ 888? Narị",
+    "options": {
+      "A": "iri asatọ na asatọ",
+      "B": "asatọ na asatọ na asatọ",
+      "C": "asatọ asatọ asatọ",
+      "D": "asatọ iri asatọ na asatọ"
+    },
+    "answer": "D",
+    "explanation": "The correct translation of eight hundred and eighty eight in Igbo is narị asatọ iri asatọ na asatọ. Narị asatọ = 800; iri asatọ = 80; asatọ = 8",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073774",
+    "subject": "Igbo",
+    "year": "2022",
+    "question": "Ọlee nke pụtara narị asaa na iri abụọ",
+    "options": {
+      "A": "707",
+      "B": "772",
+      "C": "720",
+      "D": "710"
+    },
+    "answer": "C",
+    "explanation": "The question is asking for the number that corresponds to \"narị asaa na iri abụọ\" in Igbo. In Igbo language, \"narị\" means \"hundred\", \"asaa\" means \"seven\", \"iri\" means \"ten\", and \"abụọ\" means \"two\". To express this number in Igbo, you combine \"narị asaa\" (seven hundred) with \"iri abụọ\" (twenty) to get \"narị asaa na iri abụọ\", which corresponds to the number 720.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073775",
+    "subject": "Igbo",
+    "year": "2022",
+    "question": "What is the name of aeroplane in Igbo?",
+    "options": {
+      "A": "Ọgbatụmtụm",
+      "B": "Ụgbọmmiri",
+      "C": "Ụgbọala",
+      "D": "Ụgbọelu"
+    },
+    "answer": "D",
+    "explanation": "In Igbo language, \"Ụgbọelu\" means \"aeroplane\" or \"airplane\". The word \"Ụgbọ\" means \"sky\" or \"heaven\", and \"elu\" means \"that which flies or \"bird\". Therefore, \"Ụgbọelu\" literally means \"that which flies in the sky\".",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073776",
+    "subject": "Igbo",
+    "year": "2022",
+    "question": "How many letters are there in Igbo alphabet?",
+    "options": {
+      "A": "Iri abụọ na abụọ",
+      "B": "Asatọ",
+      "C": "Anọ",
+      "D": "Iri atọ na isii"
+    },
+    "answer": "D",
+    "explanation": "The Igbo alphabet consists of 36 letters. In Igbo language, \"iri atọ\" means \"thirty\" and \"na isii\" means \"six\". Therefore, \"iri atọ na isii\" means \"thirty-six\", which is the correct number of letters in the Igbo alphabet.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073777",
+    "subject": "Igbo",
+    "year": "2022",
+    "question": "Kedu ụgbọ Tunde ji eme njem ya?",
+    "options": {
+      "A": "Ụgbọmmiri",
+      "B": "Anyịnyịagwẹ",
+      "C": "Ụgbọelu",
+      "D": "Ụgbọala"
+    },
+    "answer": "C",
+    "explanation": "The question asks about Tunde's mode of transportation. Ụgbọelu means \"on foot\" or \"by foot\", implying that Tunde walks. This answer is confirmed in the conversation where Tunde says \"Agam ejị ụgbọelu\" meaning \"I'm going on foot.\"",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073778",
+    "subject": "Igbo",
+    "year": "2022",
+    "question": "Kedu ụgbọ Aminu ji eme njem ya?",
+    "options": {
+      "A": "Ụgbọelu",
+      "B": "Ụgbọamara",
+      "C": "Ụgbọọlọkọ",
+      "D": "Ụgbọala"
+    },
+    "answer": "C",
+    "explanation": "The question asks about Aminu's mode of transportation. Ụgbọọlọkọ means \"by bicycle\", implying that Aminu rides a bicycle. This answer is confirmed in the conversation where Aminu says \"Aga m ejị ụgbọọlọkọ\" meaning \"I'm going by bicycle\".",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073779",
+    "subject": "Igbo",
+    "year": "2022",
+    "question": "Ego ọle ka Tunde kwụrụ?",
+    "options": {
+      "A": "Narị naira atọ",
+      "B": "Narị naira anọ",
+      "C": "Ọtụ narị naira",
+      "D": "Narị naira abụọ"
+    },
+    "answer": "D",
+    "explanation": "The question asks about Tunde's earnings or salary. Narị naira abụọ means \"Two thousand naira\". In the conversation, Tunde says \"Akwụrụ m narị naira abụọ\" meaning \"I bought one for two thousand naira\", indicating that he spent two thousand naira on a ticket.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073780",
+    "subject": "Igbo",
+    "year": "2022",
+    "question": "Ego ọle ka Aminu kwụrụ? Narị naira",
+    "options": {
+      "A": "anọ",
+      "B": "abụọ",
+      "C": "atọ",
+      "D": "ise"
+    },
+    "answer": "B",
+    "explanation": "The question asks about Aminu's earnings or salary in Naira. Based on the conversation, Aminu says \"Akwụrụ m ọtụ narị naira\" meaning \"I bought one for one thousand naira\", indicating that he spent one thousand naira on a ticket.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073781",
+    "subject": "Igbo",
+    "year": "2022",
+    "question": "Họpụta ọbọdọ a kpọghị aha na mkparịtaụka a",
+    "options": {
+      "A": "Kaduna",
+      "B": "Minna",
+      "C": "Lagos",
+      "D": "Enugu"
+    },
+    "answer": "C",
+    "explanation": "The question asks about the name of the city or state where the story takes place.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073782",
+    "subject": "Igbo",
+    "year": "2022",
+    "question": "Họpụta ọbọdọ a kpọrọ aha na mkparịtaụka a",
+    "options": {
+      "A": "Lagos",
+      "B": "Ibadan",
+      "C": "Abuja",
+      "D": "Kafanchan"
+    },
+    "answer": "D",
+    "explanation": "The question asks about the city where the story takes place, based on the conversation between Tunde and Aminu. Although Kafanchan is not explicitly mentioned as the city where they are currently located, it is mentioned as one of the cities Aminu will pass through on his journey to Enugu. Additionally, the conversation mentions Ọwẹrẹ, which is another city in the same region as Kafanchan. Based on the context and the mention",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073783",
+    "subject": "Igbo",
+    "year": "2022",
+    "question": "Ọlee ụbọchị Aminu ga-alọghachị?",
+    "options": {
+      "A": "Nkwọ",
+      "B": "Eke",
+      "C": "Afọkwa",
+      "D": "Afọ"
+    },
+    "answer": "A",
+    "explanation": "The question asks about the day of the week Aminu plans to return. In the conversation, Aminu says \"Aga m alọghachị n'abalị atọ na-abịa nụ, ya bụ ụbọchị ahịa nkwọ\" meaning \"I'll return on Wednesday, which is a market day\". In Igbo culture, \"Nkwọ\" is the market day that falls on Wednesday. Therefore, the answer is D. Nkwọ, whi corresponds to Wednesday.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073784",
+    "subject": "Igbo",
+    "year": "2022",
+    "question": "Họpụta ụbọchị Tunde ga-alọghachị. Ụbọchị ahịa",
+    "options": {
+      "A": "eke",
+      "B": "nkwọ",
+      "C": "afọ",
+      "D": "ekeorie"
+    },
+    "answer": "A",
+    "explanation": "The question asks about the day of the week Tunde plans to return. In the conversation, Tunde says \"Aga m'alọghachị n'ụbọchị ahịa eke\" meaning \"I'll return on Friday, which is a market day\". In Igbo culture, \"Eke\" is the market day that falls on Friday. Therefore, the answer is B. Eke, which corresponds to Friday.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073785",
+    "subject": "Igbo",
+    "year": "2022",
+    "question": "Kedu ihe Aminu na-aga ịme?",
+    "options": {
+      "A": "Ịzụ ahịa",
+      "B": "Ịlegharị anya",
+      "C": "Ịhụ ọgbụnịgwẹ",
+      "D": "Ịlụ ọgụ"
+    },
+    "answer": "A",
+    "explanation": "The question asks about what Aminu is going to do. In the conversation, Aminu says \"Ana m ejẹ Enugu. Ana m ejẹ ịzụ ahịa n'Ụwanị\" meaning \"I'm going to Enugu. I'm going for a business trip in Ụwanị\". Therefore, the answer is D. Ịzụ ahịa, which means \"business trip\" or \"business journey\".",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073786",
+    "subject": "Igbo",
+    "year": "2022",
+    "question": "Ebee ka ị na-aga?",
+    "options": {
+      "A": "Ana m aga akwụkwọ",
+      "B": "Anyị na-aga njem",
+      "C": "Ha na-abịa",
+      "D": "Mụ na ha na-aga njem"
+    },
+    "answer": "A",
+    "explanation": "Ana m aga akwụkwọ (which means \"I am going to school\"). The question asks \"Where are you going?\" and the answer is \"I am going to school\".",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073795",
+    "subject": "Igbo",
+    "year": "2022",
+    "question": "Ana m eri nri. Translate this sentence to English.",
+    "options": {
+      "A": "I am dancing for food",
+      "B": "All were eating",
+      "C": "I am eating food",
+      "D": "They are eating food"
+    },
+    "answer": "C",
+    "explanation": "I am eating food (Ana m eri nri means \"I am eating food\" in Igbo). The question asks for the translation of \"Ana m eri nri\", and the answer is \"I am eating food\"",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073796",
+    "subject": "Igbo",
+    "year": "2022",
+    "question": "Kedu aha gị?",
+    "options": {
+      "A": "Anyị bụ Amina",
+      "B": "Ha bụ Musa",
+      "C": "Aha m bụ Ụche",
+      "D": "Gị bụ Emeka"
+    },
+    "answer": "C",
+    "explanation": "The question \"Kedu aha gị?\" means \"What is your name?\" in Igbo. The correct response is \"Aha m bụ Ụche\", which means \"My name is Ụche\".",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073797",
+    "subject": "Igbo",
+    "year": "2022",
+    "question": "Kedu aha ala anyị? Aha ala",
+    "options": {
+      "A": "ha bụ Maiduguri",
+      "B": "m bụ Enugu",
+      "C": "gị bụ Ibadan",
+      "D": "anyị bụ Naijiria"
+    },
+    "answer": "D",
+    "explanation": "The question \"Kedu aha ala anyị?\" means \"What is our country?\" or \"Where are we from?\". The correct response is \"Aha ala anyị bụ Naijiria\", which means \"Our country is Nigeria\".",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073798",
+    "subject": "Igbo",
+    "year": "2022",
+    "question": "Kedụ maka ahụ gị?",
+    "options": {
+      "A": "Adị m mma",
+      "B": "Anyị dị mma",
+      "C": "Ha dị mma",
+      "D": "Ị dị mma"
+    },
+    "answer": "A",
+    "explanation": "The question \"Kedụ maka ahụ gị?\" means \"How are you?\" in Igbo. The correct response is \"Adị m mma\", which means \"I am fine, thank you\" or \"I'm good\".",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073799",
+    "subject": "Igbo",
+    "year": "2022",
+    "question": "Ọlee aha nwanne gị nwoke? Aha",
+    "options": {
+      "A": "m bụ Musa",
+      "B": "ya bụ Emeka",
+      "C": "anyị bụ Ebikina",
+      "D": "ha bụ Biodun"
+    },
+    "answer": "B",
+    "explanation": "The question \"Ọlee aha nwanne gị nwoke?\" means \"What is your brother's name?\" in Igbo. The correct response is \"Ya bụ Emeka\", which means \"His name is Emeka\".",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073800",
+    "subject": "Igbo",
+    "year": "2022",
+    "question": "In Igbo, how do you invite somebody to come and join you in eating?",
+    "options": {
+      "A": "Gaa rie nri",
+      "B": "Ị ga-eri nri",
+      "C": "Bịa rie nri",
+      "D": "Nọdụ rie nri"
+    },
+    "answer": "C",
+    "explanation": "\"Bịa rie nri\" is the correct invitation in Igbo to ask someone to come and join you in eating. \"Bịa\" means \"come\", \"rie\" means \"to eat\", and \"nri\" means \"food\"",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073801",
+    "subject": "Igbo",
+    "year": "2022",
+    "question": "How do you say \"Good night\" in Igbo?",
+    "options": {
+      "A": "Nbọọla chị",
+      "B": "Ehihiẹ ọma",
+      "C": "Ka ọ mesịa",
+      "D": "Ka chị bọọ"
+    },
+    "answer": "A",
+    "explanation": "Good night in Igbo is \"Nbọọla chị\" (not \"Nbọọla chị\"). \"Nbọọla\" means \"night\" and \"chị\" means \"good\".",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073802",
+    "subject": "Igbo",
+    "year": "2021",
+    "question": "Ugochi na Eze. The underlined word is",
+    "options": {
+      "A": "noun",
+      "B": "conjunction",
+      "C": "adjective",
+      "D": "pronoun"
+    },
+    "answer": "B",
+    "explanation": "The underlined word is conjunction ($\\text{na}$ is a conjunction in Igbo). The sentence \"Ugochi na Eze\" means \"Ugochi and Eze\". The word \"na\" is used to join two nouns together.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073803",
+    "subject": "Igbo",
+    "year": "2021",
+    "question": "Ude na-esi",
+    "options": {
+      "A": "akwụkwọ",
+      "B": "ụra",
+      "C": "nri",
+      "D": "akwa"
+    },
+    "answer": "C",
+    "explanation": "The right answer is nri (which means \"food\"). The sentence \"Ude na-esi\" means \"Ude is cooking\".",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073805",
+    "subject": "Igbo",
+    "year": "2021",
+    "question": "Ụlọ ọle ka nna gị nwere?",
+    "options": {
+      "A": "M nwere ụlọ abụọ.",
+      "B": "Anyị nwere ya anọ",
+      "C": "Ha nwere ụlọ anọ",
+      "D": "Nna m nwere ụlọ abụọ"
+    },
+    "answer": "D",
+    "explanation": "The correct answer is Nna m nwere ụlọ abụọ. The question \"Ụlọ ọle ka nna gị nwere?\" means \"How many hous does your father have?\" in Igbo. The correct response is \"Nna m nwere ụlọ abụọ\", which means \"My father has two houses\".",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073806",
+    "subject": "Igbo",
+    "year": "2021",
+    "question": "Uchenna na-agba__________",
+    "options": {
+      "A": "akwa",
+      "B": "nri",
+      "C": "ịjẹ",
+      "D": "ọsọ"
+    },
+    "answer": "D",
+    "explanation": "The right answer is ọsọ (which means \"clothes\" or \"dress\"). The sentence \"Uchenna na-agba\" means \"Uchenna is wearing\". Topic: Language",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073807",
+    "subject": "Igbo",
+    "year": "2021",
+    "question": "Ụlọakụ na-aza",
+    "options": {
+      "A": "akwụkwọ",
+      "B": "nri",
+      "C": "ụlọ",
+      "D": "elu ala"
+    },
+    "answer": "C",
+    "explanation": "The right answer is ụlọ (which means \"house\"). The sentence \"Ụlọakụ na-aza\" means \"Ụlọakụ is building\".",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073808",
+    "subject": "Igbo",
+    "year": "2021",
+    "question": "Nne m siri ofe egusi. Ọlee nke bụ ngwaa na ndị a?",
+    "options": {
+      "A": "M",
+      "B": "Nne",
+      "C": "Egusi",
+      "D": "Siri"
+    },
+    "answer": "D",
+    "explanation": "The answer is Siri (which means \"what\" or \"what is\"). The sentence \"Nne m siri ofe egusi\" means \"My mother is cooking egusi soup\". The word \"Siri\" is used to ask \"what\" is being cooked.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073810",
+    "subject": "Igbo",
+    "year": "2021",
+    "question": "Ọ bụ ezi onye ọrụụgbọ. The pronoun in this sentence is",
+    "options": {
+      "A": "Ọ",
+      "B": "bụ",
+      "C": "onye",
+      "D": "ezi"
+    },
+    "answer": "A",
+    "explanation": "The pronoun in the sentence is Ọ (which means \"it\" or \"it is\"). The sentence \"Ọ bụ ezi onye ọrụụgbọ\" means \"It i a member of the community\". The word \"Ọ\" is a pronoun used to refer to a person or thing.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073813",
+    "subject": "Igbo",
+    "year": "2021",
+    "question": "What name is Agwọ called in English?",
+    "options": {
+      "A": "Snake",
+      "B": "Python",
+      "C": "Lizard",
+      "D": "Crocodile"
+    },
+    "answer": "A",
+    "explanation": "The correct answer is \"Agwọ\" is the Igbo word for \"snake\". Rat is Oke. Goat is ewu. Elephant is enyị. Rabbit is oọ yibo. Monkey is enwe. Cat is Nwamba, etc.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073815",
+    "subject": "Igbo",
+    "year": "2021",
+    "question": "Gịnị ka a na-akpọ \"chair\" n'Igbo?",
+    "options": {
+      "A": "Ụgbọọjị",
+      "B": "Nzụ ọdee",
+      "C": "Akwụkwọ",
+      "D": "Oche"
+    },
+    "answer": "D",
+    "explanation": "The question asks how to say \"chair\" in Igbo, and the answer is \"Oche\".",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073816",
+    "subject": "Igbo",
+    "year": "2021",
+    "question": "Ọlee the one hundred and fifty pụtara n'Igbo? Ọtụ narị na",
+    "options": {
+      "A": "Iri ise na ise",
+      "B": "Iri na ise",
+      "C": "Iri ise",
+      "D": "Ise"
+    },
+    "answer": "C",
+    "explanation": "Ọtụ is \"one\" and \"narị\" is hundred; iri is \"ten\" and ise is \"five\". Ọtụ narị means \"one hundred\". Iri ise means \"fifty\". Hence, 150 in Igbo is Ọtụ narị na iri ise. Note that \"na\" is a conjunction in Igbo which means \"and\".",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073817",
+    "subject": "Igbo",
+    "year": "2021",
+    "question": "Ada na-ede",
+    "options": {
+      "A": "egwu",
+      "B": "akwa",
+      "C": "ụkwẹ",
+      "D": "nri"
+    },
+    "answer": "B",
+    "explanation": "The right answer is akwa (which means \"cloth\" or \"clothing\"). The sentence \"Ada na-ede\" means \"Ada is wearing a cloth\".",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073819",
+    "subject": "Igbo",
+    "year": "2021",
+    "question": "Ha na-eri nri. \"Ha\" n'ahiriokwu a bụ",
+    "options": {
+      "A": "mbuuzo",
+      "B": "aha",
+      "C": "njụajụjụ",
+      "D": "nnochiahịa"
+    },
+    "answer": "D",
+    "explanation": "The question asks to identify the part of speech to which \"Ha\" belongs. \"Ha\" means \"they\", hence, it is a pronoun (Nnochiahịa).",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073820",
+    "subject": "Igbo",
+    "year": "2021",
+    "question": "What name is scorpion called in Igbo?",
+    "options": {
+      "A": "Ahụhụ",
+      "B": "Awo",
+      "C": "Akpị",
+      "D": "Agwọ"
+    },
+    "answer": "C",
+    "explanation": "The correct answer is Akpị. \"Akpị\" is the Igbo word for \"scorpion\".",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073821",
+    "subject": "Igbo",
+    "year": "2021",
+    "question": "Kedụ maka nne gị?",
+    "options": {
+      "A": "Ha dị mma",
+      "B": "Ọ dị mma",
+      "C": "Ọ mara mma",
+      "D": "Anyị dị mma"
+    },
+    "answer": "A",
+    "explanation": "The correct answer is Ha dị mma. The question \"Kedụ maka nne gị?\" means \"How is your mother?\" in Igbo. The correct response is \"Ha dị mma\", which means \"She is fine\" or \"She is well\". Note: Igbo language has different forms of address and agreement, and the correct response depends on the speaker's relationship with the person being asked and the person being referred to (in this case, the mother).",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073823",
+    "subject": "Igbo",
+    "year": "2021",
+    "question": "How do you greet somebody who is returning from a journey in Igbo?",
+    "options": {
+      "A": "Ịjẹ ọma",
+      "B": "Ndewo",
+      "C": "Ndọ",
+      "D": "Daalụ"
+    },
+    "answer": "B",
+    "explanation": "The correct answer is Ndewo. \"Ndewo\" is a common greeting in Igbo, used to welcome someone who has returned from a journey. It roughly translates to \"Welcome back\" or \"You have returned well\". Nnọọ means hel Ndọ means sorry. Ịjẹ ọma means safe journey. Daalụ means goodbye or well done.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073824",
+    "subject": "Igbo",
+    "year": "2021",
+    "question": "Ọlee aha ụlọakwụkwọ ụnu?",
+    "options": {
+      "A": "Ụlọakwụkwọ ụnu bụ GSS",
+      "B": "GSS bụ ụlọakwụkwọ ya",
+      "C": "Aha ụlọakwụkwọ anyị bụ GSS",
+      "D": "Ọ gụchara na GSS"
+    },
+    "answer": "A",
+    "explanation": "The question \"Ọlee aha ụlọakwụkwọ ụnu?\" means \"What is the name of your school?\" in Igbo. The correct response is \"Ụlọakwụkwọ ụnu bụ GSS\", which means \"The name of your school is GSS\" (assuming the speaker is referring to the person being asked).",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073827",
+    "subject": "Igbo",
+    "year": "2021",
+    "question": "Ana m eri nri",
+    "options": {
+      "A": "We were eating",
+      "B": "I am dancing for food",
+      "C": "They are eating food",
+      "D": "I am eating food"
+    },
+    "answer": "D",
+    "explanation": "The correct answer is I am eating food. \"Ana m eri nri\" is an Igbo sentence that translates to \"I am eating food\" English.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073830",
+    "subject": "Igbo",
+    "year": "2021",
+    "question": "Gịnị bụ ntụgharị asụsụ Igbo maka '100'?",
+    "options": {
+      "A": "nde",
+      "B": "narị",
+      "C": "Ijeri",
+      "D": "puku"
+    },
+    "answer": "B",
+    "explanation": "The question is asking for the Igbo translation of \"100\". In Igbo language, \"narị\" means \"hundred\". Therefore, the right answer is narị.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073831",
+    "subject": "Igbo",
+    "year": "2021",
+    "question": "Afọ ọle ka ị gbara ugbu a?",
+    "options": {
+      "A": "Ọ gbara afọ",
+      "B": "Agbara m afọ iri",
+      "C": "Ha gbara afọ isii",
+      "D": "Ị gbara afọ iri"
+    },
+    "answer": "C",
+    "explanation": "The correct answer is Ha gbara afọ isii. The question \"Afọ ọle ka ị gbara ugbu a?\" means \"How old are you now?\" in Igbo. The correct response is \"Ha gbara afọ isii\", which means \"I am six years old\".",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073833",
+    "subject": "Igbo",
+    "year": "2021",
+    "question": "Nnamdi ______ ụlọ ọma ahụ.",
+    "options": {
+      "A": "nyara",
+      "B": "rụrụ",
+      "C": "gbụrụ",
+      "D": "kụrụ"
+    },
+    "answer": "B",
+    "explanation": "The right answer is rụrụ (which means \"built\"). The sentence \"Nnamdi rụrụ ụlọ ọma ahụ\" means \"Nnamdi built a good house\".",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073837",
+    "subject": "Igbo",
+    "year": "2021",
+    "question": "Ehee ka ị na-aga?",
+    "options": {
+      "A": "Anyị na-aga njem",
+      "B": "Mụ na ha na-aga njem",
+      "C": "Ọ na-abịa",
+      "D": "Ana m aga akwụkwọ"
+    },
+    "answer": "A",
+    "explanation": "The correct answer is Anyị na-aga njem. The question \"Ebee ka ị na-aga?\" means \"Where are you going?\" in Igbo. The correct response is \"Anyị na-aga njem\", which means \"We are going on a journey\" or \"We are traveling\".",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073840",
+    "subject": "Igbo",
+    "year": "2021",
+    "question": "How do you greet someone who is working?",
+    "options": {
+      "A": "Ịjẹ ọma",
+      "B": "Daalụ",
+      "C": "Jisie ike",
+      "D": "Ndewo"
+    },
+    "answer": "C",
+    "explanation": "The correct answer is Jisie ike. \"Jisie ike\" is a common greeting in Igbo, used to encourage and acknowledge someone who is working or engaged in an activity. It roughly translates to \"Use your strength\" or \"May your strength be sufficient for the task\".",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073842",
+    "subject": "Igbo",
+    "year": "2021",
+    "question": "Uzochi na-eri nri. Nke a kara ihe n'ọkpụrụ bụ",
+    "options": {
+      "A": "njikọ",
+      "B": "enyemakangwaa",
+      "C": "Ọ",
+      "D": "ngwaa"
+    },
+    "answer": "B",
+    "explanation": "The answer is enyemakangwaa (which means \"verb\"). The sentence \"Uzochi na-eri nri\" means \"Uzochi is eating food\". The word \"na-eri\" is a verb meaning \"to eat\".",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073954",
+    "subject": "Igbo",
+    "year": "2020",
+    "question": "Zaa ajụjụ a\n Kedụ ụgbọ Tunde ji eme njem ya?",
+    "options": {
+      "A": "Ụgbọelu",
+      "B": "Ụgbọala",
+      "C": "Anyịnyịagwẹ",
+      "D": "Ụgbọmmiri"
+    },
+    "answer": "A",
+    "explanation": "The question asks about Tunde's mode of transportation. Ụgbọelu means \"on foot\" or \"by foot\", implying that Tunde walks. This answer is confirmed in the conversation where Tunde says \"Agam ejị ụgbọelu\" meaning \"I'm going on foot\".",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073955",
+    "subject": "Igbo",
+    "year": "2020",
+    "question": "Zaa ajụjụ a\n Kedu ụgbọ Aminu ji eme njem ya?",
+    "options": {
+      "A": "Ụgbọamara",
+      "B": "Ụgbọelu",
+      "C": "Ụgbọọlọkọ",
+      "D": "Ụgbọala"
+    },
+    "answer": "C",
+    "explanation": "The question asks about Aminu's mode of transportation. The correct option is Ụgbọọlọkọ (meaning \"by bicycle\"). This answer is confirmed in the conversation where Aminu says: \"Aga m ejị ụgbọọlọkọ\" meaning \"I'm going by bicycle\".",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073956",
+    "subject": "Igbo",
+    "year": "2020",
+    "question": "Zaa ajụjụ a\n Ego ọle ka Tunde kwụrụ?",
+    "options": {
+      "A": "Narị naira abụọ",
+      "B": "Narị naira anọ",
+      "C": "Narị naira atọ",
+      "D": "Ọtụ narị naira"
+    },
+    "answer": "A",
+    "explanation": "The question asks about Tunde's earnings or salary. Narị naira abụọ means \"Two thousand naira\". In the conversation, Tunde says \"Akwụrụ m narị naira abụọ\" meaning \"I bought one for two thousand naira\", indicating that he spent two thousand naira on a ticket.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073957",
+    "subject": "Igbo",
+    "year": "2020",
+    "question": "Zaa ajụjụ a\n Ego ọle ka Aminu kwụrụ. Narị naira",
+    "options": {
+      "A": "ise",
+      "B": "abụọ",
+      "C": "atọ",
+      "D": "anọ"
+    },
+    "answer": "B",
+    "explanation": "The question asks about Aminu's earnings or salary in Naira. Based on the conversation, Aminu says \"Akwụrụ m ọtụ narị naira\" meaning \"I bought one for one thousand naira\", indicating that he spent one thousand naira on a ticket.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073958",
+    "subject": "Igbo",
+    "year": "2020",
+    "question": "Zaa ajụjụ a\n Họpụta ọbọdọ a kpọghị aha na mkparịtaụka a",
+    "options": {
+      "A": "Minna",
+      "B": "Kaduna",
+      "C": "Lagos",
+      "D": "Enugu"
+    },
+    "answer": "C",
+    "explanation": "The question asks about the name of the city or state where the story takes place.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073959",
+    "subject": "Igbo",
+    "year": "2020",
+    "question": "Zaa ajụjụ ndị a\n Họpụta ọbọdọ a kpọrọ aha na mkparịtaụka a",
+    "options": {
+      "A": "Abuja",
+      "B": "Kafanchan",
+      "C": "Lagos",
+      "D": "Ibadan"
+    },
+    "answer": "B",
+    "explanation": "The question asks about the city where the story takes place, based on the conversation between Tunde and Aminu. Although Kafanchan is not explicitly mentioned as the city where they are currently located, it is mentioned as one of the cities Aminu will pass through on his journey to Enugu. Additionally, the conversation mentions Ọwere, which is another city in the same region as Kafanchan. Based on the context and the mention of nearby cities, it is likely that the story takes place in Kafanchan.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073960",
+    "subject": "Igbo",
+    "year": "2020",
+    "question": "Zaa ajụjụ a\n Ọlee ụbọchị Aminu ga-alọghachị?",
+    "options": {
+      "A": "Afọkwa",
+      "B": "Eke",
+      "C": "Nkwọ",
+      "D": "Afọ"
+    },
+    "answer": "C",
+    "explanation": "The question asks about the day of the week Aminu plans to return. In the conversation, Aminu says \"Aga m alọghachị n'abalị atọ na-abịanụ, ya bụ ụbọchị ahịa nkwọ\" meaning \"I'll return on Wednesday, which is a market day\". In Igbo culture, \"Nkwọ\" is the market day that falls on Wednesday. Therefore, the answer is D. Nkwọ, whi corresponds to Wednesday.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073961",
+    "subject": "Igbo",
+    "year": "2020",
+    "question": "Zaa ajụjụ a\n Họpụta ụbọchị Tunde ga-alọghachị. Ụbọchị ahịa",
+    "options": {
+      "A": "ekeorie",
+      "B": "afọ",
+      "C": "eke",
+      "D": "nkwọ"
+    },
+    "answer": "C",
+    "explanation": "The question asks about the day of the week Tunde plans to return. In the conversation, Tunde says \"Aga m'alọghachị n'ụbọchị ahịa eke\" meaning \"I'll return on Friday, which is a market day\". In Igbo culture, \"Eke\" is the market day that falls on Friday. Therefore, the answer is B. Eke, which corresponds to Friday.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073962",
+    "subject": "Igbo",
+    "year": "2020",
+    "question": "Kedụ ihe Aminu na-aga ịme?",
+    "options": {
+      "A": "Ịlegharị anya",
+      "B": "Ịhụ ọgbụnịgwẹ",
+      "C": "Ịzụ ahịa",
+      "D": "Ịlụ ọgụ"
+    },
+    "answer": "C",
+    "explanation": "The question asks about what Aminu is going to do. In the conversation, Aminu says \"Ana m ejẹ Enugu. Ana m ejẹ ịzụ ahịa n'Ụwanị\" meaning \"I'm going to Enugu. I'm going for a business trip in Ụwanị\". Therefore, the answer is D. Ịzụ ahịa, which means \"business trip\" or \"business journey\".",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073963",
+    "subject": "Igbo",
+    "year": "2020",
+    "question": "One of these is not part of Igboland?",
+    "options": {
+      "A": "Abakaliki",
+      "B": "Benin",
+      "C": "Asaba",
+      "D": "Ọwẹrẹ"
+    },
+    "answer": "D",
+    "explanation": "Ọwẹrẹ is not a place in Igbo land.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073964",
+    "subject": "Igbo",
+    "year": "2020",
+    "question": "Which of these is not a state in Igboland?",
+    "options": {
+      "A": "Abia State",
+      "B": "Ebonyi State",
+      "C": "Enugu State",
+      "D": "Edo State"
+    },
+    "answer": "D",
+    "explanation": "Edo State is not a state in Igboland. Igboland refers to the region in southeastern Nigeria where the Igbo peopl are predominantly found. Edo State, on the other hand, is located in the South-South region of Nigeria and is predominantly inhabited by the Edo people, who have a distinct culture and language different from the Igb people. While Edo State shares borders with some Igbo states, it is not considered part of Igboland.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073965",
+    "subject": "Igbo",
+    "year": "2020",
+    "question": "Which one is the Igbo staple food?",
+    "options": {
+      "A": "Rice (osikapa})",
+      "B": "Garri (gba)",
+      "C": "Cassava (akpụ)",
+      "D": "Beans (agwa)"
+    },
+    "answer": "C",
+    "explanation": "Cassava, also known as $\\text{akpụ}$ in Igbo, is the staple food of the Igbo people. Cassava is a root crop that is widely cultivated and consumed in Igboland. It is a versatile food that can be prepared in various ways, including boiling, roasting, and processing into flour for making $\\text{fufu}$, a traditional Igbo dish.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073966",
+    "subject": "Igbo",
+    "year": "2020",
+    "question": "Họpụta nke bụ narị abụọ na iri abụọ",
+    "options": {
+      "A": "22",
+      "B": "220",
+      "C": "2002",
+      "D": "202"
+    },
+    "answer": "B",
+    "explanation": "The question is asking for the numerical value of \"narị abụọ na iri abụọ\" in Igbo language. This is 220",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073968",
+    "subject": "Igbo",
+    "year": "2020",
+    "question": "Họpụta nke bụ 55 n'Igbo. Iri ise",
+    "options": {
+      "A": "ise",
+      "B": "ise na ise",
+      "C": "ọtụ",
+      "D": "na ise"
+    },
+    "answer": "D",
+    "explanation": "The question is asking for the Igbo translation of \"55\". In Igbo language, 55 is translated as \"Na iri ise na ise\"",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073969",
+    "subject": "Igbo",
+    "year": "2020",
+    "question": "Dịpụta ọnuọgụgụ a bụ 60 n'Igbo. Iri",
+    "options": {
+      "A": "isii na ọtụ",
+      "B": "isii na efu",
+      "C": "na isii",
+      "D": "isii"
+    },
+    "answer": "D",
+    "explanation": "The question is asking for the Igbo translation of \"60\". In Igbo language, \"iri\" means \"ten\" and \"isii\" means \"six\". To express \"60\" in Igbo, you multiply \"iri\" (ten) with \"isii\" (six) to get \"iri isii\"",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073970",
+    "subject": "Igbo",
+    "year": "2020",
+    "question": "Write 70 in Igbo. Iri",
+    "options": {
+      "A": "asaa abụọ",
+      "B": "asaa na iri",
+      "C": "asaa",
+      "D": "asaa na asaa"
+    },
+    "answer": "C",
+    "explanation": "In Igbo language, \"iri\" means \"ten\" and \"asaa\" means \"seven\". To express \"70\" in Igbo, you multiply \"iri\" (ten) with \"asaa\" (ten) to get \"iri asaa.\"",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073971",
+    "subject": "Igbo",
+    "year": "2020",
+    "question": "Write 260 in Igbo. Narị abụọ na",
+    "options": {
+      "A": "Isii isii",
+      "B": "Iri isii",
+      "C": "Isii",
+      "D": "Itoọlụ"
+    },
+    "answer": "B",
+    "explanation": "In Igbo language, \"narị\" means \"hundred\", \"abụọ\" means \"two\", and \"iri\" means \"ten\". To express \"260\" in Igbo, you combine \"narị abụọ\" (two hundred) with \"iri isii\" (sixty) to get \"narị abụọ na iri isii\". Therefore, \"260\" in Igbo is indeed \"Narị abụọ na iri isii\".",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073972",
+    "subject": "Igbo",
+    "year": "2020",
+    "question": "Họpụta nke bụ 23 n'Igbo. Iri abụọ na",
+    "options": {
+      "A": "ise",
+      "B": "atọ",
+      "C": "anọ",
+      "D": "abụọ"
+    },
+    "answer": "B",
+    "explanation": "The question is asking for the Igbo translation of \"23\". In Igbo language, \"iri\" means \"ten\", \"abụọ\" means \"two\", and \"atọ\" means \"three\". To express \"23\" in Igbo, you combine \"iri abụọ\" (twenty) with \"atọ\" (three) to get \"iri abụọ na atọ\".",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073973",
+    "subject": "Igbo",
+    "year": "2020",
+    "question": "Họpụta nke bụ 115 n'Igbo. Ọtụ narị na",
+    "options": {
+      "A": "iri ise na ise",
+      "B": "ire ise ise",
+      "C": "iri ise",
+      "D": "iri na ise"
+    },
+    "answer": "D",
+    "explanation": "The question is asking for the Igbo translation of \"115\". In Igbo language, \"ọtụ narị\" means \"one hundred\", \"iri\" means \"ten\", and \"ise\" means \"five\". To express \"115\" in Igbo, you combine \"ọtụ narị\" (one hundred) with \"iri na ise\" (fifteen) to get \"ọtụ narị na iri na ise\". Therefore, \"115\" in Igbo is indeed \"Ọtụ narị na iri na ise\".",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073974",
+    "subject": "Igbo",
+    "year": "2020",
+    "question": "Ụdaụme Igbo ọ dị ọle?",
+    "options": {
+      "A": "Abụọ",
+      "B": "Iri abụọ na asatọ",
+      "C": "Itoọlụ",
+      "D": "Asatọ"
+    },
+    "answer": "D",
+    "explanation": "The answer is Asatọ. The question asks, \"Igbo vowels are how many in number?\" and the answer is Asatọ, which means 8. Note: Ụdaụme Igbo means \"Igbo vowels\" in English.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073975",
+    "subject": "Igbo",
+    "year": "2020",
+    "question": "Mgbọchiume mkpị ọle ka e nwere n'Igbo?",
+    "options": {
+      "A": "Iri na itoọlụ",
+      "B": "Asatọ",
+      "C": "Itoọlụ",
+      "D": "Iri"
+    },
+    "answer": "B",
+    "explanation": "How many double consonants are there in Igbo? Answer: B. Itoọlụ. There are 9 double consonants in Igbo.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073976",
+    "subject": "Igbo",
+    "year": "2020",
+    "question": "Ọlee akara e ji egosi mgbe ihe mberedede mere?",
+    "options": {
+      "A": "-",
+      "B": "?",
+      "C": "!",
+      "D": ":"
+    },
+    "answer": "C",
+    "explanation": "What symbol is used to indicate excitement or surprise? The exclamation mark (!) is used to indicate excitement or surprise.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073977",
+    "subject": "Igbo",
+    "year": "2020",
+    "question": "Họpụta nke abụghị okwụ ajụjụ na ndị a",
+    "options": {
+      "A": "Ụlọ",
+      "B": "Ebee",
+      "C": "Gịnị",
+      "D": "Kedụ"
+    },
+    "answer": "A",
+    "explanation": "Which of the following is not an interrogative word? Ụlọ. Ụlọ is not an interrogative word, it means 'house'.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073978",
+    "subject": "Igbo",
+    "year": "2020",
+    "question": "Which among these is not a vowel in Igbo?",
+    "options": {
+      "A": "N",
+      "B": "A",
+      "C": "Ọ",
+      "D": "E"
+    },
+    "answer": "A",
+    "explanation": "N is not a vowel in Igbo, it's a consonant",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073979",
+    "subject": "Igbo",
+    "year": "2020",
+    "question": "What is mkpuruokwu called in English?",
+    "options": {
+      "A": "Word",
+      "B": "Formation",
+      "C": "Alphabet",
+      "D": "Letters"
+    },
+    "answer": "A",
+    "explanation": "Word. Mkpuruokwu is called a \"word\" in English.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073980",
+    "subject": "Igbo",
+    "year": "2020",
+    "question": "Write 20 in Igbo.",
+    "options": {
+      "A": "abụọ",
+      "B": "iri abụọ",
+      "C": "iri",
+      "D": "iri abụọ na efu"
+    },
+    "answer": "B",
+    "explanation": "Iri abụọ. 20 is written as \"iri abụọ\" in Igbo.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073981",
+    "subject": "Igbo",
+    "year": "2020",
+    "question": "Gịnị ka 3/4 pụtara n'Igbo?",
+    "options": {
+      "A": "Atọ agbakwụnyere anọ",
+      "B": "Anọ n'ime atọ",
+      "C": "Atọ e tinyere anọ",
+      "D": "Atọ n'ime anọ"
+    },
+    "answer": "D",
+    "explanation": "What is 3/4 in Igbo? Atọ n'ime anọ. $3/4$ is written as \"Atọ n'ime anọ\" in Igbo",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073982",
+    "subject": "Igbo",
+    "year": "2020",
+    "question": "Gịnị ka '80' pụtara n'Igbo?",
+    "options": {
+      "A": "Iri asatọ",
+      "B": "Asatọ na efu",
+      "C": "Asatọ",
+      "D": "Iri na asatọ"
+    },
+    "answer": "A",
+    "explanation": "What is '80' in Igbo? Iri asatọ. '80' is written as \"Iri asatọ\" in Igbo.",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073983",
+    "subject": "Igbo",
+    "year": "2020",
+    "question": "Ha na-esi nri. \"Ha\" n'ahiriokwu a bụ",
+    "options": {
+      "A": "aha",
+      "B": "mbuuzo",
+      "C": "nnochiahịa",
+      "D": "njụajụjụ"
+    },
+    "answer": "C",
+    "explanation": "The question asks to identify the part of speech to which \"Ha\" belongs. \"Ha\" means \"they\", hence, it is a pronoun (Nnochiahịa).",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073984",
+    "subject": "Igbo",
+    "year": "2020",
+    "question": "Ụzọ adireesi ọle ka leta anamachọọrọ nwere?",
+    "options": {
+      "A": "Abụọ",
+      "B": "Atọ",
+      "C": "Anọ",
+      "D": "Ọtụ"
+    },
+    "answer": "A",
+    "explanation": "The question says how many addresses does a formal letter have? The answer is two (abụọ).",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073985",
+    "subject": "Igbo",
+    "year": "2020",
+    "question": "Ọlee ihe one hundred and fifty pụtara n'Igbo? Ọtụ narị na",
+    "options": {
+      "A": "Iri ise",
+      "B": "Iri na ise",
+      "C": "Ise",
+      "D": "Iri ise na ise"
+    },
+    "answer": "A",
+    "explanation": "Ọtụ is \"one\" and \"narị\" is hundred; iri is \"ten\" and ise is \"five\". Ọtụ narị means \"one hundred\". Iri ise means \"fifty\". Hence, 150 in Igbo is Ọtụ narị na iri ise. Note that \"na\" is a conjunction in Igbo which means \"and\".",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "igbo-073986",
+    "subject": "Igbo",
+    "year": "2020",
+    "question": "Ọtụ puku, narị abụọ na anọ pụtara",
+    "options": {
+      "A": "1,204",
+      "B": "1,402",
+      "C": "1,002",
+      "D": "1,040"
+    },
+    "answer": "A",
+    "explanation": "Ọtụ puku means \"one thousand\"; narị abụọ means \"two hundred\" and anọ means \"four\".",
+    "source": "myschool.ng",
+    "exam_type": "JAMB UTME"
+  }
+]

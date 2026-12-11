@@ -1,0 +1,494 @@
+'use strict';
+
+/**
+ * SQLite store — the default production store (better-sqlite3).
+ * Synchronous, fast, single-file, zero-configuration: ideal for a Nigerian
+ * VPS/Render/Railway deployment handling a few thousand students.
+ *
+ * If the native binding cannot be loaded (some serverless platforms), the
+ * store factory falls back to the JSON store automatically.
+ */
+const fs = require('node:fs');
+const path = require('node:path');
+
+let Database = null;
+try {
+  Database = require('better-sqlite3');
+} catch {
+  Database = null;
+}
+
+const SCHEMA = `
+CREATE TABLE IF NOT EXISTS users (
+  phone            TEXT PRIMARY KEY,
+  name             TEXT,
+  score            INTEGER NOT NULL DEFAULT 0,
+  streak           INTEGER NOT NULL DEFAULT 0,
+  longest_streak   INTEGER NOT NULL DEFAULT 0,
+  last_answer_date TEXT,
+  subjects         TEXT NOT NULL DEFAULT '[]',
+  session          TEXT NOT NULL DEFAULT '{}',
+  premium_until    TEXT,
+  is_banned        INTEGER NOT NULL DEFAULT 0,
+  is_seed          INTEGER NOT NULL DEFAULT 0,
+  created_at       TEXT NOT NULL DEFAULT (datetime('now')),
+  updated_at       TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+CREATE TABLE IF NOT EXISTS answers (
+  id           INTEGER PRIMARY KEY AUTOINCREMENT,
+  phone        TEXT NOT NULL,
+  subject      TEXT NOT NULL,
+  question_id  TEXT NOT NULL,
+  year         TEXT,
+  user_answer  TEXT,
+  correct      INTEGER NOT NULL,
+  points       INTEGER NOT NULL DEFAULT 0,
+  answered_on  TEXT NOT NULL,
+  created_at   TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX IF NOT EXISTS idx_answers_phone ON answers (phone);
+CREATE INDEX IF NOT EXISTS idx_answers_day ON answers (phone, answered_on);
+
+CREATE TABLE IF NOT EXISTS daily_questions (
+  subject     TEXT NOT NULL,
+  day         TEXT NOT NULL,
+  question_id TEXT NOT NULL,
+  PRIMARY KEY (subject, day)
+);
+
+CREATE TABLE IF NOT EXISTS credentials (
+  phone        TEXT PRIMARY KEY,
+  email        TEXT,
+  password     TEXT NOT NULL,
+  created_at   TEXT NOT NULL DEFAULT (datetime('now')),
+  updated_at   TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_credentials_email
+  ON credentials (lower(email)) WHERE email IS NOT NULL;
+
+CREATE TABLE IF NOT EXISTS sessions (
+  token      TEXT PRIMARY KEY,
+  phone      TEXT NOT NULL,
+  expires_at TEXT NOT NULL,
+  created_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX IF NOT EXISTS idx_sessions_phone ON sessions (phone);
+
+CREATE TABLE IF NOT EXISTS mock_exams (
+  id          INTEGER PRIMARY KEY AUTOINCREMENT,
+  phone       TEXT NOT NULL,
+  subject     TEXT NOT NULL,
+  total       INTEGER NOT NULL,
+  correct     INTEGER NOT NULL DEFAULT 0,
+  score       INTEGER NOT NULL DEFAULT 0,
+  duration_s  INTEGER,
+  started_at  TEXT NOT NULL DEFAULT (datetime('now')),
+  finished_at TEXT,
+  review_json TEXT
+);
+
+CREATE TABLE IF NOT EXISTS payments (
+  reference   TEXT PRIMARY KEY,
+  phone       TEXT NOT NULL,
+  amount      INTEGER NOT NULL,
+  status      TEXT NOT NULL DEFAULT 'pending',
+  channel     TEXT,
+  created_at  TEXT NOT NULL DEFAULT (datetime('now')),
+  paid_at     TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_payments_phone ON payments (phone);
+`;
+
+class SqliteStore {
+  static isAvailable() {
+    return Boolean(Database);
+  }
+
+  constructor(dbDir) {
+    if (!Database) throw new Error('better-sqlite3 is not installed (run: npm install better-sqlite3)');
+    fs.mkdirSync(dbDir, { recursive: true });
+    this.file = path.join(dbDir, 'acquired.sqlite');
+
+    // One-time migration: the app shipped earlier as 'aceutme.sqlite'.
+    // Adopt the legacy file when the new one holds NO data yet — a bare
+    // file may already exist because the server created it on first boot.
+    const legacy = path.join(dbDir, 'aceutme.sqlite');
+    const legacyHasData = () => {
+      if (!fs.existsSync(legacy)) return false;
+      try {
+        const old = new Database(legacy, { readonly: true });
+        const row = old.prepare('select count(*) as c from users').get();
+        old.close();
+        return row && row.c > 0;
+      } catch {
+        return false;
+      }
+    };
+    const newHasData = () => {
+      if (!fs.existsSync(this.file)) return false;
+      try {
+        const cur = new Database(this.file, { readonly: true });
+        const row = cur.prepare('select count(*) as c from users').get();
+        cur.close();
+        return row && row.c > 0;
+      } catch {
+        return false;
+      }
+    };
+    if (!newHasData() && legacyHasData()) {
+      try {
+        const old = new Database(legacy);
+        old.pragma('wal_checkpoint(TRUNCATE)'); // fold the WAL back in first
+        old.close();
+      } catch {
+        /* checkpoint is best-effort */
+      }
+      for (const suffix of ['-wal', '-shm']) {
+        const stale = this.file + suffix;
+        if (fs.existsSync(stale)) fs.rmSync(stale);
+      }
+      fs.copyFileSync(legacy, this.file);
+      console.log('[store] migrated legacy aceutme.sqlite → acquired.sqlite');
+    }
+
+    this.db = new Database(this.file);
+    this.db.pragma('journal_mode = WAL');
+    this.db.pragma('synchronous = NORMAL');
+    this.db.pragma('foreign_keys = ON');
+    this.db.exec(SCHEMA);
+    // lightweight migrations (safe to run every boot)
+    const mockCols = this.db.prepare('PRAGMA table_info(mock_exams)').all().map((c) => c.name);
+    if (!mockCols.includes('review_json')) {
+      this.db.exec('ALTER TABLE mock_exams ADD COLUMN review_json TEXT');
+    }
+    const cols = this.db.prepare('PRAGMA table_info(users)').all().map((c) => c.name);
+    if (!cols.includes('session')) {
+      this.db.exec("ALTER TABLE users ADD COLUMN session TEXT NOT NULL DEFAULT '{}'");
+    }
+  }
+
+  async init() {
+    // additive migrations for databases created before a column existed
+    try {
+      const cols = this.db.prepare('PRAGMA table_info(users)').all().map((c) => c.name);
+      if (!cols.includes('is_seed')) {
+        this.db.exec('ALTER TABLE users ADD COLUMN is_seed INTEGER NOT NULL DEFAULT 0');
+        console.log('[sqlite] added users.is_seed');
+      }
+    } catch { /* table not created yet — the schema above covers it */ }
+    return this;
+  }
+
+  async flush() {
+    try { this.db.pragma('wal_checkpoint(TRUNCATE)'); } catch { /* ignore */ }
+  }
+
+  /* ----------------------------- users ----------------------------- */
+
+  _mapUser(row) {
+    if (!row) return null;
+    return {
+      ...row,
+      score: Number(row.score),
+      streak: Number(row.streak),
+      longest_streak: Number(row.longest_streak),
+      is_banned: Boolean(row.is_banned),
+      is_seed: Boolean(row.is_seed),
+      subjects: this._parse(row.subjects),
+      session: this._parseObject(row.session),
+    };
+  }
+
+  _parse(v) {
+    try { return JSON.parse(v || '[]'); } catch { return []; }
+  }
+
+  _parseObject(v) {
+    try { const o = JSON.parse(v || '{}'); return o && typeof o === 'object' ? o : {}; } catch { return {}; }
+  }
+
+  async getUser(phone) {
+    return this._mapUser(this.db.prepare('SELECT * FROM users WHERE phone = ?').get(phone));
+  }
+
+  async saveUser(user) {
+    this.db
+      .prepare(
+        `INSERT INTO users (phone, name, score, streak, longest_streak, last_answer_date, subjects, session, premium_until, is_banned, is_seed, created_at, updated_at)
+         VALUES (@phone, @name, @score, @streak, @longest_streak, @last_answer_date, @subjects, @session, @premium_until, @is_banned, @is_seed, @created_at, datetime('now'))
+         ON CONFLICT (phone) DO UPDATE SET
+           name = excluded.name,
+           score = excluded.score,
+           streak = excluded.streak,
+           longest_streak = excluded.longest_streak,
+           last_answer_date = excluded.last_answer_date,
+           subjects = excluded.subjects,
+           session = excluded.session,
+           premium_until = excluded.premium_until,
+           is_banned = excluded.is_banned,
+           is_seed = excluded.is_seed,
+           updated_at = datetime('now')`
+      )
+      .run({
+        phone: user.phone,
+        name: user.name ?? null,
+        score: Number(user.score || 0),
+        streak: Number(user.streak || 0),
+        longest_streak: Number(user.longest_streak || 0),
+        last_answer_date: user.last_answer_date || null,
+        subjects: JSON.stringify(user.subjects || []),
+        session: JSON.stringify(user.session || {}),
+        premium_until: user.premium_until || null,
+        is_banned: user.is_banned ? 1 : 0,
+        is_seed: user.is_seed ? 1 : 0,
+        created_at: user.created_at || new Date().toISOString(),
+      });
+    return this.getUser(user.phone);
+  }
+
+  async findUserByName(name) {
+    if (!name) return null;
+    return this._mapUser(
+      this.db.prepare('SELECT * FROM users WHERE lower(trim(name)) = lower(trim(?)) LIMIT 1').get(name)
+    );
+  }
+
+  async allUsers() {
+    return this.db.prepare('SELECT * FROM users').all().map((r) => this._mapUser(r));
+  }
+
+  /* ---------------------------- answers ---------------------------- */
+
+  async addAnswer(record) {
+    const info = this.db
+      .prepare(
+        `INSERT INTO answers (phone, subject, question_id, year, user_answer, correct, points, answered_on)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?)`
+      )
+      .run(
+        record.phone,
+        record.subject,
+        record.question_id,
+        record.year || null,
+        record.user_answer || null,
+        record.correct ? 1 : 0,
+        record.points || 0,
+        record.answered_on
+      );
+    return { id: info.lastInsertRowid, ...record };
+  }
+
+  async countAnswersToday(phone, date) {
+    return this.db
+      .prepare('SELECT COUNT(*) AS n FROM answers WHERE phone = ? AND answered_on = ?')
+      .get(phone, date).n;
+  }
+
+  async recentQuestionIds(phone, limit = 80) {
+    return this.db
+      .prepare('SELECT question_id FROM answers WHERE phone = ? ORDER BY id DESC LIMIT ?')
+      .all(phone, limit)
+      .map((r) => r.question_id);
+  }
+
+  async userAnswers(phone) {
+    return this.db.prepare('SELECT * FROM answers WHERE phone = ? ORDER BY id ASC').all(phone);
+  }
+
+  async statsFor(phone) {
+    const rows = this.db
+      .prepare(
+        `SELECT subject, COUNT(*) AS answered,
+                SUM(CASE WHEN correct = 1 THEN 1 ELSE 0 END) AS correct
+         FROM answers WHERE phone = ? GROUP BY subject`
+      )
+      .all(phone);
+    const bySubject = {};
+    let answered = 0;
+    let correct = 0;
+    for (const r of rows) {
+      bySubject[r.subject] = { answered: r.answered, correct: r.correct };
+      answered += r.answered;
+      correct += r.correct;
+    }
+    return {
+      answered,
+      correct,
+      wrong: answered - correct,
+      accuracy: answered ? Math.round((correct / answered) * 100) : 0,
+      bySubject,
+    };
+  }
+
+  /* -------------------------- daily picks -------------------------- */
+
+  async getDaily(subject, date) {
+    const row = this.db
+      .prepare('SELECT * FROM daily_questions WHERE subject = ? AND day = ?')
+      .get(subject, date);
+    return row ? { question_id: row.question_id, date: row.day, subject } : null;
+  }
+
+  async setDaily(subject, date, questionId) {
+    this.db
+      .prepare('INSERT OR IGNORE INTO daily_questions (subject, day, question_id) VALUES (?, ?, ?)')
+      .run(subject, date, questionId);
+    return this.getDaily(subject, date);
+  }
+
+  /* --------------------------- payments ---------------------------- */
+
+  async getPayment(reference) {
+    return this.db.prepare('SELECT * FROM payments WHERE reference = ?').get(reference) || null;
+  }
+
+  async savePayment(payment) {
+    this.db
+      .prepare(
+        `INSERT INTO payments (reference, phone, amount, status, channel, paid_at)
+         VALUES (?, ?, ?, ?, ?, ?)
+         ON CONFLICT (reference) DO UPDATE SET status = excluded.status, paid_at = excluded.paid_at`
+      )
+      .run(
+        payment.reference,
+        payment.phone,
+        payment.amount,
+        payment.status || 'pending',
+        payment.channel || null,
+        payment.paid_at || null
+      );
+    return this.getPayment(payment.reference);
+  }
+
+  /* --------------------------- credentials ------------------------- */
+
+  async getCredential(phone) {
+    return this.db.prepare('SELECT * FROM credentials WHERE phone = ?').get(phone) || null;
+  }
+
+  async getCredentialByLogin(login) {
+    const v = String(login || '').trim();
+    return this.db.prepare(
+      `SELECT * FROM credentials WHERE phone = ? OR lower(email) = lower(?) LIMIT 1`
+    ).get(v, v) || null;
+  }
+
+  async saveCredential({ phone, email, password }) {
+    this.db.prepare(
+      `INSERT INTO credentials (phone, email, password) VALUES (?, ?, ?)
+       ON CONFLICT (phone) DO UPDATE SET
+         email = COALESCE(excluded.email, credentials.email),
+         password = excluded.password,
+         updated_at = datetime('now')`
+    ).run(phone, email || null, password);
+    return this.getCredential(phone);
+  }
+
+  async emailTaken(email) {
+    if (!email) return false;
+    const row = this.db.prepare('SELECT 1 AS x FROM credentials WHERE lower(email) = lower(?)').get(email);
+    return Boolean(row);
+  }
+
+  /** Permanently remove a student and everything attached to them. */
+  async deleteUser(phone) {
+    const tx = this.db.transaction((ph) => {
+      this.db.prepare('DELETE FROM answers WHERE phone = ?').run(ph);
+      this.db.prepare('DELETE FROM mock_exams WHERE phone = ?').run(ph);
+      this.db.prepare('DELETE FROM sessions WHERE phone = ?').run(ph);
+      this.db.prepare('DELETE FROM credentials WHERE phone = ?').run(ph);
+      this.db.prepare('DELETE FROM users WHERE phone = ?').run(ph);
+    });
+    tx(phone);
+    return true;
+  }
+
+  /* ---------------------------- sessions --------------------------- */
+
+  async createSession(token, phone, expiresAt) {
+    this.db.prepare('INSERT INTO sessions (token, phone, expires_at) VALUES (?, ?, ?)')
+      .run(token, phone, expiresAt);
+  }
+
+  async getSession(token) {
+    if (!token) return null;
+    const row = this.db.prepare('SELECT * FROM sessions WHERE token = ?').get(token);
+    if (!row) return null;
+    if (new Date(row.expires_at).getTime() < Date.now()) {
+      this.db.prepare('DELETE FROM sessions WHERE token = ?').run(token);
+      return null;
+    }
+    return row;
+  }
+
+  async deleteSession(token) {
+    this.db.prepare('DELETE FROM sessions WHERE token = ?').run(token);
+  }
+
+  async purgeExpiredSessions() {
+    this.db.prepare('DELETE FROM sessions WHERE expires_at < ?').run(new Date().toISOString());
+  }
+
+  /* --------------------------- mock exams -------------------------- */
+
+  async createMockExam({ phone, subject, total }) {
+    const info = this.db.prepare(
+      'INSERT INTO mock_exams (phone, subject, total, started_at) VALUES (?, ?, ?, ?)'
+    ).run(phone, subject, total, new Date().toISOString());
+    return { id: info.lastInsertRowid };
+  }
+
+  async getMockExam(id) {
+    return this.db.prepare('SELECT * FROM mock_exams WHERE id = ?').get(id) || null;
+  }
+
+  async finishMockExam(id, { correct, score, durationS, review }) {
+    this.db.prepare(
+      `UPDATE mock_exams SET correct = ?, score = ?, duration_s = ?, finished_at = ?, review_json = ?
+       WHERE id = ?`
+    ).run(
+      correct,
+      score,
+      durationS || null,
+      new Date().toISOString(),
+      review ? JSON.stringify(review) : null,
+      id
+    );
+    return this.getMockExam(id);
+  }
+
+  async mockExamsFor(phone, limit = 10) {
+    return this.db.prepare(
+      'SELECT * FROM mock_exams WHERE phone = ? ORDER BY id DESC LIMIT ?'
+    ).all(phone, limit);
+  }
+
+  /* -------------------------- leaderboard -------------------------- */
+
+  async leaderboard(limit = 10) {
+    return this.db
+      .prepare(
+        `SELECT phone, name, score, streak, longest_streak, last_answer_date,
+                subjects, premium_until, created_at
+         FROM users WHERE score > 0 AND is_banned = 0
+         ORDER BY score DESC, streak DESC, created_at ASC LIMIT ?`
+      )
+      .all(limit)
+      .map((r) => this._mapUser(r));
+  }
+
+  async rankOf(phone) {
+    const me = this.db.prepare('SELECT score FROM users WHERE phone = ?').get(phone);
+    const total = this.db
+      .prepare('SELECT COUNT(*) AS n FROM users WHERE score > 0 AND is_banned = 0')
+      .get().n;
+    if (!me || Number(me.score) <= 0) return { rank: null, totalPlayers: total };
+    const ahead = this.db
+      .prepare('SELECT COUNT(*) AS n FROM users WHERE score > ? AND is_banned = 0')
+      .get(Number(me.score)).n;
+    return { rank: ahead + 1, totalPlayers: total };
+  }
+}
+
+module.exports = SqliteStore;

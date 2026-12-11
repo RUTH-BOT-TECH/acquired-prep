@@ -1,0 +1,402 @@
+import { useEffect, useMemo, useState } from "react";
+import { motion } from "framer-motion";
+import {
+  ArrowRight,
+  BookOpenCheck,
+  ChevronRight,
+  Download,
+  Search,
+  X,
+} from "lucide-react";
+import { Button, Card, EmptyState, Input, Pill, Progress, Select, Skeleton, useToast } from "@/lib/ui";
+import { PublicShell } from "@/components/layout/PublicShell";
+import { AppShell } from "@/components/layout/AppShell";
+import { useAuth } from "@/lib/auth";
+import { useRouter } from "@/lib/router";
+import { bank, type ApiQuestion, type SubjectInfo } from "@/lib/api";
+import { renderQuestionText } from "@/lib/mathrender";
+import { cn } from "@/utils/cn";
+
+const LETTERS = ["A", "B", "C", "D"] as const;
+
+function Figure({ image }: { image?: string | null }) {
+  if (!image) return null;
+  return (
+    <figure className="q-figure mt-3">
+      <img
+        src={image}
+        alt="Diagram for this question"
+        loading="lazy"
+        className="max-h-[300px] w-auto rounded-[8px] border border-line bg-white object-contain p-2"
+      />
+    </figure>
+  );
+}
+
+function QuestionCard({ q, index }: { q: ApiQuestion; index: number }) {
+  const [revealed, setRevealed] = useState(false);
+  const [picked, setPicked] = useState<string | null>(null);
+  const html = useMemo(() => renderQuestionText(q.question), [q.question]);
+
+  return (
+    <Card className="overflow-hidden">
+      <div className="flex items-center justify-between gap-3 border-b border-line bg-surface-2 px-4 py-2.5">
+        <div className="flex items-center gap-2.5">
+          <span className="num text-[11.5px] text-muted">Q{String(index + 1).padStart(3, "0")}</span>
+          <Pill tone="neutral">{q.subject}</Pill>
+          {q.year && <Pill tone="neutral">{q.year}</Pill>}
+        </div>
+        <span className="num text-[11px] text-muted">{q.id}</span>
+      </div>
+
+      <div className="px-4 py-4">
+        <div
+          className="text-[14.5px] leading-[1.75]"
+          dangerouslySetInnerHTML={{ __html: html }}
+        />
+        <Figure image={q.image} />
+
+        <ul className="mt-4 space-y-1.5">
+          {LETTERS.map((l) => {
+            const text = q.options?.[l] || "";
+            const isKey = revealed && q.answer === l;
+            const isWrongPick = revealed && picked === l && q.answer !== l;
+            return (
+              <li key={l}>
+                <button
+                  onClick={() => setPicked(l)}
+                  className={cn(
+                    "flex w-full items-start gap-2.5 rounded-[7px] border px-3 py-2 text-left text-[13.5px] transition-all",
+                    isKey
+                      ? "border-correct/45 bg-correct/[0.08]"
+                      : isWrongPick
+                        ? "border-wrong/40 bg-wrong/[0.06]"
+                        : picked === l
+                          ? "border-electric/50 bg-electric/[0.05]"
+                          : "border-line hover:border-line-strong hover:bg-surface-2"
+                  )}
+                >
+                  <span
+                    className={cn(
+                      "num mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full border text-[10px] font-bold",
+                      isKey
+                        ? "border-correct bg-correct text-white"
+                        : isWrongPick
+                          ? "border-wrong bg-wrong text-white"
+                          : "border-line-strong text-muted"
+                    )}
+                  >
+                    {l}
+                  </span>
+                  <span
+                    className="min-w-0 flex-1 [&_.frac]:inline-flex"
+                    dangerouslySetInnerHTML={{ __html: renderQuestionText(text) }}
+                  />
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+
+        <div className="mt-3.5 flex items-center justify-between gap-3">
+          <button
+            onClick={() => setRevealed((v) => !v)}
+            className="text-[12.5px] font-medium text-electric hover:underline"
+          >
+            {revealed ? "Hide answer" : "Show answer & explanation"}
+          </button>
+          {revealed && q.answer && (
+            <Pill tone="green">Key: {q.answer}</Pill>
+          )}
+        </div>
+
+        {revealed && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            className="mt-3 overflow-hidden rounded-[7px] border border-line bg-surface-2 px-3.5 py-3"
+          >
+            <span className="label text-electric">Explanation</span>
+            <div
+              className="mt-1.5 text-[13px] leading-relaxed text-muted"
+              dangerouslySetInnerHTML={{
+                __html: renderQuestionText(q.explanation || "No explanation recorded for this question."),
+              }}
+            />
+            <Figure image={q.answer_image} />
+          </motion.div>
+        )}
+      </div>
+    </Card>
+  );
+}
+
+function BankInner({ offlineHint }: { offlineHint?: boolean }) {
+  const toast = useToast();
+  const { navigate } = useRouter();
+
+  const [catalogue, setCatalogue] = useState<SubjectInfo[]>([]);
+  const [total, setTotal] = useState(0);
+  const [loadingCatalogue, setLoadingCatalogue] = useState(true);
+
+  const [subject, setSubject] = useState<string>("Physics");
+  const [year, setYear] = useState<string>("");
+  const [years, setYears] = useState<string[]>([]);
+  const [q, setQ] = useState<ApiQuestion | null>(null);
+  const [loadingQ, setLoadingQ] = useState(false);
+  const [history, setHistory] = useState<ApiQuestion[]>([]);
+  const [query, setQuery] = useState("");
+
+  useEffect(() => {
+    bank
+      .subjects()
+      .then((r) => {
+        setCatalogue(r.subjects);
+        setTotal(r.totalQuestions);
+        if (r.subjects.length && !r.subjects.some((s) => s.name === subject)) {
+          setSubject(r.subjects[0].name);
+        }
+      })
+      .catch(() => toast("Could not load the question bank.", "error"))
+      .finally(() => setLoadingCatalogue(false));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const draw = async (subj = subject, yr = year) => {
+    setLoadingQ(true);
+    try {
+      const res = await bank.question({ subject: subj, year: yr || undefined, answer: true, random: true });
+      setQ(res.question);
+      setHistory((h) => [res.question, ...h].slice(0, 6));
+    } catch (err) {
+      toast(err instanceof Error ? err.message : "Could not fetch a question.", "error");
+    } finally {
+      setLoadingQ(false);
+    }
+  };
+
+  useEffect(() => {
+    bank.years(subject).then((r) => setYears(r.years || [])).catch(() => setYears([]));
+    setYear("");
+  }, [subject]);
+
+  useEffect(() => {
+    draw(subject, "");
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [subject]);
+
+  const filtered = catalogue.filter((s) =>
+    s.name.toLowerCase().includes(query.trim().toLowerCase())
+  );
+  const chosen = catalogue.find((s) => s.name === subject);
+
+  return (
+    <div className="grid gap-6 lg:grid-cols-[minmax(0,270px)_minmax(0,1fr)]">
+      {/* subjects rail */}
+      <aside className="min-w-0">
+        <div className="relative">
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted" />
+          <Input
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Find a subject"
+            className="pl-9"
+          />
+        </div>
+
+        <div className="mt-3 max-h-[520px] space-y-0.5 overflow-y-auto pr-1 thin-scroll">
+          {loadingCatalogue &&
+            Array.from({ length: 10 }).map((_, i) => (
+              <Skeleton key={i} className="h-10 w-full" />
+            ))}
+          {filtered.map((s) => {
+            const on = s.name === subject;
+            return (
+              <button
+                key={s.name}
+                onClick={() => setSubject(s.name)}
+                className={cn(
+                  "flex w-full items-center gap-2.5 rounded-[7px] px-2.5 py-2 text-left transition-colors",
+                  on ? "bg-navy text-[#F2F9F5]" : "hover:bg-bg-deep"
+                )}
+              >
+                <span className="text-[15px] leading-none">{s.emoji}</span>
+                <span className="min-w-0 flex-1 truncate text-[13px] font-medium">{s.name}</span>
+                <span
+                  className={cn(
+                    "num text-[11px]",
+                    on ? "text-white/60" : "text-muted"
+                  )}
+                >
+                  {s.questions > 999 ? `${Math.round(s.questions / 100) / 10}k` : s.questions}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        <Card className="mt-4 p-4">
+          <div className="flex items-center gap-2">
+            <Download className="h-4 w-4 text-electric" />
+            <span className="text-[13px] font-semibold">Study offline</span>
+          </div>
+          <p className="mt-1.5 text-[12px] leading-relaxed text-muted">
+            Download every subject once. Works with no data.
+          </p>
+          <Button
+            size="sm"
+            variant="outline"
+            className="mt-3 w-full"
+            onClick={() => navigate("/offline")}
+          >
+            Open offline packs
+          </Button>
+        </Card>
+      </aside>
+
+      {/* question panel */}
+      <main className="min-w-0">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h2 className="text-[17px] font-semibold">
+              {subject} {chosen ? <span className="text-muted">· {chosen.questions.toLocaleString()} questions</span> : null}
+            </h2>
+            <p className="mt-1 text-[12.5px] text-muted">
+              {total.toLocaleString()} questions across {catalogue.length || 25} subjects, all with
+              worked answers.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <Select
+              value={year}
+              onChange={(e) => {
+                setYear(e.target.value);
+                draw(subject, e.target.value);
+              }}
+              className="h-9 w-auto min-w-[120px] text-[13px]"
+            >
+              <option value="">All years</option>
+              {years.map((y) => (
+                <option key={y} value={y}>
+                  {y}
+                </option>
+              ))}
+            </Select>
+            <Button size="sm" onClick={() => draw()} loading={loadingQ}>
+              Next question
+            </Button>
+          </div>
+        </div>
+
+        {chosen && (
+          <div className="mt-4 flex items-center gap-3">
+            <Progress
+              value={Math.min(100, (chosen.questions / Math.max(1, total)) * 100 * 4)}
+              tone="correct"
+            />
+            <span className="num shrink-0 text-[11.5px] text-muted">
+              {chosen.questions.toLocaleString()} items
+            </span>
+          </div>
+        )}
+
+        <div className="mt-4">
+          {loadingQ && !q ? (
+            <Card className="space-y-3 p-5">
+              <Skeleton className="h-4 w-[80%]" />
+              <Skeleton className="h-4 w-[60%]" />
+              <Skeleton className="h-10 w-full" />
+              <Skeleton className="h-10 w-full" />
+              <Skeleton className="h-10 w-full" />
+            </Card>
+          ) : q ? (
+            <QuestionCard key={q.id} q={q} index={0} />
+          ) : (
+            <EmptyState
+              icon={<BookOpenCheck className="h-5 w-5" />}
+              title="No questions here yet"
+              description="This subject has no items in the bank yet. Try another subject."
+              action={<Button onClick={() => draw()}>Try again</Button>}
+            />
+          )}
+        </div>
+
+        {history.length > 1 && (
+          <div className="mt-6">
+            <div className="flex items-center justify-between">
+              <h3 className="text-[13.5px] font-semibold">Recently served</h3>
+              <button
+                onClick={() => setHistory([])}
+                className="flex items-center gap-1 text-[12px] text-muted hover:text-text"
+              >
+                <X className="h-3 w-3" /> Clear
+              </button>
+            </div>
+            <ul className="mt-2 divide-y divide-line overflow-hidden rounded-[9px] border border-line bg-surface">
+              {history.slice(1).map((h) => (
+                <li key={h.id}>
+                  <button
+                    onClick={() => setQ(h)}
+                    className="flex w-full items-center gap-3 px-3.5 py-2.5 text-left transition-colors hover:bg-surface-2"
+                  >
+                    <span className="num shrink-0 text-[11px] text-muted">
+                      {h.year || "—"}
+                    </span>
+                    <span className="min-w-0 flex-1 truncate text-[12.5px]">
+                      {h.question.replace(/<[^>]+>/g, "").slice(0, 90)}
+                    </span>
+                    <ChevronRight className="h-3.5 w-3.5 shrink-0 text-muted" />
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        {offlineHint && (
+          <div className="mt-6 rounded-[9px] border border-flag/30 bg-flag/[0.07] px-4 py-3 text-[12.5px] text-flag">
+            You opened the offline page. Download the pack for a subject to study with no connection.
+          </div>
+        )}
+      </main>
+    </div>
+  );
+}
+
+export default function Bank({ offline = false }: { offline?: boolean }) {
+  const { user, ready } = useAuth();
+  const { navigate } = useRouter();
+
+  // signed-in students get the app chrome; visitors get the public shell
+  const content = (
+    <>
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h1 className="display text-[clamp(1.5rem,3vw,2rem)]">Past questions</h1>
+          <p className="mt-1 text-[13px] text-muted">
+            Every question carries its answer and the reasoning behind it.
+          </p>
+        </div>
+        <Button variant="outline" size="sm" onClick={() => navigate("/exams")}>
+          Sit a timed paper <ArrowRight className="h-3.5 w-3.5" />
+        </Button>
+      </div>
+      <BankInner offlineHint={offline} />
+    </>
+  );
+
+  if (ready && user) {
+    return (
+      <AppShell title="Past questions" subtitle="Browse the bank, then drill a timed paper." chromeless>
+        <div className="mx-auto max-w-[1240px] px-4 pb-16 pt-2 sm:px-6 lg:px-8">{content}</div>
+      </AppShell>
+    );
+  }
+
+  return (
+    <PublicShell>
+      <div className="mx-auto max-w-[1240px] px-4 pb-16 pt-6 sm:px-6 lg:px-8">{content}</div>
+    </PublicShell>
+  );
+}

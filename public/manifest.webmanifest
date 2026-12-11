@@ -1,0 +1,21 @@
+{
+  "name": "ACQUIRED PREP",
+  "short_name": "Acquired Prep",
+  "description": "Premium preparation platform for JAMB UTME, WAEC, NECO and POST-UTME by Acquired Edu Consult.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#F7F6F2",
+  "theme_color": "#0B1B33",
+  "categories": ["education"],
+  "lang": "en",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
