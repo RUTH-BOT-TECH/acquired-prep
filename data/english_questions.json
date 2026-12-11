@@ -1,117 +1,5 @@
 [
   {
-    "id": "engl-071531",
-    "subject": "English",
-    "year": "2025",
-    "question": "What was the common ritual at the morning assembly at Stardom on Tuesdays and Thusdays?",
-    "options": {
-      "A": "Christian and Muslim Prayers.",
-      "B": "Words of Exaltation.",
-      "C": "The second stanza of the national anthem.",
-      "D": "The principal’s address."
-    },
-    "answer": "C",
-    "explanation": "On Tuesdays and Thursdays, Stardom Schools recited the second stanza of the national anthem: \"Oh God of creation, direct our noble cause...\" This can be found on page 6 of the novel.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-071532",
-    "subject": "English",
-    "year": "2025",
-    "question": "How much was the boarding house fee per session at Stardom before it was reduced?",
-    "options": {
-      "A": "one hundred and sixty three thousand naira",
-      "B": "two hundred and fifty thousand naira.",
-      "C": "one hundred and sixty thousand naira.",
-      "D": "ninety three thousand naira."
-    },
-    "answer": "B",
-    "explanation": "The boarding fee per session was N250,000 before it was reduced to N165,000. This information can be found on page 6 of the novel.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-071533",
-    "subject": "English",
-    "year": "2025",
-    "question": "Who instructed the Chemistry teacher to conclude the assembly after Mr Bepo burst into tears?",
-    "options": {
-      "A": "The principal.",
-      "B": "The Managing Director.",
-      "C": "The Vice Principal.",
-      "D": "The school nurse."
-    },
-    "answer": "C",
-    "explanation": "The VP, Mrs Apeh, instructed the Chemistry teacher, Mr Justus Anabel, to conclude the national assembly. This can be found on page 5 of the novel.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-071534",
-    "subject": "English",
-    "year": "2025",
-    "question": "Why did the Vice Principal contact the MD after Mr Bepo’s crying incident at the assembly?",
-    "options": {
-      "A": "To arrange an emergency meeting.",
-      "B": "Because parents were calling with concerns.",
-      "C": "To announce the principal’s retirement.",
-      "D": "To discuss boarding fee reductions."
-    },
-    "answer": "B",
-    "explanation": "The VP's phone rang incessantly as she tried to console Mr Bepo. THe calls were from worried parents who had heard different rumours about the incident. Mrs Apeh, at that point, realised the best she could do was to call the MD. This can be found on page 6 of the novel.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-071535",
-    "subject": "English",
-    "year": "2025",
-    "question": "The principal was nicknamed \"The Lekki Headmaster\" because...",
-    "options": {
-      "A": "He lived in Lekki during his time as a headmaster.",
-      "B": "He humorously imitated characters from the Village Headmaster.",
-      "C": "He introduced a new curriculum in the school.",
-      "D": "He founded Stardom Kiddies School."
-    },
-    "answer": "B",
-    "explanation": "Mr Bepo was nicknamed The Lekki Headmaster because of the way he used to imitate characters in the old TV drama, Village Headmaster, when he was Headmaster at Stardom Kiddies. This can be found on page 8 of the novel.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-071536",
-    "subject": "English",
-    "year": "2025",
-    "question": "Which teachers were reprimanded because two of their candidates had Ds in their subjects?",
-    "options": {
-      "A": "Mr. Ope Wande and Mrs. Grace Apeh.",
-      "B": "Mr. Audu and Mr. Justus Anabel.",
-      "C": "Mr. Obong Ukake and Miss Taye Kareem.",
-      "D": "Mr. Bepo and Mr. Ope Wande."
-    },
-    "answer": "C",
-    "explanation": "The only teachers reprimanded because two candidates had Ds in their subjects were Mr. Obong Ukaku ad Miss Taye Kareem. These teachers taught Chemistry and Geography respectively. This can be found on page 8 of the novel.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-071537",
-    "subject": "English",
-    "year": "2025",
-    "question": "Who among the staff at Stardom School is also a pastor?",
-    "options": {
-      "A": "Mr. Justus Anabel.",
-      "B": "Mr. Ope Wande.",
-      "C": "Mr. Audu.",
-      "D": "Mr. Obong Ukake."
-    },
-    "answer": "B",
-    "explanation": "Mr Ope Wande, the Physics teacher, is also a pastor. This can be found on page 9 of the novel.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
     "id": "engl-071538",
     "subject": "English",
     "year": "2025",
@@ -124,38 +12,6 @@
     },
     "answer": "A",
     "explanation": "The teachers who handled subjects where candidates scored distinctions took home 30,000 each. This can be found on page 8 of the novel.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-071539",
-    "subject": "English",
-    "year": "2025",
-    "question": "Why did the MD decide to send the principal home after the crying incident?",
-    "options": {
-      "A": "To protect the school’s reputation.",
-      "B": "To avoid disturbing the students further.",
-      "C": "To allow the principal to rest.",
-      "D": "To prepare for a replacement."
-    },
-    "answer": "A",
-    "explanation": "The MD instructed Mr Bepo to be taken home because she felt pressed to move the drama away from the school as soon as possible. She was worried about what the parents would think if they learned that the principal was weeping like a child. This can be found on page 9 of the novel.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-071540",
-    "subject": "English",
-    "year": "2025",
-    "question": "Who accompanied the principal to his home on the day of the crying incident?",
-    "options": {
-      "A": "The MD herself.",
-      "B": "The guidance counsellor.",
-      "C": "Pastor Wande.",
-      "D": "The school nurse."
-    },
-    "answer": "B",
-    "explanation": "The guidance counsellor accompanied Mr Bepo home on the day of the crying incident, as instructed by the MD. This can be found on page 9 of the novel.",
     "source": "myschool.ng",
     "exam_type": "JAMB UTME"
   },
@@ -176,54 +32,6 @@
     "exam_type": "JAMB UTME"
   },
   {
-    "id": "engl-071542",
-    "subject": "English",
-    "year": "2025",
-    "question": "Why is Mr. Bepo reluctant to relocate to the United Kingdom?",
-    "options": {
-      "A": "He does not want to leave his students.",
-      "B": "He is afraid of adapting to a new environment.",
-      "C": "He believes life in Nigeria is better.",
-      "D": "He does not want to leave his wife and children behind."
-    },
-    "answer": "A",
-    "explanation": "Mr Bepo is reluctant to relocate to the United Kingdom because he very much loved Stardom Schools, especially is students. He cared about them and wanted to continually be part of their growth. This ca be found on page 10 of the novel.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-071543",
-    "subject": "English",
-    "year": "2025",
-    "question": "What trait earned Mr. Bepo the nickname “The Lekki Headmaster”?",
-    "options": {
-      "A": "His strictness with students",
-      "B": "His excellent teaching skills",
-      "C": "His ability to resolve conflicts amicably",
-      "D": "His innovative teaching methods"
-    },
-    "answer": "C",
-    "explanation": "Mr Audu joked about Bepo's disposition saying: \"The way the headmaster masterly resolves these fights reminds me of the way King Oloja, in Village Headmaster, resolved all the roforofos brought by his chiefs and villages. So, as they had their own Village Headmaster, we also have our own Lekki Headmaster.\" This can be found on page 10 of the novel.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-071544",
-    "subject": "English",
-    "year": "2025",
-    "question": "Who coined the nickname “The Lekki Headmaster”?",
-    "options": {
-      "A": "Mr. Audu",
-      "B": "Mr. Bepo’s wife",
-      "C": "Nike and Kike",
-      "D": "The students at Stardom Kiddies"
-    },
-    "answer": "A",
-    "explanation": "Mr Audu coined the name by comparing him to King Oloja from Village Headmaster. This can be found on page 10 of the novel.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
     "id": "engl-071545",
     "subject": "English",
     "year": "2025",
@@ -240,118 +48,6 @@
     "exam_type": "JAMB UTME"
   },
   {
-    "id": "engl-071546",
-    "subject": "English",
-    "year": "2025",
-    "question": "What was Mr. Bepo’s monthly salary at Stardom Schools?",
-    "options": {
-      "A": "N400,000",
-      "B": "N200,000",
-      "C": "N600,000",
-      "D": "N1,000,000"
-    },
-    "answer": "A",
-    "explanation": "As a principal, Mr Bepo's salary was about N400,000. This can be found on page 11 of the novel.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-071547",
-    "subject": "English",
-    "year": "2025",
-    "question": "Why do Mr. Bepo’s colleagues find his reluctance to relocate amusing?",
-    "options": {
-      "A": "They think he is afraid of flying.",
-      "B": "They assume he wants to stay in Nigeria to fulfil his entrepreneurial dreams.",
-      "C": "They think he dislikes the United Kingdom.",
-      "D": "They believe he should jump at the opportunity to earn more abroad."
-    },
-    "answer": "D",
-    "explanation": "The staff at Stardom Schools find his reluctance to relocate amusing because they believe he should jump at the opportunity to earn abroad. They did the comparison of the amount earned both in Nigeria and abroad and resolved that it would be more profitable to relocate abroad. This can be found on page 11 of the novel.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-071548",
-    "subject": "English",
-    "year": "2025",
-    "question": "Why did the Fruitful Future school fail?",
-    "options": {
-      "A": "The teachers were unqualified.",
-      "B": "Bepo was not willing to be involved in the ritual practices in the area",
-      "C": "The location lacked basic infrastructure.",
-      "D": "The school had poor management."
-    },
-    "answer": "C",
-    "explanation": "Fruitful Future school failed because the roads around the school began to depreciate due to government negligence, as a result, most of the parents started to relocate. The parents that were left could not afford the school fees This can be found on page 39 of the novel.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-071549",
-    "subject": "English",
-    "year": "2025",
-    "question": "Which factor makes Mr. Bepo cautious about entering the commercial transportation business?",
-    "options": {
-      "A": "Lack of startup capital",
-      "B": "Untrustworthy commercial drivers",
-      "C": "High operational costs",
-      "D": "Lack of interest in the sector"
-    },
-    "answer": "B",
-    "explanation": "Mr Bepo was wary about entering the commercial transportation business venture because the drivers were untrustworthy. They either frustrated the idea, defaulted on payment, or colluded with mechanics to defraud the vehicle owners. This can be found on page 12 of the novel.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-071550",
-    "subject": "English",
-    "year": "2025",
-    "question": "What does the term roforofos that Mr Audu used when talking about Mr Bepo most likely refer to?",
-    "options": {
-      "A": "Friendly greetings",
-      "B": "Petty disagreements and conflicts",
-      "C": "School projects",
-      "D": "Mismanagement issues"
-    },
-    "answer": "B",
-    "explanation": "The term roforofos as used by Mr Audu on page 10 of the novel refers to \"petty disagreements and conflicts\". These were the conflicts that King Oloja, in Village Headmaster, tried to resolve.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-071551",
-    "subject": "English",
-    "year": "2025",
-    "question": "What does Mr. Bepo’s reluctance to relocate reveal about his values?",
-    "options": {
-      "A": "He values financial security over personal fulfilment.",
-      "B": "He prioritises his students and professional relationships.",
-      "C": "He avoids making difficult decisions.",
-      "D": "He feels unprepared for a new environment."
-    },
-    "answer": "B",
-    "explanation": "The fact that Mr Bepo was reluctant to relocate abroad despite the financial, familial and professional benefits that he would obtain if he did so shows that he valued his students and their growth over all else.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-071552",
-    "subject": "English",
-    "year": "2025",
-    "question": "According to Bepo, why is the hourly payment system beneficial?",
-    "options": {
-      "A": "It allows employees to earn more.",
-      "B": "It enables employees to change jobs easily",
-      "C": "It reduces the workload for employees.",
-      "D": "It allows employees to take more holidays."
-    },
-    "answer": "B",
-    "explanation": "Bepo believes that the hourly system of payment is much more beneficial to the employees than the monthly system. This is because it would make hob schedules flexible and offer the employee an opportunity to change jobs as often as he could. This can be found on page14 of the novel.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
     "id": "engl-071553",
     "subject": "English",
     "year": "2025",
@@ -364,22 +60,6 @@
     },
     "answer": "D",
     "explanation": "According to the novel, up to 1000 out of the country's 3000 doctors were migrating annually. This can be found on page 15 of the novel.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-071554",
-    "subject": "English",
-    "year": "2025",
-    "question": "What unethical act did Mr. Nku engage in before relocating abroad?",
-    "options": {
-      "A": "He sold the school’s property",
-      "B": "He borrowed N2 million from the school’s cooperative",
-      "C": "He falsified documents to gain a visa.",
-      "D": "He stole money from the school’s treasury."
-    },
-    "answer": "B",
-    "explanation": "Mr Nku, one of the staff at Stardom Schools, took a N2 million loan from the school's cooperative and relocated abroad two days later. This can be found on page 15 of the novel.",
     "source": "myschool.ng",
     "exam_type": "JAMB UTME"
   },
@@ -416,22 +96,6 @@
     "exam_type": "JAMB UTME"
   },
   {
-    "id": "engl-071557",
-    "subject": "English",
-    "year": "2025",
-    "question": "What proverb does Bepo recall from his Idoma co-tenant?",
-    "options": {
-      "A": "“Whether the employer records gains or not, the employee will yet take home his full pay.”",
-      "B": "“Hard work always leads to success.”",
-      "C": "“Life’s intriguing tests yield the same results for everyone.”",
-      "D": "“The sugarcane and the bitter leaf get different tastes from the same rain.”"
-    },
-    "answer": "D",
-    "explanation": "Bepo remembers this proverb when he realises that people always have different results when they relocate abroad. This proverb can be found on page 17 of the novel.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
     "id": "engl-071558",
     "subject": "English",
     "year": "2025",
@@ -460,38 +124,6 @@
     },
     "answer": "B",
     "explanation": "Sola and her husband had to borrow about N4 million to fund their relocation. This can be found on page 16 of the novel.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-071560",
-    "subject": "English",
-    "year": "2025",
-    "question": "Where does Bepo live?",
-    "options": {
-      "A": "Adeniyi Jones, Ikeja, Lagos",
-      "B": "Oniru, Victoria Island, Lagos",
-      "C": "Yaba, Lagos",
-      "D": "Obalende, Ikoyi, Lagos"
-    },
-    "answer": "A",
-    "explanation": "Bepo lives at Adeniyi Jones, Ikeja, Lagos. This can be found on page 19 of the novel.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-071561",
-    "subject": "English",
-    "year": "2025",
-    "question": "Why does Mr Ignatius want to relocate with his family?",
-    "options": {
-      "A": "To find better jobs abroad.",
-      "B": "To secure a better future for his children.",
-      "C": "To reunite with his extended family abroad.",
-      "D": "To enrol his children in Stardom schools abroad."
-    },
-    "answer": "B",
-    "explanation": "Mr Ignatius does not want his children to grow up in Nigeria. He said: \"I want them to grow up in a sane environment. I don't want other children that are being trained outside the country now to return and lord things over my own children.\" This can be found on page 20 of the novel.",
     "source": "myschool.ng",
     "exam_type": "JAMB UTME"
   },
@@ -528,22 +160,6 @@
     "exam_type": "JAMB UTME"
   },
   {
-    "id": "engl-071564",
-    "subject": "English",
-    "year": "2025",
-    "question": "Why was Mr Ayesoro transferred from his teaching role?",
-    "options": {
-      "A": "He had poor teaching performance.",
-      "B": "A student had recurring nightmares about him.",
-      "C": "He requested a transfer for personal reasons.",
-      "D": "The school wanted him to work in their property division."
-    },
-    "answer": "B",
-    "explanation": "One of Mr Ayesoro's students, Bibi had recurring nightmares about him because of his scary tribal marks. When Bibi;s mother laid a complaint at the school, the management transferred Mr Ayesoro to Stardom Hub, the property wing of Stardom Group of Companies. This can be found on page 22 and 23 of the novel.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
     "id": "engl-071565",
     "subject": "English",
     "year": "2025",
@@ -556,70 +172,6 @@
     },
     "answer": "A",
     "explanation": "Mr Ayesore was nicknamed Mr Owala because of his scary tribal mark. This can be found on page 22 of the novel.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-071566",
-    "subject": "English",
-    "year": "2025",
-    "question": "Why did the school transfer Mr Ayesoro to Stardom Hub?",
-    "options": {
-      "A": "To punish him for misconduct.",
-      "B": "To provide him with a better job opportunity.",
-      "C": "To reward him for his dedication.",
-      "D": "To retain Mrs Ladele’s children in the school."
-    },
-    "answer": "D",
-    "explanation": "In The Lekki Headmaster, Mr. Ayesoro was transferred to Stardom Hub as part of the school's effort to keep Mrs. Ladele’s children enrolled. The school administration made this decision because Mrs. Ladele, a wealthy and influential parent, had made it clear that she would withdraw her children if Mr. Ayesoro was not transferred to the new branch. This can be found on page 23 of the novel.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-071567",
-    "subject": "English",
-    "year": "2025",
-    "question": "What does the MD discover about the land Stardom acquired two years ago?",
-    "options": {
-      "A": "It is being used for illegal activities.",
-      "B": "It has been sold without her knowledge.",
-      "C": "Teachers and staff are using it as a car park.",
-      "D": "It is being developed into a new school building."
-    },
-    "answer": "C",
-    "explanation": "While Mrs Ibbidunn Gloss was taking a walk on the school property, she chose to check a piece of land that was acquired by the school two years ago. This is when she discovered that the staff at Stardom were using that piece of land as a car park even after the staff had been assigned parks within the premises. This can be found on page 24 and 25 of the novel.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-071568",
-    "subject": "English",
-    "year": "2025",
-    "question": "How are the teachers and staff at Stardom able to afford cars?",
-    "options": {
-      "A": "They are receiving bribes.",
-      "B": "They have taken loans from the school’s cooperative society.",
-      "C": "They are paid high salaries.",
-      "D": "They are running side businesses."
-    },
-    "answer": "B",
-    "explanation": "The staff at Stardom Schools are able to afford cars because they take loans from the school's cooperative society. This can be found on page 25 and 26 of the novel where the principal reveals this to the MD after she found the cars parked in one of the school's properties that they have turned into a car park.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-071569",
-    "subject": "English",
-    "year": "2025",
-    "question": "How much money is in the account of the Stardom Cooperative Society, as discovered by the board?",
-    "options": {
-      "A": "Over N50 million",
-      "B": "N200 million",
-      "C": "N45 million",
-      "D": "N95 million"
-    },
-    "answer": "D",
-    "explanation": "The amount of money in the cooperative's purse is N95 million, while over N50 million had been loaned out. This can be found on page 26 of the novel.",
     "source": "myschool.ng",
     "exam_type": "JAMB UTME"
   },
@@ -652,22 +204,6 @@
     },
     "answer": "C",
     "explanation": "The board resolved that no staff member could borrow more than 250,000. This can be found on page 26 of the novel.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-071572",
-    "subject": "English",
-    "year": "2025",
-    "question": "Why do some teachers at Stardom Schools dread Open Day?",
-    "options": {
-      "A": "They are afraid of being sacked",
-      "B": "They dislike interacting with parents",
-      "C": "Parents often come with complaints",
-      "D": "The day involves long hours of work"
-    },
-    "answer": "C",
-    "explanation": "This can be found on page 27 of the novel where Openn Day is said to be dreaded by teachers because parents often came with \"trailer-loads of complaints.\"",
     "source": "myschool.ng",
     "exam_type": "JAMB UTME"
   },
@@ -736,70 +272,6 @@
     "exam_type": "JAMB UTME"
   },
   {
-    "id": "engl-071577",
-    "subject": "English",
-    "year": "2025",
-    "question": "What did Mr Audu do after the MD felt deflated that she had wrongly sacked Mr Fafore?",
-    "options": {
-      "A": "He defended Mr Fafore's teaching methods",
-      "B": "He proposed new rules for grammar checks",
-      "C": "He suggested a training session for the staff",
-      "D": "He cracked a joke to lighten the mood"
-    },
-    "answer": "D",
-    "explanation": "Mr Audu, the school's fine art teacher, and \"clown\" of the novel, in is usual fashion, cracked a joke to lighten the tense atmosphere brought on by the sad realisation that Mr Fafore had been wrongly sacked. He says \"I just want to say that Mr Fafore,... as well as the principal ... is correct. And the MD, Mrs Ibidun Gloss, is hereby pardoned, discharged and acquitted.\" (The Lekki Headmaster: pg. 33).",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-071578",
-    "subject": "English",
-    "year": "2025",
-    "question": "What conclusion did the teachers draw from Mr Fafore's sack incident?",
-    "options": {
-      "A": "Open Day is a stressful event",
-      "B": "There is no job security in the establishment",
-      "C": "Parents should not interfere with teaching methods",
-      "D": "The MD is always fair in her decisions"
-    },
-    "answer": "B",
-    "explanation": "Mr Fafore's sack incident reminded the teachers at Stardom School of the essential fact that there is no job security in the establishment. This was after Mr Fafore had come into the staff room to pack up his personal items. This can be found on page 31 of the novel.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-071579",
-    "subject": "English",
-    "year": "2025",
-    "question": "Why did Bepo leave Beesway Group of School?",
-    "options": {
-      "A": "He was accused of sharing confidential information with the parents",
-      "B": "He was dissatisfied with the grammatical error in the the school's name",
-      "C": "He witnessed an event that he considered ungodly",
-      "D": "He disagreed with the director about his salary"
-    },
-    "answer": "C",
-    "explanation": "Bepo left Beesway Group of School after witnessing the ritual that occurred in the school's compound. He considered this practice ungodly and chose to leave the school. This can be found in chapter 7 of the novel.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-071580",
-    "subject": "English",
-    "year": "2025",
-    "question": "What grammatical issue did Bepo raise about Beesway Group of School's name?",
-    "options": {
-      "A": "The spelling of (Beesway)",
-      "B": "The use of singular instead of plural in (Group of School)",
-      "C": "The absence of a hyphen in the name",
-      "D": "The misuse of capital letters in the name"
-    },
-    "answer": "B",
-    "explanation": "The grammatical issue that Bepo had a problem with in the school's name was the use of singular in \"Group of School\". He tries to get the director to understand that when a collective noun like \"group\" is used, it should be followed by a plural noun as in \"Group of Schools\". This can be found on page 34 of the novel.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
     "id": "engl-071581",
     "subject": "English",
     "year": "2025",
@@ -812,38 +284,6 @@
     },
     "answer": "A",
     "explanation": "The director claimed the ritual was necessary because it was actually part of a special prayer for his late father, who had given him the land on which the school was built. This can be found on page 41 of the novel.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-071582",
-    "subject": "English",
-    "year": "2025",
-    "question": "What led to the closure of the school Bepo started?",
-    "options": {
-      "A": "Poor road conditions in the neighbourhood",
-      "B": "Parents' dissatisfaction with the curriculum",
-      "C": "A failed spiritual ritual to attract more pupils",
-      "D": "Mismanagement of school funds"
-    },
-    "answer": "A",
-    "explanation": "Bepo's own school, \"Fruitful Future School\" was shut down because a lot of the parents moved out of the neighbourhood because the condition of the roads was worsening and the government did nothing about it. The parents that were left in the neighbourhood could not afford the fees and so Bepo had to shut the school down. This can be found on page 39 of the novel.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-071583",
-    "subject": "English",
-    "year": "2025",
-    "question": "What was the cost of the form for the position of Head Boy or Head Girl in the school election at Stardom?",
-    "options": {
-      "A": "N25,000",
-      "B": "N40,000",
-      "C": "N50,000",
-      "D": "N60,000"
-    },
-    "answer": "C",
-    "explanation": "The cost of the form for the position of Head Boy or Head Girl is N50,000. This can be found on page 41 of the novel.",
     "source": "myschool.ng",
     "exam_type": "JAMB UTME"
   },
@@ -896,22 +336,6 @@
     "exam_type": "JAMB UTME"
   },
   {
-    "id": "engl-071587",
-    "subject": "English",
-    "year": "2025",
-    "question": "What is the primary reason Mr Bepo organises excursions for the students at Stardom?",
-    "options": {
-      "A": "To give them a good grasp of their country before they all go abroad.",
-      "B": "To promote Stardom as a school that values excursions",
-      "C": "To prepare students for geography exams.",
-      "D": "To encourage tourism in Nigeria"
-    },
-    "answer": "A",
-    "explanation": "Bepo organised a lot of excursions for the students because he wanted them to have a \"thorough grasp of their country.\" He knew that most of the students came from elite families that would eventually send them abroad after secondary education. This can be found on page 44 of the novel.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
     "id": "engl-071588",
     "subject": "English",
     "year": "2025",
@@ -924,22 +348,6 @@
     },
     "answer": "A",
     "explanation": "The students have attended the Calabar, Osun Osogbo and Argungu festivals. The Abuja festival was not included in the novel. This can be found on page 45 of the novel.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-071589",
-    "subject": "English",
-    "year": "2025",
-    "question": "How did Mr Bepo inspire students after they visited areas like Mushin and Ajegunle during their excursions?",
-    "options": {
-      "A": "By promising to relocate them to better areas",
-      "B": "By sharing stories of successful individuals who rose from slums",
-      "C": "By discouraging them from visiting such areas again",
-      "D": "By giving them motivational books about success"
-    },
-    "answer": "B",
-    "explanation": "The students, during their excursion through places like Mushin, Ajegunle and Ijora, derided the area but Mr Bepo cautioned against that saying that being born in such areas does not determine one's success in life. He mentions successful people who once lived in slums but are now successful and live in places like Banana Island because they made use of their talents, money and opportunities. He mentioned people like Odion Ighalo and Victor Osimhen who grew up \"in the low ends of Lagos.\" This can be found on page 46 of the novel.",
     "source": "myschool.ng",
     "exam_type": "JAMB UTME"
   },
@@ -960,38 +368,6 @@
     "exam_type": "JAMB UTME"
   },
   {
-    "id": "engl-071591",
-    "subject": "English",
-    "year": "2025",
-    "question": "What does Mr Bepo mean by the term \"new slavery\"?",
-    "options": {
-      "A": "Africans willingly move abroad for better opportunities",
-      "B": "The continuation of slave trade in some regions",
-      "C": "The exploitation of Africans by modern companies",
-      "D": "Africans selling themselves into physical labour"
-    },
-    "answer": "A",
-    "explanation": "The \"new slavery\" that Bepo refers to is \"Africans themselves..., in Japa fit, voluntarily and desperately walking into the workforce of who seemed to be the yester masters.\" (The Lekki Headmaster: pg. 47)",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-071592",
-    "subject": "English",
-    "year": "2025",
-    "question": "Why was Mr Bepo moved during his visit to the Black Heritage Museum?",
-    "options": {
-      "A": "He felt nostalgic about Nigeria's history",
-      "B": "He was impressed by the museum's architecture",
-      "C": "He empathised with the suffering of slaves in the past",
-      "D": "He remembered his ancestors were involved in slavery"
-    },
-    "answer": "C",
-    "explanation": "At the Black Heritage Museum, Bepo was emotionally moved by the memory of the ugly experiences the enslaved went through. This can be found on page 47 of the novel.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
     "id": "engl-071593",
     "subject": "English",
     "year": "2025",
@@ -1008,22 +384,6 @@
     "exam_type": "JAMB UTME"
   },
   {
-    "id": "engl-071595",
-    "subject": "English",
-    "year": "2025",
-    "question": "Why was Mr Bepo initially reluctant to renew his passport?",
-    "options": {
-      "A": "He had lost his passport",
-      "B": "He was too busy with his teaching duties",
-      "C": "He had heard about the hassles applicants were facing",
-      "D": "He did not plan to travel abroad anytime soon"
-    },
-    "answer": "D",
-    "explanation": "The passage states that Bepo had not been keen on relocating abroad, which is the main reason for his initial reluctance to renew his passport. Since he wasn't planning on traveling abroad, he didn't prioritize renewing his passport.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
     "id": "engl-071596",
     "subject": "English",
     "year": "2025",
@@ -1036,22 +396,6 @@
     },
     "answer": "D",
     "explanation": "This can be found on page 49 of the novel.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-071597",
-    "subject": "English",
-    "year": "2025",
-    "question": "Why did Bepo choose Ibadan for his passport renewal?",
-    "options": {
-      "A": "It was closer to his location",
-      "B": "He was advised that the process would be easier there",
-      "C": "He had a friend who worked in immigration there",
-      "D": "The fees were lower in Ibadan"
-    },
-    "answer": "B",
-    "explanation": "Bepo knew that travelling to neighbouring states like Ogun, Oyo, Osun and Kwara would make the passport renewal easier and faster as there would be fewer crowds than in Lagos so he settled to renew his passport in Ibadan, Oyo State. This can be found on page 48 of the novel.",
     "source": "myschool.ng",
     "exam_type": "JAMB UTME"
   },
@@ -1088,214 +432,6 @@
     "exam_type": "JAMB UTME"
   },
   {
-    "id": "engl-071600",
-    "subject": "English",
-    "year": "2025",
-    "question": "Why does Mr Bepo delay his flight to the UK?",
-    "options": {
-      "A": "The airline cancels his flight",
-      "B": "He is required to attend a farewell celebration",
-      "C": "He needs to finalise his resignation paperwork",
-      "D": "He has a last-minute meeting with the MD"
-    },
-    "answer": "B",
-    "explanation": "Mr Bepo had to alter his departure date so that he could attend the farewell celebration planned for him by the school. The school agreed to pay the $100 fine that came with the alteration. This can be found on page 54 of the novel.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-071601",
-    "subject": "English",
-    "year": "2025",
-    "question": "What Yoruba adage does Mr Bepo recall after the debate at the farewell celebration?",
-    "options": {
-      "A": "A wise man never leaves his work unfinished",
-      "B": "The work of a teacher outlives their time",
-      "C": "Success is not final; failure is not fatal",
-      "D": "Even if the master carver retires, his carvings remain"
-    },
-    "answer": "D",
-    "explanation": "This can be found on page 55 of the novel.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-071602",
-    "subject": "English",
-    "year": "2025",
-    "question": "Why does Mr Bepo yell \"Noooo!\" during the drama club performance at the farewell celebration?",
-    "options": {
-      "A": "He was disappointed with the dance",
-      "B": "He is overwhelmed by memories of the Heritage Slave Museum",
-      "C": "He feels the performance is disrespectful",
-      "D": "He disagrees with the students' portrayal of history"
-    },
-    "answer": "B",
-    "explanation": "While the drama class presented in front of Mr Bepo, they presented a Canoe dance of the Badagry people. This dance transported him back to Badagry where he had pictured the slaves and their agonies. This can be found on page 55 and 56 of the novel.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-071603",
-    "subject": "English",
-    "year": "2025",
-    "question": "What was the farewell gift presented to Mr Bepo?",
-    "options": {
-      "A": "A framed picture of the staff and students",
-      "B": "A plaque commemorating his years of service",
-      "C": "A cheque for $10,000",
-      "D": "A plane ticket to his new destination"
-    },
-    "answer": "C",
-    "explanation": "This can be found on page 58 of the novel.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-071604",
-    "subject": "English",
-    "year": "2025",
-    "question": "At what time is Mr Bepo's flight to the UK scheduled to depart?",
-    "options": {
-      "A": "5:00pm",
-      "B": "10:00 pm",
-      "C": "1:00 pm",
-      "D": "8:00 pm"
-    },
-    "answer": "B",
-    "explanation": "Bepo was billed to jet out with Emirates Airlines at 10:00pm on Saturday. This can be found on page 59 of the novel.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-071605",
-    "subject": "English",
-    "year": "2025",
-    "question": "Who offers to drive Mr Bepo to the airport?",
-    "options": {
-      "A": "Mrs Grace Apeh",
-      "B": "Mr Oyelana",
-      "C": "Mr Ogunwale",
-      "D": "The Stardom accountant"
-    },
-    "answer": "C",
-    "explanation": "Mr Ogunwale, Mr Bepo's landlord offered to drive him to the airport. This can be found on page 60 of the novel.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-071606",
-    "subject": "English",
-    "year": "2025",
-    "question": "What did Mr Bepo's wife insist he should pack for his trip to the UK?",
-    "options": {
-      "A": "Locust beans, egusi, ground crayfish and dry snail",
-      "B": "New clothes and electronics",
-      "C": "Fruits and water",
-      "D": "His passport and essential documents"
-    },
-    "answer": "A",
-    "explanation": "His wife had advised Mr Bepo to pack iru (locust beans) and egusi (melon seeds) ground with crayfish and she also requested that he buy dry snails. This can be found on page 60 of the novel.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-071607",
-    "subject": "English",
-    "year": "2025",
-    "question": "What is the primary setting of The Lekki Headmaster​​​​​​?",
-    "options": {
-      "A": "Beesway Group of School",
-      "B": "Stardom Schools",
-      "C": "The Black Heritage Museum, Badagry",
-      "D": "Mushin, Lagos"
-    },
-    "answer": "B",
-    "explanation": "The primary setting of the novel is Stardom Schools. This is where most of the events take place and it is also the source of Mr Bepo's conflict i.e. whether to keep working there as he has for more than two decades or to relocate abroad to join his wife and children.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-071608",
-    "subject": "English",
-    "year": "2025",
-    "question": "Who is the protagonist of the novel?",
-    "options": {
-      "A": "Mr Alabi",
-      "B": "Mrs Grace Apeh",
-      "C": "Mrs Ibidun Gloss",
-      "D": "Mr Adewale Adebepo"
-    },
-    "answer": "D",
-    "explanation": "Mr Adewale Adebbepo aka Bepo aka The Lekki Headmaster is the protagonist of the novel. It is around him that the events in the novel are centred.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-071609",
-    "subject": "English",
-    "year": "2025",
-    "question": "What is Mr Bepo's profession?",
-    "options": {
-      "A": "A doctor",
-      "B": "A principal",
-      "C": "A businessman",
-      "D": "A historian"
-    },
-    "answer": "B",
-    "explanation": "Mr Bepo is the principal at Stardom Schools, Lekki.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-071610",
-    "subject": "English",
-    "year": "2025",
-    "question": "What is the main challenge that Mr Bepo faces in the novel?",
-    "options": {
-      "A": "Convincing parents to enrol their children",
-      "B": "Managing the school's finances",
-      "C": "Balancing his career with pressure to migrate",
-      "D": "Starting his own school"
-    },
-    "answer": "C",
-    "explanation": "The central challenge that Mr Bepo faces is the intense pressure to migrate to the UK even when he wants to stay at Stardom School to finish the good work he started. The novel begins with the dramatic incident at the morning assembly where he bursts into tears when he is reminded of the fact that he will be leaving for the UK soon. The story ends with his return to Stardom Schools after he made the decision not to go to the UK.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-071611",
-    "subject": "English",
-    "year": "2025",
-    "question": "What theme is predominantly explored in the novel?",
-    "options": {
-      "A": "Betrayal",
-      "B": "Political corruption",
-      "C": "Love and relationships",
-      "D": "Migration and identity"
-    },
-    "answer": "D",
-    "explanation": "The predominant theme in the novel is migration and identity. The author uses Mr Bepo's experiences as well as stories of migrants to other countries including the UK, Canada and USA to explore how the good and bad sides of relocating abroad and the resulting question of identity.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-071612",
-    "subject": "English",
-    "year": "2025",
-    "question": "Which teacher is known for the use of witty remarks in the novel?",
-    "options": {
-      "A": "Mrs Ibidun Gloss",
-      "B": "Mrs Grace Apeh",
-      "C": "Mr Audu",
-      "D": "Mr Amos"
-    },
-    "answer": "C",
-    "explanation": "Mr Audu, the Fina Arts teacher, is known for his well-timed witty remark. In chapter 1 of the novel, he refers to the MD as \"a witch and a wizard rolled into one\". He is also the one who coined the name \"The Lekki Headmaster\" for Mr Bepo.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
     "id": "engl-071613",
     "subject": "English",
     "year": "2025",
@@ -1328,22 +464,6 @@
     "exam_type": "JAMB UTME"
   },
   {
-    "id": "engl-071615",
-    "subject": "English",
-    "year": "2025",
-    "question": "What led to the conflict during the prefect election speech?",
-    "options": {
-      "A": "Banky insulted Tosh's father",
-      "B": "Banky attempted to bribe the judges",
-      "C": "Tosh's mom accused the school of favouritism",
-      "D": "Bepo intervened in the voting process"
-    },
-    "answer": "A",
-    "explanation": "The conflict arose during Speech Day when Banky said: \"Instead of voting for the son of an ex-convict, cast your vote for me...\" This can be found on page 42 of the novel.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
     "id": "engl-071616",
     "subject": "English",
     "year": "2025",
@@ -1356,70 +476,6 @@
     },
     "answer": "C",
     "explanation": "The school's Invention Club was working on a phone-making initiative. This can be found on page 43 of the novel.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-071617",
-    "subject": "English",
-    "year": "2025",
-    "question": "What significant historical location did the students visit in Badagry?",
-    "options": {
-      "A": "First Storey Building",
-      "B": "Slave Market",
-      "C": "Point of No Return",
-      "D": "All of the above"
-    },
-    "answer": "D",
-    "explanation": "The students at stardom school visited the First Storey Building in Nigeria, the Slave Market and the Point of No Return, the Seriki Abass Slave Museum as well as other historical sights in Badagry. This can be found on page 46 of the novel.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-071618",
-    "subject": "English",
-    "year": "2025",
-    "question": "What tourist attractions in Bauchi did the students explore?",
-    "options": {
-      "A": "Ikogosi Warm Springs",
-      "B": "Erin Ijesha Waterfalls",
-      "C": "Arinta Waterfalls",
-      "D": "Yakari Games Reserve"
-    },
-    "answer": "D",
-    "explanation": "The Yakari Games Reserve is located in Bauchi. It is one of the locations that the Stardom students have been to. This can be found on page 45 of the novel.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-071620",
-    "subject": "English",
-    "year": "2025",
-    "question": "What was the major challenge that Bepo faced during his NIN validation?",
-    "options": {
-      "A": "Corruption among officials",
-      "B": "Long queues",
-      "C": "Poor networks",
-      "D": "None of the above"
-    },
-    "answer": "C",
-    "explanation": "Bepo had a nasty experience at the NIN office because the network glitches were terrible. This can be found on page 53 of the novel.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-071621",
-    "subject": "English",
-    "year": "2025",
-    "question": "What performances during the send-off caused Bepo to become deeply emotional?",
-    "options": {
-      "A": "The Bata dance",
-      "B": "The Atilogwu dance",
-      "C": "The Canoe dance",
-      "D": "The Koroso dance"
-    },
-    "answer": "C",
-    "explanation": "The Canoe dance is a dance of the Badagry people. The performance reminds him of his time at the Heritage Museum in Badagry and he his reminded of the brutal treatment of slaves by the white men. This makes him emotional. This can be found on page 55-56 of the novel.",
     "source": "myschool.ng",
     "exam_type": "JAMB UTME"
   },
@@ -1456,166 +512,6 @@
     "exam_type": "JAMB UTME"
   },
   {
-    "id": "engl-071624",
-    "subject": "English",
-    "year": "2025",
-    "question": "What was Bepo's relationship with Mrs Ibidun Gloss?",
-    "options": {
-      "A": "She was his supervisor",
-      "B": "She was his rival",
-      "C": "She deeply respected and appreciated his contributions",
-      "D": "She criticised his decisions frequently"
-    },
-    "answer": "A",
-    "explanation": "Mrs. Ibidun Gloss was the Managing Director (MD) of Stardom Schools, which means she was Mr. Bepo’s direct supervisor. As the head of the school’s administration, she had the authority to oversee his work, make key decisions, and evaluate his performance.\n While she respected and valued Mr. Bepo’s contributions, their relationship was first and foremost a professional one, where she had the final say on school matters. Therefore, the most accurate answer is that she was his supervisor rather than simply an admirer of his work.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-071625",
-    "subject": "English",
-    "year": "2025",
-    "question": "What caused Mr Bepo's emotional breakdown during the school assembly?",
-    "options": {
-      "A": "A student's rude behaviour",
-      "B": "Financial troubles at the school",
-      "C": "His upcoming relocation to the UK",
-      "D": "A conflict with the MD"
-    },
-    "answer": "C",
-    "explanation": "Mr. Bepo’s breakdown was due to internal conflict and pressure to leave Stardom Schools for the UK. This can be found on page 10 of the novel where the reason for his breakdown is finally revealed.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-071626",
-    "subject": "English",
-    "year": "2025",
-    "question": "What is the boarding fee per session at Stardom Schools?",
-    "options": {
-      "A": "₦150,000",
-      "B": "₦165,000",
-      "C": "₦250,000",
-      "D": "₦200,000"
-    },
-    "answer": "B",
-    "explanation": "The boarding fee is N165,000 per session. This is a reduction from the original N250,000. This can be found on page 6 of the novel.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-071627",
-    "subject": "English",
-    "year": "2025",
-    "question": "Why was the boarding fee at Stardom Schools reduced?",
-    "options": {
-      "A": "To attract more parents",
-      "B": "To improve facilities",
-      "C": "To meet government regulations",
-      "D": "To reduce student lateness"
-    },
-    "answer": "D",
-    "explanation": "The boarding fee at Stardom school was reduced as a strategy to encourage punctuality among students. A lot of the students live very far away from school and so are not able to make it on time. The reduction of the boarding fees allowed a lot of parents to afford to enrol their students at the boarding houses. This can be found on page 6 of the novel.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-071628",
-    "subject": "English",
-    "year": "2025",
-    "question": "The theme central to the novel is",
-    "options": {
-      "A": "The corruption in the Nigerian education system",
-      "B": "The struggles of students in private schools",
-      "C": "The decline of traditional Nigerian values",
-      "D": "The challenges of migration and identity"
-    },
-    "answer": "D",
-    "explanation": "The novel's central focus is the discussion of migration challenges and the crisis of identity. Bepo, as he prepares to relocate abroad, contemplates the different tales of those who migrated abroad. He also considered the impact this migration has on his identity. At the Heritage Museum in Badagry, he is reminded of the brutal history of slavery and feels that this voluntary migration to the lands of those who once colonised us is a form of \"new slavery\".",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-071629",
-    "subject": "English",
-    "year": "2025",
-    "question": "How does The Lekki Headmaster portray the issue of \"Japa\"?",
-    "options": {
-      "A": "As a necessary step for career growth",
-      "B": "As a personal and moral dilemma",
-      "C": "As a privilege for the wealthy",
-      "D": "As an easy decision for most Nigerians"
-    },
-    "answer": "B",
-    "explanation": "The novel portrays the \"Japa\" issue as a personal and moral dilemma. The protagonist's journey throughout the novel is a personal journey. He contemplates every step he has made in both his personal and professional life to see how far he has come and to determine whether or not it would be a good idea to relocate abroad. Bepo understands that, on the one hand, travelling abroad has its benefits, such as increased pay, access to better healthcare and being closer to his family. But, he also understands that leaving Nigeria would mean abandoning his students whom he had nurtured. This is the personal and moral dilemma that most Nigerians face when they try to decide whether or not to relocate abroad.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-071630",
-    "subject": "English",
-    "year": "2025",
-    "question": "What is the central physical setting of the novel?",
-    "options": {
-      "A": "Beesway Group of School",
-      "B": "Black Heritage Museum, Badagry",
-      "C": "Stardom Schools, Lagos",
-      "D": "Murtala Muhammed Airport, Lagos"
-    },
-    "answer": "C",
-    "explanation": "The central physical setting of the novel is Stardom Schools, Lagos. It is here that most of the events in the novel occur.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-071631",
-    "subject": "English",
-    "year": "2025",
-    "question": "Which setting in the novel serves as a point of psychological conflict for Bepo?",
-    "options": {
-      "A": "The school assembly hall",
-      "B": "Black Heritage Museum, Badagry",
-      "C": "The Vice Principal's office",
-      "D": "His home in Ikeja"
-    },
-    "answer": "B",
-    "explanation": "The setting that serves as a source of psychological conflict for Bepo is the Black Heritage Museum in Badagry. Here, he contemplates the brutal history of black slaves and begins to draw a parallel between this history and the contemporary voluntary migration of Nigerians to countries of those who once colonised us. This becomes a source of psychological conflict for Bepo.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-071632",
-    "subject": "English",
-    "year": "2025",
-    "question": "What narrative technique is commonly used in The Lekki Headmaster?",
-    "options": {
-      "A": "Flashback",
-      "B": "Myth",
-      "C": "Foreshadowing",
-      "D": "First-person narration"
-    },
-    "answer": "A",
-    "explanation": "The most common narrative technique used in the novel is flashback. The writer uses this technique to relate events that happened in the past to the readers.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-072223",
-    "subject": "English",
-    "year": "2025",
-    "question": "What was Mr Bepo's long-term professional goal before considering migration?",
-    "options": {
-      "A": "Becoming the MD of Stardom Schools",
-      "B": "Starting his own school",
-      "C": "Writing a book on educational reform",
-      "D": "Retiring early and moving to his hometown"
-    },
-    "answer": "B",
-    "explanation": "This can be page 12 of the novel where it is revealed that Bepo, amongst other things, has thought of establishing his own school after having garnered a lot of experience in teaching and school management. His only fear was if he would have enough money to \"float a standard school, given the taste he had already imbibed at Stardom.\"\n He had initially built a school - \"Fruitful Future\" but it had crumbled due to socio-economic challenges in the location.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
     "id": "engl-072224",
     "subject": "English",
     "year": "2025",
@@ -1628,22 +524,6 @@
     },
     "answer": "A",
     "explanation": "Chief Ogba, Tosh's father, demanded that Banky and his parents write separate letters of apology to both him and his son. He also insisted that the letters be published in the school magazine. This was after Banky had called Tosh \"the son of an ex-convict\" during his speech for the position of Social prefect. This can be found on page 43 of the novel.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-072225",
-    "subject": "English",
-    "year": "2025",
-    "question": "How does the novel use irony to critique migration?",
-    "options": {
-      "A": "It shows how people regret leaving Nigeria.",
-      "B": "It portrays Nigerian schools as superior to foreign institutions.",
-      "C": "It contrasts the excitement of moving abroad with the struggles people face when they get there.",
-      "D": "It portrays that migration is always a failure."
-    },
-    "answer": "C",
-    "explanation": "Irony is a powerful tool in the novel, used to critique societal norms and highlight the contradictions in modern Nigerian life. Bepo reflects on the irony of Africans willingly migrating to the countries of their former colonial masters, describing this as a “new slavery.” The tales of Nigerians thriving or struggling abroad illustrate the irony of migration dreams. Stories like Jare’s regret over leaving a banking job to care for the elderly in London highlight the unpredictability of these pursuits.",
     "source": "myschool.ng",
     "exam_type": "JAMB UTME"
   },
@@ -1664,54 +544,6 @@
     "exam_type": "JAMB UTME"
   },
   {
-    "id": "engl-072227",
-    "subject": "English",
-    "year": "2025",
-    "question": "Who makes up the board of Stardom Schools?",
-    "options": {
-      "A": "Independent education experts",
-      "B": "A mix of educators and business investors",
-      "C": "The MD's family members",
-      "D": "Parents and essential stakeholders"
-    },
-    "answer": "C",
-    "explanation": "The Board of Directors at Stardom Schools is made up of the MD's family members: the chairman, Chief Mrs Solape Bayo is the MD's mother, Martins Bayo is a non-executive director; and Oya Bayo, the last born, was the board's secretary. This can be found on page 26 of the novel.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-072228",
-    "subject": "English",
-    "year": "2025",
-    "question": "What did Bepo do before meeting with the director of Beesway the morning after he encountered the ritual practice?",
-    "options": {
-      "A": "He informed the police about the ritual activities.",
-      "B": "He prayed for protection.",
-      "C": "He moved his belongings out of the school.",
-      "D": "He wrote a resignation letter."
-    },
-    "answer": "C",
-    "explanation": "Bepo moved his belongings out of his room and the staff room the next morning before he went to see the director. This can be found on page 40 of the novel.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-072229",
-    "subject": "English",
-    "year": "2025",
-    "question": "Which poem came to Bepo's mind on his way to renew his passport?",
-    "options": {
-      "A": "Ibadan by J.P Clark",
-      "B": "Night Rain by J.P Clark",
-      "C": "Abiku by Wole Soyinka",
-      "D": "Vanity by Birago Diop"
-    },
-    "answer": "A",
-    "explanation": "Bepo recalls the poem titled \"Ibadan\" by J.P. Clark as he journeyed through the capital city on his way to renew his passport. The poem gives an apt description of the Ibadan landscape that he sees as the Sienna he was in reached the top of the hilly bridge after Bere.\n Ibadan, grinning splash of rust\n and gold-flung and scattered among\n seven hills like broken china in the sun.\n This can be found on page 51 of the novel.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
     "id": "engl-072234",
     "subject": "English",
     "year": "2025",
@@ -1728,70 +560,6 @@
     "exam_type": "JAMB UTME"
   },
   {
-    "id": "engl-072235",
-    "subject": "English",
-    "year": "2025",
-    "question": "Which of the following is NOT one of Bepo's ideas about teaching?",
-    "options": {
-      "A": "Education should be student-centered",
-      "B": "Excursions enhance the learning experience",
-      "C": "Teachers should maintain a strict authoritarian approach",
-      "D": "Learning should be hands-on and engaging"
-    },
-    "answer": "C",
-    "explanation": "Bepo believes that learning should focus on the growth and development of the students. He focuses on imparting the knowledge that the students need to be able to thrive when they get out into the world. He also believes that learning should be hands-on and engaging as he constantly encourages doing extra-curriculars that help students apply the knowledge they learnt in practical situations. This can be seen in the phone-making initiative that he had hoped to see to the end before he relocated to the UK. Finally, he believes that excursions can enhance the learning experience. He took the students out on excursions so that they can have a solid knowledge of the Nigerian environment before they travelled abroad to further their education. However, he does not believe in maintaining a strict authoritarian approach. He rather believes in resolving conflicts amicably.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-072236",
-    "subject": "English",
-    "year": "2025",
-    "question": "Why did Bepo choose to renew his passport in Ibadan?",
-    "options": {
-      "A": "It was more expensive to renew it in Lagos",
-      "B": "He wanted to avoid the long queues in Lagos",
-      "C": "He had family in Ibadan",
-      "D": "He was transferred to the office in Ibadan"
-    },
-    "answer": "B",
-    "explanation": "Bepo chose to renew his passport in Ibadan because there were longer queues in Lagos and paying to expedite the process could cost up to N200,000 to N250,000. He heard that he could travel to neighbouring states like Ogun, Oyo, Osun and Kwara where there would be less crowd; and so he settled for Ibadan. This can be found on page 48 of the novel.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-072237",
-    "subject": "English",
-    "year": "2025",
-    "question": "Why did Stardom School stop the usual democratic election process for prefects?",
-    "options": {
-      "A": "Some students were engaging in negative campaigning",
-      "B": "The school wanted teachers to appoint the prefects instead.",
-      "C": "The Ministry of Education mandated a new selection process",
-      "D": "Parents demanded to be involved in selecting the prefects"
-    },
-    "answer": "A",
-    "explanation": "The usual democratic process of election of prefects was suspended at Stardom Schools because of the incident between Banky and Tosh. During Speech Day, Banky had said: \"Instead of voting for the son of an ex-convict, cast your vote for me. You will never regret.\" He said this as part of his campaign and was directed at Tosh. This negative campaigning led to a chain of events including the suspension of this process of democratic election. This can be found on page 42 of the novel.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-072238",
-    "subject": "English",
-    "year": "2025",
-    "question": "Why did Bepo spend the electricity tariff money he collected from his tenants?",
-    "options": {
-      "A": "He was out of a job and had no savings.",
-      "B": "He needed to pay for his child's school fees",
-      "C": "He used it for urgent medical expenses",
-      "D": "He mistakenly misplaced the money"
-    },
-    "answer": "A",
-    "explanation": "This is one of the most embarrassing actions he has undertaken, according to the novel. When Bepo was out of a job and had no savings or no new employment in sight, he spent the N2,500 electricity tariff he collected on behalf of the tenants in his compound in Iyana Ipaja. This can be found on page 28 of the novel.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
     "id": "engl-072239",
     "subject": "English",
     "year": "2025",
@@ -1804,55 +572,6 @@
     },
     "answer": "A",
     "explanation": "Mrs Ignatius learned different Yoruba braids like Suku, Onilegogoro and Kojusoko in preparation for her family's migration to Canada. She had learnt that learning this kind of skill would fetch a lot of money in Canada that could be used to support the family. This can be found on page 20 of the novel.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-072240",
-    "subject": "English",
-    "year": "2025",
-    "question": "What did Bepo's fellow tenant, Iya Matthew, pour on his head after he had embezzled the compound's electricity tariff?",
-    "options": {
-      "A": "A bowl of pie",
-      "B": "A bucket of water",
-      "C": "A bowl of elubo",
-      "D": "Fistfuls of sand"
-    },
-    "answer": "C",
-    "explanation": "Iya Matthew had grabbed a full bowl of elubo or cassava powder and dunked it on his head after the tenants discovered what Bepo had done. This can be found on page 28 of the novel.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-072241",
-    "subject": "English",
-    "year": "2025",
-    "question": "What was the topic of the debate at Bepo's send-off?",
-    "options": {
-      "A": "Migration: A curse or a blessing?",
-      "B": "Who shapes the future: Teachers or parents?",
-      "C": "The arts have contributed more to national development than the science",
-      "D": "Public schools vs. private schools: Which is better?"
-    },
-    "answer": "C",
-    "explanation": "The correct answer is *C. The arts have contributed more to national development than the science*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME",
-    "needs_explanation": true
-  },
-  {
-    "id": "engl-072247",
-    "subject": "English",
-    "year": "2025",
-    "question": "What eventually happened to Mr Ogo in the novel?",
-    "options": {
-      "A": "He was arrested for murder",
-      "B": "He relocated to the UK successfully",
-      "C": "He became a pastor",
-      "D": "He opened a new private school"
-    },
-    "answer": "A",
-    "explanation": "Mr Ogo was the parent at Fruitful Future School who had recommended that Bepo engage in ritual practices that would help bring more students to the school. When Bepo rejects this offer, Mr Ogo withdraws his children from the school. However, ten years later, when Bepo is watching the evening news, he discovers that Mr Ogo has been arrested for the murder of a civil servant, a woman who had consulted him to help with her infertility. During the course of the treatment, Mr Ogo had collected a total of N9 million as a fee with no tangible results.\n When the woman confronts him about this and threatens to report him to the police, he invites her to his house and murders her. This can be found on page 39 of the novel.",
     "source": "myschool.ng",
     "exam_type": "JAMB UTME"
   },
@@ -1885,134 +604,6 @@
     },
     "answer": "C",
     "explanation": "Henry Townsend built the first-storey building in Nigeria in 1846. It is where Ajayi Crowther stayed and made the first translation of the Yoruba Bible. This can be found on page 46 of the novel.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-072250",
-    "subject": "English",
-    "year": "2025",
-    "question": "What does Bepo mean by the term \"new slavery\"?",
-    "options": {
-      "A": "The forced labour system in Nigerian schools",
-      "B": "The economic challenges of the working class brought on by bad governance",
-      "C": "The exploitation of teachers by private school owners",
-      "D": "The voluntary migration to foreign countries to join their workforce"
-    },
-    "answer": "D",
-    "explanation": "According to Bepo, \"new slavery\" is when \"Africans themselves, especially Nigerians, in japa fit, voluntarily and desperately [walk] into the workforce of who seemed to be the yester masters\". This means that we Africans, who are migrating, are voluntarily engaging in a new kind of slavery. This can be found on page 47 of the novel.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-072251",
-    "subject": "English",
-    "year": "2025",
-    "question": "What is the name of the passport office that Bepo plans to visit to renew his passport?",
-    "options": {
-      "A": "Mokola Passport Centre",
-      "B": "Agodi-Gate Passport Office",
-      "C": "Dugbe Immigration Office",
-      "D": "Bodija Passport Centre"
-    },
-    "answer": "B",
-    "explanation": "The name of the passport office in Ibadan is the Agodi-Gate Passport Office. This can be found on page 49 of the novel.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-072252",
-    "subject": "English",
-    "year": "2025",
-    "question": "What was inscribed on the banner at Bepo's send-off?",
-    "options": {
-      "A": "A Principal Like No Other",
-      "B": "For He Gave Stardom His Very Best",
-      "C": "Goodbye to our Mentor",
-      "D": "We Will Miss You, Mr Bepo!"
-    },
-    "answer": "B",
-    "explanation": "The banner had a large image of Bepo laughing gracefully and headlined FOR HE GAVE STARDOM HIS VERY BEST. It was subtitled \"Memorable Farewell for the Most Committed Principal, Adewale Adebepo\". This can be found on page 54 of the novel.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-072253",
-    "subject": "English",
-    "year": "2025",
-    "question": "What position did Bepo apply for when he first came to Stardom Schools?",
-    "options": {
-      "A": "English Teacher",
-      "B": "Head of Department",
-      "C": "Vice Principal",
-      "D": "History Teacher"
-    },
-    "answer": "A",
-    "explanation": "Mr Bepo first applied for the position of the school's English Teacher. He was to teach SSS1-3. This was revealed during the MD's farewell speech and can be found on pages 56-57 of the novel.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-072254",
-    "subject": "English",
-    "year": "2025",
-    "question": "Who did Bepo sell his car to as he planned to relocate?",
-    "options": {
-      "A": "His best friend",
-      "B": "His landlord",
-      "C": "The school's accountant",
-      "D": "Mrs Grace Apeh"
-    },
-    "answer": "C",
-    "explanation": "Mr Bepo had sold his Pathfinder Sports Utility Vehicle for N1.5 million to Stardom school's accountant, Mr Jeremi Amos. This can be found on page 60 of the novel.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-072255",
-    "subject": "English",
-    "year": "2025",
-    "question": "How much did Bepo give his landlord's children as he left for the airport?",
-    "options": {
-      "A": "₦2,000",
-      "B": "₦5000",
-      "C": "₦10,000",
-      "D": "₦7500"
-    },
-    "answer": "B",
-    "explanation": "Bepo gave the landlord's children i.e. Jide and his sister, the sum of ₦5000 as a gift before he left for the airport.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-072256",
-    "subject": "English",
-    "year": "2025",
-    "question": "What course did Bepo study at the University of Benin?",
-    "options": {
-      "A": "English Language",
-      "B": "History and Political Science",
-      "C": "English/ History Education",
-      "D": "Educational Management"
-    },
-    "answer": "C",
-    "explanation": "Bepo studied English/ History Education at the University of Benin. This can be found on page 12 of the novel.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-072257",
-    "subject": "English",
-    "year": "2025",
-    "question": "What subject was Sola teaching at Stardom Schools before she relocated to the UK?",
-    "options": {
-      "A": "English Language",
-      "B": "Home Economics",
-      "C": "Government",
-      "D": "Biology"
-    },
-    "answer": "B",
-    "explanation": "Sola was the Home Economics teacher at Stardom Schools before she relocated to the UK. This can be found on page 15 of the novel.",
     "source": "myschool.ng",
     "exam_type": "JAMB UTME"
   },
@@ -2097,38 +688,6 @@
     "exam_type": "JAMB UTME"
   },
   {
-    "id": "engl-072290",
-    "subject": "English",
-    "year": "2025",
-    "question": "What attitude do most teachers display towards Bepo's reluctance to relocate?",
-    "options": {
-      "A": "empathy and support",
-      "B": "criticism and dismissiveness",
-      "C": "respect and admiration",
-      "D": "indifference"
-    },
-    "answer": "B",
-    "explanation": "Many of Bepo's colleagues view his hesitation to relocate as irrational. They find it funny and think it stupid to pass on such a \"golden opportunity\". This can be inferred from the descriptions on pages 10 and 11.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-072291",
-    "subject": "English",
-    "year": "2025",
-    "question": "Why did the students expect comments from the principal after Ikenna's speech?",
-    "options": {
-      "A": "It was standard procedure at Stardom Schools",
-      "B": "Ikenna made a factual error",
-      "C": "The principal always appreciated students after such good speeches",
-      "D": "The speech was too long"
-    },
-    "answer": "C",
-    "explanation": "Mr Bepo was always known for praising such efforts. This can be inferred from the description on pages 7-8 of the novel.\n \"On a day like this, he would be on top of the world. He would regard Ikenna's outing as evidence of a good education Stardom offered, and which he believed every Nigerian child deserved. The students also expected him to highlight some terms Ikenna might not have articulated so well...\" (page 7-8).",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
     "id": "engl-072292",
     "subject": "English",
     "year": "2025",
@@ -2161,86 +720,6 @@
     "exam_type": "JAMB UTME"
   },
   {
-    "id": "engl-072294",
-    "subject": "English",
-    "year": "2025",
-    "question": "The overall tone of the story can be described as",
-    "options": {
-      "A": "Joyful",
-      "B": "Reflective",
-      "C": "Mysterious",
-      "D": "Suspenseful"
-    },
-    "answer": "B",
-    "explanation": "The story strikes a balance between a reflective sadness, stemming from Bepo's emotional turmoil, and warm character insights. Bepo grapples with the decision of whether to leave his students for a trip to the UK. His visit to the Badagry Heritage Slave Museum becomes a pivotal moment as it prompts him to reflect on the idea of \"new slavery.\" This reflection leads him to the realisation that he is not ready to become one of these modern slaves; instead, he chooses to remain at Stardom School to nurture his students.\n Throughout the narrative, a melancholic atmosphere persists. It begins with Bepo's emotional breakdown during the assembly and continues as he contemplates various migration stories, particularly those of individuals who were unsuccessful in their migration attempts. Insights from these different people encourage him to be more reflective and to think critically about this important relocation decision.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-072295",
-    "subject": "English",
-    "year": "2025",
-    "question": "Why did Mr. Bepo finally decide to leave Nigeria?",
-    "options": {
-      "A": "To pursue further education",
-      "B": "Due to unresolved conflict",
-      "C": "To reunite with his family and avoid marital collapse",
-      "D": "To escape insecurity"
-    },
-    "answer": "C",
-    "explanation": "Bepo succumbed to family pressure; his wife and daughters had already moved to the UK, and his hesitation was straining their relationship. This can be found on page 10 of the novel.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-072296",
-    "subject": "English",
-    "year": "2025",
-    "question": "What was unique about Bepo’s initial job interview at Stardom?",
-    "options": {
-      "A": "It was done over the phone",
-      "B": "He tested in mathematics",
-      "C": "He was interviewed by the founder",
-      "D": "He had to bribe the MD's father"
-    },
-    "answer": "C",
-    "explanation": "The founder, Chief Aje, hired Bepo personally after a one-on-one discussion, unlike many others who faced the school's interview panels. This can be found on page 56 of the novel.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-072297",
-    "subject": "English",
-    "year": "2025",
-    "question": "What is the name of the director of Beesway Group of School?",
-    "options": {
-      "A": "Mr Ogo",
-      "B": "Mr Meko",
-      "C": "Mr Oyelana",
-      "D": "Mr Komaiko"
-    },
-    "answer": "B",
-    "explanation": "Mr Egi Meko is the founder of Beesway Group of School, the school that Mr Bepo worked in before he came to Stardom. He was the one who laughed off Bepo's correction of the phrase \"Group of School\" and refused to change the school's name. This can be found on page 34 of the novel.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-072298",
-    "subject": "English",
-    "year": "2025",
-    "question": "What shocking behaviour did a UK student allegedly exhibit toward a Nigerian teacher, according to the novel?",
-    "options": {
-      "A": "Insulting him with 'Are you an idiot?'",
-      "B": "Spitting on him",
-      "C": "Yelling racial slurs",
-      "D": "Leaving the classroom without permission"
-    },
-    "answer": "A",
-    "explanation": "Bepo recalled the story as an example of culture shock for Nigerian teachers abroad. This can be found on page 13 of the novel where Bepo notes that he recalls reading the story of a Nigerian teacher who got settled the first day he walked into a class in a UK school and one of the students asked: \"Are you an idiot?\". Bepo, however, believes this is an isolated incident, if at all it is true, and should not deter him from relocating abroad to reunite with his family.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
     "id": "engl-072299",
     "subject": "English",
     "year": "2025",
@@ -2253,22 +732,6 @@
     },
     "answer": "C",
     "explanation": "The swift emergency response and compassionate care, including birthday gifts from doctors, touched her deeply. This can be found on page 17 of the novel.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-072300",
-    "subject": "English",
-    "year": "2025",
-    "question": "What kind of job did Akindele, the older Nigerian migrant, do when he first arrived in the US?",
-    "options": {
-      "A": "Law enforcement",
-      "B": "Clerical work",
-      "C": "IT consultancy",
-      "D": "Freight loading"
-    },
-    "answer": "D",
-    "explanation": "He worked first in freight loading, then in a correctional centre. This is one of the cautionary tales of migration that Bepo heard. It shows the constant grind in America by these immigrants. This can be found on page 18 of the novel.",
     "source": "myschool.ng",
     "exam_type": "JAMB UTME"
   },
@@ -2305,134 +768,6 @@
     "exam_type": "JAMB UTME"
   },
   {
-    "id": "engl-072303",
-    "subject": "English",
-    "year": "2025",
-    "question": "What career did Bepo's wife Seri practice abroad?",
-    "options": {
-      "A": "Nurse",
-      "B": "Pharmacist",
-      "C": "Lawyer",
-      "D": "Teacher"
-    },
-    "answer": "A",
-    "explanation": "Seri, his wife, was already working as a nurse in the UK. This can be found on page 11 of the novel.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-072304",
-    "subject": "English",
-    "year": "2025",
-    "question": "“Tears trickled out of his eyes… More tears streamed from both eyes, competitively…” is an example of—",
-    "options": {
-      "A": "Simile",
-      "B": "Metaphor",
-      "C": "Hyperbole",
-      "D": "Personification"
-    },
-    "answer": "D",
-    "explanation": "These words can be found on page 5 of the novel where they were used to describe Bepo's emotional state at the beginning of the text. Tears are personified as if they are racing or competing with each other.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-072306",
-    "subject": "English",
-    "year": "2025",
-    "question": "“He brought his palms together like a supplicant” is an example of—",
-    "options": {
-      "A": "Hyperbole",
-      "B": "Simile",
-      "C": "Irony",
-      "D": "Euphemism"
-    },
-    "answer": "B",
-    "explanation": "This is used to describe how Mr Bepo tried to shield his teary face from the view of the students and staff. It compares his posture to that of someone begging or praying using “like”. This is the use of simile. The words can be found on page 5 of the novel.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-072308",
-    "subject": "English",
-    "year": "2025",
-    "question": "The Yoruba proverb \"The Oyingbo market never finds out a certain person did not even turn up\" means",
-    "options": {
-      "A": "Traders are greedy",
-      "B": "The market is disorganised",
-      "C": "The market is always busy",
-      "D": "Prices are fixed"
-    },
-    "answer": "C",
-    "explanation": "The Yoruba proverb Oja Oyingbo ko mo' p'enikan o wa' (\"The Oyingbo market never finds out a certain person did not even turn up\") means that the market is \"ever bustling\" or always busy. The proverb can be found on page 60 of the novel. When Mr Bepo was said to have gone there to purchase some food items that his wife instructed him to bring along with him.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-072309",
-    "subject": "English",
-    "year": "2025",
-    "question": "\"If you beat my height, you can’t beat my eyes.” What was Bepo trying to communicate here?",
-    "options": {
-      "A": "Physical strength surpasses all other traits",
-      "B": "No act of cheating will go uncaught",
-      "C": "Height is the least important quality of a person",
-      "D": "A competitive spirit always guarantee victory"
-    },
-    "answer": "B",
-    "explanation": "Bepo says this whenever he is invigilating an examination. Whenever he is present, according to him, no act of cheating will go uncaught. This can be found on page 19 of the novel.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-072312",
-    "subject": "English",
-    "year": "2025",
-    "question": "Why does the narrator employ a conversational tone in the narration of Bepo's story?",
-    "options": {
-      "A": "To show multiple perspectives on the subject matter",
-      "B": "To create tension and drama",
-      "C": "To make the story imaginative",
-      "D": "To enhance relatability"
-    },
-    "answer": "D",
-    "explanation": "The friendly, conversational tone of the narrator in The Lekki Headmaster mirrors everyday Nigerian speech. This makes the story feel authentic, relatable and accessible to the reader. The reader can thus understand that the tale is a tale of everyday Nigerian life and that the subject matter applies to all of us.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-072316",
-    "subject": "English",
-    "year": "2025",
-    "question": "When the director of Beesway references the Yoruba proverb about vegetables plucked from a dumpsite, what was he trying to communicate to Bepo?",
-    "options": {
-      "A": "Vegetable are expensive",
-      "B": "People who feel guilty defend what wasn't questioned",
-      "C": "People on the bottom can be destined to do greater things",
-      "D": "Looks can be deceiving"
-    },
-    "answer": "B",
-    "explanation": "Mr Meko references the story of a hawker who plucked vegetables from a filthy dumpsite, and when a buyer calls to her, having no intention to probe the source of the product, immediately begins to assure the value of feigned quality. The hawker then retorts: \"These vegetables are not from any dumpsite\". With this proverb, Mr Meko is trying to hint at how people who feel guilty often defend what wasn't questioned.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-072317",
-    "subject": "English",
-    "year": "2025",
-    "question": "What figure of speech is used in \"He would look at the ceiling and at the faces before him, as though he had just returned from a dreamy wonderland”?",
-    "options": {
-      "A": "Personification",
-      "B": "Irony",
-      "C": "Simile",
-      "D": "Metaphor"
-    },
-    "answer": "C",
-    "explanation": "This expression can be found on page 6 of the novel, where Bepo is in a state of emotional turmoil and has been taken to the VP's office. While they are trying to inquire what the reason for his emotional outburst is, he stared at the ceiling instead. His detachment from reality is compared to the detachment one gets when they have just returned from a dreamy wonderland.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
     "id": "engl-072319",
     "subject": "English",
     "year": "2025",
@@ -2449,38 +784,6 @@
     "exam_type": "JAMB UTME"
   },
   {
-    "id": "engl-072320",
-    "subject": "English",
-    "year": "2025",
-    "question": "“...his foot-dragging over the matter had pushed his marriage to the brink.” What does \"foot-dragging\" mean as used in the novel?",
-    "options": {
-      "A": "quick decision making",
-      "B": "unneccessary excitement",
-      "C": "thoughtful consideration",
-      "D": "reluctance to act promptly"
-    },
-    "answer": "D",
-    "explanation": "\"Foot-dragging\" means delay or unwillingness to take timely action on an issue. This expression can be found on page 10 of the novel. Where the reason for Bepo's emotional outburst is eventually revealed. The character's procrastination or hesitation had a detrimental effect on his marriage and he has no other option than to succumb to their demands of relocating to the UK.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-072321",
-    "subject": "English",
-    "year": "2025",
-    "question": "Mrs. Ibidun Gloss expressed deep appreciation to Bepo for contributing what she called an \"unrivalled quota\" to the growth of Stardom. What does \"unrivalled quota\" as used in the novel mean?",
-    "options": {
-      "A": "Bepo's incomparable and exceptional contribution to the growth of the school",
-      "B": "His savings over the years which is not comparable to the contributions of others",
-      "C": "His impactful contribution to the development of the school's building",
-      "D": "His buying of a large chunk of the school's shares"
-    },
-    "answer": "A",
-    "explanation": "This expression can be found on page 56 of the novel where the MD was saying her farewell speech to Bepo, who was leaving stardom. She was trying to express her appreciation for the overwhelming and incomparable contribution that he has made to the growth of the school. The phrase \"unrivalled quota\" highlights that Bepo’s efforts were unmatched and outstanding, setting them apart from others. The word \"unrivalled\" emphasizes the uniqueness and superiority of Bepo's contribution, while \"quota\" refers to the portion or effort provided by Bepo to Stardom's growth.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
     "id": "engl-072322",
     "subject": "English",
     "year": "2025",
@@ -2493,22 +796,6 @@
     },
     "answer": "D",
     "explanation": "In J.P. Clark's \"Ibadan\":\n Ibadan, running splash of rust\n and gold-flung and scattered among\n seven hills like broken china in the sun.\n The poem makes use of metaphor in the first line where the rustiness of the roofs is compared to a \"running splash\". Simile is used with the comparison of the rusted roofs to broken china in the sun. Imagery is also used because we can picture the descriptions given in our minds. However, onomatopoeia, the use of words that imitate or resemble the sound they describe, is not used in the poem.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-072323",
-    "subject": "English",
-    "year": "2025",
-    "question": "This question is based on Kabia Alabi Garba's The Lekki Headmaster.\n The following are current socio-economic realities depicted in the novel except",
-    "options": {
-      "A": "The declining condition of Nigerian universities",
-      "B": "The Japa trend",
-      "C": "Bureaucracy",
-      "D": "The struggles of middle-class professionals"
-    },
-    "answer": "A",
-    "explanation": "The novel addresses several socio-economic realities, including the Japa trend, which describes the mass emigration of Nigerians seeking better opportunities abroad. It highlights the challenges faced by bureaucracies, particularly when obtaining essential travel documents. Additionally, it portrays the struggles of middle-class professionals, such as teachers who are often undervalued and underpaid, as well as doctors and other health workers who choose to leave the country for \"greener pastures\" due to a lack of opportunities at home.\n However, while the declining state of Nigerian universities is a significant socio-economic issue, it is not one of the themes explored in this novel.",
     "source": "myschool.ng",
     "exam_type": "JAMB UTME"
   },
@@ -2637,326 +924,6 @@
     },
     "answer": "D",
     "explanation": "In legal and diplomatic terms, the groups involved in a conflict or dispute are referred to as the parties.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-074784",
-    "subject": "English",
-    "year": "2025",
-    "question": "This question is based on Kabir Alabi Garba's The Lekki Headmaster\n The school nurse, Mrs Titi, fetched a handkerchief and offered it to him because",
-    "options": {
-      "A": "she always went about with an extra handkerchief",
-      "B": "the Physics teacher, Pastor Ope Wande, had prayed over it",
-      "C": "it was all she could do at the moment",
-      "D": "she didn't have any drug immediately available"
-    },
-    "answer": "C",
-    "explanation": "This can be found on page 5 of the novel. The principal, Mr. Bepo Adewale, was weeping uncontrollably during the morning assembly. While several staff members, including the Vice Principal, gathered around to find out what was wrong, he continued to sob freely and could not utter a word.\n Mrs. Titi (Nurse Titi) offered the handkerchief to him because he was a \"weeper\" in that moment of distress, and along with other staff, she began helping him back to his office as they were unable to get him to stop crying or explain his plight.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-074785",
-    "subject": "English",
-    "year": "2025",
-    "question": "This question is based on Kabir Alabi Garba's The Lekki Headmaster.\n \"Red-tapism is found everywhere\" means",
-    "options": {
-      "A": "Excessive official formality is everywhere",
-      "B": "Red tape worm is found everywhere",
-      "C": "Red tapes are everywhere",
-      "D": "Official formality is everywhere"
-    },
-    "answer": "A",
-    "explanation": "In the novel, this concept is illustrated through Mr. Bepo’s experience while trying to renew his international passport:\n The term refers to excessive bureaucracy or adherence to official rules and formalities that prevent or delay action.\n Bepo faced numerous hurdles, including tales of new rules, hassles for applicants, and the non-availability of booklets. Although the government claimed the process could be done online without bribes, Bepo found that the online system was deliberately slow or erratic to frustrate applicants. Because of these excessive formalities, Bepo felt forced to use an \"agent\" to bypass the crowd and expedite the capturing process.\n This whole ordeal can be found in chapter 10 of the novel.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-074786",
-    "subject": "English",
-    "year": "2025",
-    "question": "This question is based on Kabir Garba's The Lekki Headmaster\n 'If you beat my height, you can't beat my eyes' is a statement by",
-    "options": {
-      "A": "Audu",
-      "B": "Ayesoro",
-      "C": "Grace",
-      "D": "Bepo"
-    },
-    "answer": "D",
-    "explanation": "Bepo told students jovially that he was created to be a principal. He believed that because of his six-footer height and prominent eyeballs, no act of cheating could go uncaught. He would declare, \"If you beat my height, you can't beat my eyes,\" whenever he was supervising an exam. This can be found on page 19 of the novel.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-074787",
-    "subject": "English",
-    "year": "2025",
-    "question": "This question is based on Kabir Garba's The Lekki Headmaster.\n How did Sola and her husband travel to London from Manchester every day?",
-    "options": {
-      "A": "by rail",
-      "B": "by road",
-      "C": "by sea",
-      "D": "by air"
-    },
-    "answer": "A",
-    "explanation": "Sola explained to Bepo that they lived in Manchester because they could not afford the high rents in London.She mentioned that travel by rail from Manchester to London was about 30 minutes. This can be found on page 16 of the novel",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-074788",
-    "subject": "English",
-    "year": "2025",
-    "question": "This question is based on Kabir Garba's The Lekki Headmaster\n \"Yes....That is what you paid the extra amount for. If you had followed the normal channel, you would still be there with them.\"\n To whom was this said?",
-    "options": {
-      "A": "Bepo",
-      "B": "Mrs Ladele",
-      "C": "Tai",
-      "D": "Mr Ogo"
-    },
-    "answer": "A",
-    "explanation": "This was said to Bepo by a passport officer in Ibadan after he paid an extra amount to expedite his passport renewal. The officer confirmed that the extra payment allowed Bepo to bypass the large crowd following the \"normal channel.\" This can be found on page 52 of the novel.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-074789",
-    "subject": "English",
-    "year": "2025",
-    "question": "This question is based on Kabir Garba's The Lekki Headmaster.\n \"So, you have taken your madness to this level?\"\n Where was the statement made?",
-    "options": {
-      "A": "In Bepo's house",
-      "B": "At the airport",
-      "C": "At Stardom School",
-      "D": "At Beesway School"
-    },
-    "answer": "D",
-    "explanation": "This statement was made by the director of Beesway Group of School, Mr. Egi Meko, to Bepo. Meko accused Bepo of plotting to destroy the school by discussing a grammatical error in the school's name with a parent during a PTA meeting. This can be found on page 35 of the novel.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-074790",
-    "subject": "English",
-    "year": "2025",
-    "question": "This question is based on Kabir Garba's The Lekki Headmaster.\n Bepo considered establishing a school because",
-    "options": {
-      "A": "he considers it lucrative",
-      "B": "his friends advised him to",
-      "C": "his father was a headmaster",
-      "D": "of his passion for education"
-    },
-    "answer": "D",
-    "explanation": "Bepo would not mind establishing his own school because he had \"garnered a lot of experience about teaching and school management\" and it would give him an \"opportunity to push his passion for moulding the young\". This can be found on page 12 of the novel.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-074791",
-    "subject": "English",
-    "year": "2025",
-    "question": "This question is based on Kabir Garba's The Lekki Headmaster.\n Bibi's scream diverted Mrs Ladele's attention from a movie on",
-    "options": {
-      "A": "socio-economic problems",
-      "B": "politics",
-      "C": "money ritual",
-      "D": "infidelity in marriage"
-    },
-    "answer": "D",
-    "explanation": "Mrs. Ladele was watching a movie where she was captivated by an \"imminent bubble burst.\" Unknown to the doctor in the film, the doctor's husband was responsible for the pregnancy of the doctor's best friend. Mrs. Ladele was watching this painful truth unfold when she heard Bibi's scream. This can be found on page 22 of the novel.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-074792",
-    "subject": "English",
-    "year": "2025",
-    "question": "This question is based on Kabir Garba's The Lekki Headmaster.\n Bepo's retirement plan suggests that he was",
-    "options": {
-      "A": "an unambitious man",
-      "B": "an unreasonable man",
-      "C": "a vain fellow",
-      "D": "a thoughtful man"
-    },
-    "answer": "D",
-    "explanation": "Bepo began attending entrepreneurship seminars and planning for life after age 55, showing he was \"thinking seriously\" and had \"pictured himself\" in a position to employ others and pay taxes. This can be found on page 11 of the novel.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-074793",
-    "subject": "English",
-    "year": "2025",
-    "question": "This question is based on Kabir Garba's The Lekki Headmaster.\n What did Bepo believe was crucial for success in the transportation business?",
-    "options": {
-      "A": "Finding trustworthy drivers",
-      "B": "Having money to bribe policemen",
-      "C": "Finding expert drivers",
-      "D": "Getting a quality vehicle"
-    },
-    "answer": "A",
-    "explanation": "Bepo believed that a major challenge in transportation was that many commercial drivers lacked enlightened business practices and were not trustworthy, which ruined the business dream. This can be found on page 12 of the novel.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-074794",
-    "subject": "English",
-    "year": "2025",
-    "question": "This question is based on Kabir Garba's The Lekki Headmaster.\n What was the essence of open days at Stardom Schools?",
-    "options": {
-      "A": "to allow students to rest",
-      "B": "to subject teachers to tests",
-      "C": "to update parents on academic activities",
-      "D": "to give teachers an opportunity to relax"
-    },
-    "answer": "C",
-    "explanation": "For the management of Stardom Schools, Open Days served as an important opportunity to update parents on academic activities. It was a day intended for staff to have personal encounters with parents, which the school encouraged and sometimes compelled. While it was a time for parents to give gifts to specific staff , it was also a day when teachers expected to receive various complaints from parents. This can be found on page 27 of the novel.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-074795",
-    "subject": "English",
-    "year": "2025",
-    "question": "This question is based on Kabir Garba's The Lekki Headmaster.\n One of the challenges faced in General Hospitals cited in the novel is",
-    "options": {
-      "A": "large crowds",
-      "B": "bad smell",
-      "C": "theft",
-      "D": "high costs"
-    },
-    "answer": "A",
-    "explanation": "The text notes that many people had reservations about government (general) hospitals. They dread them because of the large crowds they attracted. These hospitals were also described as being bogged down by inefficiency and corruption, often leaving doctors overwhelmed. This can be found on page 22 of the novel.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-074796",
-    "subject": "English",
-    "year": "2025",
-    "question": "This question is based on Kabir Garba's The Lekki Headmaster\n The contestant for the position of a prefect must have spent ... in the school.",
-    "options": {
-      "A": "a session",
-      "B": "three sessions",
-      "C": "four sessions",
-      "D": "two sessions"
-    },
-    "answer": "D",
-    "explanation": "To be an aspirant for a prefect position at Stardom Schools, the student must have been in the school for up to two sessions. Additionally, the contestant was expected to have a good moral history, be above average academically and must not owe any school fees. This can be found on page 41 of the novel.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-074797",
-    "subject": "English",
-    "year": "2025",
-    "question": "This question is based on Kabir Garba's The Lekki Headmaster.\n Bibi is always scared of Mr Ayesoro because of his",
-    "options": {
-      "A": "stern look",
-      "B": "maltreatment",
-      "C": "constant abuse",
-      "D": "tribal marks"
-    },
-    "answer": "D",
-    "explanation": "Bibi was scared of Mr. Ayesoro because of the deep tribal marks he flaunted on his face. Because of these prominent incisions, students nicknamed him \"Mr. Owala,\" a derogatory term for a person with wild facial marks. This can be found on page 22 of the novel.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-074798",
-    "subject": "English",
-    "year": "2025",
-    "question": "This question is based on Kabir Garba's The Lekki Headmaster.\n The stories of Nigerian migrants such as Sola, Hope, Riike and Akindele showed that, for thos who have 'ja pa'",
-    "options": {
-      "A": "it is the final goodbye to Nigeria",
-      "B": "those still in Nigeria are wasting their time",
-      "C": "life is not a bed of roses",
-      "D": "there is no cause for alarm"
-    },
-    "answer": "C",
-    "explanation": "The collective stories of these migrants demonstrated that moving abroad (the \"ja pa\" phenomenon) involves significant struggles. Hope was abandoned by his wife and lost his sponsorship. Akindele described the exhaustion of working \"for every dime\" and every \"cent,\" noting there is no easy job in America. Sola lived in cramped, non-furnished housing and changed jobs frequently just to survive. These tales can be found in chapter 3 of the novel.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-074799",
-    "subject": "English",
-    "year": "2025",
-    "question": "This question is based on Kabir Garba's The Lekki Headmaster.\n Why was the Government teacher named 'Owala'?",
-    "options": {
-      "A": "he loved to sing",
-      "B": "he had wild face marks",
-      "C": "he was abusive",
-      "D": "he had a compelling voice"
-    },
-    "answer": "B",
-    "explanation": "\"Owala\" is a derogatory Yoruba appellation for a person with wild facial marks. Mr. Ayesoro was popular for the deep tribal marks he flaunted on his face. This can be found on page 22 of the novel.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-074800",
-    "subject": "English",
-    "year": "2025",
-    "question": "This question is based on Kabir Garba's The Lekki Headmaster\n How did Stardom Schools curb late-coming?",
-    "options": {
-      "A": "By reducing boarding fees",
-      "B": "By publishing names of latecomers in the school magazine",
-      "C": "Through severe punishment for latecomers",
-      "D": "Through repeated meetings with parents"
-    },
-    "answer": "A",
-    "explanation": "Stardom Schools managed to greatly reduce lateness by lowering its boarding fees from N250,000 to N165,000 per session. This incentive led over 80 percent of parents to move their children to the boarding house, resulting in almost all students arriving by 7:45am for assembly. This can be found on page 6 of the novel.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-074801",
-    "subject": "English",
-    "year": "2025",
-    "question": "This question is based on Kabir Garba's The Lekki Headmaster.\n Bepo worked in Stardom for over",
-    "options": {
-      "A": "two decades",
-      "B": "three decades",
-      "C": "five decades",
-      "D": "one decade"
-    },
-    "answer": "A",
-    "explanation": "Mr. Bepo had been an inspiring pillar at Stardom for 24 years (which is over two decades). This can be found on page 56 of the novel.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-074802",
-    "subject": "English",
-    "year": "2025",
-    "question": "The question is based on Kabir Garba's The Lekki Headmaster.\n What joke did Bepo tell his students concerning his big eyes?",
-    "options": {
-      "A": "his big eyes will always catch whoever was cheating",
-      "B": "he said the eyes were always open even when he slept",
-      "C": "Bepo said he was also an eye-master",
-      "D": "he said his mum ate an owl when she carried his pregnancy"
-    },
-    "answer": "A",
-    "explanation": "Bepo jovially told his students that his big eyes will always catch whoever was cheating. He claimed he was \"created to be a principal\" and would tell students, \"If you beat my height, you can't beat my eyes\" during exams. This can be found on page 19 of the novel.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-074803",
-    "subject": "English",
-    "year": "2025",
-    "question": "This question is based on Kabir Garba's The Lekki Headmaster.\n \"It's like hanging a snake in the roof and going to bed\". Who made this statement in The Lekki Headmaster?",
-    "options": {
-      "A": "The chairman",
-      "B": "MD",
-      "C": "Nurse",
-      "D": "Principal"
-    },
-    "answer": "A",
-    "explanation": "The statement was made by Chief Mrs. Solape Bayo, the chairman of the board of directors (and the MD's mother). She was expressing fear that the staff might use the large sum of money in their cooperative society to \"rebel\" and establish their own rival school. This can be found on page 26 of the novel.",
     "source": "myschool.ng",
     "exam_type": "JAMB UTME"
   },
@@ -3985,22 +1952,6 @@
     "exam_type": "JAMB UTME"
   },
   {
-    "id": "engl-069866",
-    "subject": "English",
-    "year": "2024",
-    "question": "The following question is based on Khadija Abububakar Jalili's The Life Changer.\n From Ummi's narration, what exactly is the \"Note of Salvation\"?",
-    "options": {
-      "A": "The cheat notes that Tomiwa gave Salma",
-      "B": "The cheat notes that Kolawole Abdul passed to Salma",
-      "C": "The cheat notes that the female teacher missed when she searched Salma",
-      "D": "The cheat notes generally that students copied from in examinations"
-    },
-    "answer": "B",
-    "explanation": "In the novel, 'The Life Changer', the 'Notes of Salvation' is a euphemism for the cheat notes that Kolawole Abdul passed to Salma. This can be found on page 52 of the novel where Salma convinced her seat partner, Kola, during her final examination to scribble and slip her these \"notes of salvation\" as she had nothing to write.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
     "id": "engl-069870",
     "subject": "English",
     "year": "2024",
@@ -4081,22 +2032,6 @@
     "exam_type": "JAMB UTME"
   },
   {
-    "id": "engl-069884",
-    "subject": "English",
-    "year": "2024",
-    "question": "The following question is based on Khadija Abububakar Jalili's The Life Changer.\n The narrator and her children sat _______ because the room was stuffy.",
-    "options": {
-      "A": "under the baobab tree",
-      "B": "under a canopy",
-      "C": "under the mango tree",
-      "D": "in the balcony"
-    },
-    "answer": "C",
-    "explanation": "The narrator and her children sat under the mango tree when the room became stuffy. This was after Omar had come home with news of him passing his examinations. They went outside to sit while they waited for their father's return. This can be found on page 6 of the novel where Jamila, one of the narrator's children, says: \"Let's go outside and sit under the mango tree in the courtyard\".",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
     "id": "engl-069885",
     "subject": "English",
     "year": "2024",
@@ -4113,22 +2048,6 @@
     "exam_type": "JAMB UTME"
   },
   {
-    "id": "engl-069886",
-    "subject": "English",
-    "year": "2024",
-    "question": "The following question is based on Khadija Abububakar Jalili's The Life Changer.\n The quiet one in the text is",
-    "options": {
-      "A": "Salma Mohammed",
-      "B": "Lawa Habib",
-      "C": "Talle",
-      "D": "Tomiwa"
-    },
-    "answer": "C",
-    "explanation": "Talle is the character who earned the nickname \"the quiet one\" because of his introverted nature. We can find this on page 21 of the novel where he was described as a quiet person who never engaged in a fight with anyone.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
     "id": "engl-069887",
     "subject": "English",
     "year": "2024",
@@ -4141,118 +2060,6 @@
     },
     "answer": "C",
     "explanation": "urn - /ɜːn/\n bed - /bed/\n corn - /kɔːn/\n hearse - /hɜːs/\n calm - /ka:m/",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-069889",
-    "subject": "English",
-    "year": "2024",
-    "question": "The following question is based on Khadija Abububakar Jalili's The Life Changer.\n The character referred to as the quiet one in the novel was named Talle because",
-    "options": {
-      "A": "no one really knew who fathered him",
-      "B": "his mother died shortly after he was born",
-      "C": "he was a reticent person while growing up",
-      "D": "he was a product of traditional medicine"
-    },
-    "answer": "B",
-    "explanation": "\"The quiet one\" was named Talle on account of the fact that his mother died shortly after his birth. This can be found on page 21 of the novel.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-069892",
-    "subject": "English",
-    "year": "2024",
-    "question": "The following question is based on Khadija Abububakar Jalili's The Life Changer.\n What is the status of Habib Lawal in the House of Assembly",
-    "options": {
-      "A": "chief whip",
-      "B": "president",
-      "C": "member",
-      "D": "speaker"
-    },
-    "answer": "D",
-    "explanation": "Habib Lawal's title in the House of Assembly is \"Speaker\". This can be found on page 58 of the novel where Salma examines his office as she walks into it and reads the name on his desk: \"HABIB LAWAL, SPEAKER\".",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-069894",
-    "subject": "English",
-    "year": "2024",
-    "question": "The following question is based on Khadija Abububakar Jalili's The Life Changer.\n At first, Salma did not like the",
-    "options": {
-      "A": "ethnic groups where her roommates came from",
-      "B": "composition of her roommates in the hostel",
-      "C": "room she was allocated in Queen Amina Hall",
-      "D": "the hostel she was allocated to in Queen Amina Hall"
-    },
-    "answer": "B",
-    "explanation": "Salma, at first, did not like the composition of her roommates. Her roommates: Ngozi, Tomiwa and Ada all came from different parts of the country. She actually liked the \"most coveted\" and \"famous\" Queen Amina Hall but did not take a liking to her roommates. This can be found on page 31 of the novel.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-069895",
-    "subject": "English",
-    "year": "2024",
-    "question": "The following question is based on Khadija Abububakar Jalili's The Life Changer.\n The use of the expression Notes of Salvation is",
-    "options": {
-      "A": "ironic",
-      "B": "euphemistic",
-      "C": "anachronistic",
-      "D": "honorific"
-    },
-    "answer": "B",
-    "explanation": "Notes of Salvation is a euphemism for the cheat notes that Kola passed to Salma during the examination. It helps to reduce the unpleasantness of what the cheat notes represent.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-069897",
-    "subject": "English",
-    "year": "2024",
-    "question": "The following question is based on Khadija Abububakar Jalili's The Life Changer.\n The acronym \"EMEC\" as used in the novel means",
-    "options": {
-      "A": "Education Matters and Ethics Committee",
-      "B": "Educational Matters and Examination Committee",
-      "C": "Examination Malpractice and Ethics Committee",
-      "D": "Examination Matters and Educational Committee"
-    },
-    "answer": "C",
-    "explanation": "The acronym \"EMEC\" means \"Examination Malpractice and Ethics Committee\". We can find this on page 59 of the novel. It is in front of this committee that Selma and Kola had to appear for the Committee to decide their punishment for committing examination malpractice.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-069898",
-    "subject": "English",
-    "year": "2024",
-    "question": "The following question is based on Khadija Abububakar Jalili's The Life Changer.\n How much did Dr Kabir Mohammed collect from Salma in order to cover up her EMAL offence?",
-    "options": {
-      "A": "one hundred thousand naira",
-      "B": "one hundred and fifty thousand naira",
-      "C": "three hundred thousand naira",
-      "D": "fifty thousand naira"
-    },
-    "answer": "A",
-    "explanation": "Dr Kabir Muhammed collected one hundred thousand Naira from Salma to cover up her EMAL offence. This is after she negotiated it down from two hundred thousand Naira. This can be found on page 61 of the novel.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-069901",
-    "subject": "English",
-    "year": "2024",
-    "question": "The following question is based on Khadija Abububakar Jalili's The Life Changer.\n According to the novel, Bint's Social Studies teacher is",
-    "options": {
-      "A": "greedy",
-      "B": "arrogant",
-      "C": "mischievous",
-      "D": "meddlesome"
-    },
-    "answer": "D",
-    "explanation": "Bint describes her Social Studies teacher as meddlesome as she narrates how she took on her Social Studies teacher who thinks he knows \"a little bit about every subject under the sun\". This can be found on page 1 of the novel.",
     "source": "myschool.ng",
     "exam_type": "JAMB UTME"
   },
@@ -7505,22 +5312,6 @@
     "exam_type": "JAMB UTME"
   },
   {
-    "id": "engl-067288",
-    "subject": "English",
-    "year": "2023",
-    "question": "This question is based on \"The Life Changer\" novel.\nDr. Samuel Johnson is also known as_____",
-    "options": {
-      "A": "SamJson",
-      "B": "Samjohn",
-      "C": "all of the above",
-      "D": "Johnsam"
-    },
-    "answer": "B",
-    "explanation": "He is also known as Samjohn. We can find this in pg. 19 of the novel where Ummi's husband casually refers to Dr Samuel Johnson as Dr. Samjohn, his friend who had helped with Ummi's admission.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
     "id": "engl-067289",
     "subject": "English",
     "year": "2023",
@@ -7681,38 +5472,6 @@
     "exam_type": "JAMB UTME"
   },
   {
-    "id": "engl-067304",
-    "subject": "English",
-    "year": "2023",
-    "question": "This question is based on \"The Life Changer\" novel.\n_________ is the euphemism use for Cheat notes.",
-    "options": {
-      "A": "Salvation note of rescue",
-      "B": "note of deliverance",
-      "C": "holy note of rescue",
-      "D": "Notes of salvation"
-    },
-    "answer": "D",
-    "explanation": "In the context of the novel 'The Life Changer', the euphemism used for cheat notes is 'Notes of salvation'.This can be found on page 52 of the novel where Salma convinced her seat partner, Kola, during her final examination to scribble and slip her these \"notes of salvation\" as she had nothing to write.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-067305",
-    "subject": "English",
-    "year": "2023",
-    "question": "This question is based on \"The Life Changer\" novel.\nwhy did Omar say he passed his SSCE by no means a small feat?",
-    "options": {
-      "A": "all of the above",
-      "B": "because he failed other subjects but passed maths and English",
-      "C": "because he registered with one of the miracle centers",
-      "D": "Because he passed excellently on his first attempt"
-    },
-    "answer": "D",
-    "explanation": "In the novel 'The Life Changer', Omar says he passed his SSCE by no means a small feat because he passed excellently on his first attempt. This can be found on page 8 of the novel. He was bragging to his sister, Teemah, about how he passed his exams excellently even when some of his colleagues paid a lot of money to some 'Miracle Centres' and still failed their exams.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
     "id": "engl-067306",
     "subject": "English",
     "year": "2023",
@@ -7741,22 +5500,6 @@
     },
     "answer": "A",
     "explanation": "The phrase 'at daggers drawn' is an idiom which means to be bitterly hostile or at enmity with someone. It does not literally mean that they always wore daggers or were good at drawing daggers or were fighting everybody. Therefore, the option 'were always angry with each other' best describes the sentence.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-067308",
-    "subject": "English",
-    "year": "2023",
-    "question": "This question is based on \"The Life Changer\" novel.\nWho among Salma's roommate was reserved and withdrawn yet generous to a fault?",
-    "options": {
-      "A": "Ngozi",
-      "B": "Tomiwa",
-      "C": "Ada",
-      "D": "none of them"
-    },
-    "answer": "A",
-    "explanation": "In the novel 'The Life Changer', Ngozi is described as being reserved and withdrawn yet generous to a fault. It is her generosity that leads to a strong bond between the roommates. She always shares her food with the rest and this leads them to start cooking as a small family.",
     "source": "myschool.ng",
     "exam_type": "JAMB UTME"
   },
@@ -7841,22 +5584,6 @@
     "exam_type": "JAMB UTME"
   },
   {
-    "id": "engl-067318",
-    "subject": "English",
-    "year": "2023",
-    "question": "This question is based on \"The Life Changer\" novel.\nUmmi is an Arabic word that is directly translated to mean_____",
-    "options": {
-      "A": "My mom",
-      "B": "My mother",
-      "C": "grandmother",
-      "D": "Godmother"
-    },
-    "answer": "B",
-    "explanation": "In Arabic, 'Ummi' is directly translated to mean 'My mother'. This can be seen on page 3 of the novel. According to Ummi, she was named after her paternal grandmother.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
     "id": "engl-067319",
     "subject": "English",
     "year": "2023",
@@ -7885,22 +5612,6 @@
     },
     "answer": "D",
     "explanation": "exist - /ɪgzɪst/\nhelicopter - /helɪkɒptə/\nisle - /aɪl/\nmeant - /ment/\nnever - /nevə/",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-067321",
-    "subject": "English",
-    "year": "2023",
-    "question": "This question is based on \"The Life Changer\" novel.\nIn Lafayette, before a stranger is hosted or accommodated, permission must be requested and granted by_______",
-    "options": {
-      "A": "the Hakimi",
-      "B": "the high priest",
-      "C": "the governor",
-      "D": "community oracle"
-    },
-    "answer": "A",
-    "explanation": "In the novel 'The Life Changer', in Lafayette, before a stranger is hosted or accommodated, permission must be requested and granted by the Hakimi. The Hakimi is a traditional title for a local or tribal leader in some areas of the Middle East and North Africa. This can be seen on page 20 of the novel. It is an important tradition that helps to ensure that no criminal or fugitive from justice is harboured or accommodated in the village.",
     "source": "myschool.ng",
     "exam_type": "JAMB UTME"
   },
@@ -8001,38 +5712,6 @@
     "exam_type": "JAMB UTME"
   },
   {
-    "id": "engl-067328",
-    "subject": "English",
-    "year": "2023",
-    "question": "This question is based on \"The Life Changer\" novel.\nSalma was looking more stunning on the last day of her exams because_______",
-    "options": {
-      "A": "her classmates had planned to go to the beach after the exam",
-      "B": "her classmates had organized a mini picnic to wrap up the good work",
-      "C": "All of the above",
-      "D": "her classmates had planned a photo shoot with some lecturers"
-    },
-    "answer": "D",
-    "explanation": "Self-explanatory",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-067330",
-    "subject": "English",
-    "year": "2023",
-    "question": "This question is based on \"The Life Changer\" novel.\nWhy was it a double celebration for Ummi and members of her community when she gained admission into the university?",
-    "options": {
-      "A": "none of the above",
-      "B": "She had given birth to Omar before her admission to the university",
-      "C": "Her husband agreed to marry her before she went for university registration",
-      "D": "she was the first child to leave Lafayette to the university"
-    },
-    "answer": "C",
-    "explanation": "Self-explanatory",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
     "id": "engl-067343",
     "subject": "English",
     "year": "2023",
@@ -8065,22 +5744,6 @@
     "exam_type": "JAMB UTME"
   },
   {
-    "id": "engl-067345",
-    "subject": "English",
-    "year": "2023",
-    "question": "This question is based on \"The Life Changer\" novel.\nAccording to the novel, which of these characters had a nasty experience on the account of using social media?",
-    "options": {
-      "A": "Tomiwa",
-      "B": "Salma",
-      "C": "Salim",
-      "D": "Ummi"
-    },
-    "answer": "C",
-    "explanation": "Salim had a nasty experience using social media.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
     "id": "engl-067346",
     "subject": "English",
     "year": "2023",
@@ -8093,22 +5756,6 @@
     },
     "answer": "C",
     "explanation": "Repugnant means extremely distasteful. Its synonyms include abhorrent, revolting, repulsive, repellent and offensive.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-067347",
-    "subject": "English",
-    "year": "2023",
-    "question": "This question is based on \"The Life Changer\" novel.\nBint was encouraged to take French at the primary level because _____",
-    "options": {
-      "A": "Her parents believed that language acquisition at an early age is relatively easy",
-      "B": "she would want to be a French mistress when she grows up",
-      "C": "all of the above",
-      "D": "it will be useful for her when she travels to France"
-    },
-    "answer": "A",
-    "explanation": "In the novel 'The Life Changer', Bint was encouraged to take French at the primary level because her parents believed that language acquisition at an early age is relatively easy. This is based on the concept that younger children have a higher ability to absorb and learn new languages.",
     "source": "myschool.ng",
     "exam_type": "JAMB UTME"
   },
@@ -8257,22 +5904,6 @@
     "exam_type": "JAMB UTME"
   },
   {
-    "id": "engl-067360",
-    "subject": "English",
-    "year": "2023",
-    "question": "This question is based on \"The Life Changer\" novel.\nWhat appellation was given to Talle for all his amazing show of personality.",
-    "options": {
-      "A": "The cool and calm one",
-      "B": "the moody ones",
-      "C": "the simple and delicate one",
-      "D": "the quiet one"
-    },
-    "answer": "D",
-    "explanation": "He was known as the quiet one.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
     "id": "engl-067361",
     "subject": "English",
     "year": "2023",
@@ -8301,22 +5932,6 @@
     },
     "answer": "C",
     "explanation": "The underlined letter(s) in the word 'pleasure' is 's'. The consonant sound of 's' in 'pleasure' is /ʒ/ (as in 'vision'). Among the options, the word 'seizure' has the same consonant sound /ʒ/.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-067403",
-    "subject": "English",
-    "year": "2023",
-    "question": "This question is based on \"The Life Changer\" novel.\nWhose reticent nature while growing up earned him the title: \"The quiet one\".?",
-    "options": {
-      "A": "Talle",
-      "B": "Bint",
-      "C": "Omar",
-      "D": "Ummi"
-    },
-    "answer": "A",
-    "explanation": "Talle was regarded as the quiet one while growing",
     "source": "myschool.ng",
     "exam_type": "JAMB UTME"
   },
@@ -8365,38 +5980,6 @@
     },
     "answer": "D",
     "explanation": "Extant means still in existence. It's synonyms include still existing, in existence, surviving, abiding, enduring and existent.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-067432",
-    "subject": "English",
-    "year": "2023",
-    "question": "This question is based on \"The Life Changer\" novel.\nSalma stayed at the most coveted and famous ______ hostel.",
-    "options": {
-      "A": "Queen Amina",
-      "B": "Queen Moremi",
-      "C": "Queen Lateefat",
-      "D": "Queen Haneefat"
-    },
-    "answer": "A",
-    "explanation": "Salma stayed in Queen Amina's hostel",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-067434",
-    "subject": "English",
-    "year": "2023",
-    "question": "This question is based on \"The Life Changer\" novel.\nWho called the attention of the district head when it was discovered that Talle buys more than he could consume from the supermarket?",
-    "options": {
-      "A": "his friends",
-      "B": "the grocers",
-      "C": "His neighbors",
-      "D": "his colleagues"
-    },
-    "answer": "B",
-    "explanation": "Self-explanatory",
     "source": "myschool.ng",
     "exam_type": "JAMB UTME"
   },
@@ -8493,22 +6076,6 @@
     },
     "answer": "D",
     "explanation": "The correct stress for the word 'presidency' is 'PRE-si-den-cy'. In English, stress means pronouncing one syllable of a multisyllabic word with greater emphasis (stress) than the other syllables in the word. The primary stress in a word is the syllable that is pronounced with the most force. In the word 'presidency', the first syllable 'pre' is pronounced with the most force, hence it has the primary stress.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-067445",
-    "subject": "English",
-    "year": "2023",
-    "question": "This question is based on \"The Life Changer\" novel.\nHow old is Bint?",
-    "options": {
-      "A": "5years old",
-      "B": "10years old",
-      "C": "8years old",
-      "D": "7years old"
-    },
-    "answer": "A",
-    "explanation": "Bint is five years of age",
     "source": "myschool.ng",
     "exam_type": "JAMB UTME"
   },
@@ -8753,22 +6320,6 @@
     "exam_type": "JAMB UTME"
   },
   {
-    "id": "engl-067508",
-    "subject": "English",
-    "year": "2023",
-    "question": "This question is based on \"The Life Changer\" novel.\nWhat were Ummi's children waiting for when Bint narrates her encounter with Mr. Salihu?",
-    "options": {
-      "A": "Their father",
-      "B": "Lesson Teacher",
-      "C": "Dinner",
-      "D": "Arabic Teacher"
-    },
-    "answer": "A",
-    "explanation": "Self-explanatory",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
     "id": "engl-067512",
     "subject": "English",
     "year": "2023",
@@ -8781,38 +6332,6 @@
     },
     "answer": "B",
     "explanation": "The /θ/ sound is a voiceless dental fricative, which is found in English words like 'think', 'thorough', and 'health'. In the word 'health', the /θ/ sound is represented by the 'th'. Therefore, the correct answer is 'health'.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-067514",
-    "subject": "English",
-    "year": "2023",
-    "question": "This question is based on \"The Life Changer\" novel.\nWhere did the police apprehend Talle?",
-    "options": {
-      "A": "at the village stream",
-      "B": "at his residence",
-      "C": "at the palace of Hakimi",
-      "D": "at the village square"
-    },
-    "answer": "C",
-    "explanation": "He was arrested when he ran into Hakimi's house.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-067517",
-    "subject": "English",
-    "year": "2023",
-    "question": "This question is based on \"The Life Changer\" novel.\n_____ was always on the first row during prayer at his office.",
-    "options": {
-      "A": "Ahmed",
-      "B": "Zaki",
-      "C": "Habeeb",
-      "D": "Talle"
-    },
-    "answer": "D",
-    "explanation": "Self-explanatory",
     "source": "myschool.ng",
     "exam_type": "JAMB UTME"
   },
@@ -8993,54 +6512,6 @@
     "exam_type": "JAMB UTME"
   },
   {
-    "id": "engl-067548",
-    "subject": "English",
-    "year": "2023",
-    "question": "This question is based on \"The Life Changer\" novel.\nWhy did Habib call Tomiwa instead of Salma that he gave a ride?",
-    "options": {
-      "A": "Because Tomiwa is a Muslim and Salma is not",
-      "B": "Because Salma gave him Tomiwa's number instead of hers",
-      "C": "All of the above",
-      "D": "Because Habib likes Tomiwa more than Salma"
-    },
-    "answer": "B",
-    "explanation": "In the novel 'The Life Changer', Habib called Tomiwa instead of Salma because Salma gave him Tomiwa's number instead of hers. This was a trick played by Salma to avoid Habib's advances.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-067549",
-    "subject": "English",
-    "year": "2023",
-    "question": "This question is based on \"The Life Changer\" novel.\nAda and Ngozi were from the Imo state and Benue state, while Salma and Tomiwa were from______ and ______.",
-    "options": {
-      "A": "East and North",
-      "B": "South and North",
-      "C": "North and West",
-      "D": "West and South"
-    },
-    "answer": "C",
-    "explanation": "Self-explanatory",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
-    "id": "engl-064742",
-    "subject": "English",
-    "year": "2022",
-    "question": "What did the author of the book study?",
-    "options": {
-      "A": "Sc (Ed) Mathematics",
-      "B": "A English Language",
-      "C": "A Literary Studies",
-      "D": "BSc Political Science"
-    },
-    "answer": "A",
-    "explanation": "It is stated explicitly in the \"About the Book\" section of the novel that: \"Khadija holds a BSc. (Ed) Mathematics degree.\"",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
-  },
-  {
     "id": "engl-064751",
     "subject": "English",
     "year": "2022",
@@ -9053,23 +6524,6 @@
     },
     "answer": "B",
     "explanation": "The correct answer is *B. The quiet one*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME",
-    "needs_explanation": true
-  },
-  {
-    "id": "engl-064755",
-    "subject": "English",
-    "year": "2022",
-    "question": "Who was Omar's immediate sister?",
-    "options": {
-      "A": "Ummi",
-      "B": "Omar",
-      "C": "Salma",
-      "D": "Teemah"
-    },
-    "answer": "D",
-    "explanation": "The correct answer is *D. Teemah*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
     "source": "myschool.ng",
     "exam_type": "JAMB UTME",
     "needs_explanation": true
@@ -9153,40 +6607,6 @@
     },
     "answer": "A",
     "explanation": "The correct answer is *A. Examination Malpractice and Ethics Committee*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME",
-    "needs_explanation": true
-  },
-  {
-    "id": "engl-064800",
-    "subject": "English",
-    "year": "2022",
-    "question": "What is the full name of Salma?",
-    "options": {
-      "A": "Salma Mohammed",
-      "B": "Salma Johnson",
-      "C": "Salma Samuel",
-      "D": "Salma Ahmed"
-    },
-    "answer": "A",
-    "explanation": "The correct answer is *A. Salma Mohammed*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME",
-    "needs_explanation": true
-  },
-  {
-    "id": "engl-064803",
-    "subject": "English",
-    "year": "2022",
-    "question": "Who was the narrator of the life changer?",
-    "options": {
-      "A": "Salma",
-      "B": "Ummi",
-      "C": "Omar",
-      "D": "Bint"
-    },
-    "answer": "B",
-    "explanation": "The correct answer is *B. Ummi*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
     "source": "myschool.ng",
     "exam_type": "JAMB UTME",
     "needs_explanation": true
@@ -9309,40 +6729,6 @@
     "needs_explanation": true
   },
   {
-    "id": "engl-064818",
-    "subject": "English",
-    "year": "2022",
-    "question": "Who introduced the snail delicacy?",
-    "options": {
-      "A": "Salma",
-      "B": "Ngozi",
-      "C": "Ada",
-      "D": "Tomiwa"
-    },
-    "answer": "D",
-    "explanation": "The correct answer is *D. Tomiwa*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME",
-    "needs_explanation": true
-  },
-  {
-    "id": "engl-064838",
-    "subject": "English",
-    "year": "2022",
-    "question": "\"Nothing happened, My friend didn't feel like giving you her number so she gave you mine instead\" Who is the friend?",
-    "options": {
-      "A": "Salma",
-      "B": "Ada",
-      "C": "Tomiwa",
-      "D": "Ngozi"
-    },
-    "answer": "A",
-    "explanation": "The correct answer is *A. Salma*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME",
-    "needs_explanation": true
-  },
-  {
     "id": "engl-064843",
     "subject": "English",
     "year": "2022",
@@ -9372,23 +6758,6 @@
     },
     "answer": "A",
     "explanation": "The correct answer is *A. to monitor their hygiene and tidiness*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
-    "source": "myschool.ng",
-    "exam_type": "JAMB UTME",
-    "needs_explanation": true
-  },
-  {
-    "id": "engl-064846",
-    "subject": "English",
-    "year": "2022",
-    "question": "According to the story, one of the following is true",
-    "options": {
-      "A": "Tomiwa and Ngozi are neighbours",
-      "B": "Ada and Salma are course mates",
-      "C": "Salma and Tomiwa are rivals",
-      "D": "Salma and Tomiwa are roommates"
-    },
-    "answer": "D",
-    "explanation": "The correct answer is *D. Salma and Tomiwa are roommates*. Read the question again and compare it with this answer — on exam day, the option that best matches what is asked is always the right one.",
     "source": "myschool.ng",
     "exam_type": "JAMB UTME",
     "needs_explanation": true
@@ -9620,5 +6989,719 @@
     "explanation": "Only table is stressed on the first syllable.",
     "source": "myschool.ng",
     "exam_type": "JAMB UTME"
+  },
+  {
+    "id": "w2w-2027-001",
+    "subject": "English",
+    "year": "2027",
+    "question": "Who is the author of Wounds to Wings, the JAMB 2027 reading text?",
+    "options": {
+      "A": "Bolaji Abdullahi",
+      "B": "Kabir Alabi Garba",
+      "C": "Samuel Adekoya",
+      "D": "Khadija Abubakar Jalli"
+    },
+    "answer": "A",
+    "explanation": "Samuel Adekoya wrote Wounds to Wings, set for the 2027 UTME. Kabir Alabi Garba wrote The Lekki Headmaster (2025–2026) and Khadija Abubakar Jalli wrote The Life Changer (2022–2024).",
+    "source": "jamb.gov.ng + published study resources",
+    "exam_type": "JAMB UTME",
+    "novel": "Wounds to Wings"
+  },
+  {
+    "id": "w2w-2027-002",
+    "subject": "English",
+    "year": "2027",
+    "question": "Wounds to Wings replaced which text as the JAMB reading text?",
+    "options": {
+      "A": "In Dependence",
+      "B": "The Life Changer",
+      "C": "Sweet Sixteen",
+      "D": "The Lekki Headmaster"
+    },
+    "answer": "B",
+    "explanation": "The Lekki Headmaster by Kabir Alabi Garba was the reading text for 2025 and 2026; Wounds to Wings takes over from the 2027 UTME.",
+    "source": "jamb.gov.ng + published study resources",
+    "exam_type": "JAMB UTME",
+    "novel": "Wounds to Wings"
+  },
+  {
+    "id": "w2w-2027-003",
+    "subject": "English",
+    "year": "2027",
+    "question": "What is the full title of the 2027 JAMB novel?",
+    "options": {
+      "A": "Wounds to Wings: A Journey of Reclamation and Rise",
+      "B": "Wounds and Wings of a Hawker",
+      "C": "From Wounds to Wings: The Secondary School Years",
+      "D": "Wounds to Wings: A Journey of Survival"
+    },
+    "answer": "C",
+    "explanation": "The full title is \"Wounds to Wings: A Journey of Reclamation and Rise\".",
+    "source": "jamb.gov.ng + published study resources",
+    "exam_type": "JAMB UTME",
+    "novel": "Wounds to Wings"
+  },
+  {
+    "id": "w2w-2027-004",
+    "subject": "English",
+    "year": "2027",
+    "question": "The novel is published by which publisher?",
+    "options": {
+      "A": "Lantern Books",
+      "B": "Centurion Communication",
+      "C": "World Wide Christian Writers Network",
+      "D": "University Press"
+    },
+    "answer": "D",
+    "explanation": "JAMB confirmed the publisher is Centurion Communication after circulating claims that it was the World Wide Christian Writers Network.",
+    "source": "jamb.gov.ng + published study resources",
+    "exam_type": "JAMB UTME",
+    "novel": "Wounds to Wings"
+  },
+  {
+    "id": "w2w-2027-005",
+    "subject": "English",
+    "year": "2027",
+    "question": "Who is the central character and narrator of the novel?",
+    "options": {
+      "A": "Ade Deji",
+      "B": "Mr Fredrick",
+      "C": "Simi",
+      "D": "Jerry"
+    },
+    "answer": "A",
+    "explanation": "Ade Deji is both the protagonist and the first-person narrator — the story is told from his point of view.",
+    "source": "jamb.gov.ng + published study resources",
+    "exam_type": "JAMB UTME",
+    "novel": "Wounds to Wings"
+  },
+  {
+    "id": "w2w-2027-006",
+    "subject": "English",
+    "year": "2027",
+    "question": "What profession does Ade dream of entering?",
+    "options": {
+      "A": "Engineering",
+      "B": "Ophthalmology (eye doctor/surgeon)",
+      "C": "Banking",
+      "D": "Teaching"
+    },
+    "answer": "B",
+    "explanation": "Ade is determined to become an ophthalmologist — an eye doctor and surgeon — throughout the novel.",
+    "source": "jamb.gov.ng + published study resources",
+    "exam_type": "JAMB UTME",
+    "novel": "Wounds to Wings"
+  },
+  {
+    "id": "w2w-2027-007",
+    "subject": "English",
+    "year": "2027",
+    "question": "What gives Ade the hope that a better future is possible in the early part of the novel?",
+    "options": {
+      "A": "His excellent WAEC results",
+      "B": "He wins a scholarship to travel abroad",
+      "C": "His uncle promises him a job",
+      "D": "His father inherits a large house"
+    },
+    "answer": "C",
+    "explanation": "Ade finishes secondary school with impressive WAEC results, which seem to promise a bright academic future before the family tragedy strikes.",
+    "source": "jamb.gov.ng + published study resources",
+    "exam_type": "JAMB UTME",
+    "novel": "Wounds to Wings"
+  },
+  {
+    "id": "w2w-2027-008",
+    "subject": "English",
+    "year": "2027",
+    "question": "How does Ade lose his father?",
+    "options": {
+      "A": "A long illness in hospital",
+      "B": "A sudden medical emergency during a trip the two take together",
+      "C": "Bandits attack their hometown",
+      "D": "A road accident on the way to the farm"
+    },
+    "answer": "D",
+    "explanation": "Ade’s father dies suddenly of a medical emergency during a trip they make together to celebrate Ade’s results.",
+    "source": "jamb.gov.ng + published study resources",
+    "exam_type": "JAMB UTME",
+    "novel": "Wounds to Wings"
+  },
+  {
+    "id": "w2w-2027-009",
+    "subject": "English",
+    "year": "2027",
+    "question": "After his father’s death, Ade goes to live with whom?",
+    "options": {
+      "A": "His school counsellor, Mr Fredrick",
+      "B": "His maternal grandmother",
+      "C": "His uncle and the uncle’s wife, Mrs Deji",
+      "D": "A boarding house at his old school"
+    },
+    "answer": "A",
+    "explanation": "Ade moves in with his uncle’s household, where his uncle’s wife, Mrs Deji, treats him harshly.",
+    "source": "jamb.gov.ng + published study resources",
+    "exam_type": "JAMB UTME",
+    "novel": "Wounds to Wings"
+  },
+  {
+    "id": "w2w-2027-010",
+    "subject": "English",
+    "year": "2027",
+    "question": "How is Ade treated in the home of his uncle’s wife, Mrs Deji?",
+    "options": {
+      "A": "He is treated as a favoured son",
+      "B": "He is largely neglected and mistreated",
+      "C": "He is sent abroad to study",
+      "D": "He is placed in charge of the household business"
+    },
+    "answer": "B",
+    "explanation": "Mrs Deji oppresses and humiliates Ade, denying him the care a child in her charge deserves.",
+    "source": "jamb.gov.ng + published study resources",
+    "exam_type": "JAMB UTME",
+    "novel": "Wounds to Wings"
+  },
+  {
+    "id": "w2w-2027-011",
+    "subject": "English",
+    "year": "2027",
+    "question": "Mrs Deji forces Ade into which activity?",
+    "options": {
+      "A": "Apprenticeship at a mechanic workshop",
+      "B": "Selling newspapers at school",
+      "C": "Street hawking",
+      "D": "Fishing at the lake"
+    },
+    "answer": "C",
+    "explanation": "Ade, a promising student, is turned into a street hawker who must sell to survive under Mrs Deji.",
+    "source": "jamb.gov.ng + published study resources",
+    "exam_type": "JAMB UTME",
+    "novel": "Wounds to Wings"
+  },
+  {
+    "id": "w2w-2027-012",
+    "subject": "English",
+    "year": "2027",
+    "question": "What happens to Ade after he is falsely accused of keeping illicit drugs?",
+    "options": {
+      "A": "He is expelled from school",
+      "B": "He is thrown out of the house and left homeless",
+      "C": "He is handed to the police but released at once",
+      "D": "He is imprisoned"
+    },
+    "answer": "D",
+    "explanation": "The false accusation over drugs leads directly to Ade being driven out of the home and becoming homeless.",
+    "source": "jamb.gov.ng + published study resources",
+    "exam_type": "JAMB UTME",
+    "novel": "Wounds to Wings"
+  },
+  {
+    "id": "w2w-2027-013",
+    "subject": "English",
+    "year": "2027",
+    "question": "Which young relative shows Ade genuine kindness?",
+    "options": {
+      "A": "His cousin Simi",
+      "B": "His aunt Bola",
+      "C": "His landlord’s son",
+      "D": "His namesake Ade Junior"
+    },
+    "answer": "A",
+    "explanation": "Simi, his young cousin, is one of the few family members who treats Ade with warmth and encouragement.",
+    "source": "jamb.gov.ng + published study resources",
+    "exam_type": "JAMB UTME",
+    "novel": "Wounds to Wings"
+  },
+  {
+    "id": "w2w-2027-014",
+    "subject": "English",
+    "year": "2027",
+    "question": "Who is Mr Fredrick in the novel?",
+    "options": {
+      "A": "The headmaster of Ade’s school",
+      "B": "A school counsellor who guides and encourages Ade",
+      "C": "A neighbouring shop owner",
+      "D": "A police officer who investigates the drug accusation"
+    },
+    "answer": "B",
+    "explanation": "Mr Fredrick is a school counsellor whose guidance and kindness help steer Ade when his home life falls apart.",
+    "source": "jamb.gov.ng + published study resources",
+    "exam_type": "JAMB UTME",
+    "novel": "Wounds to Wings"
+  },
+  {
+    "id": "w2w-2027-015",
+    "subject": "English",
+    "year": "2027",
+    "question": "Which character represents the temptation of a criminal shortcut?",
+    "options": {
+      "A": "Simi",
+      "B": "Mrs Bunmi",
+      "C": "Jerry, an old school friend",
+      "D": "Mr Nagoma"
+    },
+    "answer": "C",
+    "explanation": "Jerry, an old school friend, tries to draw Ade into a criminal gang, offering an easy way out of poverty.",
+    "source": "jamb.gov.ng + published study resources",
+    "exam_type": "JAMB UTME",
+    "novel": "Wounds to Wings"
+  },
+  {
+    "id": "w2w-2027-016",
+    "subject": "English",
+    "year": "2027",
+    "question": "What does Ade do when Jerry invites him to join a criminal gang?",
+    "options": {
+      "A": "He agrees to join but later betrays the gang",
+      "B": "He refuses, choosing integrity despite his hardship",
+      "C": "He reports Jerry and is given a reward",
+      "D": "He accepts and becomes a gang member"
+    },
+    "answer": "D",
+    "explanation": "Ade’s refusal is the novel’s central moral test: he keeps his integrity even when crime appears to be his only way forward.",
+    "source": "jamb.gov.ng + published study resources",
+    "exam_type": "JAMB UTME",
+    "novel": "Wounds to Wings"
+  },
+  {
+    "id": "w2w-2027-017",
+    "subject": "English",
+    "year": "2027",
+    "question": "Jerry’s experience in contrast with Ade’s mainly illustrates the theme of:",
+    "options": {
+      "A": "Moral integrity versus shortcuts to success",
+      "B": "The joys of secondary school life",
+      "C": "The importance of sport",
+      "D": "Urbanisation and migration"
+    },
+    "answer": "A",
+    "explanation": "The two friends take different roads through hardship: Ade holds on to honesty while Jerry takes the criminal shortcut, showing the cost of each.",
+    "source": "jamb.gov.ng + published study resources",
+    "exam_type": "JAMB UTME",
+    "novel": "Wounds to Wings"
+  },
+  {
+    "id": "w2w-2027-018",
+    "subject": "English",
+    "year": "2027",
+    "question": "Where is the novel set?",
+    "options": {
+      "A": "Rural Northern Nigeria in the 1960s",
+      "B": "Accra, Ghana",
+      "C": "London in the 1990s",
+      "D": "Contemporary urban Southwestern Nigeria"
+    },
+    "answer": "B",
+    "explanation": "The novel is set in the present day in an urban area of Southwestern Nigeria, and draws on Yoruba culture and proverbs.",
+    "source": "jamb.gov.ng + published study resources",
+    "exam_type": "JAMB UTME",
+    "novel": "Wounds to Wings"
+  },
+  {
+    "id": "w2w-2027-019",
+    "subject": "English",
+    "year": "2027",
+    "question": "Which narrative point of view does the novel use?",
+    "options": {
+      "A": "First person, narrated by Ade",
+      "B": "Second person",
+      "C": "Stream of consciousness",
+      "D": "Third-person omniscient"
+    },
+    "answer": "C",
+    "explanation": "Ade tells his own story, so the novel is written in the first person.",
+    "source": "jamb.gov.ng + published study resources",
+    "exam_type": "JAMB UTME",
+    "novel": "Wounds to Wings"
+  },
+  {
+    "id": "w2w-2027-020",
+    "subject": "English",
+    "year": "2027",
+    "question": "The novel relies heavily on proverbs and philosophical reflections from which language tradition?",
+    "options": {
+      "A": "Igbo",
+      "B": "Yoruba",
+      "C": "Edo",
+      "D": "Hausa"
+    },
+    "answer": "D",
+    "explanation": "The author threads Yoruba adages, cultural expressions and philosophical reflections through the story.",
+    "source": "jamb.gov.ng + published study resources",
+    "exam_type": "JAMB UTME",
+    "novel": "Wounds to Wings"
+  },
+  {
+    "id": "w2w-2027-021",
+    "subject": "English",
+    "year": "2027",
+    "question": "What does the title \"Wounds to Wings\" suggest?",
+    "options": {
+      "A": "That pain can become the very thing that lifts a person",
+      "B": "That birds are central to Ade’s story",
+      "C": "That Ade is physically injured for most of the novel",
+      "D": "That the novel is about aviation"
+    },
+    "answer": "A",
+    "explanation": "The title is the book’s message: the experiences that wound us need not define us — with the right attitude and guidance they can become wings that help us rise.",
+    "source": "jamb.gov.ng + published study resources",
+    "exam_type": "JAMB UTME",
+    "novel": "Wounds to Wings"
+  },
+  {
+    "id": "w2w-2027-022",
+    "subject": "English",
+    "year": "2027",
+    "question": "In Mr Fredrick’s words, what is the difference between a wound and a scar?",
+    "options": {
+      "A": "Nothing — he uses the two words interchangeably",
+      "B": "People who tell their story with wounds win pity; those who tell it with scars inspire",
+      "C": "A wound heals but a scar always bleeds",
+      "D": "Wounds are for the young and scars for the old"
+    },
+    "answer": "B",
+    "explanation": "Mr Fredrick’s line is the novel’s most quoted: wounds win pity, but scars — healed wounds — inspire others.",
+    "source": "jamb.gov.ng + published study resources",
+    "exam_type": "JAMB UTME",
+    "novel": "Wounds to Wings"
+  },
+  {
+    "id": "w2w-2027-023",
+    "subject": "English",
+    "year": "2027",
+    "question": "Which of these appears in the novel as a mentor figure?",
+    "options": {
+      "A": "Mrs Deji only",
+      "B": "No adult mentors appear",
+      "C": "Mr Fredrick and Mrs Bunmi",
+      "D": "Jerry and Simi"
+    },
+    "answer": "C",
+    "explanation": "Mr Fredrick and Mrs Bunmi, among others such as Mr Nagoma, represent the mentors whose kindness changes Ade’s course.",
+    "source": "jamb.gov.ng + published study resources",
+    "exam_type": "JAMB UTME",
+    "novel": "Wounds to Wings"
+  },
+  {
+    "id": "w2w-2027-024",
+    "subject": "English",
+    "year": "2027",
+    "question": "Which theme is most central to the novel?",
+    "options": {
+      "A": "The rivalry between two football clubs",
+      "B": "Resilience, determination and personal growth",
+      "C": "The politics of the Nigerian civil service",
+      "D": "Romance and courtship"
+    },
+    "answer": "D",
+    "explanation": "Ade’s story is about endurance under hardship and the personal growth that follows it.",
+    "source": "jamb.gov.ng + published study resources",
+    "exam_type": "JAMB UTME",
+    "novel": "Wounds to Wings"
+  },
+  {
+    "id": "w2w-2027-025",
+    "subject": "English",
+    "year": "2027",
+    "question": "The novel is best described as which kind of novel?",
+    "options": {
+      "A": "A coming-of-age motivational Nigerian novel",
+      "B": "A detective thriller",
+      "C": "A historical war novel",
+      "D": "A collection of short stories"
+    },
+    "answer": "A",
+    "explanation": "It is a motivational coming-of-age Nigerian novel about a young man finding his way through loss and hardship.",
+    "source": "jamb.gov.ng + published study resources",
+    "exam_type": "JAMB UTME",
+    "novel": "Wounds to Wings"
+  },
+  {
+    "id": "w2w-2027-026",
+    "subject": "English",
+    "year": "2027",
+    "question": "According to the novel, what is the correct response to those who have wronged us?",
+    "options": {
+      "A": "Public accusation",
+      "B": "Vengeance and retaliation",
+      "C": "Bitterness and silence",
+      "D": "Compassion and forgiveness"
+    },
+    "answer": "B",
+    "explanation": "Forgiveness over revenge is one of the book’s explicit themes: Ade is wronged repeatedly but chooses compassion.",
+    "source": "jamb.gov.ng + published study resources",
+    "exam_type": "JAMB UTME",
+    "novel": "Wounds to Wings"
+  },
+  {
+    "id": "w2w-2027-027",
+    "subject": "English",
+    "year": "2027",
+    "question": "How does Ade eventually fulfil his ambition?",
+    "options": {
+      "A": "Through discipline, integrity and the support of mentors",
+      "B": "By leaving Nigeria to study abroad",
+      "C": "By taking over his uncle’s business",
+      "D": "Through luck and a single generous stranger"
+    },
+    "answer": "C",
+    "explanation": "Ade’s rise is built on determination, moral integrity and the help of mentors — not luck or shortcuts.",
+    "source": "jamb.gov.ng + published study resources",
+    "exam_type": "JAMB UTME",
+    "novel": "Wounds to Wings"
+  },
+  {
+    "id": "w2w-2027-028",
+    "subject": "English",
+    "year": "2027",
+    "question": "What does Simi represent in the novel?",
+    "options": {
+      "A": "A representative of the government",
+      "B": "Family warmth and encouragement in a hostile household",
+      "C": "A second antagonist alongside her mother",
+      "D": "A romantic interest for Ade"
+    },
+    "answer": "D",
+    "explanation": "Simi shows that kindness persists in the same house that treats Ade cruelly — she is his ally.",
+    "source": "jamb.gov.ng + published study resources",
+    "exam_type": "JAMB UTME",
+    "novel": "Wounds to Wings"
+  },
+  {
+    "id": "w2w-2027-029",
+    "subject": "English",
+    "year": "2027",
+    "question": "Which of the following best states the novel’s attitude to society’s duty to vulnerable young people?",
+    "options": {
+      "A": "Society has a responsibility to guide and protect them",
+      "B": "They should be sent to orphanages",
+      "C": "Society owes them nothing",
+      "D": "The extended family alone must provide for them"
+    },
+    "answer": "A",
+    "explanation": "The book criticises adults who exploit a bereaved child and stresses the wider responsibilities society has towards young people.",
+    "source": "jamb.gov.ng + published study resources",
+    "exam_type": "JAMB UTME",
+    "novel": "Wounds to Wings"
+  },
+  {
+    "id": "w2w-2027-030",
+    "subject": "English",
+    "year": "2027",
+    "question": "Ade’s hawking of goods about the streets is best seen as:",
+    "options": {
+      "A": "Punishment for a crime he committed",
+      "B": "A cruel abuse of a bereaved child by a relative who should protect him",
+      "C": "A programme arranged by his school",
+      "D": "A tradition his father set up"
+    },
+    "answer": "B",
+    "explanation": "Mrs Deji’s conversion of Ade into a hawker is presented as exploitation of a vulnerable child, not justice.",
+    "source": "jamb.gov.ng + published study resources",
+    "exam_type": "JAMB UTME",
+    "novel": "Wounds to Wings"
+  },
+  {
+    "id": "w2w-2027-031",
+    "subject": "English",
+    "year": "2027",
+    "question": "Which pair correctly matches character and role?",
+    "options": {
+      "A": "Mr Fredrick — school counsellor",
+      "B": "Mrs Deji — Ade’s mother",
+      "C": "Simi — Ade’s teacher",
+      "D": "Jerry — mentor in the story"
+    },
+    "answer": "C",
+    "explanation": "Mr Fredrick is the school counsellor; Jerry is the old school friend; Mrs Deji is his uncle’s wife, not his mother; Simi is his cousin.",
+    "source": "jamb.gov.ng + published study resources",
+    "exam_type": "JAMB UTME",
+    "novel": "Wounds to Wings"
+  },
+  {
+    "id": "w2w-2027-032",
+    "subject": "English",
+    "year": "2027",
+    "question": "The novel’s use of the first-person voice is most effective because:",
+    "options": {
+      "A": "It hides the identity of the narrator",
+      "B": "It makes the story shorter",
+      "C": "It allows JAMB to ask questions about the author",
+      "D": "It lets readers feel Ade’s suffering and growth from the inside"
+    },
+    "answer": "D",
+    "explanation": "Ade’s own voice makes his pain, his temptations and his growth immediate and personal for the reader.",
+    "source": "jamb.gov.ng + published study resources",
+    "exam_type": "JAMB UTME",
+    "novel": "Wounds to Wings"
+  },
+  {
+    "id": "w2w-2027-033",
+    "subject": "English",
+    "year": "2027",
+    "question": "What was the profession of the novel’s author, Samuel Adekoya, before the text was selected?",
+    "options": {
+      "A": "A nurse",
+      "B": "A banker",
+      "C": "A lawyer",
+      "D": "A pilot"
+    },
+    "answer": "A",
+    "explanation": "Adekoya is a 24-year-old Nigerian nurse; the fact that he is not a professional novelist made the selection newsworthy.",
+    "source": "jamb.gov.ng + published study resources",
+    "exam_type": "JAMB UTME",
+    "novel": "Wounds to Wings"
+  },
+  {
+    "id": "w2w-2027-034",
+    "subject": "English",
+    "year": "2027",
+    "question": "Why did JAMB have to issue a statement defending the choice of the novel?",
+    "options": {
+      "A": "Because candidates complained it was too long",
+      "B": "Because of concerns over the religion of its author and the suitability of the text",
+      "C": "Because the book had been discontinued",
+      "D": "Because the author asked for a royalty increase"
+    },
+    "answer": "B",
+    "explanation": "Groups such as MURIC and MPAC questioned the religion of the author and the religious neutrality of a compulsory national text, and JAMB clarified that the choice was based on quality and suitability.",
+    "source": "jamb.gov.ng + published study resources",
+    "exam_type": "JAMB UTME",
+    "novel": "Wounds to Wings"
+  },
+  {
+    "id": "w2w-2027-035",
+    "subject": "English",
+    "year": "2027",
+    "question": "According to JAMB, roughly how many questions in the Use of English paper come from the set text?",
+    "options": {
+      "A": "Between 10 and 15",
+      "B": "About 30",
+      "C": "The whole paper",
+      "D": "One or two"
+    },
+    "answer": "C",
+    "explanation": "JAMB typically draws around 10 to 15 questions from the prescribed novel in each UTME.",
+    "source": "jamb.gov.ng + published study resources",
+    "exam_type": "JAMB UTME",
+    "novel": "Wounds to Wings"
+  },
+  {
+    "id": "w2w-2027-036",
+    "subject": "English",
+    "year": "2027",
+    "question": "How are candidates expected to receive the 2027 novel?",
+    "options": {
+      "A": "Downloaded from the JAMB portal",
+      "B": "Bought at any bookshop only",
+      "C": "Ordered from a website after paying",
+      "D": "Given a copy at the accredited CBT centre during registration"
+    },
+    "answer": "D",
+    "explanation": "JAMB provides candidates with a copy of the reading text at their accredited CBT centre after registration; the cost is bundled into the registration fee.",
+    "source": "jamb.gov.ng + published study resources",
+    "exam_type": "JAMB UTME",
+    "novel": "Wounds to Wings"
+  },
+  {
+    "id": "w2w-2027-037",
+    "subject": "English",
+    "year": "2027",
+    "question": "For which candidates is Wounds to Wings compulsory?",
+    "options": {
+      "A": "Every UTME candidate, whatever their course",
+      "B": "Only candidates writing English as a major",
+      "C": "Only Literature-in-English candidates",
+      "D": "Only Arts students"
+    },
+    "answer": "A",
+    "explanation": "The novel sits inside the compulsory Use of English paper, so every UTME candidate will meet questions on it.",
+    "source": "jamb.gov.ng + published study resources",
+    "exam_type": "JAMB UTME",
+    "novel": "Wounds to Wings"
+  },
+  {
+    "id": "w2w-2027-038",
+    "subject": "English",
+    "year": "2027",
+    "question": "Which of these texts was NOT set for the UTME within the last six years?",
+    "options": {
+      "A": "The Life Changer",
+      "B": "The Lekki Headmaster",
+      "C": "Wounds to Wings",
+      "D": "Sweet Sixteen"
+    },
+    "answer": "B",
+    "explanation": "Sweet Sixteen by Bolaji Abdullahi was the reading text for 2019, well outside the recent cycle of The Life Changer, The Lekki Headmaster and now Wounds to Wings.",
+    "source": "jamb.gov.ng + published study resources",
+    "exam_type": "JAMB UTME",
+    "novel": "Wounds to Wings"
+  },
+  {
+    "id": "w2w-2027-039",
+    "subject": "English",
+    "year": "2027",
+    "question": "The conflict between Ade and Mrs Deji is best described as:",
+    "options": {
+      "A": "A vulnerable orphan against an exploitative guardian",
+      "B": "A fight between two rival gangs",
+      "C": "A disagreement between teachers",
+      "D": "A friendly rivalry between cousins"
+    },
+    "answer": "C",
+    "explanation": "Mrs Deji is the novel’s main antagonist: a guardian who exploits rather than protects the child in her care.",
+    "source": "jamb.gov.ng + published study resources",
+    "exam_type": "JAMB UTME",
+    "novel": "Wounds to Wings"
+  },
+  {
+    "id": "w2w-2027-040",
+    "subject": "English",
+    "year": "2027",
+    "question": "What happens to Ade’s dream of studying medicine after his father dies?",
+    "options": {
+      "A": "It is quickly realised by his uncle",
+      "B": "It is replaced by a trade",
+      "C": "It is instantly abandoned",
+      "D": "It is delayed and threatened, but never abandoned"
+    },
+    "answer": "D",
+    "explanation": "Ade never abandons the goal of becoming an ophthalmologist, even as every circumstance conspires to delay it.",
+    "source": "jamb.gov.ng + published study resources",
+    "exam_type": "JAMB UTME",
+    "novel": "Wounds to Wings"
+  },
+  {
+    "id": "w2w-2027-041",
+    "subject": "English",
+    "year": "2027",
+    "question": "Which statement about the setting is accurate?",
+    "options": {
+      "A": "The novel is set in a fictional future Nigeria",
+      "B": "The novel moves between Nigeria and London",
+      "C": "The novel is set in one urban area of Southwestern Nigeria",
+      "D": "The novel is set entirely in a village"
+    },
+    "answer": "A",
+    "explanation": "The action stays in contemporary urban Southwestern Nigeria, part of what makes the novel feel close to the candidates reading it.",
+    "source": "jamb.gov.ng + published study resources",
+    "exam_type": "JAMB UTME",
+    "novel": "Wounds to Wings"
+  },
+  {
+    "id": "w2w-2027-042",
+    "subject": "English",
+    "year": "2027",
+    "question": "What does Ade’s handling of the false drug accusation reveal about his character?",
+    "options": {
+      "A": "He is secretly involved in drugs",
+      "B": "He bears injustice without becoming corrupt",
+      "C": "He runs away from every difficulty",
+      "D": "He joins the accusers against himself"
+    },
+    "answer": "B",
+    "explanation": "Ade is punished for what he did not do, yet he does not turn bitter or corrupt: the injustice reveals his integrity.",
+    "source": "jamb.gov.ng + published study resources",
+    "exam_type": "JAMB UTME",
+    "novel": "Wounds to Wings"
   }
 ]

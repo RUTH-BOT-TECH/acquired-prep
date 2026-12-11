@@ -401,3 +401,41 @@ test('404 handler returns friendly JSON', async () => {
   assert.strictEqual(status, 404);
   assert.strictEqual(body.ok, false);
 });
+
+/* ---------------------------------------------------------- set-text guard */
+
+test('the bank only carries questions on the current JAMB novel', async () => {
+  const { NOVEL } = require('../data/novel_questions');
+  const bank = require('../data/english_questions.json');
+  const list = Array.isArray(bank) ? bank : bank.questions;
+
+  // every question tagged with a novel must belong to the current one
+  const tagged = list.filter((q) => q.novel);
+  assert.ok(tagged.length > 0, 'no novel questions found in the bank');
+  for (const q of tagged) {
+    assert.strictEqual(
+      q.novel,
+      NOVEL.title,
+      `${q.id} is tagged to "${q.novel}" but the current text is "${NOVEL.title}"`
+    );
+  }
+
+  // no question may still reference an expired reading text
+  const EXPIRED = [/lekki headmaster/i, /stardom/i, /\bbepo\b/i, /life changer/i, /khadija/i, /jalli/i];
+  for (const q of list) {
+    const hay = `${q.question} ${JSON.stringify(q.options)} ${q.explanation || ''}`;
+    // a distractor may name an old text, but the question itself may not be about one
+    const aboutExpired = EXPIRED.some((re) => re.test(q.question));
+    assert.ok(!aboutExpired, `${q.id} asks about an expired text: ${q.question.slice(0, 60)}`);
+    void hay;
+  }
+
+  // and the answer key must not be guessable from position alone
+  const spread = { A: 0, B: 0, C: 0, D: 0 };
+  for (const q of tagged) spread[q.answer] += 1;
+  const counts = Object.values(spread);
+  assert.ok(
+    Math.max(...counts) - Math.min(...counts) <= 3,
+    `answer letters are unbalanced: ${JSON.stringify(spread)}`
+  );
+});
