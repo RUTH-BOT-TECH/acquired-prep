@@ -69,10 +69,19 @@ const config = {
   // markup applied on top of the seller's price, in naira
   pinMarkupNaira: Number(process.env.PIN_MARKUP_NAIRA || 0),
 
+  // Notifications. All optional — with none set, nothing is sent and
+  // nothing breaks.
+  appName: process.env.APP_NAME || 'ACQUIRED PREP',
+  smsApiKey: process.env.SMS_API_KEY || '',
+  smsSender: process.env.SMS_SENDER || '',
+
   // WhatsApp Cloud API (only needed for the reference webhook)
   whatsappToken: process.env.WHATSAPP_TOKEN || '',
   whatsappPhoneNumberId: process.env.WHATSAPP_PHONE_NUMBER_ID || '',
   whatsappVerifyToken: process.env.WHATSAPP_VERIFY_TOKEN || 'aceutme-verify',
+  whatsappPinTemplate: process.env.WHATSAPP_PIN_TEMPLATE || '',
+  whatsappWelcomeTemplate: process.env.WHATSAPP_WELCOME_TEMPLATE || '',
+  whatsappTemplateLang: process.env.WHATSAPP_TEMPLATE_LANG || 'en',
 
   // base URL of this API — lets the bot call its own payment/verify routes
   selfUrl: process.env.SELF_URL || 'http://localhost:' + (process.env.PORT || 3000),

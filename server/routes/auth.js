@@ -126,6 +126,12 @@ router.post(
     await store.createSession(token, phone, auth.sessionExpiry());
     auth.setSessionCookie(res, token);
 
+    // Fire and forget: a failed WhatsApp/SMS must never cost someone their
+    // account. Most numbers will not be on WhatsApp and that is fine.
+    require('../lib/notify')
+      .welcome(phone, name)
+      .catch((err) => console.warn('[auth] welcome notification skipped:', err.message));
+
     res.status(201).json({
       ok: true,
       message: `Welcome to ACQUIRED PREP, ${name}! 🎓`,

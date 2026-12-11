@@ -289,13 +289,25 @@ async function vendOrder(order) {
       throw new Error('vendor returned no PIN — refund required');
     }
 
-    return await store.savePinOrder({
+    const saved = await store.savePinOrder({
       ...claimed,
       status: 'delivered',
       pins: result.pins,
       vendor_ref: result.ref,
       error: null,
     });
+
+    // Delivered to the database first, then messaged. If WhatsApp is unreachable
+    // the PIN is still on the student's screen and in their history.
+    require('../lib/notify')
+      .pinDelivered(order.phone, {
+        label: order.label,
+        pins: result.pins,
+        reference: order.reference,
+      })
+      .catch((err) => console.warn('[pins] could not message the PIN:', err.message));
+
+    return saved;
   } catch (err) {
     const needsRefund = /insufficient|refund|no PIN/i.test(err.message || '');
     const updated = await store.savePinOrder({

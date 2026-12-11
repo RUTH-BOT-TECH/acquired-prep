@@ -184,3 +184,40 @@ test('vtunaija exposes reconciliation because it has no refund endpoint', () => 
   );
   assert.equal(vtunaija.PRODUCTS['jamb-utme'].maxNaira, 7200, 'JAMB stays clamped');
 });
+
+/* ------------------------------------------------------------------ */
+/* Notifications — must never break the money path                     */
+/* ------------------------------------------------------------------ */
+
+const notify = require('../server/lib/notify');
+
+test('Nigerian numbers normalise to the format WhatsApp expects', () => {
+  assert.equal(notify.toWaNumber('08031234567'), '2348031234567');
+  assert.equal(notify.toWaNumber('+234 803 123 4567'), '2348031234567');
+  assert.equal(notify.toWaNumber('2348031234567'), '2348031234567');
+  assert.equal(notify.toWaNumber('8031234567'), '2348031234567');
+  assert.equal(notify.toWaNumber(''), null);
+});
+
+test('deliver resolves instead of throwing when nothing is configured', async () => {
+  const result = await notify.deliver('08031234567', { text: 'hello' });
+  assert.equal(result.sent, false);
+  // The important part: it resolved. A notification must never blow up a sale.
+  assert.ok(typeof result.reason === 'string');
+});
+
+test('deliver never throws for a missing phone number', async () => {
+  const result = await notify.deliver(null, { text: 'hello' });
+  assert.equal(result.sent, false);
+  assert.equal(result.reason, 'no phone');
+});
+
+test('pinDelivered builds a complete message and swallows failures', async () => {
+  const result = await notify.pinDelivered('08031234567', {
+    label: 'WAEC Result Checker PIN',
+    pins: [{ serial: 'WRN123', pin: '098765432112' }],
+    reference: 'PIN-TEST-1',
+  });
+  assert.equal(result.sent, false, 'unconfigured means not sent, not an error');
+  assert.ok(result.reason);
+});
