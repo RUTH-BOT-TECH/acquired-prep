@@ -1,23 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import {
-  Bell,
-  ClipboardList,
-  Gauge,
-  GraduationCap,
-  LogOut,
-  Menu,
-  Moon,
-  Search,
-  Settings,
-  Sun,
-  MonitorPlay,
-  LibraryBig,
-  BadgeCheck,
-  Trophy,
-  User,
-  X,
-} from "lucide-react";
+import { BadgeCheck, Bell, ClipboardList, Gauge, GraduationCap, LibraryBig, LogOut, Menu, MonitorPlay, Moon, Search, Settings, Sun, Ticket, Trophy, User, X } from "lucide-react";
 import { Logo } from "@/lib/ui";
 import { useRouter } from "@/lib/router";
 import { useTheme } from "@/hooks/useTheme";
@@ -61,6 +44,7 @@ export const NAV_ITEMS: NavItem[] = [
     href: "/results",
     icon: <ClipboardList className="h-4 w-4" />,
   },
+  { id: "pins", label: "Exam PINs", href: "/pins", icon: <Ticket className="h-4 w-4" /> },
   { id: "premium", label: "Premium", href: "/premium", icon: <BadgeCheck className="h-4 w-4" /> },
   { id: "profile", label: "Profile & settings", href: "/profile", icon: <User className="h-4 w-4" /> },
 ];

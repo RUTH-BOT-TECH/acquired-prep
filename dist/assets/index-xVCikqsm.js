@@ -23100,6 +23100,7 @@ const NAV_ITEMS = [
     href: "/results",
     icon: /* @__PURE__ */ jsxRuntimeExports.jsx(ClipboardList, { className: "h-4 w-4" })
   },
+  { id: "pins", label: "Exam PINs", href: "/pins", icon: /* @__PURE__ */ jsxRuntimeExports.jsx(Ticket, { className: "h-4 w-4" }) },
   { id: "premium", label: "Premium", href: "/premium", icon: /* @__PURE__ */ jsxRuntimeExports.jsx(BadgeCheck, { className: "h-4 w-4" }) },
   { id: "profile", label: "Profile & settings", href: "/profile", icon: /* @__PURE__ */ jsxRuntimeExports.jsx(User, { className: "h-4 w-4" }) }
 ];
@@ -26359,7 +26360,7 @@ function Premium() {
   }
   return /* @__PURE__ */ jsxRuntimeExports.jsx(PublicShell, { children: /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mx-auto max-w-[1240px] px-4 pb-16 pt-6 sm:px-6 lg:px-8", children: /* @__PURE__ */ jsxRuntimeExports.jsx(Inner, { signedIn: false }) }) });
 }
-const naira = (n) => `₦${n.toLocaleString("en-NG")}`;
+const naira$1 = (n) => `₦${n.toLocaleString("en-NG")}`;
 function CopyRow({ label, value }) {
   const [copied, setCopied] = reactExports.useState(false);
   return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center justify-between gap-3 border-t border-[#cfe0f0] py-2.5 first:border-t-0", children: [
@@ -26521,7 +26522,7 @@ function Pins() {
         /* @__PURE__ */ jsxRuntimeExports.jsxs("b", { className: "text-text", children: [
           order.label,
           " · ",
-          naira(order.amount)
+          naira$1(order.amount)
         ] }),
         /* @__PURE__ */ jsxRuntimeExports.jsx("br", {}),
         "Keep this safe. For JAMB, take the serial and PIN to an accredited CBT centre or bank to finish registration."
@@ -26574,6 +26575,15 @@ function Pins() {
       /* @__PURE__ */ jsxRuntimeExports.jsx("h1", { className: "text-[20px] font-bold tracking-tight", children: "Buy an exam PIN" })
     ] }),
     /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-1 text-[13px] text-muted", children: "Delivered to this screen the second payment confirms." }),
+    /* @__PURE__ */ jsxRuntimeExports.jsx(
+      "button",
+      {
+        type: "button",
+        onClick: () => navigate("/pins/history"),
+        className: "mt-2 text-[12.5px] font-medium text-electric hover:underline",
+        children: "Bought one before? Find it in your PINs →"
+      }
+    ),
     available === false && /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-4 rounded-lg border border-[#fedf89] bg-[#fffaeb] px-3.5 py-3 text-[12.5px] leading-relaxed text-[#b54708]", children: [
       /* @__PURE__ */ jsxRuntimeExports.jsx("b", { children: "PIN sales are not open yet." }),
       " The reseller wallet is not funded, so nothing can be vended. Prices below are live and safe to read."
@@ -26611,7 +26621,7 @@ function Pins() {
             /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "block text-[13.5px] font-semibold leading-tight", children: i.label }),
             /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "mt-0.5 block text-[11.5px] text-muted", children: i.needsProfileCode ? "Needs your JAMB profile code" : "Instant delivery" })
           ] }),
-          /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "num shrink-0 text-[14px] font-semibold", children: naira(i.price) })
+          /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "num shrink-0 text-[14px] font-semibold", children: naira$1(i.price) })
         ]
       },
       i.id
@@ -26667,10 +26677,153 @@ function Pins() {
         onClick: pay,
         loading: paying,
         disabled: available === false || !item || item.needsProfileCode && !candidate,
-        children: item ? `Pay ${naira(item.price)}` : "Loading…"
+        children: item ? `Pay ${naira$1(item.price)}` : "Loading…"
       }
     ),
     /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-2.5 text-center text-[11.5px] text-muted", children: "Paystack · card, transfer or USSD · PIN appears the moment payment confirms" })
+  ] });
+}
+const naira = (n) => `₦${n.toLocaleString("en-NG")}`;
+const STATUS = {
+  delivered: { text: "Delivered", cls: "bg-[#f0f7f0] text-[#1a7f37] border-[#d6e8d6]" },
+  processing: { text: "Being issued", cls: "bg-[#f5f9fe] text-electric border-[#cfe0f0]" },
+  pending: { text: "Awaiting payment", cls: "bg-surface-2 text-muted border-line" },
+  awaiting_payment: { text: "Awaiting payment", cls: "bg-surface-2 text-muted border-line" },
+  needs_refund: { text: "Refund due", cls: "bg-[#fffaeb] text-[#b54708] border-[#fedf89]" },
+  underpaid: { text: "Underpaid", cls: "bg-[#fffaeb] text-[#b54708] border-[#fedf89]" },
+  failed: { text: "Failed", cls: "bg-[#fdf2f2] text-[#c81e1e] border-[#f5c2c2]" }
+};
+function PinBlock({ pins }) {
+  return /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-3 rounded-lg border border-[#cfe0f0] bg-[#f5f9fe] px-3 py-1", children: pins.map((p, i) => /* @__PURE__ */ jsxRuntimeExports.jsxs(
+    "div",
+    {
+      className: "flex items-center justify-between gap-3 border-t border-[#cfe0f0] py-2 first:border-t-0",
+      children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "min-w-0", children: [
+          p.serial && /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "font-mono text-[11px] text-[#6b8fb5]", children: [
+            "Serial ",
+            p.serial
+          ] }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "font-mono text-[13.5px] font-semibold tracking-wide text-electric", children: p.pin })
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx(
+          "button",
+          {
+            type: "button",
+            onClick: () => navigator.clipboard?.writeText(p.pin).catch(() => {
+            }),
+            className: "shrink-0 rounded border border-[#cfe0f0] bg-white px-2 py-1 text-[10px] font-semibold text-electric",
+            children: "Copy"
+          }
+        )
+      ]
+    },
+    i
+  )) });
+}
+function PinHistory() {
+  const { navigate } = useRouter();
+  const { user } = useAuth();
+  const toast = useToast();
+  const [orders, setOrders] = reactExports.useState(null);
+  const [refreshing, setRefreshing] = reactExports.useState(false);
+  const load = async () => {
+    if (!user?.phone) {
+      setOrders([]);
+      return;
+    }
+    setRefreshing(true);
+    try {
+      const res = await fetch(`/pins/orders?phone=${encodeURIComponent(user.phone)}`);
+      const data = await res.json().catch(() => ({}));
+      setOrders(data.orders || []);
+    } catch {
+      setOrders([]);
+      toast("Could not load your PIN history", "error");
+    } finally {
+      setRefreshing(false);
+    }
+  };
+  reactExports.useEffect(() => {
+    load();
+  }, [user?.phone]);
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mx-auto max-w-[560px] px-4 py-5", children: [
+    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center justify-between", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsxs(
+        "button",
+        {
+          type: "button",
+          onClick: () => navigate("/pins"),
+          className: "inline-flex items-center gap-1.5 text-[12.5px] font-medium text-muted hover:text-text",
+          children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx(ArrowLeft, { className: "h-3.5 w-3.5" }),
+            " Buy a PIN"
+          ]
+        }
+      ),
+      /* @__PURE__ */ jsxRuntimeExports.jsxs(
+        "button",
+        {
+          type: "button",
+          onClick: load,
+          disabled: refreshing,
+          className: "inline-flex items-center gap-1.5 text-[12.5px] font-medium text-muted hover:text-text disabled:opacity-50",
+          children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx(RefreshCw, { className: cn("h-3.5 w-3.5", refreshing && "animate-spin") }),
+            " Refresh"
+          ]
+        }
+      )
+    ] }),
+    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-4 flex items-center gap-2", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsx(Ticket, { className: "h-4 w-4 text-electric" }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("h1", { className: "text-[20px] font-bold tracking-tight", children: "Your PINs" })
+    ] }),
+    /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-1 text-[13px] text-muted", children: "Every PIN you have bought, saved here permanently." }),
+    orders === null && /* @__PURE__ */ jsxRuntimeExports.jsx(Card, { className: "mt-4 p-6 text-center text-[13px] text-muted", children: "Loading…" }),
+    orders?.length === 0 && /* @__PURE__ */ jsxRuntimeExports.jsxs(Card, { className: "mt-4 p-8 text-center", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mx-auto grid h-12 w-12 place-items-center rounded-full bg-surface-2", children: /* @__PURE__ */ jsxRuntimeExports.jsx(Ticket, { className: "h-5 w-5 text-electric" }) }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-3 text-[14px] font-semibold", children: "No PINs yet" }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-1 text-[12.5px] text-muted", children: "Anything you buy will appear here, so you can never lose one." }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx(Button, { className: "mt-4", onClick: () => navigate("/pins"), children: "Buy your first PIN" })
+    ] }),
+    /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-4 space-y-3", children: orders?.map((o) => {
+      const badge = STATUS[o.status] || {
+        text: o.status,
+        cls: "bg-surface-2 text-muted border-line"
+      };
+      const when = o.created_at ? new Date(o.created_at) : null;
+      return /* @__PURE__ */ jsxRuntimeExports.jsxs(Card, { className: "p-4", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-start justify-between gap-3", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "min-w-0", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-[13.5px] font-semibold leading-tight", children: o.label }),
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "mt-0.5 text-[11.5px] text-muted", children: [
+              naira(o.amount),
+              when && !Number.isNaN(when.getTime()) ? ` · ${when.toLocaleDateString("en-NG", {
+                day: "numeric",
+                month: "short",
+                year: "numeric"
+              })}` : ""
+            ] })
+          ] }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(
+            "span",
+            {
+              className: cn(
+                "shrink-0 rounded-full border px-2 py-0.5 text-[10.5px] font-semibold",
+                badge.cls
+              ),
+              children: badge.text
+            }
+          )
+        ] }),
+        o.pins?.length ? /* @__PURE__ */ jsxRuntimeExports.jsx(PinBlock, { pins: o.pins }) : null,
+        o.status === "processing" && /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-3 text-[11.5px] leading-relaxed text-muted", children: "Your PIN is being generated. Tap refresh in a few seconds." }),
+        o.status === "needs_refund" && /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-3 text-[11.5px] leading-relaxed text-[#b54708]", children: "Your payment was received but the PIN could not be issued. A refund is being processed — nothing further is needed from you." }),
+        o.status === "awaiting_payment" && /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-3 text-[11.5px] leading-relaxed text-muted", children: "We have not been paid for this yet. Finish checkout to get your PIN." }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-2.5 font-mono text-[10px] text-muted/70", children: o.reference })
+      ] }, o.reference);
+    }) })
   ] });
 }
 const POSTS = [
@@ -26768,6 +26921,7 @@ function Routes() {
   if (route === "/leaderboard") return /* @__PURE__ */ jsxRuntimeExports.jsx(Leaderboard, {});
   if (route === "/premium") return /* @__PURE__ */ jsxRuntimeExports.jsx(Premium, {});
   if (route === "/pins") return /* @__PURE__ */ jsxRuntimeExports.jsx(Pins, {});
+  if (route === "/pins/history") return /* @__PURE__ */ jsxRuntimeExports.jsx(PinHistory, {});
   if (route === "/news") return /* @__PURE__ */ jsxRuntimeExports.jsx(News, {});
   if (route === "/offline") return /* @__PURE__ */ jsxRuntimeExports.jsx(Bank, { offline: true });
   const ctf = matchPath("/ctf/:subject", route);

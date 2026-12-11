@@ -312,6 +312,13 @@ export function Pins() {
       <p className="mt-1 text-[13px] text-muted">
         Delivered to this screen the second payment confirms.
       </p>
+      <button
+        type="button"
+        onClick={() => navigate("/pins/history")}
+        className="mt-2 text-[12.5px] font-medium text-electric hover:underline"
+      >
+        Bought one before? Find it in your PINs →
+      </button>
 
       {available === false && (
         <div className="mt-4 rounded-lg border border-[#fedf89] bg-[#fffaeb] px-3.5 py-3 text-[12.5px] leading-relaxed text-[#b54708]">
