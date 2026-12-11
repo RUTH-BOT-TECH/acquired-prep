@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * AceUTME conversation engine — implements every flow in docs/WHATSAPP_FLOWS.md.
+ * ACQUIRED PREP conversation engine — implements every flow in docs/WHATSAPP_FLOWS.md.
  *
  *   handleIncoming(phone, text) → { text }
  *
@@ -42,7 +42,7 @@ const FULL_MENU = (() => {
 })();
 
 const HELP_TEXT =
-  '*AceUTME Commands* 🎓\n' +
+  '*ACQUIRED PREP Commands* 🎓\n' +
   '• *PRACTICE* — answer questions\n' +
   '• *1*–*25* — pick a subject\n' +
   '• *DAILY* — today\'s question\n' +
@@ -90,7 +90,7 @@ const BAR = '━━━━━━━━━━━━━━━';
 async function welcome(user) {
   if (!user.name) {
     return (
-      '👋 Welcome to *AceUTME!* 🎓\n' +
+      '👋 Welcome to *ACQUIRED PREP!* 🎓\n' +
       'Your personal JAMB 2027 study partner!\n\n' +
       "I'll help you ACE your UTME with daily practice questions.\n\n" +
       "What's your name?"
@@ -121,7 +121,7 @@ async function scoreCard(user) {
   const practised = Object.keys(stats.bySubject);
 
   return (
-    '📊 *Your AceUTME Stats*\n' +
+    '📊 *Your ACQUIRED PREP Stats*\n' +
     `${BAR}\n` +
     `✅ Correct Answers: ${stats.correct}\n` +
     `❌ Wrong Answers: ${stats.wrong}\n` +
@@ -144,7 +144,7 @@ async function progressText(user) {
     .sort((a, b) => b.answered - a.answered);
 
   const lines = [
-    '📈 *Your AceUTME Progress Report*',
+    '📈 *Your ACQUIRED PREP Progress Report*',
     BAR,
     `👤 ${user.name || 'Student'}`,
     `✅ Correct: ${stats.correct}   ❌ Wrong: ${stats.wrong}`,
@@ -173,7 +173,7 @@ async function leaderboardText(phone) {
   const store = await getStore();
   const top = await store.leaderboard(10);
   const { rank } = await store.rankOf(phone);
-  const lines = ['🏆 *AceUTME Leaderboard*', BAR];
+  const lines = ['🏆 *ACQUIRED PREP Leaderboard*', BAR];
   if (!top.length) {
     lines.push('Nobody has scored yet. Be the first! 🚀');
   } else {
@@ -250,7 +250,7 @@ async function upgradeText(user) {
   const today = scoring.lagosDate();
   if (scoring.isPremium(user, today)) {
     return (
-      `⭐ You're already an *AceUTME Premium* member!\nValid until: *${user.premium_until}*\n\n` +
+      `⭐ You're already an *ACQUIRED PREP Premium* member!\nValid until: *${user.premium_until}*\n\n` +
       'All 25 subjects, unlimited questions. Go and scatter JAMB! 🔥'
     );
   }

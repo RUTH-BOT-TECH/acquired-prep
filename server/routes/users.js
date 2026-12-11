@@ -73,7 +73,7 @@ router.post(
       ok: true,
       isNew,
       message: isNew
-        ? `Welcome to AceUTME${name ? ', ' + name : ''}! 🎓`
+        ? `Welcome to ACQUIRED PREP${name ? ', ' + name : ''}! 🎓`
         : `Welcome back${user.name ? ', ' + user.name : ''}!`,
       user: publicUser(user, today),
       exam: scoring.examCountdown(today),
@@ -254,7 +254,7 @@ router.get(
     const exam = scoring.examCountdown(today);
 
     const lines = [
-      '📈 *Your AceUTME Progress Report*',
+      '📈 *Your ACQUIRED PREP Progress Report*',
       '━━━━━━━━━━━━━━━',
       `👤 ${user.name || 'Student'}`,
       `✅ Correct: ${stats.correct}   ❌ Wrong: ${stats.wrong}`,

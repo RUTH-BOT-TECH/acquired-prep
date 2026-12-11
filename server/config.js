@@ -35,7 +35,7 @@ const config = {
   streakBonusPoints: Number(process.env.STREAK_BONUS_POINTS || 2),
   streakBonusCapDays: Number(process.env.STREAK_BONUS_CAP_DAYS || 10),
   // include questions from the most recent sittings (2021-2025).
-  // On by default: AceUTME is a free study tool and recent papers are the
+  // On by default: ACQUIRED PREP is a free study tool and recent papers are the
   // most valuable practice material for 2027 candidates.
   includeRecentYears: bool(process.env.INCLUDE_RECENT_YEARS, true),
 

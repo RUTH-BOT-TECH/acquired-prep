@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * AceUTME end-to-end API tests.
+ * ACQUIRED PREP end-to-end API tests.
  * Runs against generated fixtures + a temporary SQLite database.
  *   npm test
  */
@@ -253,7 +253,7 @@ test('bot engine: onboarding → subject → answer → score flow', async () =>
   const phone = '2347011122233';
 
   const hi = await handleIncoming(phone, 'Hi');
-  assert.match(hi.text, /Welcome to \*AceUTME/);
+  assert.match(hi.text, /Welcome to \*ACQUIRED PREP/);
 
   const name = await handleIncoming(phone, 'Tunde');
   assert.match(name.text, /Tunde/);
@@ -272,14 +272,14 @@ test('bot engine: onboarding → subject → answer → score flow', async () =>
   assert.match(answer.text, /Correct|Oops/);
 
   const score = await handleIncoming(phone, 'SCORE');
-  assert.match(score.text, /Your AceUTME Stats/);
+  assert.match(score.text, /Your ACQUIRED PREP Stats/);
   assert.match(score.text, /Days to JAMB/);
 
   const progress = await handleIncoming(phone, 'PROGRESS');
   assert.match(progress.text, /Progress Report/);
 
   const top = await handleIncoming(phone, 'TOP');
-  assert.match(top.text, /AceUTME Leaderboard/);
+  assert.match(top.text, /ACQUIRED PREP Leaderboard/);
 
   const upgrade = await handleIncoming(phone, 'UPGRADE');
   assert.match(upgrade.text, /Go Premium for ₦1,000/);
@@ -395,7 +395,9 @@ test('a mock exam never repeats a question', async () => {
 });
 
 test('404 handler returns friendly JSON', async () => {
-  const { status, body } = await api('GET', '/nope');
+  // Deep links are served the React shell (text/html), so a browser refresh on
+  // /dashboard works. API paths that do not exist must still return JSON.
+  const { status, body } = await api('GET', '/api/does-not-exist');
   assert.strictEqual(status, 404);
   assert.strictEqual(body.ok, false);
 });

@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * AceUTME subject registry — the single source of truth for all 25 UTME subjects.
+ * ACQUIRED PREP subject registry — the single source of truth for all 25 UTME subjects.
  * `slug` is what the myschool.ng classroom API uses.
  */
 const SUBJECTS = [

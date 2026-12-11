@@ -101,7 +101,7 @@ router.post(
         callback_url: config.paystackCallbackUrl || undefined,
         metadata: {
           phone,
-          product: 'AceUTME Premium (1 year)',
+          product: 'ACQUIRED PREP Premium (1 year)',
           cancel_action: 'Student cancelled checkout',
         },
       }),
@@ -114,7 +114,7 @@ router.post(
 
     res.json({
       ok: true,
-      message: `AceUTME Premium — ₦${naira} for 1 year of unlimited practice`,
+      message: `ACQUIRED PREP Premium — ₦${naira} for 1 year of unlimited practice`,
       reference,
       authorization_url: json.data.authorization_url,
       access_code: json.data.access_code,
@@ -158,7 +158,7 @@ async function verifyReference(reference) {
       newlyActivated: !already,
       premiumDays: config.premiumDays,
       premiumUntil: user?.premium_until,
-      message: `✅ Payment confirmed. Welcome to AceUTME Premium, ${user?.name || prettyPhone(phone)}!`,
+      message: `✅ Payment confirmed. Welcome to ACQUIRED PREP Premium, ${user?.name || prettyPhone(phone)}!`,
     };
 }
 

@@ -182,7 +182,7 @@ router.post(
             dailyLimit: config.freeQuestionsPerDay,
           }
         : user
-        ? { limited: true, dailyRemaining: Math.max(dailyLeft, 0), message: 'Daily free limit reached — upgrade to AceUTME Premium for unlimited practice.' }
+        ? { limited: true, dailyRemaining: Math.max(dailyLeft, 0), message: 'Daily free limit reached — upgrade to ACQUIRED PREP Premium for unlimited practice.' }
         : null,
       motivation: correct
         ? PRAISE[Math.floor(Math.random() * PRAISE.length)]

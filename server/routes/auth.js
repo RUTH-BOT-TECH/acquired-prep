@@ -112,7 +112,7 @@ router.post(
 
     res.status(201).json({
       ok: true,
-      message: `Welcome to AceUTME, ${name}! 🎓`,
+      message: `Welcome to ACQUIRED PREP, ${name}! 🎓`,
       token,
       user: publicUser(user, scoring.lagosDate(), email),
       exam: scoring.examCountdown(),

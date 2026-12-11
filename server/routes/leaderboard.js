@@ -46,7 +46,7 @@ router.get(
     }
 
     // WhatsApp-ready text block
-    const lines = ['🏆 *AceUTME Leaderboard — Top ' + limit + '*', ''];
+    const lines = ['🏆 *ACQUIRED PREP Leaderboard — Top ' + limit + '*', ''];
     if (entries.length === 0) {
       lines.push('Nobody has scored yet. Be the first! 🚀');
     } else {

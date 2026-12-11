@@ -155,11 +155,6 @@ function createApp() {
   app.use('/js', express.static(path.join(publicDir, 'js'), { maxAge: '1h' }));
   app.use('/img', express.static(path.join(publicDir, 'img'), { maxAge: '1d' }));
   app.use('/dev', express.static(path.join(publicDir, 'dev')));
-  // offline study packs — long cache, they only change on rebuild
-  // the study page must win over the static directory at the same path
-  app.get('/offline', (_req, res) => res.sendFile(path.join(publicDir, 'offline.html')));
-  app.get('/offline/', (_req, res) => res.sendFile(path.join(publicDir, 'offline.html')));
-  app.use('/offline', express.static(path.join(publicDir, 'offline'), { maxAge: '7d' }));
 
   // Offline question packs.
   // The deployed bundle omits public/packs (3.6 MB that is fully derivable from

@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * Web authentication for the AceUTME site.
+ * Web authentication for the ACQUIRED PREP site.
  *   • phone (or email) + password signup/login
  *   • scrypt password hashing (node:crypto — no dependency)
  *   • opaque session tokens in SQLite/JSON, sent as an httpOnly cookie
