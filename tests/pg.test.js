@@ -234,3 +234,25 @@ test('deleteUser removes every trace', async () => {
   assert.equal((await store.mockExamsFor(phone)).length, 0);
   assert.equal((await store.userAnswers(phone)).length, 0);
 });
+
+test('username: saved, looked up on login, and rejected when taken', async () => {
+  await store.saveCredential({
+    phone: '2348030000009',
+    email: 'user9@example.ng',
+    username: 'Study_Pal9',
+    password: 'hash',
+  });
+
+  const byName = await store.getCredentialByLogin('study_pal9');
+  assert.ok(byName, 'login by username should find the credential');
+  assert.equal(byName.username, 'Study_Pal9');
+
+  assert.equal(await store.usernameTaken('STUDY_PAL9'), true);
+  assert.equal(await store.usernameTaken('nobody_here'), false);
+
+  // saving again without a username must not wipe the existing one
+  await store.saveCredential({ phone: '2348030000009', email: 'user9@example.ng', password: 'hash2' });
+  const again = await store.getCredential('2348030000009');
+  assert.equal(again.username, 'Study_Pal9');
+  assert.equal(again.password, 'hash2');
+});

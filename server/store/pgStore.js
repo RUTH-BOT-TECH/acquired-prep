@@ -155,13 +155,21 @@ class PgStore {
     } else {
       // additive migrations — safe to run on every boot, and the runtime role
       // needs no table ownership for ADD COLUMN IF NOT EXISTS
+      // Each statement must be awaited on its own: pool.query() returns a
+      // Promise, so chaining .query() off it throws and the column never lands.
       await this.pool
         .query('ALTER TABLE users ADD COLUMN IF NOT EXISTS is_seed BOOLEAN NOT NULL DEFAULT FALSE')
+        .catch((err) => console.warn('[pg] is_seed migration skipped:', err.message));
+
+      await this.pool
         .query('ALTER TABLE credentials ADD COLUMN IF NOT EXISTS username TEXT')
+        .catch((err) => console.warn('[pg] username migration skipped:', err.message));
+
+      await this.pool
         .query(
           'CREATE UNIQUE INDEX IF NOT EXISTS credentials_username_idx ON credentials (lower(username)) WHERE username IS NOT NULL'
         )
-        .catch(() => {});
+        .catch((err) => console.warn('[pg] username index skipped:', err.message));
     }
     // keep cold starts fast when the instance was suspended (Neon free tier)
     this._warm = this.pool.query('SELECT 1').catch(() => {});
@@ -366,36 +374,67 @@ class PgStore {
 
   async getCredentialByLogin(login) {
     const v = String(login || '').trim();
-    const { rows } = await this.pool.query(
-      `SELECT * FROM credentials
-        WHERE phone = $1 OR lower(email) = lower($1) OR lower(username) = lower($1)
-        LIMIT 1`,
-      [v]
-    );
-    return rows[0] || null;
+    try {
+      const { rows } = await this.pool.query(
+        `SELECT * FROM credentials
+          WHERE phone = $1 OR lower(email) = lower($1) OR lower(username) = lower($1)
+          LIMIT 1`,
+        [v]
+      );
+      return rows[0] || null;
+    } catch (err) {
+      // a database that predates the username column still has to let people
+      // sign in by phone or email rather than failing the whole request
+      if (!/username/i.test(err.message || '')) throw err;
+      console.warn('[pg] credentials.username missing, falling back to phone/email login');
+      const { rows } = await this.pool.query(
+        'SELECT * FROM credentials WHERE phone = $1 OR lower(email) = lower($1) LIMIT 1',
+        [v]
+      );
+      return rows[0] || null;
+    }
   }
 
   async saveCredential({ phone, email, password, username }) {
-    await this.pool.query(
-      `INSERT INTO credentials (phone, email, username, password)
-       VALUES ($1,$2,$3,$4)
-       ON CONFLICT (phone) DO UPDATE SET
-         email = COALESCE(EXCLUDED.email, credentials.email),
-         username = COALESCE(EXCLUDED.username, credentials.username),
-         password = EXCLUDED.password,
-         updated_at = now()`,
-      [phone, email || null, username || null, password]
-    );
+    try {
+      await this.pool.query(
+        `INSERT INTO credentials (phone, email, username, password)
+         VALUES ($1,$2,$3,$4)
+         ON CONFLICT (phone) DO UPDATE SET
+           email = COALESCE(EXCLUDED.email, credentials.email),
+           username = COALESCE(EXCLUDED.username, credentials.username),
+           password = EXCLUDED.password,
+           updated_at = now()`,
+        [phone, email || null, username || null, password]
+      );
+    } catch (err) {
+      if (!/username/i.test(err.message || '')) throw err;
+      console.warn('[pg] credentials.username missing, saving without it');
+      await this.pool.query(
+        `INSERT INTO credentials (phone, email, password)
+         VALUES ($1,$2,$3)
+         ON CONFLICT (phone) DO UPDATE SET
+           email = COALESCE(EXCLUDED.email, credentials.email),
+           password = EXCLUDED.password,
+           updated_at = now()`,
+        [phone, email || null, password]
+      );
+    }
     return this.getCredential(phone);
   }
 
   async usernameTaken(username) {
     if (!username) return false;
-    const { rows } = await this.pool.query(
-      'SELECT 1 AS x FROM credentials WHERE lower(username) = lower($1)',
-      [username]
-    );
-    return rows.length > 0;
+    try {
+      const { rows } = await this.pool.query(
+        'SELECT 1 AS x FROM credentials WHERE lower(username) = lower($1)',
+        [username]
+      );
+      return rows.length > 0;
+    } catch (err) {
+      if (!/username/i.test(err.message || '')) throw err;
+      return false; // column not migrated yet → nobody can hold the name
+    }
   }
 
   async emailTaken(email) {
