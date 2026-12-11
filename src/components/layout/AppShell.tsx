@@ -84,15 +84,15 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
   };
 
   return (
-    <div className="flex h-full flex-col bg-navy text-[#f7f7f7]">
-      <div className="flex h-16 shrink-0 items-center border-b border-white/10 px-5 lg:h-[70px]">
+    <div className="flex h-full flex-col border-r border-line bg-surface">
+      <div className="flex h-16 shrink-0 items-center border-b border-line px-5 lg:h-[70px]">
         <button onClick={() => go("/")} aria-label="ACQUIRED PREP home">
-          <Logo invert />
+          <Logo />
         </button>
       </div>
 
       <nav className="flex-1 overflow-y-auto px-3 py-5 thin-scroll" aria-label="Dashboard">
-        <p className="label px-3 pb-3 text-white/40">Preparation</p>
+        <p className="label px-3 pb-3 text-muted-warm">Preparation</p>
         <ul className="space-y-1">
           {NAV_ITEMS.map((item) => {
             const active = path.startsWith(item.href);
@@ -104,23 +104,23 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
                   className={cn(
                     "relative flex w-full items-center gap-3 rounded-[7px] px-3 py-2.5 text-left text-[13.5px] font-medium transition-colors duration-200",
                     active
-                      ? "bg-white/[0.09] text-white"
-                      : "text-white/60 hover:bg-white/[0.05] hover:text-white"
+                      ? "bg-electric/[0.08] text-electric"
+                      : "text-[#4a4a4f] hover:bg-surface-2 hover:text-text"
                   )}
                 >
                   {active && (
                     <motion.span
                       layoutId="nav-rail"
-                      className="absolute left-0 top-1/2 h-6 w-[3px] -translate-y-1/2 rounded-r bg-lume"
+                      className="absolute left-0 top-1/2 h-6 w-[3px] -translate-y-1/2 rounded-r bg-electric"
                       transition={{ type: "spring", stiffness: 500, damping: 42 }}
                     />
                   )}
-                  <span className={active ? "text-lume" : "text-white/50"}>
+                  <span className={active ? "text-electric" : "text-[#8b8b91]"}>
                     {item.icon}
                   </span>
                   <span className="flex-1">{item.label}</span>
                   {item.badge && (
-                    <span className="rounded-full border border-electric/50 bg-electric/20 px-1.5 py-0.5 text-[10px] font-medium text-white">
+                    <span className="rounded-full border border-electric/30 bg-electric/10 px-1.5 py-0.5 text-[10px] font-medium text-electric">
                       {item.badge}
                     </span>
                   )}
@@ -132,11 +132,11 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
 
         <div className="mt-7 rounded-[9px] border border-white/12 bg-white/[0.04] p-4">
           <div className="flex items-center justify-between">
-            <span className="label text-white/45">UTME countdown</span>
+            <span className="label text-muted-warm">UTME countdown</span>
             <span className="num text-[11px] text-lume">2027</span>
           </div>
           <p className="num mt-2.5 text-[26px] font-medium leading-none">{daysToExam || "—"}</p>
-          <p className="mt-1.5 text-[12.5px] text-white/60">
+          <p className="mt-1.5 text-[12.5px] text-muted">
             days to {(exam as { date?: string } | null)?.date || "UTME 2027"}
           </p>
           <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-white/12">
@@ -144,7 +144,7 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
           </div>
           <button
             onClick={() => go("/exams")}
-            className="mt-3.5 w-full rounded-[6px] border border-white/15 py-2 text-[12.5px] font-medium text-white/80 transition-colors hover:bg-white/10"
+            className="mt-3.5 w-full rounded-full border border-line-strong py-2 text-[12.5px] font-medium text-text transition-colors hover:bg-surface-2"
           >
             View study plan
           </button>
@@ -163,18 +163,18 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
             <span className="block truncate text-[13.5px] font-medium">
               {user?.name || "Sign in"}
             </span>
-            <span className="block truncate text-[11.5px] text-white/50">
+            <span className="block truncate text-[11.5px] text-muted">
               {user ? `${user.score} pts · ${user.streak}-day streak` : "No account yet"}
             </span>
           </span>
-          <Settings className="h-4 w-4 shrink-0 text-white/40" />
+          <Settings className="h-4 w-4 shrink-0 text-muted" />
         </button>
         <button
           onClick={async () => {
             if (user) await logout();
             else go("/login");
           }}
-          className="mt-1 flex w-full items-center gap-3 rounded-[7px] px-3 py-2 text-left text-[12.5px] text-white/50 transition-colors hover:bg-white/[0.06] hover:text-white"
+          className="mt-1 flex w-full items-center gap-3 rounded-[7px] px-3 py-2 text-left text-[12.5px] text-muted transition-colors hover:bg-surface-2 hover:text-text"
         >
           <LogOut className="h-3.5 w-3.5" />
           {user ? "Sign out" : "Sign in"}
@@ -341,7 +341,7 @@ export function AppShell({
         {mobileOpen && (
           <div className="fixed inset-0 z-[60] lg:hidden">
             <motion.div
-              className="absolute inset-0 bg-navy/50"
+              className="absolute inset-0 bg-[#131212]/45"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
@@ -357,7 +357,7 @@ export function AppShell({
               <button
                 onClick={() => setMobileOpen(false)}
                 aria-label="Close navigation"
-                className="absolute -right-11 top-3.5 grid h-9 w-9 place-items-center rounded-full bg-white/10 text-white backdrop-blur"
+                className="absolute -right-11 top-3.5 grid h-9 w-9 place-items-center rounded-full bg-white text-text shadow-md"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -369,7 +369,7 @@ export function AppShell({
 
       <div className="lg:pl-[264px]">
         {/* top bar */}
-        <header className="sticky top-0 z-30 border-b border-line bg-bg/88 backdrop-blur-md">
+        <header className="sticky top-0 z-30 border-b border-line bg-surface/95 backdrop-blur-md">
           <div className="flex h-16 items-center gap-3 px-4 sm:px-6 lg:h-[70px] lg:px-8">
             <button
               onClick={() => setMobileOpen(true)}
@@ -379,11 +379,19 @@ export function AppShell({
               <Menu className="h-4.5 w-4.5" />
             </button>
 
+            <button
+              onClick={() => navigate("/")}
+              aria-label="ACQUIRED PREP home"
+              className="shrink-0 lg:hidden"
+            >
+              <Logo />
+            </button>
+
             <div className="hidden min-w-0 flex-1 md:block">
-              <span className="label text-muted-warm">
+              <span className="text-[15px] font-semibold text-text">
                 {current ? current.label : "ACQUIRED PREP"}
               </span>
-              <p className="num mt-0.5 truncate text-[12.5px] text-muted">
+              <p className="num mt-0.5 truncate text-[12px] text-muted">
                 {user ? `${user.subjects?.[0] || "UTME"} candidate` : "Not signed in"} ·{" "}
                 {user?.premium ? "Premium" : "Free plan"}
               </p>
@@ -469,7 +477,7 @@ export function AppShell({
 
               <button
                 onClick={() => navigate("/profile")}
-                className="num grid h-10 w-10 shrink-0 place-items-center rounded-full bg-navy text-[12px] font-medium text-[#f7f7f7] transition-transform hover:scale-105"
+                className="num grid h-10 w-10 shrink-0 place-items-center rounded-full bg-electric text-[12px] font-medium text-white transition-transform hover:scale-105"
                 aria-label="Open profile"
               >
                 {initials}

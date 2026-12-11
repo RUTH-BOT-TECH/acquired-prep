@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useState } from "react";
-import { motion } from "framer-motion";
 import {
   ArrowRight,
   BookOpenCheck,
@@ -84,39 +83,6 @@ function Sparkline({ days }: { days: Array<{ date: string; answered: number; cor
   );
 }
 
-/* --------------------------------------------------------------- stat card */
-
-function Stat({
-  label,
-  value,
-  sub,
-  icon: Icon,
-  i,
-}: {
-  label: string;
-  value: string;
-  sub: string;
-  icon: typeof Target;
-  i: number;
-}) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 10 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: i * 0.06, duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-    >
-      <Card className="p-4">
-        <div className="flex items-center justify-between">
-          <span className="label text-muted-warm">{label}</span>
-          <Icon className="h-3.5 w-3.5 text-electric" />
-        </div>
-        <p className="num mt-2.5 text-[26px] font-medium leading-none tracking-[-0.02em]">{value}</p>
-        <p className="mt-1.5 text-[11.5px] text-muted">{sub}</p>
-      </Card>
-    </motion.div>
-  );
-}
-
 export default function Dashboard() {
   const { navigate } = useRouter();
   const { user } = useAuth();
@@ -174,130 +140,130 @@ export default function Dashboard() {
         </>
       }
     >
-      {/* welcome band */}
-      <div className="relative overflow-hidden rounded-[12px] bg-navy p-5 text-[#f7f7f7] sm:p-6">
-        <div
-          className="pointer-events-none absolute inset-0 opacity-[0.1]"
-          style={{
-            backgroundImage:
-              "repeating-linear-gradient(to bottom, transparent 0 27px, #f7f7f7 27px 28px)",
-          }}
-          aria-hidden="true"
-        />
-        <div className="relative grid gap-6 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] lg:gap-8">
-          <div>
-            <div className="flex flex-wrap items-center gap-2.5">
-              <Pill tone="onband">JAMB UTME 2027 · {progress?.exam?.date || "17 April"}</Pill>
-              {user?.premium && <Pill tone="onband">✓ Premium</Pill>}
-            </div>
-            <p className="display mt-4 text-[clamp(1.4rem,2.8vw,2rem)] font-semibold">
-              {s && s.answered > 0
-                ? `${s.answered.toLocaleString()} answered. ${s.accuracy}% accuracy. Keep the streak.`
-                : "Twelve minutes today beats three hours you keep postponing."}
-            </p>
+      {/* welcome banner — the same blue card the public home uses */}
+      <div className="relative overflow-hidden rounded-[14px] bg-gradient-to-br from-[#0b5cab] to-[#084586] px-5 py-6 text-white sm:px-6">
+        <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-white/10" aria-hidden="true" />
+        <div className="pointer-events-none absolute -bottom-16 -right-2 h-48 w-48 rounded-full bg-white/[0.07]" aria-hidden="true" />
 
-            <div className="mt-5 flex flex-wrap gap-x-7 gap-y-3">
-              {[
-                { k: "Streak", v: `${user?.streak ?? 0} days`, icon: Flame },
-                { k: "Points", v: String(user?.score ?? 0), icon: Trophy },
-                {
-                  k: "Rank",
-                  v: s?.rank ? `#${s.rank}` : "—",
-                  icon: TrendingUp,
-                },
-              ].map((m) => (
-                <span key={m.k} className="flex items-center gap-2">
-                  <m.icon className="h-3.5 w-3.5 text-lume" />
-                  <span className="text-[13px] text-white/60">{m.k}</span>
-                  <span className="num text-[13px] font-medium text-white">{m.v}</span>
-                </span>
-              ))}
-            </div>
-          </div>
+        <div className="relative">
+          <span className="inline-block rounded-[4px] bg-white/20 px-1.5 py-0.5 text-[10px] font-bold tracking-wide">
+            JAMB UTME 2027 · {progress?.exam?.date || "17 April"}
+          </span>
+          {user?.premium && (
+            <span className="ml-1.5 inline-block rounded-[4px] bg-white/20 px-1.5 py-0.5 text-[10px] font-bold tracking-wide">
+              PREMIUM
+            </span>
+          )}
 
-          <div className="grid gap-2.5">
-            <button
-              onClick={() => navigate("/exams")}
-              className="flex items-center gap-3 rounded-[9px] border border-white/15 bg-white/[0.06] px-4 py-3 text-left transition-colors hover:bg-white/[0.11]"
-            >
-              <span className="grid h-8 w-8 place-items-center rounded-full bg-lume/20 text-lume">
-                <Play className="h-3.5 w-3.5" />
+          <p className="mt-2.5 max-w-[26ch] text-[20px] font-bold leading-[1.25]">
+            {s && s.answered > 0
+              ? `${s.answered.toLocaleString()} answered at ${s.accuracy}% accuracy`
+              : "Twelve minutes today beats three hours you keep postponing."}
+          </p>
+
+          <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
+            {[
+              { k: "Streak", v: `${user?.streak ?? 0} days`, icon: Flame },
+              { k: "Points", v: String(user?.score ?? 0), icon: Trophy },
+              { k: "Rank", v: s?.rank ? `#${s.rank}` : "—", icon: TrendingUp },
+            ].map((m) => (
+              <span key={m.k} className="flex items-center gap-1.5">
+                <m.icon className="h-3.5 w-3.5 text-white/85" />
+                <span className="text-[12.5px] text-white/70">{m.k}</span>
+                <span className="num text-[12.5px] font-semibold text-white">{m.v}</span>
               </span>
-              <span className="min-w-0 flex-1">
-                <span className="block text-[13px] font-medium">Sit a CBT paper</span>
-                <span className="num block text-[11.5px] text-white/55">
-                  timed · real past questions
-                </span>
-              </span>
-            </button>
-            <button
-              onClick={() => navigate("/bank")}
-              className="flex items-center gap-3 rounded-[9px] border border-white/15 bg-white/[0.06] px-4 py-3 text-left transition-colors hover:bg-white/[0.11]"
-            >
-              <span className="grid h-8 w-8 place-items-center rounded-full bg-lume/20 text-lume">
-                <BookOpenCheck className="h-3.5 w-3.5" />
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="block text-[13px] font-medium">Browse the bank</span>
-                <span className="num block text-[11.5px] text-white/55">
-                  {(bankStats?.total || 7116).toLocaleString()} questions · {bankStats?.subjects || 25} subjects
-                </span>
-              </span>
-            </button>
-            <button
-              onClick={() => navigate("/leaderboard")}
-              className="flex items-center gap-3 rounded-[9px] border border-white/15 bg-white/[0.06] px-4 py-3 text-left transition-colors hover:bg-white/[0.11]"
-            >
-              <span className="grid h-8 w-8 place-items-center rounded-full bg-lume/20 text-lume">
-                <Zap className="h-3.5 w-3.5" />
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="block text-[13px] font-medium">Climb the leaderboard</span>
-                <span className="block text-[11.5px] text-white/55">
-                  +10 per correct answer
-                </span>
-              </span>
-            </button>
+            ))}
           </div>
         </div>
       </div>
 
-      {/* stats */}
-      <div className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
-        {loading ? (
-          Array.from({ length: 4 }).map((_, i) => <Skeleton key={i} className="h-[110px] w-full" />)
-        ) : (
-          <>
-            <Stat
-              label="Answered"
-              value={(s?.answered || 0).toLocaleString()}
-              sub={`${s?.correct || 0} correct`}
-              icon={BookOpenCheck}
-              i={0}
-            />
-            <Stat
-              label="Accuracy"
-              value={`${s?.accuracy || 0}%`}
-              sub={s && s.answered > 0 ? `${s.wrong} wrong` : "no answers yet"}
-              icon={Target}
-              i={1}
-            />
-            <Stat
-              label="Mock average"
-              value={recentAvg != null ? `${recentAvg}%` : "—"}
-              sub={`${mocks.filter((m) => m.finishedAt).length} papers sat`}
-              icon={TrendingUp}
-              i={2}
-            />
-            <Stat
-              label="Streak"
-              value={`${user?.streak ?? 0}d`}
-              sub={user?.premium ? "premium · no daily cap" : "free · 20 a day"}
-              icon={Flame}
-              i={3}
-            />
-          </>
-        )}
+      {/* primary actions */}
+      <div className="mt-3 grid gap-2.5 sm:grid-cols-3">
+        {[
+          { label: "Sit a CBT paper", sub: "timed · real past questions", icon: Play, href: "/exams" },
+          {
+            label: "Browse the bank",
+            sub: `${(bankStats?.total || 7116).toLocaleString()} questions · ${bankStats?.subjects || 25} subjects`,
+            icon: BookOpenCheck,
+            href: "/bank",
+          },
+          { label: "Climb the leaderboard", sub: "+10 per correct answer", icon: Zap, href: "/leaderboard" },
+        ].map((a) => (
+          <button
+            key={a.label}
+            onClick={() => navigate(a.href)}
+            className="flex items-center gap-3 rounded-[14px] border border-[#ECECEF] bg-[#FAF7F2] px-4 py-3.5 text-left transition-colors hover:bg-[#F6F2EB]"
+          >
+            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white shadow-[0_2px_6px_rgba(0,0,0,0.06)]">
+              <a.icon className="h-[18px] w-[18px] text-electric" />
+            </span>
+            <span className="min-w-0">
+              <span className="block truncate text-[13.5px] font-bold">{a.label}</span>
+              <span className="block truncate text-[11.5px] text-[#5d5d63]">{a.sub}</span>
+            </span>
+          </button>
+        ))}
+      </div>
+
+      {/* your numbers — a single bordered card, the way Myschool lays out rows */}
+      <div className="mt-3 overflow-hidden rounded-[14px] border border-line bg-surface">
+        <div className="flex items-center justify-between gap-3 border-b border-line px-4 py-3">
+          <h2 className="text-[15px] font-bold tracking-[-0.01em]">Your numbers</h2>
+          <button
+            onClick={() => navigate("/results")}
+            className="text-[13px] font-semibold text-electric"
+          >
+            See all
+          </button>
+        </div>
+
+        <div className="divide-y divide-[#F0F0F2]">
+          {loading
+            ? Array.from({ length: 4 }).map((_, i) => (
+                <div key={i} className="px-4 py-3.5">
+                  <Skeleton className="h-[38px] w-full" />
+                </div>
+              ))
+            : [
+                {
+                  icon: BookOpenCheck,
+                  label: "Questions answered",
+                  sub: `${s?.correct || 0} correct · ${s?.wrong || 0} wrong`,
+                  value: (s?.answered || 0).toLocaleString(),
+                },
+                {
+                  icon: Target,
+                  label: "Accuracy",
+                  sub: s && s.answered > 0 ? "across every subject" : "no answers yet",
+                  value: `${s?.accuracy || 0}%`,
+                },
+                {
+                  icon: TrendingUp,
+                  label: "Mock average",
+                  sub: `${mocks.filter((m) => m.finishedAt).length} papers sat`,
+                  value: recentAvg != null ? `${recentAvg}%` : "—",
+                },
+                {
+                  icon: Flame,
+                  label: "Daily streak",
+                  sub: user?.premium ? "premium · no daily cap" : "free · 20 questions a day",
+                  value: `${user?.streak ?? 0}d`,
+                },
+              ].map((row) => (
+                <div key={row.label} className="flex items-center gap-3 px-4 py-3.5">
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-surface-2">
+                    <row.icon className="h-[18px] w-[18px] text-electric" />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-[13.5px] font-semibold text-text">{row.label}</span>
+                    <span className="block truncate text-[12px] text-muted">{row.sub}</span>
+                  </span>
+                  <span className="num shrink-0 text-[17px] font-bold tracking-[-0.02em]">
+                    {row.value}
+                  </span>
+                </div>
+              ))}
+        </div>
       </div>
 
       <div className="mt-4 grid gap-4 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">

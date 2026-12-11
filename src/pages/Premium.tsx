@@ -108,7 +108,7 @@ function Inner({ signedIn }: { signedIn: boolean }) {
                 onClick={() => setYearly(o.id)}
                 className={cn(
                   "rounded-[5px] px-3 py-1.5 text-[12.5px] font-medium transition-colors",
-                  yearly === o.id ? "bg-navy text-[#f7f7f7]" : "text-muted hover:text-text"
+                  yearly === o.id ? "bg-electric text-white" : "text-muted hover:text-text"
                 )}
               >
                 {o.label}

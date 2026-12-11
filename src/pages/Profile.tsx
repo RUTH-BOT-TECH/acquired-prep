@@ -150,17 +150,13 @@ export default function Profile() {
         {/* identity rail */}
         <aside className="lg:sticky lg:top-28 lg:self-start">
           <Card className="overflow-hidden">
-            <div className="relative bg-navy px-5 py-6 text-center text-[#f7f7f7]">
+            <div className="relative bg-gradient-to-br from-[#0b5cab] to-[#084586] px-5 py-6 text-center text-white">
               <div
-                className="pointer-events-none absolute inset-0 opacity-[0.12]"
-                style={{
-                  backgroundImage:
-                    "repeating-linear-gradient(to bottom, transparent 0 23px, #f7f7f7 23px 24px)",
-                }}
+                className="pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full bg-white/10"
                 aria-hidden="true"
               />
               <div className="relative">
-                <span className="num mx-auto grid h-16 w-16 place-items-center rounded-full bg-electric text-[20px] font-medium">
+                <span className="num mx-auto grid h-16 w-16 place-items-center rounded-full bg-white text-[20px] font-semibold text-electric">
                   {(user?.name || "?")
                     .split(" ")
                     .filter(Boolean)
@@ -355,7 +351,7 @@ export default function Profile() {
                               className={cn(
                                 "rounded-full border px-3.5 py-1.5 text-[13px] font-medium transition-all duration-200",
                                 on
-                                  ? "border-navy bg-navy text-[#f7f7f7]"
+                                  ? "border-electric bg-electric text-white"
                                   : "border-line bg-surface text-muted hover:border-line-strong hover:text-text"
                               )}
                             >

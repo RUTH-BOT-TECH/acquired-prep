@@ -23104,10 +23104,10 @@ function SidebarContent({ onNavigate }) {
     navigate(href);
     onNavigate?.();
   };
-  return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex h-full flex-col bg-navy text-[#f7f7f7]", children: [
-    /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "flex h-16 shrink-0 items-center border-b border-white/10 px-5 lg:h-[70px]", children: /* @__PURE__ */ jsxRuntimeExports.jsx("button", { onClick: () => go("/"), "aria-label": "ACQUIRED PREP home", children: /* @__PURE__ */ jsxRuntimeExports.jsx(Logo, { invert: true }) }) }),
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex h-full flex-col border-r border-line bg-surface", children: [
+    /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "flex h-16 shrink-0 items-center border-b border-line px-5 lg:h-[70px]", children: /* @__PURE__ */ jsxRuntimeExports.jsx("button", { onClick: () => go("/"), "aria-label": "ACQUIRED PREP home", children: /* @__PURE__ */ jsxRuntimeExports.jsx(Logo, {}) }) }),
     /* @__PURE__ */ jsxRuntimeExports.jsxs("nav", { className: "flex-1 overflow-y-auto px-3 py-5 thin-scroll", "aria-label": "Dashboard", children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "label px-3 pb-3 text-white/40", children: "Preparation" }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "label px-3 pb-3 text-muted-warm", children: "Preparation" }),
       /* @__PURE__ */ jsxRuntimeExports.jsx("ul", { className: "space-y-1", children: NAV_ITEMS.map((item) => {
         const active = path.startsWith(item.href);
         return /* @__PURE__ */ jsxRuntimeExports.jsx("li", { children: /* @__PURE__ */ jsxRuntimeExports.jsxs(
@@ -23117,31 +23117,31 @@ function SidebarContent({ onNavigate }) {
             "aria-current": active ? "page" : void 0,
             className: cn(
               "relative flex w-full items-center gap-3 rounded-[7px] px-3 py-2.5 text-left text-[13.5px] font-medium transition-colors duration-200",
-              active ? "bg-white/[0.09] text-white" : "text-white/60 hover:bg-white/[0.05] hover:text-white"
+              active ? "bg-electric/[0.08] text-electric" : "text-[#4a4a4f] hover:bg-surface-2 hover:text-text"
             ),
             children: [
               active && /* @__PURE__ */ jsxRuntimeExports.jsx(
                 motion.span,
                 {
                   layoutId: "nav-rail",
-                  className: "absolute left-0 top-1/2 h-6 w-[3px] -translate-y-1/2 rounded-r bg-lume",
+                  className: "absolute left-0 top-1/2 h-6 w-[3px] -translate-y-1/2 rounded-r bg-electric",
                   transition: { type: "spring", stiffness: 500, damping: 42 }
                 }
               ),
-              /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: active ? "text-lume" : "text-white/50", children: item.icon }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: active ? "text-electric" : "text-[#8b8b91]", children: item.icon }),
               /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "flex-1", children: item.label }),
-              item.badge && /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "rounded-full border border-electric/50 bg-electric/20 px-1.5 py-0.5 text-[10px] font-medium text-white", children: item.badge })
+              item.badge && /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "rounded-full border border-electric/30 bg-electric/10 px-1.5 py-0.5 text-[10px] font-medium text-electric", children: item.badge })
             ]
           }
         ) }, item.id);
       }) }),
       /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-7 rounded-[9px] border border-white/12 bg-white/[0.04] p-4", children: [
         /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center justify-between", children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "label text-white/45", children: "UTME countdown" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "label text-muted-warm", children: "UTME countdown" }),
           /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "num text-[11px] text-lume", children: "2027" })
         ] }),
         /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "num mt-2.5 text-[26px] font-medium leading-none", children: daysToExam || "—" }),
-        /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "mt-1.5 text-[12.5px] text-white/60", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "mt-1.5 text-[12.5px] text-muted", children: [
           "days to ",
           exam?.date || "UTME 2027"
         ] }),
@@ -23150,7 +23150,7 @@ function SidebarContent({ onNavigate }) {
           "button",
           {
             onClick: () => go("/exams"),
-            className: "mt-3.5 w-full rounded-[6px] border border-white/15 py-2 text-[12.5px] font-medium text-white/80 transition-colors hover:bg-white/10",
+            className: "mt-3.5 w-full rounded-full border border-line-strong py-2 text-[12.5px] font-medium text-text transition-colors hover:bg-surface-2",
             children: "View study plan"
           }
         )
@@ -23166,9 +23166,9 @@ function SidebarContent({ onNavigate }) {
             /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "num grid h-9 w-9 shrink-0 place-items-center rounded-full bg-electric text-[12px] font-medium text-white", children: initials }),
             /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "min-w-0 flex-1", children: [
               /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "block truncate text-[13.5px] font-medium", children: user?.name || "Sign in" }),
-              /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "block truncate text-[11.5px] text-white/50", children: user ? `${user.score} pts · ${user.streak}-day streak` : "No account yet" })
+              /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "block truncate text-[11.5px] text-muted", children: user ? `${user.score} pts · ${user.streak}-day streak` : "No account yet" })
             ] }),
-            /* @__PURE__ */ jsxRuntimeExports.jsx(Settings, { className: "h-4 w-4 shrink-0 text-white/40" })
+            /* @__PURE__ */ jsxRuntimeExports.jsx(Settings, { className: "h-4 w-4 shrink-0 text-muted" })
           ]
         }
       ),
@@ -23179,7 +23179,7 @@ function SidebarContent({ onNavigate }) {
             if (user) await logout();
             else go("/login");
           },
-          className: "mt-1 flex w-full items-center gap-3 rounded-[7px] px-3 py-2 text-left text-[12.5px] text-white/50 transition-colors hover:bg-white/[0.06] hover:text-white",
+          className: "mt-1 flex w-full items-center gap-3 rounded-[7px] px-3 py-2 text-left text-[12.5px] text-muted transition-colors hover:bg-surface-2 hover:text-text",
           children: [
             /* @__PURE__ */ jsxRuntimeExports.jsx(LogOut, { className: "h-3.5 w-3.5" }),
             user ? "Sign out" : "Sign in"
@@ -23303,7 +23303,7 @@ function AppShell({
       /* @__PURE__ */ jsxRuntimeExports.jsx(
         motion.div,
         {
-          className: "absolute inset-0 bg-navy/50",
+          className: "absolute inset-0 bg-[#131212]/45",
           initial: { opacity: 0 },
           animate: { opacity: 1 },
           exit: { opacity: 0 },
@@ -23324,7 +23324,7 @@ function AppShell({
               {
                 onClick: () => setMobileOpen(false),
                 "aria-label": "Close navigation",
-                className: "absolute -right-11 top-3.5 grid h-9 w-9 place-items-center rounded-full bg-white/10 text-white backdrop-blur",
+                className: "absolute -right-11 top-3.5 grid h-9 w-9 place-items-center rounded-full bg-white text-text shadow-md",
                 children: /* @__PURE__ */ jsxRuntimeExports.jsx(X, { className: "h-4 w-4" })
               }
             ),
@@ -23334,7 +23334,7 @@ function AppShell({
       )
     ] }) }),
     /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "lg:pl-[264px]", children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsx("header", { className: "sticky top-0 z-30 border-b border-line bg-bg/88 backdrop-blur-md", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex h-16 items-center gap-3 px-4 sm:px-6 lg:h-[70px] lg:px-8", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsx("header", { className: "sticky top-0 z-30 border-b border-line bg-surface/95 backdrop-blur-md", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex h-16 items-center gap-3 px-4 sm:px-6 lg:h-[70px] lg:px-8", children: [
         /* @__PURE__ */ jsxRuntimeExports.jsx(
           "button",
           {
@@ -23344,9 +23344,18 @@ function AppShell({
             children: /* @__PURE__ */ jsxRuntimeExports.jsx(Menu, { className: "h-4.5 w-4.5" })
           }
         ),
+        /* @__PURE__ */ jsxRuntimeExports.jsx(
+          "button",
+          {
+            onClick: () => navigate("/"),
+            "aria-label": "ACQUIRED PREP home",
+            className: "shrink-0 lg:hidden",
+            children: /* @__PURE__ */ jsxRuntimeExports.jsx(Logo, {})
+          }
+        ),
         /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "hidden min-w-0 flex-1 md:block", children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "label text-muted-warm", children: current ? current.label : "ACQUIRED PREP" }),
-          /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "num mt-0.5 truncate text-[12.5px] text-muted", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-[15px] font-semibold text-text", children: current ? current.label : "ACQUIRED PREP" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "num mt-0.5 truncate text-[12px] text-muted", children: [
             user ? `${user.subjects?.[0] || "UTME"} candidate` : "Not signed in",
             " ·",
             " ",
@@ -23434,7 +23443,7 @@ function AppShell({
             "button",
             {
               onClick: () => navigate("/profile"),
-              className: "num grid h-10 w-10 shrink-0 place-items-center rounded-full bg-navy text-[12px] font-medium text-[#f7f7f7] transition-transform hover:scale-105",
+              className: "num grid h-10 w-10 shrink-0 place-items-center rounded-full bg-electric text-[12px] font-medium text-white transition-transform hover:scale-105",
               "aria-label": "Open profile",
               children: initials
             }
@@ -23483,30 +23492,6 @@ function Sparkline({ days }) {
     )
   ] });
 }
-function Stat({
-  label,
-  value,
-  sub,
-  icon: Icon2,
-  i
-}) {
-  return /* @__PURE__ */ jsxRuntimeExports.jsx(
-    motion.div,
-    {
-      initial: { opacity: 0, y: 10 },
-      animate: { opacity: 1, y: 0 },
-      transition: { delay: i * 0.06, duration: 0.4, ease: [0.16, 1, 0.3, 1] },
-      children: /* @__PURE__ */ jsxRuntimeExports.jsxs(Card, { className: "p-4", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center justify-between", children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "label text-muted-warm", children: label }),
-          /* @__PURE__ */ jsxRuntimeExports.jsx(Icon2, { className: "h-3.5 w-3.5 text-electric" })
-        ] }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "num mt-2.5 text-[26px] font-medium leading-none tracking-[-0.02em]", children: value }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-1.5 text-[11.5px] text-muted", children: sub })
-      ] })
-    }
-  );
-}
 function Dashboard() {
   const { navigate } = useRouter();
   const { user } = useAuth();
@@ -23553,134 +23538,97 @@ function Dashboard() {
         ] })
       ] }),
       children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "relative overflow-hidden rounded-[12px] bg-navy p-5 text-[#f7f7f7] sm:p-6", children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsx(
-            "div",
-            {
-              className: "pointer-events-none absolute inset-0 opacity-[0.1]",
-              style: {
-                backgroundImage: "repeating-linear-gradient(to bottom, transparent 0 27px, #f7f7f7 27px 28px)"
-              },
-              "aria-hidden": "true"
-            }
-          ),
-          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "relative grid gap-6 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] lg:gap-8", children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
-              /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex flex-wrap items-center gap-2.5", children: [
-                /* @__PURE__ */ jsxRuntimeExports.jsxs(Pill, { tone: "onband", children: [
-                  "JAMB UTME 2027 · ",
-                  progress2?.exam?.date || "17 April"
-                ] }),
-                user?.premium && /* @__PURE__ */ jsxRuntimeExports.jsx(Pill, { tone: "onband", children: "✓ Premium" })
-              ] }),
-              /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "display mt-4 text-[clamp(1.4rem,2.8vw,2rem)] font-semibold", children: s && s.answered > 0 ? `${s.answered.toLocaleString()} answered. ${s.accuracy}% accuracy. Keep the streak.` : "Twelve minutes today beats three hours you keep postponing." }),
-              /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-5 flex flex-wrap gap-x-7 gap-y-3", children: [
-                { k: "Streak", v: `${user?.streak ?? 0} days`, icon: Flame },
-                { k: "Points", v: String(user?.score ?? 0), icon: Trophy },
-                {
-                  k: "Rank",
-                  v: s?.rank ? `#${s.rank}` : "—",
-                  icon: TrendingUp
-                }
-              ].map((m) => /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "flex items-center gap-2", children: [
-                /* @__PURE__ */ jsxRuntimeExports.jsx(m.icon, { className: "h-3.5 w-3.5 text-lume" }),
-                /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-[13px] text-white/60", children: m.k }),
-                /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "num text-[13px] font-medium text-white", children: m.v })
-              ] }, m.k)) })
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "relative overflow-hidden rounded-[14px] bg-gradient-to-br from-[#0b5cab] to-[#084586] px-5 py-6 text-white sm:px-6", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-white/10", "aria-hidden": "true" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "pointer-events-none absolute -bottom-16 -right-2 h-48 w-48 rounded-full bg-white/[0.07]", "aria-hidden": "true" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "relative", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "inline-block rounded-[4px] bg-white/20 px-1.5 py-0.5 text-[10px] font-bold tracking-wide", children: [
+              "JAMB UTME 2027 · ",
+              progress2?.exam?.date || "17 April"
             ] }),
-            /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "grid gap-2.5", children: [
-              /* @__PURE__ */ jsxRuntimeExports.jsxs(
-                "button",
-                {
-                  onClick: () => navigate("/exams"),
-                  className: "flex items-center gap-3 rounded-[9px] border border-white/15 bg-white/[0.06] px-4 py-3 text-left transition-colors hover:bg-white/[0.11]",
-                  children: [
-                    /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "grid h-8 w-8 place-items-center rounded-full bg-lume/20 text-lume", children: /* @__PURE__ */ jsxRuntimeExports.jsx(Play, { className: "h-3.5 w-3.5" }) }),
-                    /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "min-w-0 flex-1", children: [
-                      /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "block text-[13px] font-medium", children: "Sit a CBT paper" }),
-                      /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "num block text-[11.5px] text-white/55", children: "timed · real past questions" })
-                    ] })
-                  ]
-                }
-              ),
-              /* @__PURE__ */ jsxRuntimeExports.jsxs(
-                "button",
-                {
-                  onClick: () => navigate("/bank"),
-                  className: "flex items-center gap-3 rounded-[9px] border border-white/15 bg-white/[0.06] px-4 py-3 text-left transition-colors hover:bg-white/[0.11]",
-                  children: [
-                    /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "grid h-8 w-8 place-items-center rounded-full bg-lume/20 text-lume", children: /* @__PURE__ */ jsxRuntimeExports.jsx(BookOpenCheck, { className: "h-3.5 w-3.5" }) }),
-                    /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "min-w-0 flex-1", children: [
-                      /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "block text-[13px] font-medium", children: "Browse the bank" }),
-                      /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "num block text-[11.5px] text-white/55", children: [
-                        (bankStats?.total || 7116).toLocaleString(),
-                        " questions · ",
-                        bankStats?.subjects || 25,
-                        " subjects"
-                      ] })
-                    ] })
-                  ]
-                }
-              ),
-              /* @__PURE__ */ jsxRuntimeExports.jsxs(
-                "button",
-                {
-                  onClick: () => navigate("/leaderboard"),
-                  className: "flex items-center gap-3 rounded-[9px] border border-white/15 bg-white/[0.06] px-4 py-3 text-left transition-colors hover:bg-white/[0.11]",
-                  children: [
-                    /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "grid h-8 w-8 place-items-center rounded-full bg-lume/20 text-lume", children: /* @__PURE__ */ jsxRuntimeExports.jsx(Zap, { className: "h-3.5 w-3.5" }) }),
-                    /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "min-w-0 flex-1", children: [
-                      /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "block text-[13px] font-medium", children: "Climb the leaderboard" }),
-                      /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "block text-[11.5px] text-white/55", children: "+10 per correct answer" })
-                    ] })
-                  ]
-                }
-              )
-            ] })
+            user?.premium && /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "ml-1.5 inline-block rounded-[4px] bg-white/20 px-1.5 py-0.5 text-[10px] font-bold tracking-wide", children: "PREMIUM" }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-2.5 max-w-[26ch] text-[20px] font-bold leading-[1.25]", children: s && s.answered > 0 ? `${s.answered.toLocaleString()} answered at ${s.accuracy}% accuracy` : "Twelve minutes today beats three hours you keep postponing." }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-4 flex flex-wrap items-center gap-x-5 gap-y-2", children: [
+              { k: "Streak", v: `${user?.streak ?? 0} days`, icon: Flame },
+              { k: "Points", v: String(user?.score ?? 0), icon: Trophy },
+              { k: "Rank", v: s?.rank ? `#${s.rank}` : "—", icon: TrendingUp }
+            ].map((m) => /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "flex items-center gap-1.5", children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx(m.icon, { className: "h-3.5 w-3.5 text-white/85" }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-[12.5px] text-white/70", children: m.k }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "num text-[12.5px] font-semibold text-white", children: m.v })
+            ] }, m.k)) })
           ] })
         ] }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4", children: loading ? Array.from({ length: 4 }).map((_, i) => /* @__PURE__ */ jsxRuntimeExports.jsx(Skeleton, { className: "h-[110px] w-full" }, i)) : /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsx(
-            Stat,
+        /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-3 grid gap-2.5 sm:grid-cols-3", children: [
+          { label: "Sit a CBT paper", sub: "timed · real past questions", icon: Play, href: "/exams" },
+          {
+            label: "Browse the bank",
+            sub: `${(bankStats?.total || 7116).toLocaleString()} questions · ${bankStats?.subjects || 25} subjects`,
+            icon: BookOpenCheck,
+            href: "/bank"
+          },
+          { label: "Climb the leaderboard", sub: "+10 per correct answer", icon: Zap, href: "/leaderboard" }
+        ].map((a) => /* @__PURE__ */ jsxRuntimeExports.jsxs(
+          "button",
+          {
+            onClick: () => navigate(a.href),
+            className: "flex items-center gap-3 rounded-[14px] border border-[#ECECEF] bg-[#FAF7F2] px-4 py-3.5 text-left transition-colors hover:bg-[#F6F2EB]",
+            children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white shadow-[0_2px_6px_rgba(0,0,0,0.06)]", children: /* @__PURE__ */ jsxRuntimeExports.jsx(a.icon, { className: "h-[18px] w-[18px] text-electric" }) }),
+              /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "min-w-0", children: [
+                /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "block truncate text-[13.5px] font-bold", children: a.label }),
+                /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "block truncate text-[11.5px] text-[#5d5d63]", children: a.sub })
+              ] })
+            ]
+          },
+          a.label
+        )) }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-3 overflow-hidden rounded-[14px] border border-line bg-surface", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center justify-between gap-3 border-b border-line px-4 py-3", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "text-[15px] font-bold tracking-[-0.01em]", children: "Your numbers" }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx(
+              "button",
+              {
+                onClick: () => navigate("/results"),
+                className: "text-[13px] font-semibold text-electric",
+                children: "See all"
+              }
+            )
+          ] }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "divide-y divide-[#F0F0F2]", children: loading ? Array.from({ length: 4 }).map((_, i) => /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "px-4 py-3.5", children: /* @__PURE__ */ jsxRuntimeExports.jsx(Skeleton, { className: "h-[38px] w-full" }) }, i)) : [
             {
-              label: "Answered",
-              value: (s?.answered || 0).toLocaleString(),
-              sub: `${s?.correct || 0} correct`,
               icon: BookOpenCheck,
-              i: 0
-            }
-          ),
-          /* @__PURE__ */ jsxRuntimeExports.jsx(
-            Stat,
+              label: "Questions answered",
+              sub: `${s?.correct || 0} correct · ${s?.wrong || 0} wrong`,
+              value: (s?.answered || 0).toLocaleString()
+            },
             {
-              label: "Accuracy",
-              value: `${s?.accuracy || 0}%`,
-              sub: s && s.answered > 0 ? `${s.wrong} wrong` : "no answers yet",
               icon: Target,
-              i: 1
-            }
-          ),
-          /* @__PURE__ */ jsxRuntimeExports.jsx(
-            Stat,
+              label: "Accuracy",
+              sub: s && s.answered > 0 ? "across every subject" : "no answers yet",
+              value: `${s?.accuracy || 0}%`
+            },
             {
-              label: "Mock average",
-              value: recentAvg != null ? `${recentAvg}%` : "—",
-              sub: `${mocks.filter((m) => m.finishedAt).length} papers sat`,
               icon: TrendingUp,
-              i: 2
-            }
-          ),
-          /* @__PURE__ */ jsxRuntimeExports.jsx(
-            Stat,
+              label: "Mock average",
+              sub: `${mocks.filter((m) => m.finishedAt).length} papers sat`,
+              value: recentAvg != null ? `${recentAvg}%` : "—"
+            },
             {
-              label: "Streak",
-              value: `${user?.streak ?? 0}d`,
-              sub: user?.premium ? "premium · no daily cap" : "free · 20 a day",
               icon: Flame,
-              i: 3
+              label: "Daily streak",
+              sub: user?.premium ? "premium · no daily cap" : "free · 20 questions a day",
+              value: `${user?.streak ?? 0}d`
             }
-          )
-        ] }) }),
+          ].map((row) => /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-3 px-4 py-3.5", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "grid h-10 w-10 shrink-0 place-items-center rounded-full bg-surface-2", children: /* @__PURE__ */ jsxRuntimeExports.jsx(row.icon, { className: "h-[18px] w-[18px] text-electric" }) }),
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "min-w-0 flex-1", children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "block text-[13.5px] font-semibold text-text", children: row.label }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "block truncate text-[12px] text-muted", children: row.sub })
+            ] }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "num shrink-0 text-[17px] font-bold tracking-[-0.02em]", children: row.value })
+          ] }, row.label)) })
+        ] }),
         /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-4 grid gap-4 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]", children: [
           /* @__PURE__ */ jsxRuntimeExports.jsxs(Card, { className: "p-5", children: [
             /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-start justify-between gap-3", children: [
@@ -24269,19 +24217,16 @@ function Profile() {
       children: [
         /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "grid gap-6 lg:grid-cols-[260px_minmax(0,1fr)]", children: [
           /* @__PURE__ */ jsxRuntimeExports.jsx("aside", { className: "lg:sticky lg:top-28 lg:self-start", children: /* @__PURE__ */ jsxRuntimeExports.jsxs(Card, { className: "overflow-hidden", children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "relative bg-navy px-5 py-6 text-center text-[#f7f7f7]", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "relative bg-gradient-to-br from-[#0b5cab] to-[#084586] px-5 py-6 text-center text-white", children: [
               /* @__PURE__ */ jsxRuntimeExports.jsx(
                 "div",
                 {
-                  className: "pointer-events-none absolute inset-0 opacity-[0.12]",
-                  style: {
-                    backgroundImage: "repeating-linear-gradient(to bottom, transparent 0 23px, #f7f7f7 23px 24px)"
-                  },
+                  className: "pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full bg-white/10",
                   "aria-hidden": "true"
                 }
               ),
               /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "relative", children: [
-                /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "num mx-auto grid h-16 w-16 place-items-center rounded-full bg-electric text-[20px] font-medium", children: (user?.name || "?").split(" ").filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join("") }),
+                /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "num mx-auto grid h-16 w-16 place-items-center rounded-full bg-white text-[20px] font-semibold text-electric", children: (user?.name || "?").split(" ").filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join("") }),
                 /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-3.5 text-[15.5px] font-semibold", children: profile.name }),
                 /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "num mt-1 text-[11.5px] text-white/55", children: user?.phone ?? "" }),
                 /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-3.5 flex justify-center", children: /* @__PURE__ */ jsxRuntimeExports.jsx(Pill, { tone: "onband", children: user?.premium ? "Premium" : "Free plan" }) })
@@ -24437,7 +24382,7 @@ function Profile() {
                                 ),
                                 className: cn(
                                   "rounded-full border px-3.5 py-1.5 text-[13px] font-medium transition-all duration-200",
-                                  on ? "border-navy bg-navy text-[#f7f7f7]" : "border-line bg-surface text-muted hover:border-line-strong hover:text-text"
+                                  on ? "border-electric bg-electric text-white" : "border-line bg-surface text-muted hover:border-line-strong hover:text-text"
                                 ),
                                 children: [
                                   on && /* @__PURE__ */ jsxRuntimeExports.jsx(Check, { className: "mr-1.5 inline h-3 w-3 align-[-1px]" }),
@@ -25965,7 +25910,7 @@ function BankInner({ offlineHint }) {
               onClick: () => setSubject(s.name),
               className: cn(
                 "flex w-full items-center gap-2.5 rounded-[7px] px-2.5 py-2 text-left transition-colors",
-                on ? "bg-navy text-[#f7f7f7]" : "hover:bg-bg-deep"
+                on ? "bg-electric text-white" : "hover:bg-bg-deep"
               ),
               children: [
                 /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-[15px] leading-none", children: s.emoji }),
@@ -26307,7 +26252,7 @@ function Inner({ signedIn }) {
             onClick: () => setYearly(o.id),
             className: cn(
               "rounded-[5px] px-3 py-1.5 text-[12.5px] font-medium transition-colors",
-              yearly === o.id ? "bg-navy text-[#f7f7f7]" : "text-muted hover:text-text"
+              yearly === o.id ? "bg-electric text-white" : "text-muted hover:text-text"
             ),
             children: o.label
           },

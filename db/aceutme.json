@@ -1,10 +1,105 @@
 {
-  "users": {},
+  "users": {
+    "2348076586603": {
+      "phone": "2348076586603",
+      "name": "Ada Obi",
+      "score": 0,
+      "streak": 0,
+      "longest_streak": 0,
+      "last_answer_date": null,
+      "subjects": [
+        "English"
+      ],
+      "premium_until": null,
+      "is_banned": false,
+      "session": {},
+      "created_at": "2026-12-11T11:03:03.249Z",
+      "updated_at": "2026-12-11T11:03:03.249Z"
+    },
+    "2348092768918": {
+      "phone": "2348092768918",
+      "name": "Ada Obi",
+      "score": 0,
+      "streak": 0,
+      "longest_streak": 0,
+      "last_answer_date": null,
+      "subjects": [
+        "English"
+      ],
+      "premium_until": null,
+      "is_banned": false,
+      "session": {},
+      "created_at": "2026-12-11T11:03:22.012Z",
+      "updated_at": "2026-12-11T11:03:22.012Z"
+    },
+    "2348117784893": {
+      "phone": "2348117784893",
+      "name": "Ada Obi",
+      "score": 0,
+      "streak": 0,
+      "longest_streak": 0,
+      "last_answer_date": null,
+      "subjects": [
+        "English"
+      ],
+      "premium_until": null,
+      "is_banned": false,
+      "session": {},
+      "created_at": "2026-12-11T11:03:35.531Z",
+      "updated_at": "2026-12-11T11:03:35.531Z"
+    }
+  },
   "answers": [],
   "daily": {},
   "payments": {},
   "meta": {
     "version": 1,
     "created_at": "2026-12-11T10:24:48.088Z"
+  },
+  "credentials": {
+    "2348076586603": {
+      "phone": "2348076586603",
+      "email": null,
+      "username": "loc5688",
+      "password": "scrypt$62c40ea975d9ffd9ada04bf1bd4e0d14$3328493e475cacf489566f234bb80db5452c4e58f93895d6ce62fbb6b5c9b89df6db49ab4664df36373c24009c71bcd2b4db581582f1fe030efd017ef4970c03",
+      "created_at": "2026-12-11T11:03:03.304Z",
+      "updated_at": "2026-12-11T11:03:03.304Z"
+    },
+    "2348092768918": {
+      "phone": "2348092768918",
+      "email": null,
+      "username": "dk642363",
+      "password": "scrypt$efb2fbabfca838dc25f7a3792b95fb33$31e555896999d677037ed99d24bd12ada437987684765113d1aba895df06865ad83da7638a51879cd0d3cb2097246a6c93e5d297a62b96c4a08feee6b7699543",
+      "created_at": "2026-12-11T11:03:22.064Z",
+      "updated_at": "2026-12-11T11:03:22.064Z"
+    },
+    "2348117784893": {
+      "phone": "2348117784893",
+      "email": null,
+      "username": "pg185313",
+      "password": "scrypt$dcfd41a04da93aa7077f415f5df69ed5$0bd1ac64312b042a551eb514ecbdb7bd1abe8a9e80484d51180d191d7550656f64582095379f58313bb96c8ca43734e399e7fe96e640364494c810d976987fb8",
+      "created_at": "2026-12-11T11:03:35.583Z",
+      "updated_at": "2026-12-11T11:03:35.583Z"
+    }
+  },
+  "sessions": {
+    "6fVpZsLtOH7goNhjZp-vdiSnDi27qvSomO3danJWx4I": {
+      "token": "6fVpZsLtOH7goNhjZp-vdiSnDi27qvSomO3danJWx4I",
+      "phone": "2348076586603",
+      "expires_at": "2027-01-10T11:03:03.308Z",
+      "created_at": "2026-12-11T11:03:03.308Z"
+    },
+    "g9w8bIwpMZg5TXcb0i7fgDlepyPqXW2MjWyIOe0SUSk": {
+      "token": "g9w8bIwpMZg5TXcb0i7fgDlepyPqXW2MjWyIOe0SUSk",
+      "phone": "2348092768918",
+      "expires_at": "2027-01-10T11:03:22.068Z",
+      "created_at": "2026-12-11T11:03:22.068Z"
+    },
+    "OjEEHTt5O1tfMLWp7nDYCNy6Ah_Y5TWpsYp5MeUk80g": {
+      "token": "OjEEHTt5O1tfMLWp7nDYCNy6Ah_Y5TWpsYp5MeUk80g",
+      "phone": "2348117784893",
+      "expires_at": "2027-01-10T11:03:35.588Z",
+      "created_at": "2026-12-11T11:03:35.588Z"
+    }
   }
 }
