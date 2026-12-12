@@ -8,8 +8,21 @@ import { bank, mock as mockApi, type MockQuestion } from "@/lib/api";
 import { renderQuestionText } from "@/lib/mathrender";
 import { cn } from "@/utils/cn";
 
-const LETTERS = ["A", "B", "C", "D"] as const;
-type Letter = (typeof LETTERS)[number];
+/**
+ * Four options is the JAMB convention, but English papers carry five — so the
+ * paper renders exactly the options a question has. Drawing a fifth button for
+ * a 4-option question would let a student "choose" an option that does not
+ * exist; hiding a real fifth would make the question unanswerable.
+ */
+const ALL_LETTERS = ["A", "B", "C", "D", "E"] as const;
+type Letter = (typeof ALL_LETTERS)[number];
+
+const lettersFor = (q: { options?: Record<string, string> } | undefined): Letter[] => {
+  const opts = q && q.options;
+  if (!opts) return ["A", "B", "C", "D"];
+  const present = ALL_LETTERS.filter((l) => opts[l] !== undefined && opts[l] !== "");
+  return present.length ? present : ["A", "B", "C", "D"];
+};
 
 type Phase = "setup" | "paper" | "result";
 
@@ -236,9 +249,10 @@ export default function CbtClassic({ subject: routeSubject }: { subject: string 
       if (t && ["INPUT", "TEXTAREA", "SELECT"].includes(t.tagName)) return;
       if (e.key === "ArrowRight") setCurrent((c) => Math.min(questions.length - 1, c + 1));
       if (e.key === "ArrowLeft") setCurrent((c) => Math.max(0, c - 1));
-      const idx = LETTERS.indexOf(e.key.toUpperCase() as Letter);
+      const idx = ALL_LETTERS.indexOf(e.key.toUpperCase() as Letter);
       const q = questions[current];
-      if (idx >= 0 && q) setAnswers((a) => ({ ...a, [q.id]: LETTERS[idx] }));
+      const usable = lettersFor(q);
+      if (idx >= 0 && q && idx < usable.length) setAnswers((a) => ({ ...a, [q.id]: usable[idx] }));
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -556,7 +570,7 @@ export default function CbtClassic({ subject: routeSubject }: { subject: string 
                   <div className="px-5 py-4">
                     <QuestionBody text={r.question} passage={(r as { passage?: string }).passage} />
                     <ul className="mt-4 space-y-2">
-                      {LETTERS.map((l) => {
+                      {lettersFor(q).map((l) => {
                         const isAnswer = l === r.answer;
                         const isGiven = l === r.given;
                         return (
@@ -773,7 +787,7 @@ export default function CbtClassic({ subject: routeSubject }: { subject: string 
                   </div>
                 )}
                 <ul className="mt-6 space-y-2.5">
-                  {LETTERS.map((l) => {
+                  {lettersFor(q).map((l) => {
                     const chosen = answers[q.id] === l;
                     return (
                       <li key={l}>

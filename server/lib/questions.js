@@ -29,7 +29,11 @@ function isQuestionUsable(q) {
   if (!q || typeof q.question !== 'string') return false;
   if (!q.options || !q.answer) return false;
   if (!q.options[q.answer]) return false;
-  if (Object.keys(q.options).length !== 4) return false;
+  // English papers carry five options (A–E); every other subject carries four.
+  // Rejecting 5-option items would silently drop the entire English bank, which
+  // is the one subject every candidate sits.
+  const n = Object.keys(q.options).length;
+  if (n !== 4 && n !== 5) return false;
   if (q.question.length < 8 || q.question.length > 2000) return false;
   // English comprehension items referring to a passage we do not carry
   if (/the passage|according to the (passage|writer|author)|in the passage/i.test(q.question) && q.question.length < 220) {

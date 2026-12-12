@@ -25741,7 +25741,13 @@ const MathRender = /* @__PURE__ */ (() => {
   return { render, texToHtml: texToHtml2, imageTag: imageTag2, formatPlain: formatPlain2, installLightbox: installLightbox2, esc };
 })();
 const renderQuestionText = MathRender.render;
-const LETTERS$1 = ["A", "B", "C", "D"];
+const ALL_LETTERS = ["A", "B", "C", "D", "E"];
+const lettersFor = (q) => {
+  const opts = q && q.options;
+  if (!opts) return ["A", "B", "C", "D"];
+  const present = ALL_LETTERS.filter((l) => opts[l] !== void 0 && opts[l] !== "");
+  return present.length ? present : ["A", "B", "C", "D"];
+};
 function formatClock(s) {
   const h = Math.floor(s / 3600);
   const m = Math.floor(s % 3600 / 60);
@@ -25922,9 +25928,10 @@ function CbtClassic({ subject: routeSubject }) {
       if (t && ["INPUT", "TEXTAREA", "SELECT"].includes(t.tagName)) return;
       if (e.key === "ArrowRight") setCurrent((c) => Math.min(questions.length - 1, c + 1));
       if (e.key === "ArrowLeft") setCurrent((c) => Math.max(0, c - 1));
-      const idx = LETTERS$1.indexOf(e.key.toUpperCase());
+      const idx = ALL_LETTERS.indexOf(e.key.toUpperCase());
       const q2 = questions[current];
-      if (idx >= 0 && q2) setAnswers((a) => ({ ...a, [q2.id]: LETTERS$1[idx] }));
+      const usable = lettersFor(q2);
+      if (idx >= 0 && q2 && idx < usable.length) setAnswers((a) => ({ ...a, [q2.id]: usable[idx] }));
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -26186,7 +26193,7 @@ function CbtClassic({ subject: routeSubject }) {
                 ),
                 /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "px-5 py-4", children: [
                   /* @__PURE__ */ jsxRuntimeExports.jsx(QuestionBody, { text: r2.question, passage: r2.passage }),
-                  /* @__PURE__ */ jsxRuntimeExports.jsx("ul", { className: "mt-4 space-y-2", children: LETTERS$1.map((l) => {
+                  /* @__PURE__ */ jsxRuntimeExports.jsx("ul", { className: "mt-4 space-y-2", children: lettersFor(q).map((l) => {
                     const isAnswer = l === r2.answer;
                     const isGiven = l === r2.given;
                     return /* @__PURE__ */ jsxRuntimeExports.jsxs(
@@ -26355,7 +26362,7 @@ function CbtClassic({ subject: routeSubject }) {
                   /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-[13px] leading-relaxed text-muted", children: "This item is not scored against you — leave it and move on, then read the answer and full explanation in the review screen after you submit." })
                 )
               ] }),
-              /* @__PURE__ */ jsxRuntimeExports.jsx("ul", { className: "mt-6 space-y-2.5", children: LETTERS$1.map((l) => {
+              /* @__PURE__ */ jsxRuntimeExports.jsx("ul", { className: "mt-6 space-y-2.5", children: lettersFor(q).map((l) => {
                 const chosen = answers[q.id] === l;
                 return /* @__PURE__ */ jsxRuntimeExports.jsx("li", { children: /* @__PURE__ */ jsxRuntimeExports.jsxs(
                   "button",

@@ -24,3 +24,9 @@ db/*.sqlite-shm
 # harvester working files (regenerable, and large)
 .harvest-cache/
 data/_harvest/
+
+# Harvest working files — raw JSONL and per-subject cursors. Keep them out of
+# git: they are large, they change every few seconds while a run is in
+# progress, and the merged result in data/ is the artifact that matters.
+harvest/*.jsonl
+harvest/*.state.json

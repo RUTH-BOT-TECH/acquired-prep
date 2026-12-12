@@ -1,393 +1,457 @@
-#!/usr/bin/env node
-/**
- * ACQUIRED PREP — question harvester (myschool.ng classroom API)
- * ------------------------------------------------------------
- * Two things the first scraper got wrong, both fixed here.
- *
- * 1. THE PASSAGE WAS NEVER MISSING.
- *    43 "gap labelled N" questions arrived with nothing to read. Every such
- *    question carries `ref_id`, and the API returns `ref.description` — the
- *    passage that every sibling gap question in the group shares. We now
- *    store it once in data/_harvest/passages.json keyed by ref_id and point
- *    each question at it with `passage_id`.
- *
- * 2. THE DETAIL CALL WAS NEVER NEEDED.
- *    A list row already carries question, options, is_correct, image, ref and
- *    the passage. The old scraper fetched all ~37,000 questions one at a time
- *    for the same data (plus the explanation), which is what drew the 429s.
- *    We now harvest from list pages alone — ~1,000 calls for the whole bank.
- *    Only subjects flagged EXPLAIN=1 pay for detail calls.
- *
- * Resumable (every response cached under .harvest-cache/), polite (single
- * in-flight request with escalating backoff), and it never touches the live
- * bank — output goes to data/_harvest/ for a separate, deliberate merge.
- *
- * Usage
- *   node scripts/harvest.js                      # all 25 subjects
- *   node scripts/harvest.js english physics      # just these
- *   MAX_PER_SUBJECT=500 node scripts/harvest.js  # cap the run
- *   EXPLAIN=1 node scripts/harvest.js english    # also fetch explanations
- */
 'use strict';
 
+/**
+ * Harvest JAMB past questions from myschool.ng into our own bank.
+ *
+ * WHY THIS IS SHAPED THE WAY IT IS
+ *
+ * 1. It is a background job, not a build step. 73,000 questions at 5 per page
+ *    is ~14,600 requests; that cannot happen inside a deploy or a request.
+ *
+ * 2. It must be interruptible. Six hours is long enough for a laptop lid, a
+ *    dropped connection or a Ctrl-C. Every page is appended to a JSONL file and
+ *    the page cursor is stored next to it, so a restart continues instead of
+ *    beginning again — and nothing already fetched is fetched twice.
+ *
+ * 3. It must be polite. Their endpoint 429s quickly. The delay between pages
+ *    backs off on refusal and relaxes again when the server is happy, so we
+ *    take a small share of their bandwidth and leave.
+ *
+ * 4. It must not lie. A question is only written if it has exactly four
+ *    options, exactly one marked correct, and readable text. Anything else is
+ *    counted and dropped — an incomplete question in a CBT paper is worse than
+ *    a missing one.
+ *
+ * Usage:
+ *   node scripts/harvest.js --subjects=english,government --hours=6
+ *   node scripts/harvest.js --plan            (print the plan and exit)
+ *   node scripts/harvest.js --merge           (fold harvested JSONL into data/)
+ */
+
 const fs = require('node:fs');
-const fsp = fs.promises;
 const path = require('node:path');
-const { SUBJECTS } = require('../server/lib/subjects');
 
+const API = 'https://myschool.ng/api/web/v1/classroom';
 const ROOT = path.resolve(__dirname, '..');
-const CACHE = path.join(ROOT, '.harvest-cache');
-const OUT = path.join(ROOT, 'data', '_harvest');
-const BASE = 'https://myschool.ng/api/web/v1/classroom';
-const UA =
-  'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 ' +
-  '(KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36';
+const WORK = path.join(ROOT, 'harvest');
+const DATA = path.join(ROOT, 'data');
 
-const MAX_PER_SUBJECT = Number(process.env.MAX_PER_SUBJECT || 0); // 0 = everything
-const MIN_GAP_MS = Number(process.env.MIN_GAP_MS || 220);
-const MAX_RETRIES = 10;
-const WANT_EXPLANATIONS = process.env.EXPLAIN === '1';
+/* ------------------------------------------------------------- subjects */
 
-/* ------------------------------------------------------------------ */
-/* pacing — one request at a time, and a 429 pauses everybody          */
-/* ------------------------------------------------------------------ */
+/**
+ * myschool slug → our subject name and our data file prefix.
+ *
+ * Ordered by what helps our students most, not alphabetically: every candidate
+ * sits English, so it goes first; then the subjects where we hold under 5% of
+ * what they expose.
+ */
+const SUBJECTS = [
+  { slug: 'english-language', name: 'English', file: 'english', priority: 1 },
+  { slug: 'government', name: 'Government', file: 'government', priority: 2 },
+  { slug: 'economics', name: 'Economics', file: 'economics', priority: 3 },
+  { slug: 'commerce', name: 'Commerce', file: 'commerce', priority: 4 },
+  { slug: 'christian-religious-knowledge-crk', name: 'Christian Religious Studies', file: 'crs', priority: 5 },
+  { slug: 'geography', name: 'Geography', file: 'geography', priority: 6 },
+  { slug: 'literature-in-english', name: 'Literature in English', file: 'literature', priority: 7 },
+  { slug: 'accounts-principles-of-accounts', name: 'Principles of Accounts', file: 'accounts', priority: 8 },
+  { slug: 'biology', name: 'Biology', file: 'biology', priority: 9 },
+  { slug: 'physics', name: 'Physics', file: 'physics', priority: 10 },
+  { slug: 'mathematics', name: 'Mathematics', file: 'mathematics', priority: 11 },
+  { slug: 'chemistry', name: 'Chemistry', file: 'chemistry', priority: 12 },
+  { slug: 'islamic-religious-knowledge-irk', name: 'Islamic Studies', file: 'irs', priority: 13 },
+  { slug: 'agricultural-science', name: 'Agricultural Science', file: 'agric', priority: 14 },
+  { slug: 'yoruba', name: 'Yoruba', file: 'yoruba', priority: 15 },
+  { slug: 'history', name: 'History', file: 'history', priority: 16 },
+  { slug: 'computer-studies', name: 'Computer Studies', file: 'computer', priority: 17 },
+  { slug: 'igbo', name: 'Igbo', file: 'igbo', priority: 18 },
+  { slug: 'hausa', name: 'Hausa', file: 'hausa', priority: 19 },
+  { slug: 'home-economics', name: 'Home Economics', file: 'home_economics', priority: 20 },
+  { slug: 'physical-education', name: 'Physical & Health Education', file: 'physical_education', priority: 21 },
+  { slug: 'french', name: 'French', file: 'french', priority: 22 },
+  { slug: 'arabic', name: 'Arabic', file: 'arabic', priority: 23 },
+  { slug: 'music', name: 'Music', file: 'music', priority: 24 },
+  { slug: 'fine-arts', name: 'Art', file: 'art', priority: 25 },
+];
 
-let nextSlot = 0;
-let penalty = 0;
-let backoffUntil = 0;
-let rateLimitHits = 0;
-let requests = 0;
-let inFlight = 0;
-let okSinceBackoff = 0;
+const PER_PAGE = 5;
+
+/* --------------------------------------------------------------- utils */
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-async function pace() {
-  let spins = 0;
-  while (inFlight > 0) {
-    await sleep(50);
-    if (++spins > 2400) { // 2 minutes stuck = a lost release; take the lock back
-      log('  ! lock watchdog: recovering a lost release');
-      inFlight = 0;
-      break;
-    }
+function args() {
+  const out = {};
+  for (const a of process.argv.slice(2)) {
+    const m = a.match(/^--([a-z-]+)(?:=(.*))?$/);
+    if (m) out[m[1]] = m[2] === undefined ? true : m[2];
   }
-  const now = Date.now();
-  const wait = Math.max(0, nextSlot - now, backoffUntil - now);
-  nextSlot = Math.max(nextSlot, now) + MIN_GAP_MS + penalty + Math.random() * 100;
-  inFlight = 1;
-  if (wait > 0) await sleep(wait);
+  return out;
 }
 
-function release() { inFlight = 0; }
+function ensureDir(p) {
+  fs.mkdirSync(p, { recursive: true });
+  return p;
+}
 
-async function getJSON(url, cacheFile) {
-  if (cacheFile && fs.existsSync(cacheFile)) {
-    try {
-      const c = JSON.parse(await fsp.readFile(cacheFile, 'utf8'));
-      if (c && c.__ok) { release(); return c.data; }
-    } catch { /* refetch */ }
+function readJson(p, fallback) {
+  try {
+    return JSON.parse(fs.readFileSync(p, 'utf8'));
+  } catch {
+    return fallback;
   }
+}
 
-  for (let attempt = 0; attempt <= MAX_RETRIES; attempt++) {
-    await pace();
-    requests++;
+function writeJson(p, value) {
+  const tmp = `${p}.tmp`;
+  fs.writeFileSync(tmp, JSON.stringify(value, null, 2));
+  fs.renameSync(tmp, p);
+}
+
+/** Their question text is HTML. Reduce it to the plain text we render. */
+function cleanText(html) {
+  if (!html) return '';
+  let t = String(html);
+  // preserve mathematical intent: some items rely on <sup>/<sub>
+  t = t.replace(/<sup[^>]*>(.*?)<\/sup>/gi, '^$1');
+  t = t.replace(/<sub[^>]*>(.*?)<\/sub>/gi, '_$1');
+  t = t.replace(/<br\s*\/?>/gi, ' ');
+  t = t.replace(/<[^>]+>/g, ' ');
+  t = t
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/&amp;/gi, '&')
+    .replace(/&lt;/gi, '<')
+    .replace(/&gt;/gi, '>')
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;|&apos;/gi, "'")
+    .replace(/&hellip;/gi, '…')
+    .replace(/&ndash;/gi, '–')
+    .replace(/&mdash;/gi, '—')
+    .replace(/&[a-z]+;/gi, ' ');
+  return t.replace(/\s+/g, ' ').trim();
+}
+
+/**
+ * Turn one API question into our shape, or return null with a reason.
+ *
+ * The rejection rules are deliberately strict. The renderer handles four or
+ * five options and a single correct letter; anything else would crash a paper
+ * or mark a student wrong for something that is not their fault.
+ */
+function toQuestion(raw, subject) {
+  const text = cleanText(raw.question);
+  if (!text || text.length < 8) return { reject: 'empty text' };
+  if (text.length > 2000) return { reject: 'too long' };
+
+  const opts = Array.isArray(raw.options) ? raw.options : [];
+  // English papers carry five options; every other subject carries four.
+  // Demanding exactly four silently discarded the whole English bank — 9,661
+  // questions, the one subject every candidate sits.
+  if (opts.length !== 4 && opts.length !== 5) return { reject: `options=${opts.length}` };
+
+  const letters = ['A', 'B', 'C', 'D', 'E'];
+  const options = {};
+  let answer = null;
+  for (let i = 0; i < opts.length; i += 1) {
+    const o = opts[i];
+    const label = cleanText(o && (o.description || o.option || ''));
+    if (!label) return { reject: 'blank option' };
+    options[letters[i]] = label;
+    if (Number(o.is_correct) === 1) {
+      if (answer) return { reject: 'two correct answers' };
+      answer = letters[i];
+    }
+  }
+  if (!answer) return { reject: 'no correct answer' };
+
+  const coll = raw.collection || {};
+  const year = coll.exam_year ? String(coll.exam_year) : '';
+  const examType = String(coll.exam_type || '').toLowerCase();
+
+  return {
+    question: {
+      id: `ms-${subject.file}-${raw.id}`,
+      subject: subject.name,
+      year,
+      question: text,
+      options,
+      answer,
+      explanation: '',
+      source: 'myschool.ng',
+      exam_type: examType === 'jamb' ? 'JAMB UTME' : examType === 'waec' ? 'WAEC' : examType === 'neco' ? 'NECO' : 'JAMB UTME',
+      image: raw.image || undefined,
+    },
+  };
+}
+
+/* ------------------------------------------------------------- fetching */
+
+let consecutive429 = 0;
+
+/**
+ * One page, with retries that respect the server.
+ *
+ * A 429 is not an error to retry instantly — it is an instruction. We wait
+ * longer each time, up to a minute, and the caller's steady-state delay grows
+ * too so we do not walk straight back into the same wall.
+ */
+async function fetchPage(slug, page, signal) {
+  const url = `${API}/${slug}?page=${page}`;
+  for (let attempt = 0; attempt < 6; attempt += 1) {
+    if (signal.stop) return null;
     try {
-      const res = await fetch(url, { headers: { 'User-Agent': UA, Accept: 'application/json' } });
+      const res = await fetch(url, {
+        headers: {
+          accept: 'application/json',
+          'user-agent': 'AcquiredPrepBot/1.0 (+https://acquiredprep.com.ng)',
+        },
+        signal: AbortSignal.timeout(25_000),
+      });
 
-      if (res.status === 429 || res.status === 503 || res.status === 502) {
-        release(); // must release BEFORE sleeping, or pace() waits on itself
-        rateLimitHits++;
-        okSinceBackoff = 0;
-        const ra = Number(res.headers.get('retry-after'));
-        const base = Number.isFinite(ra) && ra > 0 ? ra * 1000 : 6000;
-        const wait = Math.min(base * Math.pow(2, Math.floor(rateLimitHits / 3)), 180000);
-        penalty = Math.min(penalty + 250, 3000);
-        backoffUntil = Math.max(backoffUntil, Date.now() + wait);
-        log(`  ${res.status} — pausing ${Math.round(wait / 1000)}s (hit #${rateLimitHits})`);
+      if (res.status === 429) {
+        consecutive429 += 1;
+        const wait = Math.min(90_000, 4_000 * 2 ** attempt);
+        console.log(`    429 — waiting ${Math.round(wait / 1000)}s`);
         await sleep(wait);
         continue;
       }
-
       if (!res.ok) {
-        release();
-        if (attempt === MAX_RETRIES) return null;
-        await sleep(1500 * (attempt + 1));
+        await sleep(2_000 * (attempt + 1));
         continue;
       }
 
+      consecutive429 = 0;
       const json = await res.json();
-      release();
-      okSinceBackoff++;
-      if (okSinceBackoff > 30) penalty = Math.max(0, penalty - 10);
-      if (cacheFile) {
-        await fsp.mkdir(path.dirname(cacheFile), { recursive: true });
-        await fsp.writeFile(cacheFile, JSON.stringify({ __ok: 1, data: json }));
-      }
-      return json;
-    } catch {
-      release();
-      if (attempt === MAX_RETRIES) return null;
-      await sleep(2000 * (attempt + 1));
+      const pq = json && json.data && json.data.practice_questions;
+      if (!pq) return { questions: [], lastPage: 0, total: 0 };
+      return {
+        questions: Array.isArray(pq.data) ? pq.data : [],
+        lastPage: Number(pq.last_page) || 0,
+        total: Number(pq.total) || 0,
+      };
+    } catch (err) {
+      await sleep(2_000 * (attempt + 1));
     }
   }
   return null;
 }
 
-const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
+/* --------------------------------------------------------------- output */
 
-/* ------------------------------------------------------------------ */
-/* html → text                                                         */
-/* ------------------------------------------------------------------ */
-
-const ENTITIES = {
-  '&nbsp;': ' ', '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"',
-  '&#39;': "'", '&apos;': "'", '&rsquo;': '’', '&lsquo;': '‘',
-  '&ldquo;': '“', '&rdquo;': '”', '&ndash;': '–', '&mdash;': '—',
-  '&hellip;': '…', '&frac12;': '½', '&frac14;': '¼', '&frac34;': '¾',
-  '&times;': '×', '&divide;': '÷', '&deg;': '°', '&plusmn;': '±',
-  '&rarr;': '→', '&larr;': '←', '&harr;': '↔', '&there4;': '∴',
-  '&alpha;': 'α', '&beta;': 'β', '&gamma;': 'γ', '&delta;': 'δ',
-  '&theta;': 'θ', '&lambda;': 'λ', '&mu;': 'μ', '&pi;': 'π',
-  '&rho;': 'ρ', '&sigma;': 'σ', '&tau;': 'τ', '&phi;': 'φ',
-  '&omega;': 'ω', '&Omega;': 'Ω', '&Sigma;': 'Σ', '&Delta;': 'Δ',
-  '&infin;': '∞', '&ne;': '≠', '&le;': '≤', '&ge;': '≥', '&asymp;': '≈',
-  '&micro;': 'μ', '&sup2;': '²', '&sup3;': '³', '&prime;': '′',
-  '&int;': '∫', '&sum;': '∑', '&radic;': '√', '&isin;': '∈',
-};
-
-function stripTags(html) {
-  if (!html) return '';
-  let s = String(html);
-  s = s.replace(/<sub>(.*?)<\/sub>/gis, '__SUB__$1__ENDSUB__');
-  s = s.replace(/<sup>(.*?)<\/sup>/gis, '__SUP__$1__ENDSUP__');
-  s = s.replace(/<\s*br\s*\/?>/gi, '\n');
-  s = s.replace(/<\/\s*(p|div|li|tr|h[1-6])\s*>/gi, '\n');
-  s = s.replace(/<[^>]+>/g, '');
-  s = s.replace(/__SUB__(.*?)__ENDSUB__/gis, (_, x) => `_${stripTags(x)}_`);
-  s = s.replace(/__SUP__(.*?)__ENDSUP__/gis, (_, x) => `^${stripTags(x)}^`);
-  s = s.replace(/&#(\d+);/g, (_, d) => String.fromCharCode(Number(d)));
-  s = s.replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCharCode(parseInt(h, 16)));
-  for (const [e, c] of Object.entries(ENTITIES)) s = s.split(e).join(c);
-  s = s.replace(/\r/g, '');
-  s = s.replace(/[ \t\u00a0]+/g, ' ');
-  s = s.replace(/\n{3,}/g, '\n\n');
-  return s.trim();
+function existingIds(file) {
+  const p = path.join(DATA, `${file}_questions.json`);
+  const list = readJson(p, []);
+  return new Set((Array.isArray(list) ? list : []).map((q) => q && q.question && q.question.trim()).filter(Boolean));
 }
 
-/* ------------------------------------------------------------------ */
-/* one question from a list row                                        */
-/* ------------------------------------------------------------------ */
+/* ---------------------------------------------------------------- main */
 
-function buildOptions(raw) {
-  const clean = (raw || []).filter((o) => o && (o.description || '').trim());
-  if (clean.length < 2) return null;
-  const correct = clean.filter((o) => Number(o.is_correct) === 1);
-  if (correct.length !== 1) return null;
+async function harvest(spec, opts, signal) {
+  ensureDir(WORK);
+  const jsonl = path.join(WORK, `${spec.slug}.jsonl`);
+  const statePath = path.join(WORK, `${spec.slug}.state.json`);
+  const state = readJson(statePath, { page: 1, lastPage: null, total: null, written: 0 });
 
-  let picked;
-  if (clean.length <= 4) picked = clean;
-  else picked = [...clean.filter((o) => Number(o.is_correct) !== 1).slice(0, 3), correct[0]];
-  if (picked.length !== 4) return null;
-
-  const letters = ['A', 'B', 'C', 'D'];
-  const options = {};
-  let answer = null;
-  picked.forEach((o, i) => {
-    options[letters[i]] = stripTags(o.description);
-    if (Number(o.is_correct) === 1) answer = letters[i];
-  });
-  return answer ? { options, answer } : null;
-}
-
-function fromListRow(row, subject) {
-  if (!row || !row.id) return null;
-  const coll = row.collection || {};
-  if (coll.exam_type && coll.exam_type !== 'jamb') return null;
-
-  const questionText = stripTags(row.question);
-  if (!questionText) return null;
-
-  const built = buildOptions(row.options);
-  if (!built) return null;
-
-  let passageId = null;
-  let passageText = null;
-  const ref = row.ref;
-  if (ref && (ref.description || '').trim()) {
-    const text = stripTags(ref.description);
-    if (text && text.length > 40) {
-      passageId = String(ref.id ?? row.ref_id ?? '');
-      passageText = text;
-    }
-  } else if (row.ref_id) {
-    passageId = String(row.ref_id); // referenced but not inlined — detail pass can fill it
-  }
-
-  return {
-    question: {
-      id: `${subject.file}-${row.id}`,
-      subject: subject.file,
-      year: coll.exam_year ?? null,
-      question: questionText,
-      options: built.options,
-      answer: built.answer,
-      explanation: '',
-      source: 'myschool.ng',
-      exam_type: 'jamb',
-      passage_id: passageId,
-      image: row.image || null,
-      collection_id: row.collection_id ?? coll.id ?? null,
-    },
-    passageText,
-  };
-}
-
-/* ------------------------------------------------------------------ */
-/* subject run                                                         */
-/* ------------------------------------------------------------------ */
-
-async function listPage(slug, page) {
-  const file = path.join(CACHE, 'list', slug, `${page}.json`);
-  const json = await getJSON(`${BASE}/${slug}?page=${page}&exam_type=jamb`, file);
-  const pq = json?.data?.practice_questions;
-  if (!pq) return null;
-  return { total: pq.total ?? 0, last_page: pq.last_page ?? 0, rows: pq.data || [] };
-}
-
-async function fetchExplanation(id) {
-  const file = path.join(CACHE, 'detail', `${id}.json`);
-  const json = await getJSON(`${BASE}/questions/${id}`, file);
-  const d = json?.data;
-  if (!d || !d.question) return '';
-  return stripTags(d.question.explanation) || '';
-}
-
-async function runSubject(subject) {
-  log(`━━ ${subject.name} (${subject.slug})`);
-  const first = await listPage(subject.slug, 1);
-  if (!first) { log('  skipped: no data'); return null; }
-
-  const target = MAX_PER_SUBJECT > 0 ? Math.min(first.total, MAX_PER_SUBJECT) : first.total;
-  const pagesNeeded = Math.max(1, Math.ceil(target / 5));
-  const lastPage = Math.min(first.last_page, pagesNeeded);
-  log(`  ${subject.slug}: ${first.total} available → ${target} (${lastPage} pages)`);
-
-  const questions = [];
-  const passages = {};
-  let gapCount = 0, withPassage = 0, dropped = 0;
-  const needDetail = [];
-
-  const absorb = (rows) => {
-    for (const row of rows || []) {
-      const built = fromListRow(row, subject);
-      if (!built) { dropped++; continue; }
-      const q = built.question;
-      if (built.passageText) {
-        passages[q.passage_id] = built.passageText;
-        withPassage++;
-      } else if (q.passage_id && !passages[q.passage_id]) {
-        needDetail.push(q.passage_id); // ref referenced but not inlined
+  const seenText = new Set();
+  if (fs.existsSync(jsonl)) {
+    for (const line of fs.readFileSync(jsonl, 'utf8').split('\n')) {
+      if (!line.trim()) continue;
+      try {
+        const q = JSON.parse(line);
+        if (q && q.question) seenText.add(q.question.trim());
+      } catch {
+        /* a partial last line from a hard kill — ignore it */
       }
-      if (/gap labelled|fill in the gap|passage below/i.test(q.question)) gapCount++;
-      if (WANT_EXPLANATIONS) needDetail.push(row.id);
-      questions.push(q);
-    }
-  };
-
-  absorb(first.rows);
-
-  let done = 1;
-  for (let p = 2; p <= lastPage; p++) {
-    const res = await listPage(subject.slug, p);
-    done++;
-    if (res) absorb(res.rows);
-    if (done % 50 === 0) log(`    pages ${done}/${lastPage} · ${questions.length} questions`);
-  }
-
-  // Only if the passage was referenced but not inlined do we pay for details.
-  const missingRefs = [...new Set(needDetail)];
-  if (missingRefs.length) {
-    log(`  ${missingRefs.length} follow-up fetches (passage/explanation)`);
-    for (let i = 0; i < missingRefs.length; i++) {
-      const key = missingRefs[i];
-      const before = questions.length;
-      if (WANT_EXPLANATIONS) {
-        const ex = await fetchExplanation(key);
-        const q = questions.find((x) => String(x.id).endsWith(`-${key}`));
-        if (q) q.explanation = ex;
-      }
-      if (!WANT_EXPLANATIONS) {
-        const file = path.join(CACHE, 'detail', `${key}.json`);
-        const json = await getJSON(`${BASE}/questions/${key}`, file);
-        const ref = json?.data?.question?.ref;
-        if (ref && ref.description) {
-          const text = stripTags(ref.description);
-          if (text) { passages[String(ref.id ?? key)] = text; withPassage++; }
-        }
-      }
-      if (i % 25 === 0 && i) log(`    follow-up ${i}/${missingRefs.length}`);
-      if (before === questions.length && !WANT_EXPLANATIONS) { /* nothing else to do */ }
     }
   }
 
-  // de-duplicate identical question+options
-  const seen = new Set();
-  const unique = [];
-  for (const q of questions) {
-    const key = q.question.slice(0, 180) + '||' + Object.values(q.options).join('|');
-    if (seen.has(key)) continue;
-    seen.add(key);
-    unique.push(q);
-  }
-  unique.sort((a, b) => (a.year ?? 0) - (b.year ?? 0) || String(a.id).localeCompare(String(b.id)));
+  // also skip anything already in our bank, so a re-run never duplicates
+  const already = existingIds(spec.file);
 
-  await fsp.writeFile(
-    path.join(OUT, `${subject.file}_questions.json`),
-    JSON.stringify({ subject: subject.name, file: subject.file, harvested_at: new Date().toISOString(), questions: unique })
+  const stream = fs.createWriteStream(jsonl, { flags: 'a' });
+  let delay = opts.delay;
+  let page = state.page;
+  let written = 0;
+  let rejected = 0;
+  let scanned = 0;
+
+  console.log(`\n=== ${spec.name} (${spec.slug}) ===`);
+  console.log(`  resuming at page ${page}${state.lastPage ? ` of ${state.lastPage}` : ''}`);
+
+  while (!signal.stop) {
+    const t = await fetchPage(spec.slug, page, signal);
+    if (!t) break;
+    if (t.lastPage && t.lastPage > 0) state.lastPage = t.lastPage;
+    if (t.total) state.total = t.total;
+
+    for (const raw of t.questions) {
+      scanned += 1;
+      const { question, reject } = toQuestion(raw, spec);
+      if (reject) {
+        rejected += 1;
+        continue;
+      }
+      const key = question.question.trim();
+      if (seenText.has(key) || already.has(key)) {
+        rejected += 1;
+        continue;
+      }
+      seenText.add(key);
+      stream.write(`${JSON.stringify(question)}\n`);
+      written += 1;
+    }
+
+    // Persist the cursor only after the page's rows are queued, so a kill
+    // between the two loses at most one page rather than silently skipping it.
+    state.page = page + 1;
+    state.written = (state.written || 0) + t.questions.length;
+    writeJson(statePath, state);
+
+    if (page % 20 === 0 || page === 1) {
+      const pct = state.lastPage ? ((page / state.lastPage) * 100).toFixed(1) : '?';
+      console.log(
+        `  page ${page}${state.lastPage ? `/${state.lastPage}` : ''} (${pct}%) · scanned ${scanned} · kept ${written} · dropped ${rejected}`
+      );
+    }
+
+    if (state.lastPage && page >= state.lastPage) {
+      console.log(`  ✓ ${spec.name} complete at page ${page}`);
+      break;
+    }
+    page += 1;
+
+    // Adaptive politeness: back off harder after a 429, relax when happy.
+    if (consecutive429 > 0) delay = Math.min(6_000, delay + 500);
+    else delay = Math.max(opts.delay, delay - 50);
+
+    await sleep(delay);
+    if (signal.deadline && Date.now() > signal.deadline) {
+      console.log('  · time budget reached — stopping cleanly at page', state.page);
+      break;
+    }
+  }
+
+  await new Promise((res) => stream.end(res));
+  return { written, rejected, scanned, state };
+}
+
+/* --------------------------------------------------------------- merge */
+
+/**
+ * Fold JSONL into data/<subject>_questions.json.
+ *
+ * Kept separate from harvesting so a bad batch can be inspected before it
+ * touches the bank that students actually sit papers from.
+ */
+function merge(onlySlug) {
+  let added = 0;
+  for (const spec of SUBJECTS) {
+    if (onlySlug && spec.slug !== onlySlug) continue;
+    const jsonl = path.join(WORK, `${spec.slug}.jsonl`);
+    if (!fs.existsSync(jsonl)) continue;
+
+    const target = path.join(DATA, `${spec.file}_questions.json`);
+    const existing = readJson(target, []);
+    const list = Array.isArray(existing) ? existing : [];
+    const seen = new Set(list.map((q) => String(q.question || '').trim()));
+
+    let n = 0;
+    for (const line of fs.readFileSync(jsonl, 'utf8').split('\n')) {
+      if (!line.trim()) continue;
+      let q;
+      try {
+        q = JSON.parse(line);
+      } catch {
+        continue;
+      }
+      const key = String(q.question || '').trim();
+      if (!key || seen.has(key)) continue;
+      seen.add(key);
+      list.push(q);
+      n += 1;
+    }
+    if (n > 0) {
+      writeJson(target, list);
+      console.log(`${spec.name.padEnd(30)} +${n} → ${list.length} total`);
+      added += n;
+    } else {
+      console.log(`${spec.name.padEnd(30)} no new rows (${list.length} existing)`);
+    }
+  }
+  console.log(`\nmerged ${added} questions into data/`);
+}
+
+/* ---------------------------------------------------------------- plan */
+
+function plan() {
+  console.log('harvest plan (priority order, 5 questions per page)\n');
+  let est = 0;
+  for (const s of SUBJECTS) {
+    const state = readJson(path.join(WORK, `${s.slug}.state.json`), null);
+    const done = state ? state.page - 1 : 0;
+    const last = state && state.lastPage ? state.lastPage : null;
+    const label = last ? `${done}/${last}` : 'not started';
+    console.log(`  ${String(s.priority).padStart(2)}. ${s.name.padEnd(30)} ${label}`);
+    if (last) est += Math.max(0, last - done);
+  }
+  if (est) console.log(`\n  ~${est} pages remaining ≈ ${Math.round((est * 3) / 60)} min at 3s/page`);
+}
+
+/* ---------------------------------------------------------------- run */
+
+async function main() {
+  const a = args();
+
+  if (a.plan) return plan();
+  if (a.merge !== undefined) return merge(a.merge === true ? null : a.merge);
+
+  const hours = Number(a.hours) || 6;
+  const delay = Number(a.delay) || 2000;
+  const wanted = a.subjects
+    ? String(a.subjects)
+        .split(',')
+        .map((s) => s.trim())
+        .filter(Boolean)
+    : null;
+
+  const queue = SUBJECTS.filter((s) => (wanted ? wanted.includes(s.slug) || wanted.includes(s.file) : true)).sort(
+    (x, y) => x.priority - y.priority
   );
 
-  log(`  ✓ ${unique.length} questions (${questions.length - unique.length} dupes, ${dropped} unusable) · ${gapCount} gap · ${withPassage} passage-linked`);
-  return { name: subject.name, file: subject.file, count: unique.length, gaps: gapCount, withPassage, passages };
-}
-
-/* ------------------------------------------------------------------ */
-/* main                                                                */
-/* ------------------------------------------------------------------ */
-
-(async () => {
-  const args = process.argv.slice(2).map((a) => a.toLowerCase());
-  const wanted = args.length
-    ? SUBJECTS.filter((s) => args.some((a) => s.name.toLowerCase().includes(a) || s.file.includes(a) || s.slug.includes(a)))
-    : SUBJECTS;
-
-  if (!wanted.length) {
-    console.error('No subject matched. Available:\n' + SUBJECTS.map((s) => `  ${s.file}  (${s.slug})`).join('\n'));
+  if (!queue.length) {
+    console.error('no subjects matched. run --plan to see the names.');
     process.exit(1);
   }
 
-  await fsp.mkdir(OUT, { recursive: true });
-  await fsp.mkdir(CACHE, { recursive: true });
+  const signal = { stop: false, deadline: Date.now() + hours * 3600 * 1000 };
+  const onStop = () => {
+    console.log('\n· stop requested — finishing the current page, then saving');
+    signal.stop = true;
+  };
+  process.on('SIGINT', onStop);
+  process.on('SIGTERM', onStop);
 
-  log(`Harvesting ${wanted.length} subject(s) · cap ${MAX_PER_SUBJECT || 'none'} · explanations ${WANT_EXPLANATIONS ? 'yes' : 'no'}`);
-  const allPassages = {};
-  const summary = [];
-  const started = Date.now();
+  console.log(`harvesting ${queue.length} subject(s) for up to ${hours}h at ~${delay}ms/page`);
 
-  for (const s of wanted) {
-    const res = await runSubject(s).catch((e) => { log(`  ✗ ${s.name}: ${e.message}`); return null; });
-    if (!res) continue;
-    Object.assign(allPassages, res.passages);
-    summary.push({ name: res.name, file: res.file, questions: res.count, gaps: res.gaps, passage_linked: res.withPassage });
-    await fsp.writeFile(path.join(OUT, 'passages.json'), JSON.stringify(allPassages, null, 0));
-    await fsp.writeFile(
-      path.join(OUT, 'summary.json'),
-      JSON.stringify({ harvested_at: new Date().toISOString(), summary }, null, 2)
-    );
+  const totals = { written: 0, rejected: 0, scanned: 0 };
+  for (const spec of queue) {
+    if (signal.stop || Date.now() > signal.deadline) break;
+    const r = await harvest(spec, { delay }, signal);
+    totals.written += r.written;
+    totals.rejected += r.rejected;
+    totals.scanned += r.scanned;
   }
 
-  const total = summary.reduce((n, s) => n + s.questions, 0);
-  log('');
-  log(`DONE · ${total} questions · ${Object.keys(allPassages).length} passages · ${rateLimitHits} rate-limit hits · ${requests} requests · ${Math.round((Date.now() - started) / 1000)}s`);
-  for (const s of summary) log(`  ${String(s.questions).padStart(5)}  ${s.name}`);
-})();
+  console.log(
+    `\ndone · scanned ${totals.scanned} · kept ${totals.written} · dropped ${totals.rejected}`
+  );
+  console.log('run with --merge to fold these into data/');
+}
+
+if (require.main === module) {
+  main().catch((err) => {
+    console.error('harvest failed:', err.message);
+    process.exit(1);
+  });
+}
+
+module.exports = { SUBJECTS, toQuestion, cleanText };

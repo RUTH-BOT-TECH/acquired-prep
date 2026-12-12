@@ -96,7 +96,11 @@ export type ApiQuestion = {
   subject: string;
   year: string | null;
   question: string;
-  options: Record<"A" | "B" | "C" | "D", string>;
+  /**
+   * Four options is the JAMB convention; English Language papers carry five.
+   * Typed as a partial record so a 4-option question is still valid.
+   */
+  options: Partial<Record<"A" | "B" | "C" | "D" | "E", string>>;
   image?: string | null;
   answer_image?: string | null;
   topic?: string | null;

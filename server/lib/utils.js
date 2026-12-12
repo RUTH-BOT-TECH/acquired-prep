@@ -6,7 +6,7 @@
  * careful normalisation: every Nigerian WhatsApp number → 234XXXXXXXXXX.
  */
 
-const LETTERS = ['A', 'B', 'C', 'D'];
+const LETTERS = ['A', 'B', 'C', 'D', 'E'];
 
 class ApiError extends Error {
   constructor(status, message, details) {
@@ -55,7 +55,9 @@ function cleanName(input) {
 
 function cleanLetter(input) {
   if (!input) return null;
-  const s = String(input).trim().toUpperCase().replace(/[^A-D]/g, '');
+  // A–E: JAMB English papers offer five options, and an E thrown away here
+  // would mark a correct answer wrong.
+  const s = String(input).trim().toUpperCase().replace(/[^A-E]/g, '');
   return s.length === 1 ? s : null;
 }
 
