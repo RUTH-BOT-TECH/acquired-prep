@@ -26841,10 +26841,6 @@ function Inner({ signedIn }) {
         body: JSON.stringify({ phone: user?.phone, email: user?.email })
       });
       const data = await res.json().catch(() => ({}));
-      if (data?.authorization_url) {
-        window.location.href = data.authorization_url;
-        return;
-      }
       if (data?.bank) {
         setTransfer({
           reference: data.reference,
@@ -26854,6 +26850,10 @@ function Inner({ signedIn }) {
           expiresAt: data.bank.expiresAt
         });
         setPaid(false);
+        return;
+      }
+      if (data?.authorization_url) {
+        window.location.href = data.authorization_url;
         return;
       }
       toast(data?.error || "Payments aren't switched on yet.", "info");
@@ -26967,9 +26967,9 @@ function Inner({ signedIn }) {
         ) : /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
           /* @__PURE__ */ jsxRuntimeExports.jsxs(Button, { className: "mt-6 w-full", size: "lg", onClick: pay, loading, children: [
             /* @__PURE__ */ jsxRuntimeExports.jsx(Wallet, { className: "h-4 w-4" }),
-            user?.premium ? "Renew for another year" : "Pay by bank transfer — ₦1,000"
+            user?.premium ? "Renew for another year" : "Get account number — ₦1,000"
           ] }),
-          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-2.5 text-center text-[11.5px] text-muted", children: "Bank transfer only · you'll pay on Flutterwave's secure page · activates automatically" })
+          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-2.5 text-center text-[11.5px] text-muted", children: "Bank transfer only · an account number appears instantly · unlocks itself when the money lands" })
         ] })
       ] }),
       /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "space-y-4", children: [

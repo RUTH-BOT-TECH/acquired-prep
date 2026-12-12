@@ -194,19 +194,39 @@ async function findByReference(txRef) {
 
 /**
  * Find the Flutterwave transaction id for a tx_ref we generated.
- * One page of 20 is plenty: the student pays seconds before we look.
+ *
+ * Two attempts, because the filter is not dependable across payment types:
+ * a transfer paid into a virtual account shows up in the transaction list,
+ * but `?tx_ref=` does not always narrow to it. So if the filter comes back
+ * empty we scan the newest transactions and match the reference ourselves.
+ * Scanning is safe: tx_ref is unique per attempt, so a match is that payment.
  */
 async function transactionIdForReference(txRef) {
   if (!configured()) return null;
-  const url = `${BASE}/transactions?tx_ref=${encodeURIComponent(txRef)}&page=1`;
-  const res = await fetch(url, {
-    headers: { Authorization: `Bearer ${config.flutterwave.secretKey}` },
-  });
-  const json = await res.json().catch(() => ({}));
-  if (!res.ok || json?.status !== 'success') return null;
-  const rows = json?.data?.data || json?.data || [];
-  const hit = Array.isArray(rows) ? rows.find((r) => r.tx_ref === txRef) : null;
-  return hit?.id ?? null;
+
+  const get = async (path) => {
+    const res = await fetch(`${BASE}${path}`, {
+      headers: { Authorization: `Bearer ${config.flutterwave.secretKey}` },
+    });
+    const json = await res.json().catch(() => ({}));
+    if (!res.ok || json?.status !== 'success') return [];
+    const rows = json?.data?.data || json?.data || [];
+    return Array.isArray(rows) ? rows : [];
+  };
+
+  // Attempt 1: ask Flutterwave to filter.
+  const filtered = await get(`/transactions?tx_ref=${encodeURIComponent(txRef)}&page=1`);
+  const exact = filtered.find((r) => r.tx_ref === txRef);
+  if (exact?.id) return exact.id;
+
+  // Attempt 2: read the last couple of pages and match locally. Transfers
+  // arrive within a minute of the student paying, so this window is generous.
+  for (const page of [1, 2]) {
+    const rows = await get(`/transactions?page=${page}`);
+    const hit = rows.find((r) => r.tx_ref === txRef);
+    if (hit?.id) return hit.id;
+  }
+  return null;
 }
 
 /**

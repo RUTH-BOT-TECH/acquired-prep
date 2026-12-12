@@ -64,12 +64,11 @@ async function activatePremium(phone, reference, paidKobo) {
 /**
  * POST /payment/initiate  { phone, email? }
  *
- * Hands back a Flutterwave-hosted checkout link. The student pays on
- * Flutterwave's page — we never put bank details on our own screen.
+ * Press pay, get a bank account number, transfer into it. That is the flow
+ * the user asked for, so the account is the primary path and the hosted
+ * checkout link is only a fallback for when the account cannot be issued.
  *
- * If a link cannot be issued we fall back to creating the account directly,
- * because a student who can see an account number can still pay, and one
- * staring at an error cannot.
+ * The account is single-use, tied to this reference, and expires in an hour.
  */
 router.post(
   '/payment/initiate',
@@ -95,44 +94,44 @@ router.post(
       phone,
       amount: config.premiumPriceKobo,
       status: 'pending',
-      channel: 'flutterwave',
+      channel: 'flutterwave-transfer',
       created_at: new Date().toISOString(),
     });
 
-    let link = null;
     let account = null;
+    let link = null;
     let problem = null;
 
     try {
-      const co = await gateway.createCheckout({
+      account = await gateway.createVirtualAccount({
         amountKobo: config.premiumPriceKobo,
         txRef,
         email,
         phone,
-        purpose: 'ACQUIRED PREP Premium (1 year)',
-        meta: { phone, product: 'premium', days: config.premiumDays },
+        name: `Student ${phone.slice(-4)}`,
+        narration: 'ACQUIRED PREP Premium',
+        expires: 3600,
       });
-      link = co.link;
     } catch (err) {
       problem = err.message;
-      console.warn('[premium] hosted link failed, creating an account instead:', problem);
+      console.warn('[premium] account number failed, falling back to a link:', problem);
       try {
-        account = await gateway.createVirtualAccount({
+        const co = await gateway.createCheckout({
           amountKobo: config.premiumPriceKobo,
           txRef,
           email,
           phone,
-          name: `Student ${phone.slice(-4)}`,
-          narration: 'ACQUIRED PREP Premium',
-          expires: 3600,
+          purpose: 'ACQUIRED PREP Premium (1 year)',
+          meta: { phone, product: 'premium', days: config.premiumDays },
         });
+        link = co.link;
       } catch (err2) {
         await store.savePayment({
           reference: txRef,
           phone,
           amount: config.premiumPriceKobo,
           status: 'failed',
-          channel: 'flutterwave',
+          channel: 'flutterwave-transfer',
         });
         throw new ApiError(502, 'could not create a payment', err2.message);
       }
@@ -143,8 +142,7 @@ router.post(
       message: `ACQUIRED PREP Premium — ₦${naira.toLocaleString('en-NG')} for 1 year`,
       reference: txRef,
       amount: naira,
-      mode: link ? 'link' : 'transfer',
-      authorization_url: link,
+      mode: account ? 'transfer' : 'link',
       bank: account
         ? {
             accountNumber: account.accountNumber,
@@ -153,6 +151,7 @@ router.post(
             expiresAt: account.expiresAt,
           }
         : null,
+      authorization_url: link,
       note: problem || undefined,
     });
   })
