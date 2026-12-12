@@ -270,7 +270,7 @@ test('GET /payment/status returns a premium flag', async () => {
   const { status, body } = await api('GET', `/payment/status?phone=${PHONE}`);
   assert.strictEqual(status, 200);
   assert.strictEqual(body.premium, false);
-  assert.strictEqual(body.price, 1000);
+  assert.strictEqual(body.price, 2000);
 });
 
 /* --------------------------- unit behaviour -------------------------- */
@@ -332,7 +332,7 @@ test('bot engine: onboarding → subject → answer → score flow', async () =>
   assert.match(top.text, /ACQUIRED PREP Leaderboard/);
 
   const upgrade = await handleIncoming(phone, 'UPGRADE');
-  assert.match(upgrade.text, /Go Premium for ₦1,000/);
+  assert.match(upgrade.text, /Go Premium for ₦2,000/);
 });
 
 /* ------------------- no-repeat practice selection --------------------- */
