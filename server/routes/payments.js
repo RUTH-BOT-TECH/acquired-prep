@@ -139,8 +139,8 @@ router.post(
       amount: split.totalKobo / 100,
       price: split.baseKobo / 100,
       fee: split.chargeKobo / 100,
-      url: `${config.publicBaseUrl}/pay/${txRef}`,
-      path: `/pay/${txRef}`,
+      url: `${config.publicBaseUrl}/#/checkout/${txRef}`,
+      path: `/checkout/${txRef}`,
     });
   })
 );

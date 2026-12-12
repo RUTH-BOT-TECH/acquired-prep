@@ -16862,7 +16862,7 @@ function createLucideIcon(iconDataOrName, iconNode = [], aliases = []) {
   }
   return Component;
 }
-const __iconData$15 = {
+const __iconData$16 = {
   name: "arrow-left",
   size: 24,
   node: [
@@ -16870,9 +16870,9 @@ const __iconData$15 = {
     ["path", { d: "M19 12H5", key: "x3x0zl" }]
   ]
 };
-__iconData$15.node;
-const ArrowLeft = createLucideIcon(__iconData$15);
-const __iconData$14 = {
+__iconData$16.node;
+const ArrowLeft = createLucideIcon(__iconData$16);
+const __iconData$15 = {
   name: "arrow-right",
   size: 24,
   node: [
@@ -16880,9 +16880,9 @@ const __iconData$14 = {
     ["path", { d: "m12 5 7 7-7 7", key: "xquz4c" }]
   ]
 };
-__iconData$14.node;
-const ArrowRight = createLucideIcon(__iconData$14);
-const __iconData$13 = {
+__iconData$15.node;
+const ArrowRight = createLucideIcon(__iconData$15);
+const __iconData$14 = {
   name: "arrow-up-right",
   size: 24,
   node: [
@@ -16890,9 +16890,9 @@ const __iconData$13 = {
     ["path", { d: "M7 17 17 7", key: "1vkiza" }]
   ]
 };
-__iconData$13.node;
-const ArrowUpRight = createLucideIcon(__iconData$13);
-const __iconData$12 = {
+__iconData$14.node;
+const ArrowUpRight = createLucideIcon(__iconData$14);
+const __iconData$13 = {
   name: "badge-check",
   size: 24,
   node: [
@@ -16907,9 +16907,9 @@ const __iconData$12 = {
   ],
   aliases: ["verified"]
 };
-__iconData$12.node;
-const BadgeCheck = createLucideIcon(__iconData$12);
-const __iconData$11 = {
+__iconData$13.node;
+const BadgeCheck = createLucideIcon(__iconData$13);
+const __iconData$12 = {
   name: "bell",
   size: 24,
   node: [
@@ -16923,9 +16923,9 @@ const __iconData$11 = {
     ]
   ]
 };
-__iconData$11.node;
-const Bell = createLucideIcon(__iconData$11);
-const __iconData$10 = {
+__iconData$12.node;
+const Bell = createLucideIcon(__iconData$12);
+const __iconData$11 = {
   name: "book-open-check",
   size: 24,
   node: [
@@ -16940,9 +16940,9 @@ const __iconData$10 = {
     ]
   ]
 };
-__iconData$10.node;
-const BookOpenCheck = createLucideIcon(__iconData$10);
-const __iconData$$ = {
+__iconData$11.node;
+const BookOpenCheck = createLucideIcon(__iconData$11);
+const __iconData$10 = {
   name: "book-open",
   size: 24,
   node: [
@@ -16956,9 +16956,9 @@ const __iconData$$ = {
     ]
   ]
 };
-__iconData$$.node;
-const BookOpen = createLucideIcon(__iconData$$);
-const __iconData$_ = {
+__iconData$10.node;
+const BookOpen = createLucideIcon(__iconData$10);
+const __iconData$$ = {
   name: "bookmark",
   size: 24,
   node: [
@@ -16971,9 +16971,9 @@ const __iconData$_ = {
     ]
   ]
 };
-__iconData$_.node;
-const Bookmark = createLucideIcon(__iconData$_);
-const __iconData$Z = {
+__iconData$$.node;
+const Bookmark = createLucideIcon(__iconData$$);
+const __iconData$_ = {
   name: "calendar-days",
   size: 24,
   node: [
@@ -16989,30 +16989,30 @@ const __iconData$Z = {
     ["path", { d: "M16 17h.01", key: "ql8jdd" }]
   ]
 };
-__iconData$Z.node;
-const CalendarDays = createLucideIcon(__iconData$Z);
-const __iconData$Y = {
+__iconData$_.node;
+const CalendarDays = createLucideIcon(__iconData$_);
+const __iconData$Z = {
   name: "check",
   size: 24,
   node: [["path", { d: "M20 6 9 17l-5-5", key: "1gmf2c" }]]
 };
-__iconData$Y.node;
-const Check = createLucideIcon(__iconData$Y);
-const __iconData$X = {
+__iconData$Z.node;
+const Check = createLucideIcon(__iconData$Z);
+const __iconData$Y = {
   name: "chevron-down",
   size: 24,
   node: [["path", { d: "m6 9 6 6 6-6", key: "qrunsl" }]]
 };
-__iconData$X.node;
-const ChevronDown = createLucideIcon(__iconData$X);
-const __iconData$W = {
+__iconData$Y.node;
+const ChevronDown = createLucideIcon(__iconData$Y);
+const __iconData$X = {
   name: "chevron-right",
   size: 24,
   node: [["path", { d: "m9 18 6-6-6-6", key: "mthhwq" }]]
 };
-__iconData$W.node;
-const ChevronRight = createLucideIcon(__iconData$W);
-const __iconData$V = {
+__iconData$X.node;
+const ChevronRight = createLucideIcon(__iconData$X);
+const __iconData$W = {
   name: "circle-check",
   size: 24,
   node: [
@@ -17021,9 +17021,9 @@ const __iconData$V = {
   ],
   aliases: ["check-circle-2"]
 };
-__iconData$V.node;
-const CircleCheck = createLucideIcon(__iconData$V);
-const __iconData$U = {
+__iconData$W.node;
+const CircleCheck = createLucideIcon(__iconData$W);
+const __iconData$V = {
   name: "circle-question-mark",
   size: 24,
   node: [
@@ -17033,9 +17033,9 @@ const __iconData$U = {
   ],
   aliases: ["help-circle", "circle-help"]
 };
-__iconData$U.node;
-const CircleQuestionMark = createLucideIcon(__iconData$U);
-const __iconData$T = {
+__iconData$V.node;
+const CircleQuestionMark = createLucideIcon(__iconData$V);
+const __iconData$U = {
   name: "clipboard-list",
   size: 24,
   node: [
@@ -17053,9 +17053,9 @@ const __iconData$T = {
     ["path", { d: "M8 16h.01", key: "18s6g9" }]
   ]
 };
-__iconData$T.node;
-const ClipboardList = createLucideIcon(__iconData$T);
-const __iconData$S = {
+__iconData$U.node;
+const ClipboardList = createLucideIcon(__iconData$U);
+const __iconData$T = {
   name: "clock",
   size: 24,
   node: [
@@ -17063,9 +17063,9 @@ const __iconData$S = {
     ["path", { d: "M12 6v6l4 2", key: "mmk7yg" }]
   ]
 };
-__iconData$S.node;
-const Clock = createLucideIcon(__iconData$S);
-const __iconData$R = {
+__iconData$T.node;
+const Clock = createLucideIcon(__iconData$T);
+const __iconData$S = {
   name: "crown",
   size: 24,
   node: [
@@ -17079,9 +17079,9 @@ const __iconData$R = {
     ["path", { d: "M5 21h14", key: "11awu3" }]
   ]
 };
-__iconData$R.node;
-const Crown = createLucideIcon(__iconData$R);
-const __iconData$Q = {
+__iconData$S.node;
+const Crown = createLucideIcon(__iconData$S);
+const __iconData$R = {
   name: "download",
   size: 24,
   node: [
@@ -17090,9 +17090,9 @@ const __iconData$Q = {
     ["path", { d: "m7 10 5 5 5-5", key: "brsn70" }]
   ]
 };
-__iconData$Q.node;
-const Download = createLucideIcon(__iconData$Q);
-const __iconData$P = {
+__iconData$R.node;
+const Download = createLucideIcon(__iconData$R);
+const __iconData$Q = {
   name: "eye-off",
   size: 24,
   node: [
@@ -17114,9 +17114,9 @@ const __iconData$P = {
     ["path", { d: "m2 2 20 20", key: "1ooewy" }]
   ]
 };
-__iconData$P.node;
-const EyeOff = createLucideIcon(__iconData$P);
-const __iconData$O = {
+__iconData$Q.node;
+const EyeOff = createLucideIcon(__iconData$Q);
+const __iconData$P = {
   name: "eye",
   size: 24,
   node: [
@@ -17130,9 +17130,9 @@ const __iconData$O = {
     ["circle", { cx: "12", cy: "12", r: "3", key: "1v7zrd" }]
   ]
 };
-__iconData$O.node;
-const Eye = createLucideIcon(__iconData$O);
-const __iconData$N = {
+__iconData$P.node;
+const Eye = createLucideIcon(__iconData$P);
+const __iconData$O = {
   name: "file-text",
   size: 24,
   node: [
@@ -17149,9 +17149,9 @@ const __iconData$N = {
     ["path", { d: "M16 17H8", key: "z1uh3a" }]
   ]
 };
-__iconData$N.node;
-const FileText = createLucideIcon(__iconData$N);
-const __iconData$M = {
+__iconData$O.node;
+const FileText = createLucideIcon(__iconData$O);
+const __iconData$N = {
   name: "flag",
   size: 24,
   node: [
@@ -17164,9 +17164,9 @@ const __iconData$M = {
     ]
   ]
 };
-__iconData$M.node;
-const Flag = createLucideIcon(__iconData$M);
-const __iconData$L = {
+__iconData$N.node;
+const Flag = createLucideIcon(__iconData$N);
+const __iconData$M = {
   name: "flame",
   size: 24,
   node: [
@@ -17179,9 +17179,9 @@ const __iconData$L = {
     ]
   ]
 };
-__iconData$L.node;
-const Flame = createLucideIcon(__iconData$L);
-const __iconData$K = {
+__iconData$M.node;
+const Flame = createLucideIcon(__iconData$M);
+const __iconData$L = {
   name: "gauge",
   size: 24,
   node: [
@@ -17189,9 +17189,9 @@ const __iconData$K = {
     ["path", { d: "M3.34 19a10 10 0 1 1 17.32 0", key: "19p75a" }]
   ]
 };
-__iconData$K.node;
-const Gauge = createLucideIcon(__iconData$K);
-const __iconData$J = {
+__iconData$L.node;
+const Gauge = createLucideIcon(__iconData$L);
+const __iconData$K = {
   name: "gift",
   size: 24,
   node: [
@@ -17204,9 +17204,9 @@ const __iconData$J = {
     ["rect", { x: "3", y: "7", width: "18", height: "4", rx: "1", key: "1hberx" }]
   ]
 };
-__iconData$J.node;
-const Gift = createLucideIcon(__iconData$J);
-const __iconData$I = {
+__iconData$K.node;
+const Gift = createLucideIcon(__iconData$K);
+const __iconData$J = {
   name: "graduation-cap",
   size: 24,
   node: [
@@ -17221,9 +17221,9 @@ const __iconData$I = {
     ["path", { d: "M6 12.5V16a6 3 0 0 0 12 0v-3.5", key: "1r8lef" }]
   ]
 };
-__iconData$I.node;
-const GraduationCap = createLucideIcon(__iconData$I);
-const __iconData$H = {
+__iconData$J.node;
+const GraduationCap = createLucideIcon(__iconData$J);
+const __iconData$I = {
   name: "grid-3x3",
   size: 24,
   node: [
@@ -17235,9 +17235,9 @@ const __iconData$H = {
   ],
   aliases: ["grid", "grid-3-x-3"]
 };
-__iconData$H.node;
-const Grid3x3 = createLucideIcon(__iconData$H);
-const __iconData$G = {
+__iconData$I.node;
+const Grid3x3 = createLucideIcon(__iconData$I);
+const __iconData$H = {
   name: "info",
   size: 24,
   node: [
@@ -17246,9 +17246,9 @@ const __iconData$G = {
     ["path", { d: "M12 8h.01", key: "e9boi3" }]
   ]
 };
-__iconData$G.node;
-const Info = createLucideIcon(__iconData$G);
-const __iconData$F = {
+__iconData$H.node;
+const Info = createLucideIcon(__iconData$H);
+const __iconData$G = {
   name: "layers",
   size: 24,
   node: [
@@ -17276,9 +17276,9 @@ const __iconData$F = {
   ],
   aliases: ["layers-3"]
 };
-__iconData$F.node;
-const Layers = createLucideIcon(__iconData$F);
-const __iconData$E = {
+__iconData$G.node;
+const Layers = createLucideIcon(__iconData$G);
+const __iconData$F = {
   name: "library-big",
   size: 24,
   node: [
@@ -17293,9 +17293,9 @@ const __iconData$E = {
     ]
   ]
 };
-__iconData$E.node;
-const LibraryBig = createLucideIcon(__iconData$E);
-const __iconData$D = {
+__iconData$F.node;
+const LibraryBig = createLucideIcon(__iconData$F);
+const __iconData$E = {
   name: "list-checks",
   size: 24,
   node: [
@@ -17306,16 +17306,26 @@ const __iconData$D = {
     ["path", { d: "m3 7 2 2 4-4", key: "1obspn" }]
   ]
 };
-__iconData$D.node;
-const ListChecks = createLucideIcon(__iconData$D);
-const __iconData$C = {
+__iconData$E.node;
+const ListChecks = createLucideIcon(__iconData$E);
+const __iconData$D = {
   name: "loader-circle",
   size: 24,
   node: [["path", { d: "M21 12a9 9 0 1 1-6.219-8.56", key: "13zald" }]],
   aliases: ["loader-2"]
 };
+__iconData$D.node;
+const LoaderCircle = createLucideIcon(__iconData$D);
+const __iconData$C = {
+  name: "lock",
+  size: 24,
+  node: [
+    ["rect", { width: "18", height: "11", x: "3", y: "11", rx: "2", ry: "2", key: "1w4ew1" }],
+    ["path", { d: "M7 11V7a5 5 0 0 1 10 0v4", key: "fwvmzm" }]
+  ]
+};
 __iconData$C.node;
-const LoaderCircle = createLucideIcon(__iconData$C);
+const Lock = createLucideIcon(__iconData$C);
 const __iconData$B = {
   name: "log-out",
   size: 24,
@@ -26842,6 +26852,10 @@ function Inner({ signedIn }) {
         body: JSON.stringify({ phone: user?.phone, email: user?.email })
       });
       const data = await res.json().catch(() => ({}));
+      if (data?.reference) {
+        navigate(`/checkout/${data.reference}`);
+        return;
+      }
       if (data?.mode === "link" && data?.authorization_url) {
         window.location.href = data.authorization_url;
         return;
@@ -28771,9 +28785,11 @@ function TermsOfService() {
     }
   );
 }
-function PayLink({ reference }) {
+function Checkout({ reference }) {
+  const { navigate } = useRouter();
   const [data, setData] = reactExports.useState(null);
   const [error, setError] = reactExports.useState(null);
+  const [step, setStep] = reactExports.useState("review");
   const [copied, setCopied] = reactExports.useState(null);
   const [paid, setPaid] = reactExports.useState(false);
   reactExports.useEffect(() => {
@@ -28781,7 +28797,7 @@ function PayLink({ reference }) {
     fetch(`/payment/link/${encodeURIComponent(reference)}`).then((r2) => r2.json()).then((d) => {
       if (!alive) return;
       if (!d?.ok) {
-        setError(d?.error || "This payment link is not valid.");
+        setError(d?.error || "This checkout link is not valid.");
         return;
       }
       setData(d);
@@ -28794,7 +28810,7 @@ function PayLink({ reference }) {
     };
   }, [reference]);
   reactExports.useEffect(() => {
-    if (!data || paid) return;
+    if (!data || paid || step !== "pay") return;
     let alive = true;
     const tick = async () => {
       try {
@@ -28805,11 +28821,12 @@ function PayLink({ reference }) {
       }
     };
     const id2 = setInterval(tick, 5e3);
+    tick();
     return () => {
       alive = false;
       clearInterval(id2);
     };
-  }, [data, paid, reference]);
+  }, [data, paid, step, reference]);
   const copy = async (value, which) => {
     try {
       await navigator.clipboard.writeText(value);
@@ -28818,16 +28835,33 @@ function PayLink({ reference }) {
     } catch {
     }
   };
-  const shell = (children) => /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "min-h-screen bg-bg px-4 py-8", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mx-auto w-full max-w-[440px]", children: [
-    /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mb-6 flex justify-center", children: /* @__PURE__ */ jsxRuntimeExports.jsx(Logo, {}) }),
+  const shell = (children) => /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "min-h-screen bg-bg px-4 py-8", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mx-auto w-full max-w-[460px]", children: [
+    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mb-5 flex items-center justify-between", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsx(Logo, {}),
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "flex items-center gap-1.5 text-[11px] font-medium text-muted", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx(Lock, { className: "h-3 w-3" }),
+        " Secure checkout"
+      ] })
+    ] }),
     children,
-    /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-6 text-center text-[11px] leading-relaxed text-muted", children: "ACQUIRED PREP · JAMB & WAEC practice · payments by Flutterwave" })
+    /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "mt-5 flex items-center justify-center gap-1.5 text-center text-[11px] text-muted", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsx(ShieldCheck, { className: "h-3 w-3" }),
+      "Payments processed by Flutterwave"
+    ] })
   ] }) });
   if (error) {
     return shell(
       /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "rounded-[11px] border border-line bg-surface p-6 text-center", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-[14px] font-semibold", children: "This link isn't usable" }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-2 text-[12.5px] leading-relaxed text-muted", children: error })
+        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-[14px] font-semibold", children: "This checkout isn't usable" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-2 text-[12.5px] leading-relaxed text-muted", children: error }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx(
+          "button",
+          {
+            onClick: () => navigate("/premium"),
+            className: "mt-4 rounded-[7px] bg-electric px-4 py-2 text-[13px] font-medium text-white",
+            children: "Back to Premium"
+          }
+        )
       ] })
     );
   }
@@ -28838,93 +28872,146 @@ function PayLink({ reference }) {
   }
   if (paid) {
     return shell(
-      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "rounded-[11px] border border-correct/40 bg-correct/8 p-6 text-center", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mx-auto grid h-10 w-10 place-items-center rounded-full bg-correct/15", children: /* @__PURE__ */ jsxRuntimeExports.jsx(Check, { className: "h-5 w-5 text-correct" }) }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-3 text-[16px] font-semibold text-correct", children: "Payment received" }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-1.5 text-[12.5px] leading-relaxed text-muted", children: "This payment has been confirmed. Nothing more to do." }),
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "rounded-[11px] border border-line bg-surface p-6 text-center", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mx-auto grid h-11 w-11 place-items-center rounded-full bg-correct/15", children: /* @__PURE__ */ jsxRuntimeExports.jsx(Check, { className: "h-5 w-5 text-correct" }) }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-3 text-[17px] font-semibold text-correct", children: "Payment successful" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "mt-1.5 text-[12.5px] leading-relaxed text-muted", children: [
+          "₦",
+          data.amount.toLocaleString("en-NG", { minimumFractionDigits: 2 }),
+          " received. Premium is active on this account."
+        ] }),
         /* @__PURE__ */ jsxRuntimeExports.jsx(
-          "a",
+          "button",
           {
-            href: "/#/premium",
-            className: "mt-4 inline-block rounded-[7px] bg-electric px-4 py-2 text-[13px] font-medium text-white",
-            children: "Go to ACQUIRED PREP"
+            onClick: () => navigate("/premium"),
+            className: "mt-4 w-full rounded-[7px] bg-electric px-4 py-2.5 text-[13px] font-medium text-white",
+            children: "Continue to ACQUIRED PREP"
           }
         )
       ] })
     );
   }
+  const rows = /* @__PURE__ */ jsxRuntimeExports.jsxs("dl", { className: "space-y-2 text-[13px]", children: [
+    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex justify-between", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsx("dt", { className: "text-muted", children: "ACQUIRED PREP Premium" }),
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("dd", { className: "num", children: [
+        "₦",
+        data.price.toLocaleString("en-NG", { minimumFractionDigits: 2 })
+      ] })
+    ] }),
+    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex justify-between", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsx("dt", { className: "text-muted", children: "Duration" }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("dd", { children: "1 year" })
+    ] }),
+    data.fee > 0 && /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex justify-between", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsx("dt", { className: "text-muted", children: "Transfer charge" }),
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("dd", { className: "num", children: [
+        "₦",
+        data.fee.toLocaleString("en-NG", { minimumFractionDigits: 2 })
+      ] })
+    ] }),
+    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center justify-between border-t border-line pt-2", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsx("dt", { className: "text-[14px] font-semibold", children: "Total" }),
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("dd", { className: "num text-[15px] font-semibold", children: [
+        "₦",
+        data.amount.toLocaleString("en-NG", { minimumFractionDigits: 2 })
+      ] })
+    ] })
+  ] });
+  if (step === "review") {
+    return shell(
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "overflow-hidden rounded-[11px] border border-line bg-surface", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "border-b border-line px-5 py-4", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "label text-muted-warm", children: "Step 1 of 2" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("h1", { className: "mt-1 text-[16px] font-semibold", children: "Review your order" })
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "px-5 py-5", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "rounded-md border border-line bg-[#fafafa] px-4 py-3", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-[13.5px] font-semibold", children: "ACQUIRED PREP Premium" }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-1 text-[11.5px] leading-relaxed text-muted", children: "Unlimited questions, all 25 subjects, full mock papers and every explanation — for one full year." })
+          ] }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-4", children: rows }),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-4 rounded-md border border-line px-4 py-3", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-2", children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx(Wallet, { className: "h-4 w-4 text-electric" }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-[13px] font-medium", children: "Bank transfer" })
+            ] }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-1 text-[11.5px] leading-relaxed text-muted", children: "An account number appears on the next step. Transfer the exact total and premium activates itself." })
+          ] }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(
+            "button",
+            {
+              onClick: () => setStep("pay"),
+              className: "mt-5 w-full rounded-[7px] bg-electric px-4 py-3 text-[13.5px] font-semibold text-white",
+              children: "Continue to payment"
+            }
+          ),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "mt-2.5 text-center text-[11px] text-muted", children: [
+            "Reference ",
+            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "num", children: reference })
+          ] })
+        ] })
+      ] })
+    );
+  }
   return shell(
     /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "overflow-hidden rounded-[11px] border border-line bg-surface", children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "border-b border-line bg-[#fafafa] px-5 py-4", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "label text-muted-warm", children: "Payment reference" }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "num mt-1 break-all text-[13px] font-medium", children: reference })
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "border-b border-line px-5 py-4", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "label text-muted-warm", children: "Step 2 of 2" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("h1", { className: "mt-1 text-[16px] font-semibold", children: "Make your transfer" })
       ] }),
-      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "px-5 py-5", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-2", children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsx(Wallet, { className: "h-4 w-4 text-electric" }),
-          /* @__PURE__ */ jsxRuntimeExports.jsx("h1", { className: "text-[15px] font-semibold", children: "Bank transfer" })
-        ] }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-1 text-[12.5px] leading-relaxed text-muted", children: "Transfer the exact total below from your bank app. This page confirms by itself — you can leave it open." }),
-        data.bank ? /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-4 rounded-md border border-line bg-[#fafafa] px-4 py-3", children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "label text-muted-warm", children: "Account number" }),
-            /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-1 flex items-center justify-between gap-3", children: [
-              /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "num text-[26px] font-semibold leading-none tracking-wide", children: data.bank.accountNumber }),
-              /* @__PURE__ */ jsxRuntimeExports.jsx(
-                "button",
-                {
-                  onClick: () => data.bank && copy(data.bank.accountNumber, "account"),
-                  className: "shrink-0 rounded-[5px] border border-line bg-surface px-2.5 py-1.5 text-[11.5px] font-medium text-electric",
-                  children: copied === "account" ? "Copied" : "Copy"
-                }
-              )
-            ] }),
-            /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-1.5 text-[12px] text-muted", children: data.bank.bankName })
+      /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "px-5 py-5", children: data.bank ? /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "rounded-md border border-electric/30 bg-electric/5 px-4 py-3.5", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "label text-muted-warm", children: "Account number" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-1 flex items-center justify-between gap-3", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "num text-[27px] font-semibold leading-none tracking-wide", children: data.bank.accountNumber }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx(
+              "button",
+              {
+                onClick: () => data.bank && copy(data.bank.accountNumber, "account"),
+                className: "shrink-0 rounded-[5px] border border-electric/40 bg-surface px-3 py-1.5 text-[11.5px] font-semibold text-electric",
+                children: copied === "account" ? "Copied" : "Copy"
+              }
+            )
           ] }),
-          /* @__PURE__ */ jsxRuntimeExports.jsxs("dl", { className: "mt-4 space-y-2 text-[13px]", children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex justify-between", children: [
-              /* @__PURE__ */ jsxRuntimeExports.jsx("dt", { className: "text-muted", children: "Premium (1 year)" }),
-              /* @__PURE__ */ jsxRuntimeExports.jsxs("dd", { className: "num", children: [
-                "₦",
-                data.price.toLocaleString("en-NG", { minimumFractionDigits: 2 })
-              ] })
-            ] }),
-            data.fee > 0 && /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex justify-between", children: [
-              /* @__PURE__ */ jsxRuntimeExports.jsx("dt", { className: "text-muted", children: "Transfer charge" }),
-              /* @__PURE__ */ jsxRuntimeExports.jsxs("dd", { className: "num", children: [
-                "₦",
-                data.fee.toLocaleString("en-NG", { minimumFractionDigits: 2 })
-              ] })
-            ] }),
-            /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center justify-between border-t border-line pt-2", children: [
-              /* @__PURE__ */ jsxRuntimeExports.jsx("dt", { className: "font-medium", children: "Total to send" }),
-              /* @__PURE__ */ jsxRuntimeExports.jsxs("dd", { className: "flex items-center gap-2", children: [
-                /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "num text-[16px] font-semibold", children: [
-                  "₦",
-                  data.amount.toLocaleString("en-NG", { minimumFractionDigits: 2 })
-                ] }),
-                /* @__PURE__ */ jsxRuntimeExports.jsx(
-                  "button",
-                  {
-                    onClick: () => copy(String(data.amount), "amount"),
-                    className: "rounded-[4px] border border-line bg-surface px-1.5 py-0.5 text-[10.5px] font-medium text-electric",
-                    children: copied === "amount" ? "Copied" : "Copy"
-                  }
-                )
-              ] })
+          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-1.5 text-[12px] text-muted", children: data.bank.bankName })
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-4", children: rows }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-4 flex items-center justify-between rounded-md border border-line bg-[#fafafa] px-4 py-2.5", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "label text-muted-warm", children: "Send exactly" }),
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "num text-[16px] font-semibold", children: [
+              "₦",
+              data.amount.toLocaleString("en-NG", { minimumFractionDigits: 2 })
             ] })
           ] }),
-          data.bank.expiresAt && /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "mt-3 text-[11.5px] text-muted", children: [
-            "This account expires at ",
-            data.bank.expiresAt,
-            "."
-          ] }),
-          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-4 flex items-center gap-2 rounded-md bg-electric/6 px-3 py-2.5", children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsx(LoaderCircle, { className: "h-3.5 w-3.5 shrink-0 animate-spin text-electric" }),
-            /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-[11.5px] leading-relaxed text-electric", children: "Waiting for your transfer — this unlocks automatically." })
-          ] })
-        ] }) : /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-4 rounded-md bg-flag/8 px-3 py-3 text-[12.5px] leading-relaxed text-flag", children: "The account for this reference could not be shown. Ask for a fresh payment link." })
-      ] })
+          /* @__PURE__ */ jsxRuntimeExports.jsx(
+            "button",
+            {
+              onClick: () => copy(String(data.amount), "amount"),
+              className: "rounded-[5px] border border-line bg-surface px-2.5 py-1.5 text-[11px] font-medium text-electric",
+              children: copied === "amount" ? "Copied" : "Copy"
+            }
+          )
+        ] }),
+        data.bank.expiresAt && /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "mt-2.5 text-[11px] text-muted", children: [
+          "This account expires at ",
+          data.bank.expiresAt,
+          "."
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-4 flex items-center gap-2.5 rounded-md bg-electric/6 px-3.5 py-3", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx(LoaderCircle, { className: "h-4 w-4 shrink-0 animate-spin text-electric" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-[11.5px] leading-relaxed text-electric", children: "Waiting for your transfer — this page unlocks your premium automatically. Leave it open after you pay." })
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx(
+          "button",
+          {
+            onClick: () => setStep("review"),
+            className: "mt-3 w-full text-center text-[11.5px] font-medium text-muted hover:text-text",
+            children: "← Back to order"
+          }
+        )
+      ] }) : /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "rounded-md bg-flag/8 px-3 py-3 text-[12.5px] leading-relaxed text-flag", children: "The account for this checkout could not be created. Go back and try again." }) })
     ] })
   );
 }
@@ -28963,8 +29050,10 @@ function Routes() {
   if (route === "/privacy") return /* @__PURE__ */ jsxRuntimeExports.jsx(PrivacyPolicy, {});
   if (route === "/terms") return /* @__PURE__ */ jsxRuntimeExports.jsx(TermsOfService, {});
   if (route === "/learn") return /* @__PURE__ */ jsxRuntimeExports.jsx(Learning, {});
+  const checkout = matchPath("/checkout/:reference", route);
+  if (checkout) return /* @__PURE__ */ jsxRuntimeExports.jsx(Checkout, { reference: decodeURIComponent(checkout.reference) });
   const payLink = matchPath("/pay/:reference", route);
-  if (payLink) return /* @__PURE__ */ jsxRuntimeExports.jsx(PayLink, { reference: decodeURIComponent(payLink.reference) });
+  if (payLink) return /* @__PURE__ */ jsxRuntimeExports.jsx(Checkout, { reference: decodeURIComponent(payLink.reference) });
   const lesson = matchPath("/learn/:id", route);
   if (lesson) return /* @__PURE__ */ jsxRuntimeExports.jsx(LessonDetail, { id: decodeURIComponent(lesson.id) });
   if (route === "/offline") return /* @__PURE__ */ jsxRuntimeExports.jsx(Bank, { offline: true });

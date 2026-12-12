@@ -1346,6 +1346,10 @@
     max-width: 440px;
   }
 
+  .max-w-\[460px\] {
+    max-width: 460px;
+  }
+
   .max-w-\[520px\] {
     max-width: 520px;
   }
@@ -3337,6 +3341,10 @@
 
   .text-\[26px\] {
     font-size: 26px;
+  }
+
+  .text-\[27px\] {
+    font-size: 27px;
   }
 
   .text-\[28px\] {

@@ -84,8 +84,14 @@ function Inner({ signedIn }: { signedIn: boolean }) {
       });
       const data = await res.json().catch(() => ({}));
 
-      // The server decides: follow the link, or show an account number.
-      // Trust `mode` first so 'link' really means Flutterwave's own page.
+      // Always continue on our own checkout page: review, then pay.
+      // Never drop a bank account on this screen — that reads as a pop-up,
+      // not a checkout.
+      if (data?.reference) {
+        navigate(`/checkout/${data.reference}`);
+        return;
+      }
+      // Only if the server gave us a hosted link and nothing else.
       if (data?.mode === "link" && data?.authorization_url) {
         window.location.href = data.authorization_url;
         return;
