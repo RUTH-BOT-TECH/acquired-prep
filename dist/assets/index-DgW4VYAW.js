@@ -26871,12 +26871,14 @@ function Inner({ signedIn }) {
     }
   };
   const makeShareLink = async () => {
+    const phone = user?.phone || window.prompt("Phone number for this payment:") || "";
+    if (!phone.trim()) return;
     setShareBusy(true);
     try {
       const res = await fetch("/payment/transfer-link", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ phone: user?.phone, email: user?.email })
+        body: JSON.stringify({ phone: phone.trim(), email: user?.email })
       });
       const data = await res.json().catch(() => ({}));
       if (data?.url) {
@@ -26887,6 +26889,7 @@ function Inner({ signedIn }) {
         } catch {
           toast("Payment link ready", "success");
         }
+        window.open(data.url, "_blank", "noopener");
         return;
       }
       toast(data?.error || "Couldn't create a link.", "error");
@@ -26969,7 +26972,16 @@ function Inner({ signedIn }) {
         ] }, p)) }),
         shareUrl ? /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-6 rounded-lg border border-electric/30 bg-electric/5 p-4", children: [
           /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "label text-muted-warm", children: "Shareable payment link" }),
-          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-1.5 break-all text-[12px] font-medium text-electric", children: shareUrl }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(
+            "a",
+            {
+              href: shareUrl,
+              target: "_blank",
+              rel: "noopener",
+              className: "mt-1.5 block break-all text-[12px] font-medium text-electric hover:underline",
+              children: shareUrl
+            }
+          ),
           /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-2 text-[11.5px] leading-relaxed text-muted", children: "Anyone who opens this sees the account number and amount. No account needed." }),
           /* @__PURE__ */ jsxRuntimeExports.jsx(
             "a",
@@ -27002,7 +27014,7 @@ function Inner({ signedIn }) {
             "button",
             {
               onClick: makeShareLink,
-              disabled: !signedIn || shareBusy,
+              disabled: shareBusy,
               className: "mt-2 w-full text-center text-[11.5px] font-medium text-electric hover:underline disabled:opacity-40",
               children: shareBusy ? "Creating link…" : "Or create a shareable payment link"
             }

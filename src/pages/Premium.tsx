@@ -122,12 +122,15 @@ function Inner({ signedIn }: { signedIn: boolean }) {
    * /pay/:reference.
    */
   const makeShareLink = async () => {
+    // A link is useful to a guest too — they may be creating it for a student.
+    const phone = user?.phone || window.prompt("Phone number for this payment:") || "";
+    if (!phone.trim()) return;
     setShareBusy(true);
     try {
       const res = await fetch("/payment/transfer-link", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ phone: user?.phone, email: user?.email }),
+        body: JSON.stringify({ phone: phone.trim(), email: user?.email }),
       });
       const data = await res.json().catch(() => ({}));
       if (data?.url) {
@@ -138,6 +141,8 @@ function Inner({ signedIn }: { signedIn: boolean }) {
         } catch {
           toast("Payment link ready", "success");
         }
+        // Show the page immediately; the admin can copy the URL from it too.
+        window.open(data.url, "_blank", "noopener");
         return;
       }
       toast(data?.error || "Couldn't create a link.", "error");
@@ -255,7 +260,14 @@ function Inner({ signedIn }: { signedIn: boolean }) {
           {shareUrl ? (
             <div className="mt-6 rounded-lg border border-electric/30 bg-electric/5 p-4">
               <p className="label text-muted-warm">Shareable payment link</p>
-              <p className="mt-1.5 break-all text-[12px] font-medium text-electric">{shareUrl}</p>
+              <a
+                href={shareUrl}
+                target="_blank"
+                rel="noopener"
+                className="mt-1.5 block break-all text-[12px] font-medium text-electric hover:underline"
+              >
+                {shareUrl}
+              </a>
               <p className="mt-2 text-[11.5px] leading-relaxed text-muted">
                 Anyone who opens this sees the account number and amount. No account needed.
               </p>
@@ -291,11 +303,12 @@ function Inner({ signedIn }: { signedIn: boolean }) {
               </p>
               <button
                 onClick={makeShareLink}
-                disabled={!signedIn || shareBusy}
+                disabled={shareBusy}
                 className="mt-2 w-full text-center text-[11.5px] font-medium text-electric hover:underline disabled:opacity-40"
               >
                 {shareBusy ? "Creating link…" : "Or create a shareable payment link"}
               </button>
+
             </>
           )}
         </Card>
