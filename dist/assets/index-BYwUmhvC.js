@@ -25144,6 +25144,13 @@ const MathRender = /* @__PURE__ */ (() => {
     "\\rightarrow": "→",
     "\\leftarrow": "←",
     "\\Rightarrow": "⇒",
+    "\\rightleftharpoons": "⇌",
+    "\\leftharpoons": "⇌",
+    "\\rightleftharpoonup": "⇀",
+    "\\xrightarrow": "→",
+    "\\longrightarrow": "→",
+    "\\uparrow": "↑",
+    "\\downarrow": "↓",
     "\\in": "∈",
     "\\notin": "∉",
     "\\subset": "⊂",
@@ -25275,7 +25282,8 @@ const MathRender = /* @__PURE__ */ (() => {
     return out;
   }
   function textToHtml(raw) {
-    let t = decodeEntities(raw).replace(/\\(left|right|displaystyle|textstyle|limits|nolimits)/g, "").replace(/\\[,;:! ]/g, " ").replace(/\\,/g, " ").replace(/~/g, " ");
+    let t = decodeEntities(raw).replace(/\\(left|right|displaystyle|textstyle|limits|nolimits)(?![a-zA-Z])/g, "").replace(/\\[,;:! ]/g, " ").replace(/\\,/g, " ").replace(/~/g, " ");
+    t = t.replace(/\^\s*\\circ/g, "^{\\circ}");
     t = t.replace(/\\?\^\{/g, "^{").replace(/\\?_\{/g, "_{");
     const innerHtml = (tex) => texToHtml2(tex).replace(/^<span class="math">([\s\S]*)<\/span>$/, "$1");
     t = replaceScript(t, "^", (inner) => `SUP${innerHtml(inner)}`);
@@ -25285,13 +25293,14 @@ const MathRender = /* @__PURE__ */ (() => {
     t = t.split(/([\u0001\u0002])/).map(
       (seg) => seg === "" || seg === "" ? seg : esc(seg)
     ).join("");
+    t = t.replace(/\^([+\-\u2212])/g, (_, g) => `<sup>${g === "-" ? "−" : g}</sup>`);
     t = t.replace(/\^([\w.]+)/g, (_, g) => `<sup>${g}</sup>`);
     t = t.replace(/_([\w.]+)/g, (_, g) => `<sub>${g}</sub>`);
     t = t.replace(/\u0001SUP([\s\S]*?)\u0001/g, (_, inner) => `<sup>${inner}</sup>`);
     t = t.replace(/\u0002SUB([\s\S]*?)\u0002/g, (_, inner) => `<sub>${inner}</sub>`);
     t = t.split(/(<sup>[\s\S]*?<\/sup>|<sub>[\s\S]*?<\/sub>)/).map((seg) => {
       if (seg.startsWith("<sup") || seg.startsWith("<sub")) return seg;
-      return seg.replace(/([=+\-])/g, " $1 ");
+      return seg.replace(/([=+\-\u2212])(?!\d)/g, " $1 ");
     }).join("");
     t = t.replace(/\s{2,}/g, " ");
     return t;

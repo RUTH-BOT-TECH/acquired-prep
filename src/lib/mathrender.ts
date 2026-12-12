@@ -33,6 +33,8 @@ const SYMBOLS = {
   '\\pm': '±', '\\mp': '∓', '\\cdot': '·', '\\le': '≤', '\\leq': '≤', '\\ge': '≥',
   '\\geq': '≥', '\\ne': '≠', '\\neq': '≠', '\\approx': '≈', '\\equiv': '≡',
   '\\to': '→', '\\rightarrow': '→', '\\leftarrow': '←', '\\Rightarrow': '⇒',
+  '\\rightleftharpoons': '⇌', '\\leftharpoons': '⇌', '\\rightleftharpoonup': '⇀',
+  '\\xrightarrow': '→', '\\longrightarrow': '→', '\\uparrow': '↑', '\\downarrow': '↓',
   '\\in': '∈', '\\notin': '∉', '\\subset': '⊂', '\\cup': '∪', '\\cap': '∩',
   '\\emptyset': '∅', '\\sum': '∑', '\\prod': '∏', '\\int': '∫', '\\partial': '∂',
   '\\therefore': '∴', '\\because': '∵', '\\angle': '∠', '\\perp': '⊥',
@@ -141,11 +143,16 @@ function replaceScript(str, marker, build) {
  */
 function textToHtml(raw) {
   let t = decodeEntities(raw)
-    .replace(/\\(left|right|displaystyle|textstyle|limits|nolimits)/g, '')
+    // Word boundary is essential: without it this also eats the 'right' inside
+    // \rightarrow and \rightleftharpoons, leaving a bare 'arrow' for students.
+    .replace(/\\(left|right|displaystyle|textstyle|limits|nolimits)(?![a-zA-Z])/g, '')
     .replace(/\\[,;:! ]/g, ' ')
     .replace(/\\,/g, ' ')
     .replace(/~/g, ' ');
 
+  // ^{...} and _{...} may contain nested \frac / \sqrt — render recursively
+  // '^\circ' (no braces) is a degree sign, not a superscripted command.
+  t = t.replace(/\^\s*\\circ/g, '^{\\circ}');
   // ^{...} and _{...} may contain nested \frac / \sqrt — render recursively
   t = t.replace(/\\?\^\{/g, '^{').replace(/\\?_\{/g, '_{');
   // inner maths is already wrapped in <span class="math"> — drop that
@@ -163,6 +170,9 @@ function textToHtml(raw) {
     seg === '\u0001' || seg === '\u0002' ? seg : esc(seg)
   ).join('');
 
+  // A bare sign is the most common superscript in these papers — H^+, OH^-,
+  // 10^-11. The \w class alone never matched it, so '^+' stayed literal.
+  t = t.replace(/\^([+\-\u2212])/g, (_, g) => `<sup>${g === '-' ? '\u2212' : g}</sup>`);
   t = t.replace(/\^([\w.]+)/g, (_, g) => `<sup>${g}</sup>`);
   t = t.replace(/_([\w.]+)/g, (_, g) => `<sub>${g}</sub>`);
 
@@ -173,7 +183,9 @@ function textToHtml(raw) {
   // spacing around operators — never touch the tags we just created
   t = t.split(/(<sup>[\s\S]*?<\/sup>|<sub>[\s\S]*?<\/sub>)/).map((seg) => {
     if (seg.startsWith('<sup') || seg.startsWith('<sub')) return seg;
-    return seg.replace(/([=+\-])/g, ' $1 ');
+    // Do not put a space between a leading sign and its number: '-11'
+    // inside a superscript means negative eleven, not "minus, eleven".
+    return seg.replace(/([=+\-\u2212])(?!\d)/g, ' $1 ');
   }).join('');
   t = t.replace(/\s{2,}/g, ' ');
   return t;
