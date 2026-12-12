@@ -6,10 +6,11 @@
     <title>ACQUIRED PREP — Learn Smarter. Prepare Better. Achieve More.</title>
     <meta
       name="description"
-      content="ACQUIRED PREP by Acquired Edu Consult — practice for JAMB UTME 2027 with 7,116 real past questions across 25 subjects, timed CBT mocks, worked explanations, streaks, leaderboard and offline study packs."
+      content="ACQUIRED PREP by Acquired Edu Consult — real JAMB past questions across 25 subjects, timed CBT mocks, worked explanations, streaks, leaderboard and offline study packs."
     />
     <meta name="theme-color" content="#04231A" />
     <meta name="color-scheme" content="light dark" />
+    <meta name="app-build" content="Dz7ZLvO7" />
     <meta name="application-name" content="ACQUIRED PREP" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -28,10 +29,43 @@
          and the whole thing keeps working inside a sandboxed preview. -->
     <link rel="preconnect" href="/fonts" crossorigin />
     <link href="/fonts/fonts.css" rel="stylesheet" />
-    <script type="module" crossorigin src="/assets/index-BoQ7YjBf.js"></script>
+    <script type="module" crossorigin src="/assets/index-Dz7ZLvO7.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/index-BWeDYh-6.css">
   </head>
   <body>
+    <!--
+      Runs before React and before the module script, so it also runs on a
+      phone whose service worker is still the old version. If this page is
+      newer than the build this tab last loaded, throw away the registration
+      and the caches and reload once. This is what pulls a phone out of a
+      service-worker cache it will otherwise never leave.
+    -->
+    <script>
+      (function () {
+        try {
+          var here = document.querySelector('meta[name="app-build"]').content;
+          var seen = localStorage.getItem('acquired-build');
+          if (!here || here.indexOf('_') === 0) return;
+          if (seen && seen !== here) {
+            localStorage.setItem('acquired-build', here);
+            var clear = ('caches' in window)
+              ? caches.keys().then(function (ks) {
+                  return Promise.all(ks.map(function (k) { return caches.delete(k); }));
+                })
+              : Promise.resolve();
+            Promise.resolve(clear).then(function () {
+              if ('serviceWorker' in navigator) {
+                return navigator.serviceWorker.getRegistrations().then(function (rs) {
+                  return Promise.all(rs.map(function (r) { return r.unregister(); }));
+                });
+              }
+            }).then(function () { location.reload(); });
+            return;
+          }
+          localStorage.setItem('acquired-build', here);
+        } catch (e) { /* private mode: fall through to the normal load */ }
+      })();
+    </script>
     <div id="root"></div>
   </body>
 </html>

@@ -20,3 +20,7 @@ db/*.sqlite-shm
 # local env
 .env
 .env.local
+
+# harvester working files (regenerable, and large)
+.harvest-cache/
+data/_harvest/

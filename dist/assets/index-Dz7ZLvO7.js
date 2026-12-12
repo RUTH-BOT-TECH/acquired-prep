@@ -26565,16 +26565,7 @@ function BankInner({ offlineHint }) {
               children: [
                 /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-[15px] leading-none", children: s.emoji }),
                 /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "min-w-0 flex-1 truncate text-[13px] font-medium", children: s.name }),
-                /* @__PURE__ */ jsxRuntimeExports.jsx(
-                  "span",
-                  {
-                    className: cn(
-                      "num text-[11px]",
-                      on ? "text-white/60" : "text-muted"
-                    ),
-                    children: s.questions > 999 ? `${Math.round(s.questions / 100) / 10}k` : s.questions
-                  }
-                )
+                on && /* @__PURE__ */ jsxRuntimeExports.jsx(ChevronRight, { className: "h-3.5 w-3.5 shrink-0 text-white/70" })
               ]
             },
             s.name
@@ -28664,6 +28655,18 @@ function startUpdateWatcher() {
   void (async () => {
     bootBuild = await serverBuild();
     if (!bootBuild) return;
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.addEventListener("message", (e) => {
+        if (e.data && e.data.type === "RELOAD_FOR_BUILD" && !recentlyReloaded()) {
+          try {
+            sessionStorage.setItem(RELOAD_KEY, String(Date.now()));
+          } catch {
+          }
+          window.location.reload();
+        }
+      });
+      navigator.serviceWorker.getRegistration().then((reg) => reg?.update()).catch(() => void 0);
+    }
     document.addEventListener("visibilitychange", () => {
       if (document.visibilityState === "visible") void checkForUpdate(bootBuild);
     });

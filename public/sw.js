@@ -54,6 +54,12 @@ self.addEventListener('activate', (event) => {
           .map((k) => caches.delete(k))
       );
       await self.clients.claim();
+      // A tab opened before this worker existed is still running the previous
+      // build. Reload the ones we control, once, so the release actually lands.
+      const tabs = await self.clients.matchAll({ type: 'window' });
+      for (const t of tabs) {
+        try { t.postMessage({ type: 'RELOAD_FOR_BUILD', version: VERSION }); } catch { /* ignore */ }
+      }
     })()
   );
 });
@@ -72,13 +78,15 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 2. Navigations — network first, cache as an offline fallback only.
+  // 2. Navigations — the network is the only source while it is reachable.
+  //    A stale shell is the single most common reason a deploy "does not show",
+  //    so the cached copy exists purely so the app opens with no connection.
   if (req.mode === 'navigate') {
     event.respondWith(
       (async () => {
         const cache = await caches.open(SHELL_CACHE);
         try {
-          const res = await fetch(req);
+          const res = await fetch(req, { cache: 'no-store' });
           if (res.ok) cache.put('/', res.clone());
           return res;
         } catch {

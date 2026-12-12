@@ -61,6 +61,18 @@ export function startUpdateWatcher(): void {
     bootBuild = await serverBuild();
     if (!bootBuild) return;
 
+    // The worker announces a new build to every tab it takes control of.
+    // Honour it once — this is what catches a tab that stayed open.
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.addEventListener('message', (e) => {
+        if (e.data && e.data.type === 'RELOAD_FOR_BUILD' && !recentlyReloaded()) {
+          try { sessionStorage.setItem(RELOAD_KEY, String(Date.now())); } catch { /* ignore */ }
+          window.location.reload();
+        }
+      });
+      navigator.serviceWorker.getRegistration().then((reg) => reg?.update()).catch(() => undefined);
+    }
+
     // Coming back from the background is the moment a stale page is noticed.
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'visible') void checkForUpdate(bootBuild!);

@@ -222,14 +222,7 @@ function BankInner({ offlineHint }: { offlineHint?: boolean }) {
               >
                 <span className="text-[15px] leading-none">{s.emoji}</span>
                 <span className="min-w-0 flex-1 truncate text-[13px] font-medium">{s.name}</span>
-                <span
-                  className={cn(
-                    "num text-[11px]",
-                    on ? "text-white/60" : "text-muted"
-                  )}
-                >
-                  {s.questions > 999 ? `${Math.round(s.questions / 100) / 10}k` : s.questions}
-                </span>
+                {on && <ChevronRight className="h-3.5 w-3.5 shrink-0 text-white/70" />}
               </button>
             );
           })}
