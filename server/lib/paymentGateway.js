@@ -68,7 +68,10 @@ async function createCheckout({ amountKobo, txRef, email, phone, name, purpose, 
     amount: koboToNaira(amountKobo),
     currency: 'NGN',
     redirect_url: config.flutterwave.redirectUrl,
-    payment_options: 'card,banktransfer,ussd',
+    // Bank transfer only. Cards are deliberately off: the user asked for
+    // it, and transfer costs the student nothing extra in fees on most
+    // banks. This is the ONLY place the accepted methods are defined.
+    payment_options: 'banktransfer',
     customer: {
       email: email || `student-${phone}@acquiredprep.app`,
       phonenumber: phone || undefined,
