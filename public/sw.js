@@ -90,6 +90,18 @@ self.addEventListener('fetch', (event) => {
         const cache = await caches.open(SHELL_CACHE);
         try {
           const res = await fetch(req, { cache: 'no-store' });
+
+          // A followed redirect is a trap. `fetch` follows the 308 to the
+          // canonical host and hands us the final document, but the browser
+          // still believes it is on the address it was asked for — so the
+          // page renders while the URL bar (and the document origin, and
+          // therefore Google's OAuth check) says the old host. Hand the
+          // redirect back un-followed and let the browser do it properly, so
+          // the address bar, the origin and the cookie jar all agree.
+          if (res.redirected && res.url && res.url !== req.url) {
+            return Response.redirect(res.url, 308);
+          }
+
           if (res.ok) {
             cache.put('/', res.clone());
 
