@@ -26821,6 +26821,7 @@ function Inner({ signedIn }) {
   const [pinsAvailable, setPinsAvailable] = reactExports.useState(null);
   const [transfer, setTransfer] = reactExports.useState(null);
   const [paid, setPaid] = reactExports.useState(false);
+  const [checking, setChecking] = reactExports.useState(false);
   reactExports.useEffect(() => {
     fetch("/pins/catalogue").then((r2) => r2.json()).then((d) => {
       setPins(d.items || []);
@@ -26840,6 +26841,10 @@ function Inner({ signedIn }) {
         body: JSON.stringify({ phone: user?.phone, email: user?.email })
       });
       const data = await res.json().catch(() => ({}));
+      if (data?.authorization_url) {
+        window.location.href = data.authorization_url;
+        return;
+      }
       if (data?.bank) {
         setTransfer({
           reference: data.reference,
@@ -26851,10 +26856,6 @@ function Inner({ signedIn }) {
         setPaid(false);
         return;
       }
-      if (data?.authorization_url) {
-        window.location.href = data.authorization_url;
-        return;
-      }
       toast(data?.error || "Payments aren't switched on yet.", "info");
     } catch {
       toast("Couldn't reach the payment server. Try again shortly.", "error");
@@ -26862,6 +26863,36 @@ function Inner({ signedIn }) {
       setLoading(false);
     }
   };
+  reactExports.useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const txRef = params.get("tx_ref") || params.get("trxref");
+    const transactionId = params.get("transaction_id");
+    if (!txRef && !transactionId) return;
+    setChecking(true);
+    const finish = async () => {
+      try {
+        const r2 = await fetch("/payment/verify", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ tx_ref: txRef, transaction_id: transactionId })
+        });
+        const d = await r2.json().catch(() => ({}));
+        if (d?.paid) {
+          setPaid(true);
+          toast("Payment confirmed — premium is active 🎉", "success");
+          setTimeout(() => window.location.replace("/premium"), 1500);
+          return;
+        }
+        toast(d?.reason || "That payment was not completed.", "info");
+      } catch {
+        toast("Couldn't confirm the payment. Check again in a minute.", "error");
+      } finally {
+        setChecking(false);
+        window.history.replaceState(null, "", "/premium");
+      }
+    };
+    finish();
+  }, []);
   reactExports.useEffect(() => {
     if (!transfer || paid) return;
     let alive = true;
@@ -26920,7 +26951,10 @@ function Inner({ signedIn }) {
           /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "mt-0.5 grid h-4 w-4 shrink-0 place-items-center rounded-full bg-correct/12", children: /* @__PURE__ */ jsxRuntimeExports.jsx(Check, { className: "h-2.5 w-2.5 text-correct" }) }),
           p
         ] }, p)) }),
-        transfer ? /* @__PURE__ */ jsxRuntimeExports.jsx(
+        checking ? /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-6 rounded-lg border border-line bg-surface p-4 text-center", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-[13.5px] font-medium", children: "Checking your payment…" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-1 text-[12px] text-muted", children: "Talking to Flutterwave. This takes a moment." })
+        ] }) : transfer ? /* @__PURE__ */ jsxRuntimeExports.jsx(
           TransferPanel,
           {
             ...transfer,
@@ -26935,7 +26969,7 @@ function Inner({ signedIn }) {
             /* @__PURE__ */ jsxRuntimeExports.jsx(Wallet, { className: "h-4 w-4" }),
             user?.premium ? "Renew for another year" : "Pay by bank transfer — ₦1,000"
           ] }),
-          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-2.5 text-center text-[11.5px] text-muted", children: "Bank transfer only · no card needed · activates the moment it lands" })
+          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-2.5 text-center text-[11.5px] text-muted", children: "Bank transfer only · you'll pay on Flutterwave's secure page · activates automatically" })
         ] })
       ] }),
       /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "space-y-4", children: [

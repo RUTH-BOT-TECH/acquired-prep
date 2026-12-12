@@ -55,6 +55,7 @@ function Inner({ signedIn }: { signedIn: boolean }) {
     expiresAt: string | null;
   } | null>(null);
   const [paid, setPaid] = useState(false);
+  const [checking, setChecking] = useState(false);
 
   useEffect(() => {
     fetch("/pins/catalogue")
@@ -80,6 +81,12 @@ function Inner({ signedIn }: { signedIn: boolean }) {
       });
       const data = await res.json().catch(() => ({}));
 
+      // Normal case: send them to Flutterwave's own checkout page.
+      if (data?.authorization_url) {
+        window.location.href = data.authorization_url;
+        return;
+      }
+      // Could not get a link — show the account instead of dead-ending.
       if (data?.bank) {
         setTransfer({
           reference: data.reference,
@@ -91,11 +98,6 @@ function Inner({ signedIn }: { signedIn: boolean }) {
         setPaid(false);
         return;
       }
-      // No account number could be issued — fall back to the hosted link.
-      if (data?.authorization_url) {
-        window.location.href = data.authorization_url;
-        return;
-      }
       toast(data?.error || "Payments aren't switched on yet.", "info");
     } catch {
       toast("Couldn't reach the payment server. Try again shortly.", "error");
@@ -104,8 +106,46 @@ function Inner({ signedIn }: { signedIn: boolean }) {
     }
   };
 
-  // While an account number is on screen, ask the server whether the money
-  // has landed. Stops as soon as it has, so nothing polls forever.
+  // Coming back from Flutterwave, the URL carries tx_ref and transaction_id.
+  // Those are only a hint — the server re-checks with the API — but it is what
+  // lets a student who paid actually end up with premium.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const txRef = params.get("tx_ref") || params.get("trxref");
+    const transactionId = params.get("transaction_id");
+    if (!txRef && !transactionId) return;
+
+    setChecking(true);
+    const finish = async () => {
+      try {
+        const r = await fetch("/payment/verify", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ tx_ref: txRef, transaction_id: transactionId }),
+        });
+        const d = await r.json().catch(() => ({}));
+        if (d?.paid) {
+          setPaid(true);
+          toast("Payment confirmed — premium is active 🎉", "success");
+          setTimeout(() => window.location.replace("/premium"), 1500);
+          return;
+        }
+        // Not paid (or cancelled). Say so plainly and drop the query string
+        // so a refresh does not re-run this.
+        toast(d?.reason || "That payment was not completed.", "info");
+      } catch {
+        toast("Couldn't confirm the payment. Check again in a minute.", "error");
+      } finally {
+        setChecking(false);
+        window.history.replaceState(null, "", "/premium");
+      }
+    };
+    finish();
+    // Deliberately once, on mount.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Only used in the fallback case where we had to show an account number.
   useEffect(() => {
     if (!transfer || paid) return;
     let alive = true;
@@ -187,7 +227,12 @@ function Inner({ signedIn }: { signedIn: boolean }) {
             ))}
           </ul>
 
-          {transfer ? (
+          {checking ? (
+            <div className="mt-6 rounded-lg border border-line bg-surface p-4 text-center">
+              <p className="text-[13.5px] font-medium">Checking your payment…</p>
+              <p className="mt-1 text-[12px] text-muted">Talking to Flutterwave. This takes a moment.</p>
+            </div>
+          ) : transfer ? (
             <TransferPanel
               {...transfer}
               paid={paid}
@@ -203,7 +248,7 @@ function Inner({ signedIn }: { signedIn: boolean }) {
                 {user?.premium ? "Renew for another year" : "Pay by bank transfer — ₦1,000"}
               </Button>
               <p className="mt-2.5 text-center text-[11.5px] text-muted">
-                Bank transfer only · no card needed · activates the moment it lands
+                Bank transfer only · you'll pay on Flutterwave's secure page · activates automatically
               </p>
             </>
           )}

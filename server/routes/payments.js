@@ -64,12 +64,12 @@ async function activatePremium(phone, reference, paidKobo) {
 /**
  * POST /payment/initiate  { phone, email? }
  *
- * Returns a real bank account number for this one payment. The student
- * transfers, and the account is matched back to this reference.
+ * Hands back a Flutterwave-hosted checkout link. The student pays on
+ * Flutterwave's page — we never put bank details on our own screen.
  *
- * The hosted-checkout link is still returned as a fallback, but only when the
- * account could not be created — a link that may or may not render a transfer
- * tab is better than no way to pay at all.
+ * If a link cannot be issued we fall back to creating the account directly,
+ * because a student who can see an account number can still pay, and one
+ * staring at an error cannot.
  */
 router.post(
   '/payment/initiate',
@@ -90,55 +90,52 @@ router.post(
     const txRef = gateway.makeReference('premium');
     const store = await getStore();
 
-    // Recorded before the student is shown anything, so a transfer that
-    // arrives while they are still on the page can still be matched.
     await store.savePayment({
       reference: txRef,
       phone,
       amount: config.premiumPriceKobo,
       status: 'pending',
-      channel: 'flutterwave-transfer',
+      channel: 'flutterwave',
       created_at: new Date().toISOString(),
     });
 
+    let link = null;
     let account = null;
-    let fallbackLink = null;
     let problem = null;
 
     try {
-      account = await gateway.createVirtualAccount({
+      const co = await gateway.createCheckout({
         amountKobo: config.premiumPriceKobo,
         txRef,
         email,
         phone,
-        name: `Student ${phone.slice(-4)}`,
-        narration: 'ACQUIRED PREP Premium',
-        expires: 3600,
+        purpose: 'ACQUIRED PREP Premium (1 year)',
+        meta: { phone, product: 'premium', days: config.premiumDays },
       });
+      link = co.link;
     } catch (err) {
-      // Fall back to hosted checkout rather than leaving the student stuck.
       problem = err.message;
+      console.warn('[premium] hosted link failed, creating an account instead:', problem);
       try {
-        const co = await gateway.createCheckout({
+        account = await gateway.createVirtualAccount({
           amountKobo: config.premiumPriceKobo,
           txRef,
           email,
           phone,
-          purpose: 'ACQUIRED PREP Premium (1 year)',
-          meta: { phone, product: 'premium', days: config.premiumDays },
+          name: `Student ${phone.slice(-4)}`,
+          narration: 'ACQUIRED PREP Premium',
+          expires: 3600,
         });
-        fallbackLink = co.link;
       } catch (err2) {
         await store.savePayment({
           reference: txRef,
           phone,
           amount: config.premiumPriceKobo,
           status: 'failed',
-          channel: 'flutterwave-transfer',
+          channel: 'flutterwave',
         });
         throw new ApiError(502, 'could not create a payment', err2.message);
       }
-      console.warn('[premium] account number failed, using link:', problem);
     }
 
     res.json({
@@ -146,7 +143,8 @@ router.post(
       message: `ACQUIRED PREP Premium — ₦${naira.toLocaleString('en-NG')} for 1 year`,
       reference: txRef,
       amount: naira,
-      mode: account ? 'transfer' : 'link',
+      mode: link ? 'link' : 'transfer',
+      authorization_url: link,
       bank: account
         ? {
             accountNumber: account.accountNumber,
@@ -155,8 +153,6 @@ router.post(
             expiresAt: account.expiresAt,
           }
         : null,
-      // kept for any client that only knows how to follow a link
-      authorization_url: fallbackLink,
       note: problem || undefined,
     });
   })
