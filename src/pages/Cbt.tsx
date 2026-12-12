@@ -180,11 +180,11 @@ export default function Cbt() {
                 <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
                   {(
                     [
-                      { id: "all", name: "Mixed paper", detail: `${QUESTIONS.length} questions · all subjects` },
+                      { id: "all", name: "Mixed paper", detail: "all subjects" },
                       ...Object.entries(SUBJECTS).map(([id, s]) => ({
                         id,
                         name: s.name,
-                        detail: `${s.total} questions · ${s.code}`,
+                        detail: s.code,
                       })),
                     ] as { id: Filter; name: string; detail: string }[]
                   ).map((opt) => (
@@ -440,7 +440,6 @@ export default function Cbt() {
                     </h1>
                     <p className="mt-2 text-[13.5px] text-white/60">
                       {filter === "all" ? "Mixed paper" : SUBJECTS[filter as SubjectId].name} ·{" "}
-                      {questions.length} questions ·{" "}
                       <span className="num">{formatTime(EXAM_META.durationSeconds - remaining)}</span>{" "}
                       used
                     </p>

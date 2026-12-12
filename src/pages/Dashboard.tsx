@@ -126,7 +126,7 @@ export default function Dashboard() {
       title={`Good day, ${firstName}.`}
       subtitle={
         daysLeft > 0
-          ? `${daysLeft} days to UTME. ${(bankStats?.total || 7116).toLocaleString()} questions are waiting.`
+          ? `${daysLeft} days to UTME. Your question bank is ready.`
           : "Your question bank is ready. Start with a timed paper."
       }
       actions={
@@ -183,7 +183,7 @@ export default function Dashboard() {
           { label: "Sit a CBT paper", sub: "timed · real past questions", icon: Play, href: "/exams" },
           {
             label: "Browse the bank",
-            sub: `${(bankStats?.total || 7116).toLocaleString()} questions · ${bankStats?.subjects || 25} subjects`,
+            sub: `${bankStats?.subjects || 25} subjects, all exam years`,
             icon: BookOpenCheck,
             href: "/bank",
           },

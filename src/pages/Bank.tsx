@@ -259,10 +259,10 @@ function BankInner({ offlineHint }: { offlineHint?: boolean }) {
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
             <h2 className="text-[17px] font-semibold">
-              {subject} {chosen ? <span className="text-muted">· {chosen.questions.toLocaleString()} questions</span> : null}
+              {subject}
             </h2>
             <p className="mt-1 text-[12.5px] text-muted">
-              {total.toLocaleString()} questions across {catalogue.length || 25} subjects, all with
+              Questions across all {catalogue.length || 25} subjects, each with
               worked answers.
             </p>
           </div>
@@ -296,7 +296,7 @@ function BankInner({ offlineHint }: { offlineHint?: boolean }) {
               tone="correct"
             />
             <span className="num shrink-0 text-[11.5px] text-muted">
-              {chosen.questions.toLocaleString()} items
+              coverage
             </span>
           </div>
         )}

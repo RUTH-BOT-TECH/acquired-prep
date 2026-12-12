@@ -22187,7 +22187,7 @@ const PROMOS = [
   {
     tag: "FREE",
     title: "Start practising free",
-    value: "7,116 questions",
+    value: "Every subject",
     note: "25 subjects · no card needed",
     href: "/exams",
     tone: "from-[#0b5cab] to-[#084586]"
@@ -22283,7 +22283,7 @@ const TESTS = [
   {
     id: "bank",
     name: "Past Questions Bank",
-    blurb: "Browse all 7,116 questions by subject and year, with worked explanations.",
+    blurb: "Browse past questions by subject and year, with worked explanations.",
     href: "/bank",
     icon: BookOpenCheck,
     accent: "#067647",
@@ -23935,7 +23935,7 @@ function Dashboard() {
     AppShell,
     {
       title: `Good day, ${firstName}.`,
-      subtitle: daysLeft > 0 ? `${daysLeft} days to UTME. ${(bankStats?.total || 7116).toLocaleString()} questions are waiting.` : "Your question bank is ready. Start with a timed paper.",
+      subtitle: daysLeft > 0 ? `${daysLeft} days to UTME. Your question bank is ready.` : "Your question bank is ready. Start with a timed paper.",
       actions: /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
         /* @__PURE__ */ jsxRuntimeExports.jsx(Button, { variant: "outline", onClick: () => navigate("/results"), children: "My results" }),
         /* @__PURE__ */ jsxRuntimeExports.jsxs(Button, { onClick: () => navigate("/exams"), children: [
@@ -23969,7 +23969,7 @@ function Dashboard() {
           { label: "Sit a CBT paper", sub: "timed · real past questions", icon: Play, href: "/exams" },
           {
             label: "Browse the bank",
-            sub: `${(bankStats?.total || 7116).toLocaleString()} questions · ${bankStats?.subjects || 25} subjects`,
+            sub: `${bankStats?.subjects || 25} subjects, all exam years`,
             icon: BookOpenCheck,
             href: "/bank"
           },
@@ -25896,10 +25896,7 @@ function CbtClassic({ subject: routeSubject }) {
                     /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-[16px] leading-none", children: s.emoji }),
                     /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "min-w-0 flex-1", children: [
                       /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "block truncate text-[14px] font-medium", children: s.name }),
-                      /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "num block text-[11.5px] text-muted", children: [
-                        s.questions.toLocaleString(),
-                        " questions"
-                      ] })
+                      /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "num block text-[11.5px] text-muted", children: "past questions" })
                     ] })
                   ]
                 },
@@ -26605,20 +26602,11 @@ function BankInner({ offlineHint }) {
     /* @__PURE__ */ jsxRuntimeExports.jsxs("main", { className: "min-w-0", children: [
       /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex flex-wrap items-end justify-between gap-3", children: [
         /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsxs("h2", { className: "text-[17px] font-semibold", children: [
-            subject,
-            " ",
-            chosen ? /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "text-muted", children: [
-              "· ",
-              chosen.questions.toLocaleString(),
-              " questions"
-            ] }) : null
-          ] }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "text-[17px] font-semibold", children: subject }),
           /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "mt-1 text-[12.5px] text-muted", children: [
-            total.toLocaleString(),
-            " questions across ",
+            "Questions across all ",
             catalogue.length || 25,
-            " subjects, all with worked answers."
+            " subjects, each with worked answers."
           ] })
         ] }),
         /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex flex-wrap items-center gap-2", children: [
@@ -26648,10 +26636,7 @@ function BankInner({ offlineHint }) {
             tone: "correct"
           }
         ),
-        /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "num shrink-0 text-[11.5px] text-muted", children: [
-          chosen.questions.toLocaleString(),
-          " items"
-        ] })
+        /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "num shrink-0 text-[11.5px] text-muted", children: "coverage" })
       ] }),
       /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-4", children: loadingQ && !q ? /* @__PURE__ */ jsxRuntimeExports.jsxs(Card, { className: "space-y-3 p-5", children: [
         /* @__PURE__ */ jsxRuntimeExports.jsx(Skeleton, { className: "h-4 w-[80%]" }),
@@ -26841,7 +26826,7 @@ const FALLBACK_PINS = [
 const COMPARE = [
   { k: "Questions per day", free: "20", premium: "Unlimited" },
   { k: "Full mock papers", free: "1 a week", premium: "Unlimited" },
-  { k: "Explanations", free: "First 5", premium: "All 7,116" },
+  { k: "Explanations", free: "First 5", premium: "Every question" },
   { k: "Subject coverage", free: "4 subjects", premium: "All 25" },
   { k: "Offline packs", free: "—", premium: "All subjects" },
   { k: "Price", free: "₦0 forever", premium: "₦1,000 / year" }

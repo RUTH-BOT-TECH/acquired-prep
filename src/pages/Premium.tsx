@@ -32,7 +32,7 @@ const FALLBACK_PINS: PinItem[] = [
 const COMPARE = [
   { k: "Questions per day", free: "20", premium: "Unlimited" },
   { k: "Full mock papers", free: "1 a week", premium: "Unlimited" },
-  { k: "Explanations", free: "First 5", premium: "All 7,116" },
+  { k: "Explanations", free: "First 5", premium: "Every question" },
   { k: "Subject coverage", free: "4 subjects", premium: "All 25" },
   { k: "Offline packs", free: "—", premium: "All subjects" },
   { k: "Price", free: "₦0 forever", premium: "₦1,000 / year" },

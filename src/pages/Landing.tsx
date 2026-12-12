@@ -27,7 +27,7 @@ const PROMOS = [
   {
     tag: "FREE",
     title: "Start practising free",
-    value: "7,116 questions",
+    value: "Every subject",
     note: "25 subjects · no card needed",
     href: "/exams",
     tone: "from-[#0b5cab] to-[#084586]",
@@ -146,7 +146,7 @@ const TESTS: TestTile[] = [
   {
     id: "bank",
     name: "Past Questions Bank",
-    blurb: "Browse all 7,116 questions by subject and year, with worked explanations.",
+    blurb: "Browse past questions by subject and year, with worked explanations.",
     href: "/bank",
     icon: BookOpenCheck,
     accent: "#067647",

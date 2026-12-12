@@ -352,7 +352,7 @@ export default function CbtClassic({ subject: routeSubject }: { subject: string 
                         <span className="min-w-0 flex-1">
                           <span className="block truncate text-[14px] font-medium">{s.name}</span>
                           <span className="num block text-[11.5px] text-muted">
-                            {s.questions.toLocaleString()} questions
+                            past questions
                           </span>
                         </span>
                       </button>
