@@ -615,6 +615,26 @@ export default function CbtClassic({ subject: routeSubject }: { subject: string 
   const answeredCount = Object.keys(answers).length;
   const urgent = remaining <= 60;
 
+  /**
+   * JAMB papers are sat in numbered subject sections, and the real CBT lets a
+   * candidate jump between them without submitting. Questions come back from
+   * /mock/start grouped by subject, so the sections are already there — this
+   * just names them and records where each one starts.
+   *
+   * Without this the only way to reach English from the middle of Maths was
+   * to finish the whole paper, which is not how the exam works.
+   */
+  const sections: { subject: string; start: number; count: number }[] = [];
+  for (let i = 0; i < questions.length; i += 1) {
+    const name = questions[i].subject || "General";
+    const last = sections[sections.length - 1];
+    if (last && last.subject === name) last.count += 1;
+    else sections.push({ subject: name, start: i, count: 1 });
+  }
+  const currentSection = sections.findIndex(
+    (sec) => current >= sec.start && current < sec.start + sec.count
+  );
+
   return (
     <div className="min-h-screen bg-bg">
       <header className="sticky top-0 z-30 border-b border-line bg-surface">
@@ -649,6 +669,41 @@ export default function CbtClassic({ subject: routeSubject }: { subject: string 
           </div>
         </div>
         <Progress value={(answeredCount / questions.length) * 100} height={3} className="rounded-none" />
+
+        {sections.length > 1 && (
+          <div className="border-t border-line bg-surface">
+            <div className="mx-auto flex max-w-[1400px] items-center gap-2 overflow-x-auto px-4 py-2 thin-scroll sm:px-6">
+              <span className="label shrink-0 text-muted-warm">Sections</span>
+              {sections.map((sec, i) => {
+                const done = sec.start <= current && current < sec.start + sec.count;
+                const answeredInSection = questions
+                  .slice(sec.start, sec.start + sec.count)
+                  .filter((qq) => answers[qq.id]).length;
+                return (
+                  <button
+                    key={`${sec.subject}-${sec.start}`}
+                    onClick={() => setCurrent(sec.start)}
+                    aria-current={done ? "true" : undefined}
+                    className={cn(
+                      "flex shrink-0 items-center gap-1.5 rounded-[6px] border px-2.5 py-1 text-[12px] transition-colors",
+                      done
+                        ? "border-electric bg-electric text-white"
+                        : "border-line bg-surface text-muted hover:border-line-strong hover:text-text"
+                    )}
+                  >
+                    <span className={cn("num text-[10.5px]", done ? "text-white/80" : "text-muted")}>
+                      {i + 1}
+                    </span>
+                    <span className="font-medium">{sec.subject}</span>
+                    <span className={cn("num text-[10.5px]", done ? "text-white/80" : "text-muted")}>
+                      {answeredInSection}/{sec.count}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
       </header>
 
       <div className="mx-auto flex max-w-[1400px] gap-6 px-4 py-6 sm:px-6">
@@ -656,6 +711,11 @@ export default function CbtClassic({ subject: routeSubject }: { subject: string 
           <div className="flex items-baseline justify-between gap-3">
             <span className="num text-[13px] font-medium text-muted">
               Question <span className="text-text">{current + 1}</span> of {questions.length}
+              {currentSection >= 0 && sections[currentSection] && (
+                <span className="ml-2 text-[12px] text-muted">
+                  · Section {currentSection + 1} of {sections.length}
+                </span>
+              )}
             </span>
             <div className="flex items-center gap-2">
               {q?.subject && <Pill tone="neutral">{q.subject}</Pill>}

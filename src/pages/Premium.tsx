@@ -3,7 +3,7 @@ import { Check, Sparkles, Ticket, Wallet, Zap } from "lucide-react";
 import { AppShell } from "@/components/layout/AppShell";
 import { PublicShell } from "@/components/layout/PublicShell";
 import { useAuth } from "@/lib/auth";
-import { Button, Card, Pill, useToast } from "@/lib/ui";
+import { Button, Card, Pill, Skeleton, useToast } from "@/lib/ui";
 import { useRouter } from "@/lib/router";
 import { cn } from "@/utils/cn";
 
@@ -401,7 +401,22 @@ function Inner({ signedIn }: { signedIn: boolean }) {
 
 export default function Premium() {
   const { user, ready } = useAuth();
-  if (ready && user) {
+
+  // While the session is still being checked, `user` is null but the student
+  // is very likely signed in. Saying "sign in" during those few hundred
+  // milliseconds is what made a refresh look like a logout — the page renders
+  // the guest view first, and the flash is what people remember.
+  if (!ready) {
+    return (
+      <PublicShell>
+        <div className="mx-auto grid max-w-[1240px] place-items-center px-4 py-24">
+          <Skeleton className="h-6 w-40" />
+        </div>
+      </PublicShell>
+    );
+  }
+
+  if (user) {
     return (
       <AppShell title="Premium" subtitle="One payment, the whole 2027 cycle." chromeless>
         <div className="px-4 pb-16 pt-2 sm:px-6 lg:px-8">

@@ -26116,6 +26116,16 @@ function CbtClassic({ subject: routeSubject }) {
   const q = questions[current];
   const answeredCount = Object.keys(answers).length;
   const urgent = remaining <= 60;
+  const sections = [];
+  for (let i = 0; i < questions.length; i += 1) {
+    const name = questions[i].subject || "General";
+    const last = sections[sections.length - 1];
+    if (last && last.subject === name) last.count += 1;
+    else sections.push({ subject: name, start: i, count: 1 });
+  }
+  const currentSection = sections.findIndex(
+    (sec) => current >= sec.start && current < sec.start + sec.count
+  );
   return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "min-h-screen bg-bg", children: [
     /* @__PURE__ */ jsxRuntimeExports.jsxs("header", { className: "sticky top-0 z-30 border-b border-line bg-surface", children: [
       /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mx-auto flex h-[60px] max-w-[1400px] items-center justify-between gap-3 px-4 sm:px-6", children: [
@@ -26148,7 +26158,35 @@ function CbtClassic({ subject: routeSubject }) {
           ] })
         ] })
       ] }),
-      /* @__PURE__ */ jsxRuntimeExports.jsx(Progress, { value: answeredCount / questions.length * 100, height: 3, className: "rounded-none" })
+      /* @__PURE__ */ jsxRuntimeExports.jsx(Progress, { value: answeredCount / questions.length * 100, height: 3, className: "rounded-none" }),
+      sections.length > 1 && /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "border-t border-line bg-surface", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mx-auto flex max-w-[1400px] items-center gap-2 overflow-x-auto px-4 py-2 thin-scroll sm:px-6", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "label shrink-0 text-muted-warm", children: "Sections" }),
+        sections.map((sec, i) => {
+          const done = sec.start <= current && current < sec.start + sec.count;
+          const answeredInSection = questions.slice(sec.start, sec.start + sec.count).filter((qq) => answers[qq.id]).length;
+          return /* @__PURE__ */ jsxRuntimeExports.jsxs(
+            "button",
+            {
+              onClick: () => setCurrent(sec.start),
+              "aria-current": done ? "true" : void 0,
+              className: cn(
+                "flex shrink-0 items-center gap-1.5 rounded-[6px] border px-2.5 py-1 text-[12px] transition-colors",
+                done ? "border-electric bg-electric text-white" : "border-line bg-surface text-muted hover:border-line-strong hover:text-text"
+              ),
+              children: [
+                /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: cn("num text-[10.5px]", done ? "text-white/80" : "text-muted"), children: i + 1 }),
+                /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "font-medium", children: sec.subject }),
+                /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: cn("num text-[10.5px]", done ? "text-white/80" : "text-muted"), children: [
+                  answeredInSection,
+                  "/",
+                  sec.count
+                ] })
+              ]
+            },
+            `${sec.subject}-${sec.start}`
+          );
+        })
+      ] }) })
     ] }),
     /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mx-auto flex max-w-[1400px] gap-6 px-4 py-6 sm:px-6", children: [
       /* @__PURE__ */ jsxRuntimeExports.jsxs("main", { className: "min-w-0 flex-1", children: [
@@ -26157,7 +26195,13 @@ function CbtClassic({ subject: routeSubject }) {
             "Question ",
             /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-text", children: current + 1 }),
             " of ",
-            questions.length
+            questions.length,
+            currentSection >= 0 && sections[currentSection] && /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "ml-2 text-[12px] text-muted", children: [
+              "· Section ",
+              currentSection + 1,
+              " of ",
+              sections.length
+            ] })
           ] }),
           /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-2", children: [
             q?.subject && /* @__PURE__ */ jsxRuntimeExports.jsx(Pill, { tone: "neutral", children: q.subject }),
@@ -27105,7 +27149,10 @@ function Inner({ signedIn }) {
 }
 function Premium() {
   const { user, ready } = useAuth();
-  if (ready && user) {
+  if (!ready) {
+    return /* @__PURE__ */ jsxRuntimeExports.jsx(PublicShell, { children: /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mx-auto grid max-w-[1240px] place-items-center px-4 py-24", children: /* @__PURE__ */ jsxRuntimeExports.jsx(Skeleton, { className: "h-6 w-40" }) }) });
+  }
+  if (user) {
     return /* @__PURE__ */ jsxRuntimeExports.jsx(AppShell, { title: "Premium", subtitle: "One payment, the whole 2027 cycle.", chromeless: true, children: /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "px-4 pb-16 pt-2 sm:px-6 lg:px-8", children: /* @__PURE__ */ jsxRuntimeExports.jsx(Inner, { signedIn: true }) }) });
   }
   return /* @__PURE__ */ jsxRuntimeExports.jsx(PublicShell, { children: /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mx-auto max-w-[1240px] px-4 pb-16 pt-6 sm:px-6 lg:px-8", children: /* @__PURE__ */ jsxRuntimeExports.jsx(Inner, { signedIn: false }) }) });
