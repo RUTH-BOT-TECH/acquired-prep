@@ -16862,7 +16862,7 @@ function createLucideIcon(iconDataOrName, iconNode = [], aliases = []) {
   }
   return Component;
 }
-const __iconData$X = {
+const __iconData$14 = {
   name: "arrow-left",
   size: 24,
   node: [
@@ -16870,9 +16870,9 @@ const __iconData$X = {
     ["path", { d: "M19 12H5", key: "x3x0zl" }]
   ]
 };
-__iconData$X.node;
-const ArrowLeft = createLucideIcon(__iconData$X);
-const __iconData$W = {
+__iconData$14.node;
+const ArrowLeft = createLucideIcon(__iconData$14);
+const __iconData$13 = {
   name: "arrow-right",
   size: 24,
   node: [
@@ -16880,9 +16880,9 @@ const __iconData$W = {
     ["path", { d: "m12 5 7 7-7 7", key: "xquz4c" }]
   ]
 };
-__iconData$W.node;
-const ArrowRight = createLucideIcon(__iconData$W);
-const __iconData$V = {
+__iconData$13.node;
+const ArrowRight = createLucideIcon(__iconData$13);
+const __iconData$12 = {
   name: "arrow-up-right",
   size: 24,
   node: [
@@ -16890,9 +16890,9 @@ const __iconData$V = {
     ["path", { d: "M7 17 17 7", key: "1vkiza" }]
   ]
 };
-__iconData$V.node;
-const ArrowUpRight = createLucideIcon(__iconData$V);
-const __iconData$U = {
+__iconData$12.node;
+const ArrowUpRight = createLucideIcon(__iconData$12);
+const __iconData$11 = {
   name: "badge-check",
   size: 24,
   node: [
@@ -16907,9 +16907,9 @@ const __iconData$U = {
   ],
   aliases: ["verified"]
 };
-__iconData$U.node;
-const BadgeCheck = createLucideIcon(__iconData$U);
-const __iconData$T = {
+__iconData$11.node;
+const BadgeCheck = createLucideIcon(__iconData$11);
+const __iconData$10 = {
   name: "bell",
   size: 24,
   node: [
@@ -16923,9 +16923,9 @@ const __iconData$T = {
     ]
   ]
 };
-__iconData$T.node;
-const Bell = createLucideIcon(__iconData$T);
-const __iconData$S = {
+__iconData$10.node;
+const Bell = createLucideIcon(__iconData$10);
+const __iconData$$ = {
   name: "book-open-check",
   size: 24,
   node: [
@@ -16940,9 +16940,40 @@ const __iconData$S = {
     ]
   ]
 };
-__iconData$S.node;
-const BookOpenCheck = createLucideIcon(__iconData$S);
-const __iconData$R = {
+__iconData$$.node;
+const BookOpenCheck = createLucideIcon(__iconData$$);
+const __iconData$_ = {
+  name: "book-open",
+  size: 24,
+  node: [
+    ["path", { d: "M12 5v16", key: "1f6ucr" }],
+    [
+      "path",
+      {
+        d: "M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z",
+        key: "1hjely"
+      }
+    ]
+  ]
+};
+__iconData$_.node;
+const BookOpen = createLucideIcon(__iconData$_);
+const __iconData$Z = {
+  name: "bookmark",
+  size: 24,
+  node: [
+    [
+      "path",
+      {
+        d: "M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z",
+        key: "oz39mx"
+      }
+    ]
+  ]
+};
+__iconData$Z.node;
+const Bookmark = createLucideIcon(__iconData$Z);
+const __iconData$Y = {
   name: "calendar-days",
   size: 24,
   node: [
@@ -16958,23 +16989,23 @@ const __iconData$R = {
     ["path", { d: "M16 17h.01", key: "ql8jdd" }]
   ]
 };
-__iconData$R.node;
-const CalendarDays = createLucideIcon(__iconData$R);
-const __iconData$Q = {
+__iconData$Y.node;
+const CalendarDays = createLucideIcon(__iconData$Y);
+const __iconData$X = {
   name: "check",
   size: 24,
   node: [["path", { d: "M20 6 9 17l-5-5", key: "1gmf2c" }]]
 };
-__iconData$Q.node;
-const Check = createLucideIcon(__iconData$Q);
-const __iconData$P = {
+__iconData$X.node;
+const Check = createLucideIcon(__iconData$X);
+const __iconData$W = {
   name: "chevron-right",
   size: 24,
   node: [["path", { d: "m9 18 6-6-6-6", key: "mthhwq" }]]
 };
-__iconData$P.node;
-const ChevronRight = createLucideIcon(__iconData$P);
-const __iconData$O = {
+__iconData$W.node;
+const ChevronRight = createLucideIcon(__iconData$W);
+const __iconData$V = {
   name: "circle-check",
   size: 24,
   node: [
@@ -16983,9 +17014,9 @@ const __iconData$O = {
   ],
   aliases: ["check-circle-2"]
 };
-__iconData$O.node;
-const CircleCheck = createLucideIcon(__iconData$O);
-const __iconData$N = {
+__iconData$V.node;
+const CircleCheck = createLucideIcon(__iconData$V);
+const __iconData$U = {
   name: "circle-question-mark",
   size: 24,
   node: [
@@ -16995,9 +17026,9 @@ const __iconData$N = {
   ],
   aliases: ["help-circle", "circle-help"]
 };
-__iconData$N.node;
-const CircleQuestionMark = createLucideIcon(__iconData$N);
-const __iconData$M = {
+__iconData$U.node;
+const CircleQuestionMark = createLucideIcon(__iconData$U);
+const __iconData$T = {
   name: "clipboard-list",
   size: 24,
   node: [
@@ -17015,9 +17046,9 @@ const __iconData$M = {
     ["path", { d: "M8 16h.01", key: "18s6g9" }]
   ]
 };
-__iconData$M.node;
-const ClipboardList = createLucideIcon(__iconData$M);
-const __iconData$L = {
+__iconData$T.node;
+const ClipboardList = createLucideIcon(__iconData$T);
+const __iconData$S = {
   name: "clock",
   size: 24,
   node: [
@@ -17025,9 +17056,9 @@ const __iconData$L = {
     ["path", { d: "M12 6v6l4 2", key: "mmk7yg" }]
   ]
 };
-__iconData$L.node;
-const Clock = createLucideIcon(__iconData$L);
-const __iconData$K = {
+__iconData$S.node;
+const Clock = createLucideIcon(__iconData$S);
+const __iconData$R = {
   name: "credit-card",
   size: 24,
   node: [
@@ -17036,9 +17067,9 @@ const __iconData$K = {
     ["path", { d: "M6 14h2", key: "mk7k0u" }]
   ]
 };
-__iconData$K.node;
-const CreditCard = createLucideIcon(__iconData$K);
-const __iconData$J = {
+__iconData$R.node;
+const CreditCard = createLucideIcon(__iconData$R);
+const __iconData$Q = {
   name: "crown",
   size: 24,
   node: [
@@ -17052,9 +17083,9 @@ const __iconData$J = {
     ["path", { d: "M5 21h14", key: "11awu3" }]
   ]
 };
-__iconData$J.node;
-const Crown = createLucideIcon(__iconData$J);
-const __iconData$I = {
+__iconData$Q.node;
+const Crown = createLucideIcon(__iconData$Q);
+const __iconData$P = {
   name: "download",
   size: 24,
   node: [
@@ -17063,9 +17094,9 @@ const __iconData$I = {
     ["path", { d: "m7 10 5 5 5-5", key: "brsn70" }]
   ]
 };
-__iconData$I.node;
-const Download = createLucideIcon(__iconData$I);
-const __iconData$H = {
+__iconData$P.node;
+const Download = createLucideIcon(__iconData$P);
+const __iconData$O = {
   name: "eye-off",
   size: 24,
   node: [
@@ -17087,9 +17118,9 @@ const __iconData$H = {
     ["path", { d: "m2 2 20 20", key: "1ooewy" }]
   ]
 };
-__iconData$H.node;
-const EyeOff = createLucideIcon(__iconData$H);
-const __iconData$G = {
+__iconData$O.node;
+const EyeOff = createLucideIcon(__iconData$O);
+const __iconData$N = {
   name: "eye",
   size: 24,
   node: [
@@ -17103,9 +17134,28 @@ const __iconData$G = {
     ["circle", { cx: "12", cy: "12", r: "3", key: "1v7zrd" }]
   ]
 };
-__iconData$G.node;
-const Eye = createLucideIcon(__iconData$G);
-const __iconData$F = {
+__iconData$N.node;
+const Eye = createLucideIcon(__iconData$N);
+const __iconData$M = {
+  name: "file-text",
+  size: 24,
+  node: [
+    [
+      "path",
+      {
+        d: "M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z",
+        key: "1oefj6"
+      }
+    ],
+    ["path", { d: "M14 2v5a1 1 0 0 0 1 1h5", key: "wfsgrz" }],
+    ["path", { d: "M10 9H8", key: "b1mrlr" }],
+    ["path", { d: "M16 13H8", key: "t4e002" }],
+    ["path", { d: "M16 17H8", key: "z1uh3a" }]
+  ]
+};
+__iconData$M.node;
+const FileText = createLucideIcon(__iconData$M);
+const __iconData$L = {
   name: "flag",
   size: 24,
   node: [
@@ -17118,9 +17168,9 @@ const __iconData$F = {
     ]
   ]
 };
-__iconData$F.node;
-const Flag = createLucideIcon(__iconData$F);
-const __iconData$E = {
+__iconData$L.node;
+const Flag = createLucideIcon(__iconData$L);
+const __iconData$K = {
   name: "flame",
   size: 24,
   node: [
@@ -17133,9 +17183,9 @@ const __iconData$E = {
     ]
   ]
 };
-__iconData$E.node;
-const Flame = createLucideIcon(__iconData$E);
-const __iconData$D = {
+__iconData$K.node;
+const Flame = createLucideIcon(__iconData$K);
+const __iconData$J = {
   name: "gauge",
   size: 24,
   node: [
@@ -17143,9 +17193,9 @@ const __iconData$D = {
     ["path", { d: "M3.34 19a10 10 0 1 1 17.32 0", key: "19p75a" }]
   ]
 };
-__iconData$D.node;
-const Gauge = createLucideIcon(__iconData$D);
-const __iconData$C = {
+__iconData$J.node;
+const Gauge = createLucideIcon(__iconData$J);
+const __iconData$I = {
   name: "gift",
   size: 24,
   node: [
@@ -17158,9 +17208,9 @@ const __iconData$C = {
     ["rect", { x: "3", y: "7", width: "18", height: "4", rx: "1", key: "1hberx" }]
   ]
 };
-__iconData$C.node;
-const Gift = createLucideIcon(__iconData$C);
-const __iconData$B = {
+__iconData$I.node;
+const Gift = createLucideIcon(__iconData$I);
+const __iconData$H = {
   name: "graduation-cap",
   size: 24,
   node: [
@@ -17175,9 +17225,9 @@ const __iconData$B = {
     ["path", { d: "M6 12.5V16a6 3 0 0 0 12 0v-3.5", key: "1r8lef" }]
   ]
 };
-__iconData$B.node;
-const GraduationCap = createLucideIcon(__iconData$B);
-const __iconData$A = {
+__iconData$H.node;
+const GraduationCap = createLucideIcon(__iconData$H);
+const __iconData$G = {
   name: "grid-3x3",
   size: 24,
   node: [
@@ -17189,9 +17239,9 @@ const __iconData$A = {
   ],
   aliases: ["grid", "grid-3-x-3"]
 };
-__iconData$A.node;
-const Grid3x3 = createLucideIcon(__iconData$A);
-const __iconData$z = {
+__iconData$G.node;
+const Grid3x3 = createLucideIcon(__iconData$G);
+const __iconData$F = {
   name: "info",
   size: 24,
   node: [
@@ -17200,9 +17250,39 @@ const __iconData$z = {
     ["path", { d: "M12 8h.01", key: "e9boi3" }]
   ]
 };
-__iconData$z.node;
-const Info = createLucideIcon(__iconData$z);
-const __iconData$y = {
+__iconData$F.node;
+const Info = createLucideIcon(__iconData$F);
+const __iconData$E = {
+  name: "layers",
+  size: 24,
+  node: [
+    [
+      "path",
+      {
+        d: "M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z",
+        key: "zw3jo"
+      }
+    ],
+    [
+      "path",
+      {
+        d: "M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12",
+        key: "1wduqc"
+      }
+    ],
+    [
+      "path",
+      {
+        d: "M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17",
+        key: "kqbvx6"
+      }
+    ]
+  ],
+  aliases: ["layers-3"]
+};
+__iconData$E.node;
+const Layers = createLucideIcon(__iconData$E);
+const __iconData$D = {
   name: "library-big",
   size: 24,
   node: [
@@ -17217,17 +17297,30 @@ const __iconData$y = {
     ]
   ]
 };
-__iconData$y.node;
-const LibraryBig = createLucideIcon(__iconData$y);
-const __iconData$x = {
+__iconData$D.node;
+const LibraryBig = createLucideIcon(__iconData$D);
+const __iconData$C = {
+  name: "list-checks",
+  size: 24,
+  node: [
+    ["path", { d: "M13 5h8", key: "a7qcls" }],
+    ["path", { d: "M13 12h8", key: "h98zly" }],
+    ["path", { d: "M13 19h8", key: "c3s6r1" }],
+    ["path", { d: "m3 17 2 2 4-4", key: "1jhpwq" }],
+    ["path", { d: "m3 7 2 2 4-4", key: "1obspn" }]
+  ]
+};
+__iconData$C.node;
+const ListChecks = createLucideIcon(__iconData$C);
+const __iconData$B = {
   name: "loader-circle",
   size: 24,
   node: [["path", { d: "M21 12a9 9 0 1 1-6.219-8.56", key: "13zald" }]],
   aliases: ["loader-2"]
 };
-__iconData$x.node;
-const LoaderCircle = createLucideIcon(__iconData$x);
-const __iconData$w = {
+__iconData$B.node;
+const LoaderCircle = createLucideIcon(__iconData$B);
+const __iconData$A = {
   name: "log-out",
   size: 24,
   node: [
@@ -17236,9 +17329,9 @@ const __iconData$w = {
     ["path", { d: "M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4", key: "1uf3rs" }]
   ]
 };
-__iconData$w.node;
-const LogOut = createLucideIcon(__iconData$w);
-const __iconData$v = {
+__iconData$A.node;
+const LogOut = createLucideIcon(__iconData$A);
+const __iconData$z = {
   name: "mail",
   size: 24,
   node: [
@@ -17246,9 +17339,9 @@ const __iconData$v = {
     ["rect", { x: "2", y: "4", width: "20", height: "16", rx: "2", key: "izxlao" }]
   ]
 };
-__iconData$v.node;
-const Mail = createLucideIcon(__iconData$v);
-const __iconData$u = {
+__iconData$z.node;
+const Mail = createLucideIcon(__iconData$z);
+const __iconData$y = {
   name: "medal",
   size: 24,
   node: [
@@ -17266,9 +17359,9 @@ const __iconData$u = {
     ["path", { d: "M12 18v-2h-.5", key: "fawc4q" }]
   ]
 };
-__iconData$u.node;
-const Medal = createLucideIcon(__iconData$u);
-const __iconData$t = {
+__iconData$y.node;
+const Medal = createLucideIcon(__iconData$y);
+const __iconData$x = {
   name: "menu",
   size: 24,
   node: [
@@ -17277,9 +17370,9 @@ const __iconData$t = {
     ["path", { d: "M4 19h16", key: "1djgab" }]
   ]
 };
-__iconData$t.node;
-const Menu = createLucideIcon(__iconData$t);
-const __iconData$s = {
+__iconData$x.node;
+const Menu = createLucideIcon(__iconData$x);
+const __iconData$w = {
   name: "monitor-play",
   size: 24,
   node: [
@@ -17295,9 +17388,9 @@ const __iconData$s = {
     ["rect", { x: "2", y: "3", width: "20", height: "14", rx: "2", key: "x3v2xh" }]
   ]
 };
-__iconData$s.node;
-const MonitorPlay = createLucideIcon(__iconData$s);
-const __iconData$r = {
+__iconData$w.node;
+const MonitorPlay = createLucideIcon(__iconData$w);
+const __iconData$v = {
   name: "monitor",
   size: 24,
   node: [
@@ -17306,9 +17399,9 @@ const __iconData$r = {
     ["line", { x1: "12", x2: "12", y1: "17", y2: "21", key: "vw1qmm" }]
   ]
 };
-__iconData$r.node;
-const Monitor = createLucideIcon(__iconData$r);
-const __iconData$q = {
+__iconData$v.node;
+const Monitor = createLucideIcon(__iconData$v);
+const __iconData$u = {
   name: "moon",
   size: 24,
   node: [
@@ -17321,9 +17414,9 @@ const __iconData$q = {
     ]
   ]
 };
-__iconData$q.node;
-const Moon = createLucideIcon(__iconData$q);
-const __iconData$p = {
+__iconData$u.node;
+const Moon = createLucideIcon(__iconData$u);
+const __iconData$t = {
   name: "newspaper",
   size: 24,
   node: [
@@ -17339,9 +17432,9 @@ const __iconData$p = {
     ["rect", { width: "8", height: "4", x: "10", y: "6", rx: "1", key: "aywv1n" }]
   ]
 };
-__iconData$p.node;
-const Newspaper = createLucideIcon(__iconData$p);
-const __iconData$o = {
+__iconData$t.node;
+const Newspaper = createLucideIcon(__iconData$t);
+const __iconData$s = {
   name: "palette",
   size: 24,
   node: [
@@ -17358,9 +17451,19 @@ const __iconData$o = {
     ["circle", { cx: "8.5", cy: "7.5", r: ".5", fill: "currentColor", key: "fotxhn" }]
   ]
 };
-__iconData$o.node;
-const Palette = createLucideIcon(__iconData$o);
-const __iconData$n = {
+__iconData$s.node;
+const Palette = createLucideIcon(__iconData$s);
+const __iconData$r = {
+  name: "pause",
+  size: 24,
+  node: [
+    ["rect", { x: "14", y: "3", width: "5", height: "18", rx: "1", key: "kaeet6" }],
+    ["rect", { x: "5", y: "3", width: "5", height: "18", rx: "1", key: "1wsw3u" }]
+  ]
+};
+__iconData$r.node;
+const Pause = createLucideIcon(__iconData$r);
+const __iconData$q = {
   name: "phone",
   size: 24,
   node: [
@@ -17373,9 +17476,9 @@ const __iconData$n = {
     ]
   ]
 };
-__iconData$n.node;
-const Phone = createLucideIcon(__iconData$n);
-const __iconData$m = {
+__iconData$q.node;
+const Phone = createLucideIcon(__iconData$q);
+const __iconData$p = {
   name: "play",
   size: 24,
   node: [
@@ -17388,9 +17491,9 @@ const __iconData$m = {
     ]
   ]
 };
-__iconData$m.node;
-const Play = createLucideIcon(__iconData$m);
-const __iconData$l = {
+__iconData$p.node;
+const Play = createLucideIcon(__iconData$p);
+const __iconData$o = {
   name: "refresh-cw",
   size: 24,
   node: [
@@ -17400,9 +17503,9 @@ const __iconData$l = {
     ["path", { d: "M8 16H3v5", key: "1cv678" }]
   ]
 };
-__iconData$l.node;
-const RefreshCw = createLucideIcon(__iconData$l);
-const __iconData$k = {
+__iconData$o.node;
+const RefreshCw = createLucideIcon(__iconData$o);
+const __iconData$n = {
   name: "rotate-ccw",
   size: 24,
   node: [
@@ -17410,9 +17513,9 @@ const __iconData$k = {
     ["path", { d: "M3 3v5h5", key: "1xhq8a" }]
   ]
 };
-__iconData$k.node;
-const RotateCcw = createLucideIcon(__iconData$k);
-const __iconData$j = {
+__iconData$n.node;
+const RotateCcw = createLucideIcon(__iconData$n);
+const __iconData$m = {
   name: "save",
   size: 24,
   node: [
@@ -17427,9 +17530,9 @@ const __iconData$j = {
     ["path", { d: "M7 3v4a1 1 0 0 0 1 1h7", key: "t51u73" }]
   ]
 };
-__iconData$j.node;
-const Save = createLucideIcon(__iconData$j);
-const __iconData$i = {
+__iconData$m.node;
+const Save = createLucideIcon(__iconData$m);
+const __iconData$l = {
   name: "search",
   size: 24,
   node: [
@@ -17437,9 +17540,9 @@ const __iconData$i = {
     ["circle", { cx: "11", cy: "11", r: "8", key: "4ej97u" }]
   ]
 };
-__iconData$i.node;
-const Search = createLucideIcon(__iconData$i);
-const __iconData$h = {
+__iconData$l.node;
+const Search = createLucideIcon(__iconData$l);
+const __iconData$k = {
   name: "send",
   size: 24,
   node: [
@@ -17453,9 +17556,9 @@ const __iconData$h = {
     ["path", { d: "M20.7 3.3 9.34 14.66", key: "zlf921" }]
   ]
 };
-__iconData$h.node;
-const Send = createLucideIcon(__iconData$h);
-const __iconData$g = {
+__iconData$k.node;
+const Send = createLucideIcon(__iconData$k);
+const __iconData$j = {
   name: "settings",
   size: 24,
   node: [
@@ -17469,9 +17572,9 @@ const __iconData$g = {
     ["circle", { cx: "12", cy: "12", r: "3", key: "1v7zrd" }]
   ]
 };
-__iconData$g.node;
-const Settings = createLucideIcon(__iconData$g);
-const __iconData$f = {
+__iconData$j.node;
+const Settings = createLucideIcon(__iconData$j);
+const __iconData$i = {
   name: "shield-check",
   size: 24,
   node: [
@@ -17485,9 +17588,41 @@ const __iconData$f = {
     ["path", { d: "m9 12 2 2 4-4", key: "dzmm74" }]
   ]
 };
-__iconData$f.node;
-const ShieldCheck = createLucideIcon(__iconData$f);
-const __iconData$e = {
+__iconData$i.node;
+const ShieldCheck = createLucideIcon(__iconData$i);
+const __iconData$h = {
+  name: "skip-back",
+  size: 24,
+  node: [
+    [
+      "path",
+      {
+        d: "M17.971 4.285A2 2 0 0 1 21 6v12a2 2 0 0 1-3.029 1.715l-9.997-5.998a2 2 0 0 1-.003-3.432z",
+        key: "15892j"
+      }
+    ],
+    ["path", { d: "M3 20V4", key: "1ptbpl" }]
+  ]
+};
+__iconData$h.node;
+const SkipBack = createLucideIcon(__iconData$h);
+const __iconData$g = {
+  name: "skip-forward",
+  size: 24,
+  node: [
+    ["path", { d: "M21 4v16", key: "7j8fe9" }],
+    [
+      "path",
+      {
+        d: "M6.029 4.285A2 2 0 0 0 3 6v12a2 2 0 0 0 3.029 1.715l9.997-5.998a2 2 0 0 0 .003-3.432z",
+        key: "zs4d6"
+      }
+    ]
+  ]
+};
+__iconData$g.node;
+const SkipForward = createLucideIcon(__iconData$g);
+const __iconData$f = {
   name: "sparkles",
   size: 24,
   node: [
@@ -17504,9 +17639,9 @@ const __iconData$e = {
   ],
   aliases: ["stars"]
 };
-__iconData$e.node;
-const Sparkles = createLucideIcon(__iconData$e);
-const __iconData$d = {
+__iconData$f.node;
+const Sparkles = createLucideIcon(__iconData$f);
+const __iconData$e = {
   name: "sun",
   size: 24,
   node: [
@@ -17521,9 +17656,9 @@ const __iconData$d = {
     ["path", { d: "m19.07 4.93-1.41 1.41", key: "1shlcs" }]
   ]
 };
-__iconData$d.node;
-const Sun = createLucideIcon(__iconData$d);
-const __iconData$c = {
+__iconData$e.node;
+const Sun = createLucideIcon(__iconData$e);
+const __iconData$d = {
   name: "target",
   size: 24,
   node: [
@@ -17532,9 +17667,9 @@ const __iconData$c = {
     ["circle", { cx: "12", cy: "12", r: "2", key: "1c9p78" }]
   ]
 };
-__iconData$c.node;
-const Target = createLucideIcon(__iconData$c);
-const __iconData$b = {
+__iconData$d.node;
+const Target = createLucideIcon(__iconData$d);
+const __iconData$c = {
   name: "ticket",
   size: 24,
   node: [
@@ -17550,9 +17685,9 @@ const __iconData$b = {
     ["path", { d: "M13 11v2", key: "1wjjxi" }]
   ]
 };
-__iconData$b.node;
-const Ticket = createLucideIcon(__iconData$b);
-const __iconData$a = {
+__iconData$c.node;
+const Ticket = createLucideIcon(__iconData$c);
+const __iconData$b = {
   name: "timer",
   size: 24,
   node: [
@@ -17561,9 +17696,9 @@ const __iconData$a = {
     ["circle", { cx: "12", cy: "14", r: "8", key: "1e1u0o" }]
   ]
 };
-__iconData$a.node;
-const Timer = createLucideIcon(__iconData$a);
-const __iconData$9 = {
+__iconData$b.node;
+const Timer = createLucideIcon(__iconData$b);
+const __iconData$a = {
   name: "trash",
   size: 24,
   node: [
@@ -17575,9 +17710,9 @@ const __iconData$9 = {
   ],
   aliases: ["trash-2"]
 };
-__iconData$9.node;
-const Trash = createLucideIcon(__iconData$9);
-const __iconData$8 = {
+__iconData$a.node;
+const Trash = createLucideIcon(__iconData$a);
+const __iconData$9 = {
   name: "trending-down",
   size: 24,
   node: [
@@ -17585,9 +17720,9 @@ const __iconData$8 = {
     ["path", { d: "m22 17-8.5-8.5-5 5L2 7", key: "x473p" }]
   ]
 };
-__iconData$8.node;
-const TrendingDown = createLucideIcon(__iconData$8);
-const __iconData$7 = {
+__iconData$9.node;
+const TrendingDown = createLucideIcon(__iconData$9);
+const __iconData$8 = {
   name: "trending-up",
   size: 24,
   node: [
@@ -17595,9 +17730,9 @@ const __iconData$7 = {
     ["path", { d: "m22 7-8.5 8.5-5-5L2 17", key: "1t1m79" }]
   ]
 };
-__iconData$7.node;
-const TrendingUp = createLucideIcon(__iconData$7);
-const __iconData$6 = {
+__iconData$8.node;
+const TrendingUp = createLucideIcon(__iconData$8);
+const __iconData$7 = {
   name: "triangle-exclamation-point",
   size: 24,
   node: [
@@ -17613,9 +17748,9 @@ const __iconData$6 = {
   ],
   aliases: ["alert-triangle", "triangle-alert"]
 };
-__iconData$6.node;
-const TriangleExclamationPoint = createLucideIcon(__iconData$6);
-const __iconData$5 = {
+__iconData$7.node;
+const TriangleExclamationPoint = createLucideIcon(__iconData$7);
+const __iconData$6 = {
   name: "trophy",
   size: 24,
   node: [
@@ -17627,9 +17762,9 @@ const __iconData$5 = {
     ["path", { d: "M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3", key: "i0yafy" }]
   ]
 };
-__iconData$5.node;
-const Trophy = createLucideIcon(__iconData$5);
-const __iconData$4 = {
+__iconData$6.node;
+const Trophy = createLucideIcon(__iconData$6);
+const __iconData$5 = {
   name: "user",
   size: 24,
   node: [
@@ -17637,9 +17772,9 @@ const __iconData$4 = {
     ["circle", { cx: "12", cy: "7", r: "4", key: "17ys0d" }]
   ]
 };
-__iconData$4.node;
-const User = createLucideIcon(__iconData$4);
-const __iconData$3 = {
+__iconData$5.node;
+const User = createLucideIcon(__iconData$5);
+const __iconData$4 = {
   name: "users",
   size: 24,
   node: [
@@ -17649,8 +17784,25 @@ const __iconData$3 = {
     ["circle", { cx: "9", cy: "7", r: "4", key: "nufk8" }]
   ]
 };
+__iconData$4.node;
+const Users = createLucideIcon(__iconData$4);
+const __iconData$3 = {
+  name: "volume-2",
+  size: 24,
+  node: [
+    [
+      "path",
+      {
+        d: "M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z",
+        key: "uqj9uw"
+      }
+    ],
+    ["path", { d: "M16 9a5 5 0 0 1 0 6", key: "1q6k2b" }],
+    ["path", { d: "M19.364 18.364a9 9 0 0 0 0-12.728", key: "ijwkga" }]
+  ]
+};
 __iconData$3.node;
-const Users = createLucideIcon(__iconData$3);
+const Volume2 = createLucideIcon(__iconData$3);
 const __iconData$2 = {
   name: "wallet",
   size: 24,
@@ -22946,6 +23098,43 @@ function ResetPasswordPage() {
     }
   );
 }
+const SUBJECT_CATEGORIES = [
+  { id: "all", label: "All subjects", count: 48 },
+  { id: "English", label: "Use of English", count: 12 },
+  { id: "Mathematics", label: "Mathematics", count: 11 },
+  { id: "Physics", label: "Physics", count: 9 },
+  { id: "Chemistry", label: "Chemistry", count: 8 },
+  { id: "Biology", label: "Biology", count: 8 }
+];
+const LEARNING_PATHS = [
+  {
+    id: "p-jamb",
+    title: "JAMB UTME — Six-week sprint",
+    weeks: 6,
+    lessons: 24,
+    minutes: 640,
+    progress: 46,
+    note: "Sequenced from your diagnostic weaknesses"
+  },
+  {
+    id: "p-math",
+    title: "Mathematics from first principles",
+    weeks: 4,
+    lessons: 18,
+    minutes: 410,
+    progress: 72,
+    note: "Algebra → Geometry → Statistics"
+  },
+  {
+    id: "p-english",
+    title: "Use of English — comprehension & lexis",
+    weeks: 3,
+    lessons: 14,
+    minutes: 305,
+    progress: 20,
+    note: "Idioms, synonyms, sentence structure"
+  }
+];
 const LESSONS = [
   {
     id: "l-01",
@@ -23073,6 +23262,7 @@ const LESSONS = [
     resources: [{ name: "Statics-formula-sheet.pdf", type: "PDF", size: "280 KB" }]
   }
 ];
+const RECENTLY_VIEWED = ["l-02", "l-01", "l-04"];
 const NAV_ITEMS = [
   { id: "dashboard", label: "Dashboard", href: "/dashboard", icon: /* @__PURE__ */ jsxRuntimeExports.jsx(Gauge, { className: "h-4 w-4" }) },
   {
@@ -23100,6 +23290,8 @@ const NAV_ITEMS = [
     href: "/results",
     icon: /* @__PURE__ */ jsxRuntimeExports.jsx(ClipboardList, { className: "h-4 w-4" })
   },
+  { id: "exams", label: "Exam forms", href: "/exams", icon: /* @__PURE__ */ jsxRuntimeExports.jsx(GraduationCap, { className: "h-4 w-4" }) },
+  { id: "learn", label: "Lessons", href: "/learn", icon: /* @__PURE__ */ jsxRuntimeExports.jsx(BookOpen, { className: "h-4 w-4" }) },
   { id: "pins", label: "Exam PINs", href: "/pins", icon: /* @__PURE__ */ jsxRuntimeExports.jsx(Ticket, { className: "h-4 w-4" }) },
   { id: "premium", label: "Premium", href: "/premium", icon: /* @__PURE__ */ jsxRuntimeExports.jsx(BadgeCheck, { className: "h-4 w-4" }) },
   { id: "profile", label: "Profile & settings", href: "/profile", icon: /* @__PURE__ */ jsxRuntimeExports.jsx(User, { className: "h-4 w-4" }) }
@@ -26826,6 +27018,859 @@ function PinHistory() {
     }) })
   ] });
 }
+const lessonStill = "/assets/lesson-still-DTzTjL83.jpg";
+function LessonCard({ lesson, onOpen, onToggleSave }) {
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs(Card, { className: "group flex h-full flex-col overflow-hidden", hover: true, children: [
+    /* @__PURE__ */ jsxRuntimeExports.jsxs(
+      "button",
+      {
+        onClick: onOpen,
+        className: "relative block aspect-[16/9] w-full overflow-hidden bg-navy text-left",
+        "aria-label": `Open ${lesson.title}`,
+        children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx(
+            "img",
+            {
+              src: lessonStill,
+              alt: "",
+              className: "absolute inset-0 h-full w-full object-cover opacity-70 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]",
+              loading: "lazy"
+            }
+          ),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "absolute inset-0 bg-gradient-to-t from-navy/85 via-navy/25 to-transparent" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "absolute left-3 top-3 rounded-[5px] bg-navy/85 px-2 py-1 text-[11px] font-medium text-white backdrop-blur", children: lesson.level }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "num absolute bottom-3 right-3 rounded-[5px] bg-navy/85 px-2 py-1 text-[11px] text-white backdrop-blur", children: lesson.duration }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "absolute bottom-3 left-3 grid h-10 w-10 place-items-center rounded-full bg-electric text-white shadow-lg transition-transform duration-300 group-hover:scale-110", children: /* @__PURE__ */ jsxRuntimeExports.jsx(Play, { className: "h-4 w-4 translate-x-[1px]", fill: "currentColor" }) }),
+          lesson.progress > 0 && /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "absolute inset-x-0 bottom-0 h-1 bg-white/25", children: /* @__PURE__ */ jsxRuntimeExports.jsx(
+            "span",
+            {
+              className: "block h-full bg-electric",
+              style: { width: `${lesson.progress}%` }
+            }
+          ) })
+        ]
+      }
+    ),
+    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex flex-1 flex-col p-4.5", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-2", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "label text-electric", children: lesson.subject }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "h-3 w-px bg-line-strong", "aria-hidden": "true" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "label text-muted-warm", children: lesson.instructor })
+      ] }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("h3", { className: "mt-2.5 flex-1 text-[15px] font-semibold leading-snug tracking-[-0.015em]", children: lesson.title }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-2 line-clamp-2 text-[13px] leading-relaxed text-muted", children: lesson.summary }),
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-4 flex items-center justify-between gap-3 border-t border-line pt-3.5", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "flex items-center gap-3 text-[12px] text-muted", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "flex items-center gap-1", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx(Clock, { className: "h-3.5 w-3.5" }),
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "num", children: [
+              lesson.minutes,
+              " min"
+            ] })
+          ] }),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "flex items-center gap-1", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx(ListChecks, { className: "h-3.5 w-3.5" }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "num", children: lesson.chapters.length })
+          ] })
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx(
+          "button",
+          {
+            onClick: onToggleSave,
+            "aria-label": lesson.saved ? "Remove from saved" : "Save lesson",
+            "aria-pressed": lesson.saved,
+            className: cn(
+              "grid h-8 w-8 place-items-center rounded-[6px] border transition-colors",
+              lesson.saved ? "border-electric bg-electric/10 text-electric" : "border-line text-muted hover:text-text"
+            ),
+            children: /* @__PURE__ */ jsxRuntimeExports.jsx(Bookmark, { className: "h-3.5 w-3.5", fill: lesson.saved ? "currentColor" : "none" })
+          }
+        )
+      ] })
+    ] })
+  ] });
+}
+function Learning() {
+  const { navigate } = useRouter();
+  const toast = useToast();
+  const [tab, setTab] = reactExports.useState("all");
+  const [subject, setSubject] = reactExports.useState("all");
+  const [query, setQuery] = reactExports.useState("");
+  const [saved, setSaved] = reactExports.useState(
+    LESSONS.filter((l) => l.saved).map((l) => l.id)
+  );
+  const [loading, setLoading] = reactExports.useState(false);
+  const toggleSave = (id2) => {
+    setSaved((s) => {
+      const has = s.includes(id2);
+      toast(has ? "Removed from saved lessons." : "Saved to your library.", has ? "info" : "success");
+      return has ? s.filter((x) => x !== id2) : [...s, id2];
+    });
+  };
+  const withSaved = LESSONS.map((l) => ({ ...l, saved: saved.includes(l.id) }));
+  const filtered = reactExports.useMemo(() => {
+    let list = withSaved;
+    if (tab === "saved") list = list.filter((l) => saved.includes(l.id));
+    if (tab === "recent") list = list.filter((l) => RECENTLY_VIEWED.includes(l.id));
+    if (subject !== "all") list = list.filter((l) => l.subject === subject);
+    const q = query.trim().toLowerCase();
+    if (q) list = list.filter((l) => (l.title + l.subject + l.instructor).toLowerCase().includes(q));
+    return list;
+  }, [tab, subject, query, saved, withSaved]);
+  const reload = () => {
+    setLoading(true);
+    window.setTimeout(() => setLoading(false), 550);
+  };
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs(
+    AppShell,
+    {
+      title: "Learning centre",
+      subtitle: "Video lessons, structured study materials and six-week learning paths — sequenced by what your results say you keep getting wrong.",
+      actions: /* @__PURE__ */ jsxRuntimeExports.jsx(
+        Button,
+        {
+          variant: "outline",
+          onClick: () => {
+            reload();
+            toast("Library refreshed from local data.", "info");
+          },
+          children: "Refresh library"
+        }
+      ),
+      children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx(
+          Tabs,
+          {
+            layoutId: "learning-tabs",
+            value: tab,
+            onChange: (v) => {
+              setTab(v);
+              reload();
+            },
+            tabs: [
+              { id: "all", label: "All lessons", count: LESSONS.length },
+              { id: "saved", label: "Saved", count: saved.length },
+              { id: "recent", label: "Recently viewed", count: RECENTLY_VIEWED.length },
+              { id: "paths", label: "Learning paths", count: LEARNING_PATHS.length }
+            ]
+          }
+        ),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-5 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "relative w-full lg:max-w-sm", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx(Search, { className: "pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx(
+              Input,
+              {
+                value: query,
+                onChange: (e) => setQuery(e.target.value),
+                placeholder: "Search lessons, subjects, instructors…",
+                "aria-label": "Search lessons",
+                className: "pl-9"
+              }
+            )
+          ] }),
+          tab !== "paths" && /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "-mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1 thin-scroll", children: SUBJECT_CATEGORIES.map((c) => /* @__PURE__ */ jsxRuntimeExports.jsxs(
+            "button",
+            {
+              onClick: () => setSubject(c.id),
+              className: cn(
+                "shrink-0 rounded-full border px-3.5 py-1.5 text-[12.5px] font-medium transition-all duration-200",
+                subject === c.id ? "border-navy bg-navy text-[#f7f7f7]" : "border-line bg-surface text-muted hover:border-line-strong hover:text-text"
+              ),
+              children: [
+                c.label,
+                /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "num ml-1.5 opacity-60", children: c.count })
+              ]
+            },
+            c.id
+          )) })
+        ] }),
+        tab === "paths" ? /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-6 grid gap-4 md:grid-cols-3", children: LEARNING_PATHS.map((p, i) => /* @__PURE__ */ jsxRuntimeExports.jsx(
+          motion.div,
+          {
+            initial: { opacity: 0, y: 12 },
+            animate: { opacity: 1, y: 0 },
+            transition: { duration: 0.45, delay: i * 0.06 },
+            children: /* @__PURE__ */ jsxRuntimeExports.jsxs(Card, { className: "flex h-full flex-col p-5", hover: true, children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-start justify-between gap-3", children: [
+                /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "num text-[11px] text-electric", children: [
+                  "PATH ",
+                  String(i + 1).padStart(2, "0")
+                ] }),
+                /* @__PURE__ */ jsxRuntimeExports.jsxs(Pill, { tone: "neutral", children: [
+                  p.weeks,
+                  " weeks"
+                ] })
+              ] }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("h3", { className: "mt-4 text-[16.5px] font-semibold leading-snug tracking-[-0.015em]", children: p.title }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-2 text-[13px] text-muted", children: p.note }),
+              /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-5 grid grid-cols-2 gap-3 border-y border-line py-4", children: [
+                /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
+                  /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "label text-muted-warm", children: "Lessons" }),
+                  /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "num mt-1 text-[17px] font-medium", children: p.lessons })
+                ] }),
+                /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
+                  /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "label text-muted-warm", children: "Total time" }),
+                  /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "num mt-1 text-[17px] font-medium", children: [
+                    p.minutes,
+                    " min"
+                  ] })
+                ] })
+              ] }),
+              /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-4", children: [
+                /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-baseline justify-between", children: [
+                  /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "label text-muted-warm", children: "Completion" }),
+                  /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "num text-[12.5px]", children: [
+                    p.progress,
+                    "%"
+                  ] })
+                ] }),
+                /* @__PURE__ */ jsxRuntimeExports.jsx(Progress, { value: p.progress, className: "mt-2" })
+              ] }),
+              /* @__PURE__ */ jsxRuntimeExports.jsxs(
+                Button,
+                {
+                  className: "mt-5 w-full",
+                  variant: "outline",
+                  onClick: () => navigate(`/learning/${LESSONS[i % LESSONS.length].id}`),
+                  children: [
+                    p.progress > 0 ? "Continue path" : "Start path",
+                    /* @__PURE__ */ jsxRuntimeExports.jsx(ArrowRight, { className: "h-4 w-4" })
+                  ]
+                }
+              )
+            ] })
+          },
+          p.id
+        )) }) : filtered.length === 0 ? /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-6", children: /* @__PURE__ */ jsxRuntimeExports.jsx(
+          EmptyState,
+          {
+            icon: /* @__PURE__ */ jsxRuntimeExports.jsx(FileText, { className: "h-4.5 w-4.5" }),
+            title: tab === "saved" ? "No saved lessons yet" : query ? `Nothing matches “${query}”` : "No lessons in this category",
+            description: tab === "saved" ? "Tap the bookmark on any lesson to keep it here for later — your library stays on this device." : "Clear the search or pick another subject to browse the full library.",
+            action: /* @__PURE__ */ jsxRuntimeExports.jsx(
+              Button,
+              {
+                variant: "outline",
+                size: "sm",
+                onClick: () => {
+                  setQuery("");
+                  setSubject("all");
+                  setTab("all");
+                },
+                children: "Show all lessons"
+              }
+            )
+          }
+        ) }) : /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-6 space-y-8", children: [
+          tab === "all" && subject === "all" && !query && /* @__PURE__ */ jsxRuntimeExports.jsxs("section", { children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "flex items-end justify-between gap-4", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "label text-muted-warm", children: "Continue watching" }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "mt-2 text-[17px] font-semibold tracking-[-0.02em]", children: "Pick up where you stopped" })
+            ] }) }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-3", children: withSaved.filter((l) => l.progress > 0 && l.progress < 100).map((l) => /* @__PURE__ */ jsxRuntimeExports.jsx(
+              LessonCard,
+              {
+                lesson: l,
+                onOpen: () => navigate(`/learning/${l.id}`),
+                onToggleSave: () => toggleSave(l.id)
+              },
+              l.id
+            )) })
+          ] }),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("section", { children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-end justify-between gap-4", children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
+                /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "label text-muted-warm", children: tab === "saved" ? "Saved lessons" : tab === "recent" ? "Recently viewed" : "Lesson library" }),
+                /* @__PURE__ */ jsxRuntimeExports.jsxs("h2", { className: "mt-2 text-[17px] font-semibold tracking-[-0.02em]", children: [
+                  filtered.length,
+                  " lesson",
+                  filtered.length > 1 ? "s" : ""
+                ] })
+              ] }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "label hidden text-muted-warm sm:block", children: "Sorted by relevance" })
+            ] }),
+            loading ? /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-3", children: [0, 1, 2].map((i) => /* @__PURE__ */ jsxRuntimeExports.jsxs(Card, { className: "overflow-hidden", children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "skeleton aspect-[16/9] w-full rounded-none" }),
+              /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "space-y-3 p-4.5", children: [
+                /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "skeleton h-3 w-24 rounded" }),
+                /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "skeleton h-4 w-full rounded" }),
+                /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "skeleton h-3 w-3/4 rounded" })
+              ] })
+            ] }, i)) }) : /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-3", children: filtered.map((l) => /* @__PURE__ */ jsxRuntimeExports.jsx(
+              LessonCard,
+              {
+                lesson: l,
+                onOpen: () => navigate(`/learning/${l.id}`),
+                onToggleSave: () => toggleSave(l.id)
+              },
+              l.id
+            )) })
+          ] })
+        ] })
+      ]
+    }
+  );
+}
+function LessonDetail({ id: id2 }) {
+  const { navigate } = useRouter();
+  const toast = useToast();
+  const lesson = LESSONS.find((l) => l.id === id2);
+  const [playing, setPlaying] = reactExports.useState(false);
+  const [chapter, setChapter] = reactExports.useState(0);
+  const [saved, setSaved] = reactExports.useState(lesson?.saved ?? false);
+  const [progress2, setProgress] = reactExports.useState(lesson?.progress ?? 0);
+  if (!lesson) {
+    return /* @__PURE__ */ jsxRuntimeExports.jsx(AppShell, { title: "Lesson not found", children: /* @__PURE__ */ jsxRuntimeExports.jsx(
+      EmptyState,
+      {
+        icon: /* @__PURE__ */ jsxRuntimeExports.jsx(FileText, { className: "h-4.5 w-4.5" }),
+        title: "That lesson is not in the library",
+        description: "The link may be out of date, or the lesson was moved into another learning path.",
+        action: /* @__PURE__ */ jsxRuntimeExports.jsxs(Button, { onClick: () => navigate("/learning"), children: [
+          "Back to learning centre",
+          /* @__PURE__ */ jsxRuntimeExports.jsx(ArrowRight, { className: "h-4 w-4" })
+        ] })
+      }
+    ) });
+  }
+  const related = LESSONS.filter((l) => l.id !== lesson.id && l.subject === lesson.subject);
+  const others2 = LESSONS.filter((l) => l.id !== lesson.id && l.subject !== lesson.subject);
+  return /* @__PURE__ */ jsxRuntimeExports.jsx(
+    AppShell,
+    {
+      title: lesson.title,
+      subtitle: `${lesson.subject} · ${lesson.instructor} · ${lesson.duration}`,
+      actions: /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsxs(Button, { variant: "outline", onClick: () => navigate("/learning"), children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx(ArrowLeft, { className: "h-4 w-4" }),
+          "Library"
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs(
+          Button,
+          {
+            variant: saved ? "outline" : "primary",
+            onClick: () => {
+              setSaved((s) => !s);
+              toast(saved ? "Removed from saved lessons." : "Saved to your library.", "info");
+            },
+            children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx(Bookmark, { className: "h-4 w-4", fill: saved ? "currentColor" : "none" }),
+              saved ? "Saved" : "Save lesson"
+            ]
+          }
+        )
+      ] }),
+      children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "grid gap-6 xl:grid-cols-[minmax(0,1fr)_340px]", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "min-w-0", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "relative overflow-hidden rounded-[12px] bg-navy", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx(
+              "img",
+              {
+                src: lessonStill,
+                alt: `Still frame from ${lesson.title}`,
+                className: "absolute inset-0 h-full w-full object-cover opacity-45"
+              }
+            ),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "absolute inset-0 bg-gradient-to-t from-navy via-navy/60 to-navy/30", "aria-hidden": "true" }),
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "relative aspect-video w-full", children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "absolute inset-0 grid place-items-center", children: /* @__PURE__ */ jsxRuntimeExports.jsx(
+                "button",
+                {
+                  onClick: () => setPlaying((p) => !p),
+                  "aria-label": playing ? "Pause lesson" : "Play lesson",
+                  className: "grid h-16 w-16 place-items-center rounded-full bg-electric text-white shadow-[0_18px_40px_-16px_rgba(37,99,235,0.9)] transition-transform duration-300 hover:scale-105",
+                  children: playing ? /* @__PURE__ */ jsxRuntimeExports.jsx(Pause, { className: "h-6 w-6", fill: "currentColor" }) : /* @__PURE__ */ jsxRuntimeExports.jsx(Play, { className: "h-6 w-6 translate-x-0.5", fill: "currentColor" })
+                }
+              ) }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "absolute inset-x-0 bottom-0 px-4 pb-4 sm:px-5 sm:pb-5", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-3 text-white/85", children: [
+                /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "num text-[12px]", children: playing ? "06:12" : "00:00" }),
+                /* @__PURE__ */ jsxRuntimeExports.jsx(
+                  "input",
+                  {
+                    type: "range",
+                    min: 0,
+                    max: 100,
+                    value: playing ? 34 : progress2,
+                    onChange: (e) => setProgress(Number(e.target.value)),
+                    "aria-label": "Lesson position",
+                    className: "h-1 flex-1 cursor-pointer appearance-none rounded-full bg-white/25 accent-[#08804F]"
+                  }
+                ),
+                /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "num text-[12px]", children: lesson.duration }),
+                /* @__PURE__ */ jsxRuntimeExports.jsx(Volume2, { className: "hidden h-4 w-4 sm:block" })
+              ] }) })
+            ] }),
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "relative flex flex-wrap items-center justify-between gap-3 border-t border-white/10 px-4 py-3 sm:px-5", children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "flex items-center gap-2 text-[12.5px] text-white/70", children: [
+                /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "h-1.5 w-1.5 rounded-full bg-electric", "aria-hidden": "true" }),
+                "Mock player — no copyrighted video is embedded in this build"
+              ] }),
+              /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "flex gap-1.5", children: [
+                /* @__PURE__ */ jsxRuntimeExports.jsx(
+                  "button",
+                  {
+                    onClick: () => setChapter((c) => Math.max(0, c - 1)),
+                    "aria-label": "Previous chapter",
+                    className: "grid h-8 w-8 place-items-center rounded-[6px] border border-white/20 text-white/80 transition-colors hover:bg-white/10",
+                    children: /* @__PURE__ */ jsxRuntimeExports.jsx(SkipBack, { className: "h-3.5 w-3.5" })
+                  }
+                ),
+                /* @__PURE__ */ jsxRuntimeExports.jsx(
+                  "button",
+                  {
+                    onClick: () => setChapter((c) => Math.min(lesson.chapters.length - 1, c + 1)),
+                    "aria-label": "Next chapter",
+                    className: "grid h-8 w-8 place-items-center rounded-[6px] border border-white/20 text-white/80 transition-colors hover:bg-white/10",
+                    children: /* @__PURE__ */ jsxRuntimeExports.jsx(SkipForward, { className: "h-3.5 w-3.5" })
+                  }
+                )
+              ] })
+            ] })
+          ] }),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-5 flex flex-wrap items-center gap-2.5", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx(Pill, { tone: "blue", children: lesson.subject }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx(Pill, { tone: "neutral", children: lesson.level }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx(Pill, { tone: "neutral", children: lesson.path }),
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "num text-[12.5px] text-muted", children: [
+              lesson.views,
+              " views"
+            ] })
+          ] }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "display mt-4 text-[clamp(1.5rem,3vw,2.2rem)] font-semibold", children: lesson.title }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-4 max-w-2xl text-[15.5px] leading-relaxed text-muted", children: lesson.summary }),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-6 rounded-[10px] border border-line bg-surface p-5", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center justify-between gap-4", children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "label text-muted-warm", children: "Your progress" }),
+              /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "num text-[13px] font-medium", children: [
+                progress2,
+                "%"
+              ] })
+            ] }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx(Progress, { value: progress2, className: "mt-3" }),
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-4 flex flex-wrap gap-2.5", children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsxs(
+                Button,
+                {
+                  size: "sm",
+                  onClick: () => {
+                    setProgress(100);
+                    toast("Lesson marked complete.", "success");
+                  },
+                  children: [
+                    /* @__PURE__ */ jsxRuntimeExports.jsx(Check, { className: "h-3.5 w-3.5" }),
+                    "Mark complete"
+                  ]
+                }
+              ),
+              /* @__PURE__ */ jsxRuntimeExports.jsx(
+                Button,
+                {
+                  size: "sm",
+                  variant: "outline",
+                  onClick: () => {
+                    setProgress(0);
+                    setPlaying(false);
+                    toast("Progress reset for this lesson.", "info");
+                  },
+                  children: "Reset progress"
+                }
+              )
+            ] })
+          ] }),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-6", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx("h3", { className: "text-[16.5px] font-semibold tracking-[-0.02em]", children: "Chapters" }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("ul", { className: "mt-4 overflow-hidden rounded-[10px] border border-line bg-surface", children: lesson.chapters.map((c, i) => /* @__PURE__ */ jsxRuntimeExports.jsx("li", { className: "border-b border-line last:border-0", children: /* @__PURE__ */ jsxRuntimeExports.jsxs(
+              "button",
+              {
+                onClick: () => {
+                  setChapter(i);
+                  setPlaying(true);
+                },
+                className: cn(
+                  "flex w-full items-center gap-4 px-4 py-3.5 text-left transition-colors",
+                  chapter === i ? "bg-electric/[0.06]" : "hover:bg-surface-2"
+                ),
+                children: [
+                  /* @__PURE__ */ jsxRuntimeExports.jsx(
+                    "span",
+                    {
+                      className: cn(
+                        "num grid h-7 w-7 shrink-0 place-items-center rounded-full border text-[11px]",
+                        chapter === i ? "border-electric bg-electric text-white" : "border-line text-muted"
+                      ),
+                      children: i + 1
+                    }
+                  ),
+                  /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "min-w-0 flex-1", children: [
+                    /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "block truncate text-[14.5px] font-medium", children: c.title }),
+                    /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "num block text-[12px] text-muted", children: [
+                      "starts at ",
+                      c.at
+                    ] })
+                  ] }),
+                  /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "num shrink-0 text-[12.5px] text-muted", children: c.duration }),
+                  /* @__PURE__ */ jsxRuntimeExports.jsx(Play, { className: "h-3.5 w-3.5 shrink-0 text-muted" })
+                ]
+              }
+            ) }, c.title)) })
+          ] }),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-6", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx("h3", { className: "text-[16.5px] font-semibold tracking-[-0.02em]", children: "Study materials" }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("ul", { className: "mt-4 grid gap-3 sm:grid-cols-2", children: lesson.resources.map((r2) => /* @__PURE__ */ jsxRuntimeExports.jsx("li", { children: /* @__PURE__ */ jsxRuntimeExports.jsxs(
+              "button",
+              {
+                onClick: () => toast("Downloads are handled by the backend — not wired up yet.", "info"),
+                className: "flex w-full items-center gap-3 rounded-[9px] border border-line bg-surface px-4 py-3.5 text-left transition-all hover:border-line-strong hover:bg-surface-2",
+                children: [
+                  /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "grid h-9 w-9 shrink-0 place-items-center rounded-[7px] border border-line bg-surface-2 text-electric", children: /* @__PURE__ */ jsxRuntimeExports.jsx(FileText, { className: "h-4 w-4" }) }),
+                  /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "min-w-0 flex-1", children: [
+                    /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "block truncate text-[14px] font-medium", children: r2.name }),
+                    /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "num block text-[12px] text-muted", children: [
+                      r2.type,
+                      " · ",
+                      r2.size
+                    ] })
+                  ] }),
+                  /* @__PURE__ */ jsxRuntimeExports.jsx(ArrowRight, { className: "h-4 w-4 shrink-0 text-muted" })
+                ]
+              }
+            ) }, r2.name)) })
+          ] })
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("aside", { className: "space-y-4", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsxs(Card, { className: "p-5", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx("h3", { className: "text-[15px] font-semibold tracking-[-0.015em]", children: "In this learning path" }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-1 text-[12.5px] text-muted", children: lesson.path }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("ul", { className: "mt-4 space-y-2.5", children: [...related, ...others2].slice(0, 5).map((l) => /* @__PURE__ */ jsxRuntimeExports.jsx("li", { children: /* @__PURE__ */ jsxRuntimeExports.jsxs(
+              "button",
+              {
+                onClick: () => navigate(`/learning/${l.id}`),
+                className: "group flex w-full items-start gap-3 rounded-[7px] p-2 text-left transition-colors hover:bg-surface-2",
+                children: [
+                  /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "num shrink-0 pt-0.5 text-[11px] text-electric", children: l.subject.slice(0, 3).toUpperCase() }),
+                  /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "min-w-0 flex-1", children: [
+                    /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "block text-[13.5px] font-medium leading-snug", children: l.title }),
+                    /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "num block text-[11.5px] text-muted", children: l.duration })
+                  ] })
+                ]
+              }
+            ) }, l.id)) })
+          ] }),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs(Card, { className: "p-5", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx("h3", { className: "text-[15px] font-semibold tracking-[-0.015em]", children: "Next up" }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-2 text-[13.5px] leading-relaxed text-muted", children: "Based on your Physics accuracy of 63%, the platform recommends finishing this path before your next mock." }),
+            /* @__PURE__ */ jsxRuntimeExports.jsxs(Button, { className: "mt-4 w-full", onClick: () => navigate("/cbt"), children: [
+              "Practise these concepts",
+              /* @__PURE__ */ jsxRuntimeExports.jsx(ArrowRight, { className: "h-4 w-4" })
+            ] })
+          ] })
+        ] })
+      ] })
+    }
+  );
+}
+const SUBJECTS = {
+  english: { name: "Use of English", code: "UTM 101", colour: "#131212", total: 6 },
+  mathematics: { name: "Mathematics", code: "UTM 102", colour: "#0b5cab", total: 6 },
+  physics: { name: "Physics", code: "UTM 103", colour: "#0E9F6E", total: 5 },
+  chemistry: { name: "Chemistry", code: "UTM 104", colour: "#B45309", total: 5 }
+};
+const examHall = "/assets/exam-hall-CKfdu57R.jpg";
+const FORMAT = {
+  jamb: [
+    { label: "Questions", value: "180 objective" },
+    { label: "Duration", value: "180 minutes" },
+    { label: "Scoring", value: "1 mark per question, no negative marking" },
+    { label: "Subjects", value: "Use of English + 3 chosen subjects" },
+    { label: "Cut-off baseline", value: "180 (institution dependent)" },
+    { label: "Delivery", value: "Computer-based test centre" }
+  ],
+  waec: [
+    { label: "Questions", value: "Objective + theory + essay" },
+    { label: "Duration", value: "Per paper, 150 minutes typical" },
+    { label: "Scoring", value: "A1 – F9 grade band" },
+    { label: "Subjects", value: "Minimum of eight for five credits" },
+    { label: "Cut-off baseline", value: "C6 in five subjects" },
+    { label: "Delivery", value: "Paper and/or CBT depending on subject" }
+  ],
+  neco: [
+    { label: "Questions", value: "Objective + theory" },
+    { label: "Duration", value: "Per paper, 120 minutes typical" },
+    { label: "Scoring", value: "A1 – F9 grade band" },
+    { label: "Subjects", value: "Minimum of eight for five credits" },
+    { label: "Cut-off baseline", value: "C6 in five subjects" },
+    { label: "Delivery", value: "Paper-based and CBT" }
+  ],
+  postutme: [
+    { label: "Questions", value: "50 aptitude items" },
+    { label: "Duration", value: "45 minutes" },
+    { label: "Scoring", value: "Institution-specific aggregate" },
+    { label: "Subjects", value: "General studies + subject battery" },
+    { label: "Cut-off baseline", value: "Set by each university" },
+    { label: "Delivery", value: "University CBT hall" }
+  ]
+};
+const SESSIONS = {
+  jamb: [
+    { name: "Mock Paper 05", detail: "180 questions · full simulation", time: "180 min", state: "Ready" },
+    { name: "Use of English sprint", detail: "45 questions · comprehension focus", time: "45 min", state: "Ready" },
+    { name: "Physics section drill", detail: "25 questions · mechanics + waves", time: "30 min", state: "Ready" },
+    { name: "Mock Paper 04", detail: "Completed 15 Jan · scored 248", time: "180 min", state: "Completed" }
+  ],
+  waec: [
+    { name: "English Language Paper 1", detail: "50 objective items", time: "60 min", state: "Ready" },
+    { name: "Mathematics Paper 2", detail: "Theory section, structured", time: "90 min", state: "Ready" },
+    { name: "Essay marking practice", detail: "Two essays against the scheme", time: "45 min", state: "Ready" }
+  ],
+  neco: [
+    { name: "Mathematics objective", detail: "50 items · SS3 standard", time: "60 min", state: "Ready" },
+    { name: "Chemistry practical theory", detail: "Structured responses", time: "75 min", state: "Ready" },
+    { name: "General Mathematics Paper 1", detail: "Completed 03 Feb · scored 68", time: "90 min", state: "Completed" }
+  ],
+  postutme: [
+    { name: "UNN aptitude battery 04", detail: "50 items · general studies", time: "45 min", state: "Ready" },
+    { name: "Quantitative reasoning", detail: "25 items · timed", time: "25 min", state: "Ready" },
+    { name: "Current affairs set 12", detail: "20 items · updated weekly", time: "15 min", state: "Ready" }
+  ]
+};
+function Exams() {
+  const { navigate } = useRouter();
+  const toast = useToast();
+  const [tab, setTab] = reactExports.useState("jamb");
+  const [query, setQuery] = reactExports.useState("");
+  const category = EXAM_CATEGORIES.find((c) => c.id === tab);
+  const subjects = reactExports.useMemo(
+    () => Object.entries(SUBJECTS),
+    []
+  );
+  const filteredSubjects = subjects.filter(
+    ([id2, s]) => (s.name + id2).toLowerCase().includes(query.trim().toLowerCase())
+  );
+  const sessions = SESSIONS[tab].filter(
+    (s) => (s.name + s.detail).toLowerCase().includes(query.trim().toLowerCase())
+  );
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs(
+    AppShell,
+    {
+      title: "Examination centre",
+      subtitle: "Four examination tracks, each with its own syllabus weighting, paper archive and progress record.",
+      actions: /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsxs(Button, { variant: "outline", onClick: () => toast("Paper archive opens once the backend is live.", "info"), children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx(FileText, { className: "h-4 w-4" }),
+          "Paper archive"
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs(Button, { onClick: () => navigate("/cbt"), children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx(Play, { className: "h-4 w-4" }),
+          "Launch CBT"
+        ] })
+      ] }),
+      children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "relative isolate overflow-hidden rounded-[12px]", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx(
+            "img",
+            {
+              src: examHall,
+              alt: "An empty examination hall with rows of desks in raking afternoon light",
+              className: "absolute inset-0 h-full w-full object-cover",
+              loading: "lazy"
+            }
+          ),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "absolute inset-0 bg-gradient-to-r from-navy via-navy/88 to-navy/55", "aria-hidden": "true" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "relative px-5 py-7 sm:px-8 sm:py-9", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-3", children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "num text-[11px] text-white/60", children: category.accent }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "h-px w-6 bg-white/30", "aria-hidden": "true" }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "label text-white/60", children: category.full })
+            ] }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "display mt-4 text-[clamp(1.7rem,3.6vw,2.7rem)] font-semibold text-[#f7f7f7]", children: category.name }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-3 max-w-2xl text-[14.5px] leading-relaxed text-white/70", children: category.blurb }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-6 flex flex-wrap gap-x-8 gap-y-3 border-t border-white/15 pt-5", children: [
+              { k: "Subjects", v: String(category.subjects) },
+              { k: "Questions", v: String(category.questions) },
+              { k: "Duration", v: category.duration },
+              { k: "Papers", v: `${category.papers}` },
+              { k: "Coverage", v: category.years }
+            ].map((m) => /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "label text-white/45", children: m.k }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "num mt-1 text-[15px] font-medium text-white", children: m.v })
+            ] }, m.k)) })
+          ] })
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-7", children: /* @__PURE__ */ jsxRuntimeExports.jsx(
+          Tabs,
+          {
+            layoutId: "exam-tabs",
+            tabs: EXAM_CATEGORIES.map((c) => ({ id: c.id, label: c.name })),
+            value: tab,
+            onChange: (v) => {
+              setTab(v);
+              setQuery("");
+            }
+          }
+        ) }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-5 flex flex-col gap-3 sm:flex-row sm:items-center", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "relative w-full sm:max-w-xs", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx(Search, { className: "pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx(
+              Input,
+              {
+                value: query,
+                onChange: (e) => setQuery(e.target.value),
+                placeholder: "Filter subjects and sessions…",
+                "aria-label": "Filter subjects and sessions",
+                className: "pl-9"
+              }
+            )
+          ] }),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "text-[13px] text-muted", children: [
+            "Showing",
+            " ",
+            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "num text-text", children: filteredSubjects.length }),
+            " ",
+            "subjects and",
+            " ",
+            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "num text-text", children: sessions.length }),
+            " practice sessions"
+          ] })
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("section", { className: "mt-6", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-end justify-between gap-4", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx("h3", { className: "text-[16.5px] font-semibold tracking-[-0.02em]", children: "Subject papers" }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "label text-muted-warm", children: "Progress to date" })
+          ] }),
+          filteredSubjects.length === 0 ? /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-4", children: /* @__PURE__ */ jsxRuntimeExports.jsx(
+            EmptyState,
+            {
+              icon: /* @__PURE__ */ jsxRuntimeExports.jsx(BookOpen, { className: "h-4.5 w-4.5" }),
+              title: "No subject matches that filter",
+              description: `Nothing in ${category.name} matches “${query}”. Clear the filter to see all available subject papers.`,
+              action: /* @__PURE__ */ jsxRuntimeExports.jsx(Button, { variant: "outline", size: "sm", onClick: () => setQuery(""), children: "Clear filter" })
+            }
+          ) }) : /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-4", children: filteredSubjects.map(([id2, s], i) => {
+            const progress2 = Math.min(96, (category.progress + i * 7) % 100);
+            return /* @__PURE__ */ jsxRuntimeExports.jsx(
+              motion.div,
+              {
+                initial: { opacity: 0, y: 12 },
+                animate: { opacity: 1, y: 0 },
+                transition: { duration: 0.45, delay: i * 0.05, ease: [0.16, 1, 0.3, 1] },
+                children: /* @__PURE__ */ jsxRuntimeExports.jsxs(Card, { className: "flex h-full flex-col p-5", hover: true, children: [
+                  /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-start justify-between gap-3", children: [
+                    /* @__PURE__ */ jsxRuntimeExports.jsx(
+                      "span",
+                      {
+                        className: "grid h-9 w-9 place-items-center rounded-[7px] text-[11px] font-medium text-white",
+                        style: { background: s.colour },
+                        children: s.code.slice(-3)
+                      }
+                    ),
+                    /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "num text-[11.5px] text-muted", children: s.code })
+                  ] }),
+                  /* @__PURE__ */ jsxRuntimeExports.jsx("h4", { className: "mt-4 text-[15px] font-semibold tracking-[-0.015em]", children: s.name }),
+                  /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "mt-1 text-[12.5px] text-muted", children: [
+                    s.total,
+                    " practice items in this demo bank"
+                  ] }),
+                  /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-4", children: [
+                    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-baseline justify-between", children: [
+                      /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "label text-muted-warm", children: "Coverage" }),
+                      /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "num text-[12px]", children: [
+                        progress2,
+                        "%"
+                      ] })
+                    ] }),
+                    /* @__PURE__ */ jsxRuntimeExports.jsx(Progress, { value: progress2, className: "mt-2", height: 5 })
+                  ] }),
+                  /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-5 flex gap-2 border-t border-line pt-4", children: [
+                    /* @__PURE__ */ jsxRuntimeExports.jsx(
+                      Button,
+                      {
+                        size: "sm",
+                        variant: "outline",
+                        className: "flex-1",
+                        onClick: () => navigate("/learning"),
+                        children: "Learn"
+                      }
+                    ),
+                    /* @__PURE__ */ jsxRuntimeExports.jsx(Button, { size: "sm", className: "flex-1", onClick: () => navigate("/cbt"), children: "Practise" })
+                  ] })
+                ] })
+              },
+              id2
+            );
+          }) })
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-8 grid gap-4 xl:grid-cols-3", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsxs(Card, { className: "p-5 xl:col-span-2", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center justify-between", children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx("h3", { className: "text-[16.5px] font-semibold tracking-[-0.02em]", children: "Available practice sessions" }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "label text-muted-warm", children: category.name })
+            ] }),
+            sessions.length === 0 ? /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-4", children: /* @__PURE__ */ jsxRuntimeExports.jsx(
+              EmptyState,
+              {
+                icon: /* @__PURE__ */ jsxRuntimeExports.jsx(Timer, { className: "h-4.5 w-4.5" }),
+                title: "No sessions match",
+                description: "Try a different search term, or clear the filter to see the full session list.",
+                action: /* @__PURE__ */ jsxRuntimeExports.jsx(Button, { variant: "outline", size: "sm", onClick: () => setQuery(""), children: "Clear filter" })
+              }
+            ) }) : /* @__PURE__ */ jsxRuntimeExports.jsx("ul", { className: "mt-4 divide-y divide-line", children: sessions.map((s) => /* @__PURE__ */ jsxRuntimeExports.jsxs("li", { className: "flex flex-wrap items-center gap-4 py-3.5", children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx(
+                "span",
+                {
+                  className: cn(
+                    "grid h-9 w-9 shrink-0 place-items-center rounded-[7px] border",
+                    s.state === "Completed" ? "border-correct/30 bg-correct/10 text-correct" : "border-line bg-surface-2 text-electric"
+                  ),
+                  children: s.state === "Completed" ? /* @__PURE__ */ jsxRuntimeExports.jsx(CircleCheck, { className: "h-4 w-4" }) : /* @__PURE__ */ jsxRuntimeExports.jsx(Play, { className: "h-4 w-4" })
+                }
+              ),
+              /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "min-w-0 flex-1", children: [
+                /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "block truncate text-[14.5px] font-medium", children: s.name }),
+                /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "block truncate text-[12.5px] text-muted", children: s.detail })
+              ] }),
+              /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "flex items-center gap-1.5 text-[13px] text-muted", children: [
+                /* @__PURE__ */ jsxRuntimeExports.jsx(Clock, { className: "h-3.5 w-3.5" }),
+                /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "num", children: s.time })
+              ] }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx(Pill, { tone: s.state === "Completed" ? "green" : "blue", children: s.state }),
+              /* @__PURE__ */ jsxRuntimeExports.jsxs(
+                Button,
+                {
+                  size: "sm",
+                  variant: s.state === "Completed" ? "outline" : "primary",
+                  onClick: () => navigate(s.state === "Completed" ? "/results" : "/cbt"),
+                  children: [
+                    s.state === "Completed" ? "Review" : "Start",
+                    /* @__PURE__ */ jsxRuntimeExports.jsx(ChevronRight, { className: "h-3.5 w-3.5" })
+                  ]
+                }
+              )
+            ] }, s.name)) })
+          ] }),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs(Card, { className: "p-5", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-2", children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx(Layers, { className: "h-4 w-4 text-electric" }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("h3", { className: "text-[16.5px] font-semibold tracking-[-0.02em]", children: "Exam format" })
+            ] }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("dl", { className: "mt-4 divide-y divide-line", children: FORMAT[tab].map((f) => /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-start justify-between gap-4 py-3", children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx("dt", { className: "label shrink-0 pt-1 text-muted-warm", children: f.label }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("dd", { className: "text-right text-[13.5px] leading-snug", children: f.value })
+            ] }, f.label)) }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-4 rounded-[8px] border border-line bg-surface-2 p-3.5", children: /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-[12.5px] leading-relaxed text-muted", children: "Information reflects published examination formats and is provided for preparation guidance only. Always confirm details with the official board." }) }),
+            /* @__PURE__ */ jsxRuntimeExports.jsxs(Button, { className: "mt-4 w-full", onClick: () => navigate("/cbt"), children: [
+              "Begin ",
+              category.name,
+              " practice",
+              /* @__PURE__ */ jsxRuntimeExports.jsx(ArrowRight, { className: "h-4 w-4" })
+            ] })
+          ] })
+        ] })
+      ]
+    }
+  );
+}
 const POSTS = [
   {
     tag: "JAMB",
@@ -26923,6 +27968,10 @@ function Routes() {
   if (route === "/pins") return /* @__PURE__ */ jsxRuntimeExports.jsx(Pins, {});
   if (route === "/pins/history") return /* @__PURE__ */ jsxRuntimeExports.jsx(PinHistory, {});
   if (route === "/news") return /* @__PURE__ */ jsxRuntimeExports.jsx(News, {});
+  if (route === "/exams") return /* @__PURE__ */ jsxRuntimeExports.jsx(Exams, {});
+  if (route === "/learn") return /* @__PURE__ */ jsxRuntimeExports.jsx(Learning, {});
+  const lesson = matchPath("/learn/:id", route);
+  if (lesson) return /* @__PURE__ */ jsxRuntimeExports.jsx(LessonDetail, { id: decodeURIComponent(lesson.id) });
   if (route === "/offline") return /* @__PURE__ */ jsxRuntimeExports.jsx(Bank, { offline: true });
   const ctf = matchPath("/ctf/:subject", route);
   if (ctf) return /* @__PURE__ */ jsxRuntimeExports.jsx(CbtClassic, { subject: decodeURIComponent(ctf.subject) });

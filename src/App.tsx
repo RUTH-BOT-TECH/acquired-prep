@@ -15,6 +15,8 @@ import Leaderboard from "@/pages/Leaderboard";
 import Premium from "@/pages/Premium";
 import { Pins } from "@/pages/Pins";
 import { PinHistory } from "@/pages/PinHistory";
+import Learning, { LessonDetail } from "@/pages/Learning";
+import Exams from "@/pages/Exams";
 import News from "@/pages/News";
 
 function NotFound() {
@@ -66,6 +68,12 @@ function Routes() {
   if (route === "/pins") return <Pins />;
   if (route === "/pins/history") return <PinHistory />;
   if (route === "/news") return <News />;
+  if (route === "/exams") return <Exams />;
+  if (route === "/learn") return <Learning />;
+
+  // /learn/<lesson-id> — a single lesson
+  const lesson = matchPath("/learn/:id", route);
+  if (lesson) return <LessonDetail id={decodeURIComponent(lesson.id)} />;
   if (route === "/offline") return <Bank offline />;
 
   // /ctf/<subject> — subject CBT, and /ctf/all — mixed paper
