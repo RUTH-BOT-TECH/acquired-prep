@@ -142,8 +142,9 @@ export function PrivacyPolicy() {
               email.
             </>,
             <>
-              <b className="text-text">Paystack</b> — our payment processor. Card details are typed
-              into Paystack&apos;s own page and never touch our servers.
+              <b className="text-text">Flutterwave</b> — our payment processor. We accept bank
+              transfers only, so no card details are collected at all. Flutterwave sees the amount
+              and a reference, and settles the money into our account.
             </>,
             <>
               <b className="text-text">WhatsApp / SMS providers</b> — to deliver your PIN and
@@ -249,8 +250,8 @@ export function TermsOfService() {
               vendor or replace it.
             </>,
             <>
-              Wallet balances and card payments are processed by Paystack. We do not store your card
-              details.
+              Payments are taken by Flutterwave by bank transfer. We do not collect or store any card
+              details, because no card is ever asked for.
             </>,
             <>
               PINs are sold for the exam session they are named for and may not be valid

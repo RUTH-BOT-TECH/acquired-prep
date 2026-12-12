@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * Premium upgrade (₦1,000 / year, unlimited questions + full explanations).
+ * Premium upgrade (₦2,000 / year, unlimited questions + full explanations).
  * Payments run through Flutterwave Standard Checkout.
  *
  * POST /payment/initiate   { phone, email? }             → hosted checkout link

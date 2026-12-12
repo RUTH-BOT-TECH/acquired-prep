@@ -31,7 +31,8 @@ function createApp() {
     next();
   });
 
-  // Capture the raw body so we can verify Paystack webhook signatures.
+  // Capture the raw body so webhook signatures can be checked if ever needed.
+  // (Flutterwave v3 uses a shared secret header, not a body signature.)
   app.use(
     express.json({
       limit: '100kb',
@@ -77,9 +78,9 @@ function createApp() {
         'POST /user/score/update': 'adjust score by a delta',
         'POST /user/subjects': 'save the subjects a student picked',
         'GET /leaderboard': 'top 10 students',
-        'POST /payment/initiate': 'Paystack checkout for ₦1,000 premium',
+        'POST /payment/initiate': 'Flutterwave transfer for ₦2,000 premium',
         'GET /payment/verify?reference=...': 'verify + activate premium',
-        'POST /payment/webhook': 'Paystack server webhook',
+        'POST /payment/webhook': 'Flutterwave server webhook',
         'GET /webhook/whatsapp': 'Meta webhook verification',
         'POST /webhook/whatsapp': 'incoming WhatsApp messages → bot replies',
       },

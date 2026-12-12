@@ -406,7 +406,7 @@ function PremiumStrip() {
         {[
           {
             icon: Sparkles,
-            title: "₦1,000 a year",
+            title: "₦2,000 a year",
             body: "Unlimited questions, full mocks, no daily cap.",
             href: "/premium",
           },

@@ -49,7 +49,7 @@ const HELP_TEXT =
   '• *SCORE* — your stats\n' +
   '• *PROGRESS* — detailed report\n' +
   '• *TOP* — leaderboard\n' +
-  '• *UPGRADE* — go premium (₦1,000)\n' +
+  '• *UPGRADE* — go premium (₦2,000)\n' +
   '• *SUBJECTS* — all 25 subjects\n' +
   '• *NEXT* — next question\n' +
   '• *STOP* — rest for now';
@@ -210,7 +210,7 @@ async function gradeAnswer(user, letter) {
   if (!premium && answeredToday >= config.freeQuestionsPerDay) {
     return (
       `You've hit today's free limit of *${config.freeQuestionsPerDay} questions*. 🎯\n\n` +
-      'Go *Premium* for ₦1,000/year:\n✅ Unlimited questions\n✅ All 25 subjects\n✅ Full explanations\n\n' +
+      'Go *Premium* for ₦2,000/year:\n✅ Unlimited questions\n✅ All 25 subjects\n✅ Full explanations\n\n' +
       'Reply *UPGRADE* for your payment link, or come back tomorrow!'
     );
   }
@@ -256,7 +256,7 @@ async function upgradeText(user) {
   }
   const payment = await createPremiumLink(user.phone);
   return (
-    '⭐ *Go Premium for ₦1,000 only!*\n' +
+    '⭐ *Go Premium for ₦2,000 only!*\n' +
     `${BAR}\n` +
     '✅ Unlimited questions\n' +
     '✅ All 25 subjects unlocked\n' +

@@ -65,10 +65,10 @@ const config = {
     //
     // Nigeria local rate is 2% (1.4% transaction + 0.6% platform) and
     // 7.5% VAT is charged on that fee. Left alone, Flutterwave takes it
-    // out of the settlement, so a N1,000 sale puts N978 in the wallet.
+    // out of the settlement, so a N2,000 sale puts N1,956 in the wallet.
     //
     // With passFees on we charge the student the grossed-up amount so the
-    // full N1,000 still lands. VAT on the fee cannot legally be passed to
+    // full N2,000 still lands. VAT on the fee cannot legally be passed to
     // a customer, so it is folded into the same single charge and shown to
     // the student as one "transfer charge" line.
     //
@@ -81,13 +81,13 @@ const config = {
   },
   publicBaseUrl: process.env.PUBLIC_BASE_URL || 'https://acquired-prep-ng.vercel.app',
 
-  premiumPriceKobo: Number(process.env.PREMIUM_PRICE_KOBO || 100000), // ₦1,000
+  premiumPriceKobo: Number(process.env.PREMIUM_PRICE_KOBO || 200000), // ₦2,000
   premiumDays: Number(process.env.PREMIUM_DAYS || 365),
 
   // Exam PIN vending (WAEC / NECO / NABTEB / JAMB) — VTUAfrica
   //
   // Pins are PAID FOR UP FRONT from a prepaid reseller wallet, so the server
-  // only ever vends after the customer's Paystack payment is verified. With no
+  // only ever vends after the customer's Flutterwave payment is verified. With no
   // key set the whole feature stays hidden, which is what we want until the
   // reseller account is funded.
   // which vendor is live: "vtuafrica" (default), "vtunaija" or "babspay"

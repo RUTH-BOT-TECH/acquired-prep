@@ -149,7 +149,7 @@ export function Pins() {
     }
   };
 
-  /* ---------------- poll after returning from Paystack ---------------- */
+  /* ---------------- poll after returning from Flutterwave ---------------- */
   useEffect(() => {
     let ref: string | null = null;
     try {
@@ -419,7 +419,7 @@ export function Pins() {
         {item ? `Pay ${naira(item.price)}` : "Loading…"}
       </Button>
       <p className="mt-2.5 text-center text-[11.5px] text-muted">
-        Paystack · card, transfer or USSD · PIN appears the moment payment confirms
+        Bank transfer only · PIN appears the moment payment confirms
       </p>
     </div>
   );

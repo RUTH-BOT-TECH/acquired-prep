@@ -22488,7 +22488,7 @@ function PremiumStrip() {
   return /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-8 overflow-hidden rounded-[11px] border border-line bg-surface", children: /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "grid gap-px bg-line sm:grid-cols-3", children: [
     {
       icon: Sparkles,
-      title: "₦1,000 a year",
+      title: "₦2,000 a year",
       body: "Unlimited questions, full mocks, no daily cap.",
       href: "/premium"
     },
@@ -26809,14 +26809,13 @@ const COMPARE = [
   { k: "Explanations", free: "First 5", premium: "Every question" },
   { k: "Subject coverage", free: "4 subjects", premium: "All 25" },
   { k: "Offline packs", free: "—", premium: "All subjects" },
-  { k: "Price", free: "₦0 forever", premium: "₦1,000 / year" }
+  { k: "Price", free: "₦0 forever", premium: "₦2,000 / year" }
 ];
 function Inner({ signedIn }) {
   const { user } = useAuth();
   const { navigate } = useRouter();
   const toast = useToast();
   const [loading, setLoading] = reactExports.useState(false);
-  const [yearly, setYearly] = reactExports.useState(true);
   const [pins, setPins] = reactExports.useState([]);
   const [pinsAvailable, setPinsAvailable] = reactExports.useState(null);
   const [transfer, setTransfer] = reactExports.useState(null);
@@ -26926,29 +26925,12 @@ function Inner({ signedIn }) {
         ] }) }),
         /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "label text-muted-warm", children: "Premium" }),
         /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "display mt-3 text-[clamp(1.6rem,3.4vw,2.2rem)]", children: "Every question. Every mock. All year." }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-2 max-w-md text-[13.5px] leading-relaxed text-muted", children: "Less than ₦3 a day. Cancel-free — one payment covers the full 2027 cycle." }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-2 max-w-md text-[13.5px] leading-relaxed text-muted", children: "About ₦6 a day. Cancel-free — one payment covers the full 2027 cycle." }),
         /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-5 flex items-baseline gap-2", children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "num text-[38px] font-medium leading-none", children: [
-            "₦",
-            yearly ? "1,000" : "200"
-          ] }),
-          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-[13px] text-muted", children: yearly ? "per year" : "per month" })
+          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "num text-[38px] font-medium leading-none", children: "₦2,000" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-[13px] text-muted", children: "per year" })
         ] }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-3 inline-flex rounded-[7px] border border-line p-0.5", children: [
-          { id: true, label: "Yearly · save 58%" },
-          { id: false, label: "Monthly" }
-        ].map((o) => /* @__PURE__ */ jsxRuntimeExports.jsx(
-          "button",
-          {
-            onClick: () => setYearly(o.id),
-            className: cn(
-              "rounded-[5px] px-3 py-1.5 text-[12.5px] font-medium transition-colors",
-              yearly === o.id ? "bg-electric text-white" : "text-muted hover:text-text"
-            ),
-            children: o.label
-          },
-          String(o.id)
-        )) }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-1.5 text-[11.5px] text-muted", children: "One payment for the full 2027 cycle. No renewals to remember." }),
         /* @__PURE__ */ jsxRuntimeExports.jsx("ul", { className: "mt-5 space-y-2", children: PERKS.map((p) => /* @__PURE__ */ jsxRuntimeExports.jsxs("li", { className: "flex items-start gap-2.5 text-[13px]", children: [
           /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "mt-0.5 grid h-4 w-4 shrink-0 place-items-center rounded-full bg-correct/12", children: /* @__PURE__ */ jsxRuntimeExports.jsx(Check, { className: "h-2.5 w-2.5 text-correct" }) }),
           p
@@ -26969,7 +26951,7 @@ function Inner({ signedIn }) {
         ) : /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
           /* @__PURE__ */ jsxRuntimeExports.jsxs(Button, { className: "mt-6 w-full", size: "lg", onClick: pay, loading, children: [
             /* @__PURE__ */ jsxRuntimeExports.jsx(Wallet, { className: "h-4 w-4" }),
-            user?.premium ? "Renew for another year" : "Get account number — ₦1,000"
+            user?.premium ? "Renew for another year" : "Get account number — ₦2,000"
           ] }),
           /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-2.5 text-center text-[11.5px] text-muted", children: "Bank transfer only · an account number appears instantly · unlocks itself when the money lands" })
         ] })
@@ -27456,7 +27438,7 @@ function Pins() {
         children: item ? `Pay ${naira$1(item.price)}` : "Loading…"
       }
     ),
-    /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-2.5 text-center text-[11.5px] text-muted", children: "Paystack · card, transfer or USSD · PIN appears the moment payment confirms" })
+    /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-2.5 text-center text-[11.5px] text-muted", children: "Bank transfer only · PIN appears the moment payment confirms" })
   ] });
 }
 const naira = (n) => `₦${n.toLocaleString("en-NG")}`;
@@ -28621,8 +28603,8 @@ function PrivacyPolicy() {
                   " — our exam-PIN supplier. When you buy a PIN we send only the exam type and the quantity. We do not send them your name, phone or email."
                 ] }),
                 /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
-                  /* @__PURE__ */ jsxRuntimeExports.jsx("b", { className: "text-text", children: "Paystack" }),
-                  " — our payment processor. Card details are typed into Paystack's own page and never touch our servers."
+                  /* @__PURE__ */ jsxRuntimeExports.jsx("b", { className: "text-text", children: "Flutterwave" }),
+                  " — our payment processor. We accept bank transfers only, so no card details are collected at all. Flutterwave sees the amount and a reference, and settles the money into our account."
                 ] }),
                 /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
                   /* @__PURE__ */ jsxRuntimeExports.jsx("b", { className: "text-text", children: "WhatsApp / SMS providers" }),
@@ -28690,7 +28672,7 @@ function TermsOfService() {
               items: [
                 /* @__PURE__ */ jsxRuntimeExports.jsx(jsxRuntimeExports.Fragment, { children: "We never charge above the approved price for a PIN. The price you see at checkout is the price you pay." }),
                 /* @__PURE__ */ jsxRuntimeExports.jsx(jsxRuntimeExports.Fragment, { children: "A PIN, once delivered, is like a used scratch card — it cannot be returned. If a PIN arrives invalid or already used, contact us with your reference and we will query the vendor or replace it." }),
-                /* @__PURE__ */ jsxRuntimeExports.jsx(jsxRuntimeExports.Fragment, { children: "Wallet balances and card payments are processed by Paystack. We do not store your card details." }),
+                /* @__PURE__ */ jsxRuntimeExports.jsx(jsxRuntimeExports.Fragment, { children: "Payments are taken by Flutterwave by bank transfer. We do not collect or store any card details, because no card is ever asked for." }),
                 /* @__PURE__ */ jsxRuntimeExports.jsx(jsxRuntimeExports.Fragment, { children: "PINs are sold for the exam session they are named for and may not be valid indefinitely." })
               ]
             }

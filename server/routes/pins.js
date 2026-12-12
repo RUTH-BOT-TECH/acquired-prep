@@ -7,10 +7,10 @@
  *
  *   1. GET  /pins/catalogue            → live prices (we charge, not the vendor)
  *   2. POST /pins/verify-profile       → for JAMB: confirm candidate name first
- *   3. POST /pins/checkout             → creates order + Paystack checkout URL
+ *   3. POST /pins/checkout             → creates order + Flutterwave checkout URL
  *   4. student pays (transfer / card / USSD)
- *   5. GET  /pins/verify?reference=..  → Paystack confirms, THEN we buy the PIN
- *      (the Paystack webhook runs the same path, so it works even if the
+ *   5. GET  /pins/verify?reference=..  → Flutterwave confirms, THEN we buy the PIN
+ *      (the Flutterwave webhook runs the same path, so it works even if the
  *       student closes the tab)
  *   6. GET  /pins/order?reference=..   → the PIN, serial and all
  *
@@ -249,7 +249,7 @@ router.post(
 
 /**
  * The one place a PIN is ever bought.
- * Callers must already have a Paystack-verified payment for this order.
+ * Callers must already have a Flutterwave-verified payment for this order.
  */
 async function vendOrder(order) {
   if (!order) throw new ApiError(404, 'order not found');

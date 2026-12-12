@@ -35,7 +35,7 @@ const COMPARE = [
   { k: "Explanations", free: "First 5", premium: "Every question" },
   { k: "Subject coverage", free: "4 subjects", premium: "All 25" },
   { k: "Offline packs", free: "—", premium: "All subjects" },
-  { k: "Price", free: "₦0 forever", premium: "₦1,000 / year" },
+  { k: "Price", free: "₦0 forever", premium: "₦2,000 / year" },
 ];
 
 function Inner({ signedIn }: { signedIn: boolean }) {
@@ -43,7 +43,6 @@ function Inner({ signedIn }: { signedIn: boolean }) {
   const { navigate } = useRouter();
   const toast = useToast();
   const [loading, setLoading] = useState(false);
-  const [yearly, setYearly] = useState(true);
   const [pins, setPins] = useState<PinItem[]>([]);
   const [pinsAvailable, setPinsAvailable] = useState<boolean | null>(null);
   // Bank-transfer checkout, shown inline so the student never leaves the page.
@@ -192,33 +191,16 @@ function Inner({ signedIn }: { signedIn: boolean }) {
             Every question. Every mock. All year.
           </h2>
           <p className="mt-2 max-w-md text-[13.5px] leading-relaxed text-muted">
-            Less than ₦3 a day. Cancel-free — one payment covers the full 2027 cycle.
+            About ₦6 a day. Cancel-free — one payment covers the full 2027 cycle.
           </p>
 
           <div className="mt-5 flex items-baseline gap-2">
-            <p className="num text-[38px] font-medium leading-none">
-              ₦{yearly ? "1,000" : "200"}
-            </p>
-            <p className="text-[13px] text-muted">{yearly ? "per year" : "per month"}</p>
+            <p className="num text-[38px] font-medium leading-none">₦2,000</p>
+            <p className="text-[13px] text-muted">per year</p>
           </div>
-
-          <div className="mt-3 inline-flex rounded-[7px] border border-line p-0.5">
-            {[
-              { id: true, label: "Yearly · save 58%" },
-              { id: false, label: "Monthly" },
-            ].map((o) => (
-              <button
-                key={String(o.id)}
-                onClick={() => setYearly(o.id)}
-                className={cn(
-                  "rounded-[5px] px-3 py-1.5 text-[12.5px] font-medium transition-colors",
-                  yearly === o.id ? "bg-electric text-white" : "text-muted hover:text-text"
-                )}
-              >
-                {o.label}
-              </button>
-            ))}
-          </div>
+          <p className="mt-1.5 text-[11.5px] text-muted">
+            One payment for the full 2027 cycle. No renewals to remember.
+          </p>
 
           <ul className="mt-5 space-y-2">
             {PERKS.map((p) => (
@@ -249,7 +231,7 @@ function Inner({ signedIn }: { signedIn: boolean }) {
             <>
               <Button className="mt-6 w-full" size="lg" onClick={pay} loading={loading}>
                 <Wallet className="h-4 w-4" />
-                {user?.premium ? "Renew for another year" : "Get account number — ₦1,000"}
+                {user?.premium ? "Renew for another year" : "Get account number — ₦2,000"}
               </Button>
               <p className="mt-2.5 text-center text-[11.5px] text-muted">
                 Bank transfer only · an account number appears instantly · unlocks itself when the money lands
