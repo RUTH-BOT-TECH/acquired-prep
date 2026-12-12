@@ -18,6 +18,7 @@ import { PinHistory } from "@/pages/PinHistory";
 import Learning, { LessonDetail } from "@/pages/Learning";
 import Exams from "@/pages/Exams";
 import News from "@/pages/News";
+import { PrivacyPolicy, TermsOfService } from "@/pages/Legal";
 
 function NotFound() {
   const { navigate } = useRouter();
@@ -58,8 +59,9 @@ function Routes() {
   if (route === "/forgot-password") return <ForgotPasswordPage />;
   if (route === "/reset-password") return <ResetPasswordPage />;
   if (route === "/dashboard") return <Dashboard />;
-  if (route === "/exams") return <CbtClassic subject="all" />;
-  if (route === "/cbt") return <CbtClassic subject="all" />;
+  // "Exam forms" is the product page; the CBT hall is reached from it at /ctf/all.
+  if (route === "/exams") return <Exams />;
+  if (route === "/cbt" || route === "/ctf/all") return <CbtClassic subject="all" />;
   if (route === "/results") return <Results />;
   if (route === "/profile") return <Profile />;
   if (route === "/bank") return <Bank />;
@@ -68,7 +70,8 @@ function Routes() {
   if (route === "/pins") return <Pins />;
   if (route === "/pins/history") return <PinHistory />;
   if (route === "/news") return <News />;
-  if (route === "/exams") return <Exams />;
+  if (route === "/privacy") return <PrivacyPolicy />;
+  if (route === "/terms") return <TermsOfService />;
   if (route === "/learn") return <Learning />;
 
   // /learn/<lesson-id> — a single lesson

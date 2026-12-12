@@ -70,10 +70,10 @@ function requireReact_production_min() {
     this.refs = D;
     this.updater = e || B;
   }
-  var H = G.prototype = new F();
-  H.constructor = G;
-  C(H, E.prototype);
-  H.isPureReactComponent = true;
+  var H2 = G.prototype = new F();
+  H2.constructor = G;
+  C(H2, E.prototype);
+  H2.isPureReactComponent = true;
   var I = Array.isArray, J = Object.prototype.hasOwnProperty, K = { current: null }, L = { key: true, ref: true, __self: true, __source: true };
   function M(a, b, e) {
     var d, c = {}, k = null, h = null;
@@ -99,7 +99,7 @@ function requireReact_production_min() {
       return b[a2];
     });
   }
-  var P = /\/+/g;
+  var P2 = /\/+/g;
   function Q(a, b) {
     return "object" === typeof a && null !== a && null != a.key ? escape("" + a.key) : b.toString(36);
   }
@@ -120,9 +120,9 @@ function requireReact_production_min() {
             h = true;
         }
     }
-    if (h) return h = a, c = c(h), a = "" === d ? "." + Q(h, 0) : d, I(c) ? (e = "", null != a && (e = a.replace(P, "$&/") + "/"), R(c, b, e, "", function(a2) {
+    if (h) return h = a, c = c(h), a = "" === d ? "." + Q(h, 0) : d, I(c) ? (e = "", null != a && (e = a.replace(P2, "$&/") + "/"), R(c, b, e, "", function(a2) {
       return a2;
-    })) : null != c && (O(c) && (c = N(c, e + (!c.key || h && h.key === c.key ? "" : ("" + c.key).replace(P, "$&/") + "/") + a)), b.push(c)), 1;
+    })) : null != c && (O(c) && (c = N(c, e + (!c.key || h && h.key === c.key ? "" : ("" + c.key).replace(P2, "$&/") + "/") + a)), b.push(c)), 1;
     h = 0;
     d = "" === d ? "." : d + ":";
     if (I(a)) for (var g = 0; g < a.length; g++) {
@@ -385,13 +385,13 @@ function requireScheduler_production_min() {
         b = h(t);
       }
     }
-    function H(a) {
+    function H2(a) {
       B = false;
       G(a);
       if (!A) if (null !== h(r2)) A = true, I(J);
       else {
         var b = h(t);
-        null !== b && K(H, b.startTime - a);
+        null !== b && K(H2, b.startTime - a);
       }
     }
     function J(a, b) {
@@ -416,7 +416,7 @@ function requireScheduler_production_min() {
         if (null !== v) var w = true;
         else {
           var m = h(t);
-          null !== m && K(H, m.startTime - b);
+          null !== m && K(H2, m.startTime - b);
           w = false;
         }
         return w;
@@ -424,9 +424,9 @@ function requireScheduler_production_min() {
         v = null, y = c, z = false;
       }
     }
-    var N = false, O = null, L = -1, P = 5, Q = -1;
+    var N = false, O = null, L = -1, P2 = 5, Q = -1;
     function M() {
-      return exports.unstable_now() - Q < P ? false : true;
+      return exports.unstable_now() - Q < P2 ? false : true;
     }
     function R() {
       if (null !== O) {
@@ -475,7 +475,7 @@ function requireScheduler_production_min() {
       A || z || (A = true, I(J));
     };
     exports.unstable_forceFrameRate = function(a) {
-      0 > a || 125 < a ? console.error("forceFrameRate takes a positive int between 0 and 125, forcing frame rates higher than 125 fps is not supported") : P = 0 < a ? Math.floor(1e3 / a) : 5;
+      0 > a || 125 < a ? console.error("forceFrameRate takes a positive int between 0 and 125, forcing frame rates higher than 125 fps is not supported") : P2 = 0 < a ? Math.floor(1e3 / a) : 5;
     };
     exports.unstable_getCurrentPriorityLevel = function() {
       return y;
@@ -545,7 +545,7 @@ function requireScheduler_production_min() {
       }
       e = c + e;
       a = { id: u++, callback: b, priorityLevel: a, startTime: c, expirationTime: e, sortIndex: -1 };
-      c > d ? (a.sortIndex = c, f(t, a), null === h(r2) && a === h(t) && (B ? (E(L), L = -1) : B = true, K(H, c - d))) : (a.sortIndex = e, f(r2, a), A || z || (A = true, I(J)));
+      c > d ? (a.sortIndex = c, f(t, a), null === h(r2) && a === h(t) && (B ? (E(L), L = -1) : B = true, K(H2, c - d))) : (a.sortIndex = e, f(r2, a), A || z || (A = true, I(J)));
       return a;
     };
     exports.unstable_shouldYield = M;
@@ -2629,7 +2629,7 @@ function requireReactDom_production_min() {
     Sf[Tf] = a.current;
     a.current = b;
   }
-  var Vf = {}, H = Uf(Vf), Wf = Uf(false), Xf = Vf;
+  var Vf = {}, H2 = Uf(Vf), Wf = Uf(false), Xf = Vf;
   function Yf(a, b) {
     var c = a.type.contextTypes;
     if (!c) return Vf;
@@ -2646,11 +2646,11 @@ function requireReactDom_production_min() {
   }
   function $f() {
     E(Wf);
-    E(H);
+    E(H2);
   }
   function ag(a, b, c) {
-    if (H.current !== Vf) throw Error(p(168));
-    G(H, b);
+    if (H2.current !== Vf) throw Error(p(168));
+    G(H2, b);
     G(Wf, c);
   }
   function bg(a, b, c) {
@@ -2663,15 +2663,15 @@ function requireReactDom_production_min() {
   }
   function cg(a) {
     a = (a = a.stateNode) && a.__reactInternalMemoizedMergedChildContext || Vf;
-    Xf = H.current;
-    G(H, a);
+    Xf = H2.current;
+    G(H2, a);
     G(Wf, Wf.current);
     return true;
   }
   function dg(a, b, c) {
     var d = a.stateNode;
     if (!d) throw Error(p(169));
-    c ? (a = bg(a, b, Xf), d.__reactInternalMemoizedMergedChildContext = a, E(Wf), E(H), G(H, a)) : E(Wf);
+    c ? (a = bg(a, b, Xf), d.__reactInternalMemoizedMergedChildContext = a, E(Wf), E(H2), G(H2, a)) : E(Wf);
     G(Wf, c);
   }
   var eg = null, fg = false, gg = false;
@@ -3367,7 +3367,7 @@ function requireReactDom_production_min() {
     Dh.length = 0;
   }
   var Fh = ua.ReactCurrentDispatcher, Gh = ua.ReactCurrentBatchConfig, Hh = 0, M = null, N = null, O = null, Ih = false, Jh = false, Kh = 0, Lh = 0;
-  function P() {
+  function P2() {
     throw Error(p(321));
   }
   function Mh(a, b) {
@@ -3698,7 +3698,7 @@ function requireReactDom_production_min() {
       Cc(a, c);
     }
   }
-  var Rh = { readContext: eh, useCallback: P, useContext: P, useEffect: P, useImperativeHandle: P, useInsertionEffect: P, useLayoutEffect: P, useMemo: P, useReducer: P, useRef: P, useState: P, useDebugValue: P, useDeferredValue: P, useTransition: P, useMutableSource: P, useSyncExternalStore: P, useId: P, unstable_isNewReconciler: false }, Oh = { readContext: eh, useCallback: function(a, b) {
+  var Rh = { readContext: eh, useCallback: P2, useContext: P2, useEffect: P2, useImperativeHandle: P2, useInsertionEffect: P2, useLayoutEffect: P2, useMemo: P2, useReducer: P2, useRef: P2, useState: P2, useDebugValue: P2, useDeferredValue: P2, useTransition: P2, useMutableSource: P2, useSyncExternalStore: P2, useId: P2, unstable_isNewReconciler: false }, Oh = { readContext: eh, useCallback: function(a, b) {
     Th().memoizedState = [a, void 0 === b ? null : b];
     return a;
   }, useContext: eh, useEffect: mi, useImperativeHandle: function(a, b, c) {
@@ -3857,7 +3857,7 @@ function requireReactDom_production_min() {
   function Gi(a, b, c) {
     var d = false, e = Vf;
     var f = b.contextType;
-    "object" === typeof f && null !== f ? f = eh(f) : (e = Zf(b) ? Xf : H.current, d = b.contextTypes, f = (d = null !== d && void 0 !== d) ? Yf(a, e) : Vf);
+    "object" === typeof f && null !== f ? f = eh(f) : (e = Zf(b) ? Xf : H2.current, d = b.contextTypes, f = (d = null !== d && void 0 !== d) ? Yf(a, e) : Vf);
     b = new b(c, f);
     a.memoizedState = null !== b.state && void 0 !== b.state ? b.state : null;
     b.updater = Ei;
@@ -3879,7 +3879,7 @@ function requireReactDom_production_min() {
     e.refs = {};
     kh(a);
     var f = b.contextType;
-    "object" === typeof f && null !== f ? e.context = eh(f) : (f = Zf(b) ? Xf : H.current, e.context = Yf(a, f));
+    "object" === typeof f && null !== f ? e.context = eh(f) : (f = Zf(b) ? Xf : H2.current, e.context = Yf(a, f));
     e.state = a.memoizedState;
     f = b.getDerivedStateFromProps;
     "function" === typeof f && (Di(a, b, f, c), e.state = a.memoizedState);
@@ -4033,7 +4033,7 @@ function requireReactDom_production_min() {
     if (null === a && null !== c || null !== a && a.ref !== c) b.flags |= 512, b.flags |= 2097152;
   }
   function cj(a, b, c, d, e) {
-    var f = Zf(c) ? Xf : H.current;
+    var f = Zf(c) ? Xf : H2.current;
     f = Yf(b, f);
     ch(b, e);
     c = Nh(a, b, c, d, f, e);
@@ -4055,7 +4055,7 @@ function requireReactDom_production_min() {
       var g = b.stateNode, h = b.memoizedProps;
       g.props = h;
       var k = g.context, l = c.contextType;
-      "object" === typeof l && null !== l ? l = eh(l) : (l = Zf(c) ? Xf : H.current, l = Yf(b, l));
+      "object" === typeof l && null !== l ? l = eh(l) : (l = Zf(c) ? Xf : H2.current, l = Yf(b, l));
       var m = c.getDerivedStateFromProps, q = "function" === typeof m || "function" === typeof g.getSnapshotBeforeUpdate;
       q || "function" !== typeof g.UNSAFE_componentWillReceiveProps && "function" !== typeof g.componentWillReceiveProps || (h !== d || k !== l) && Hi(b, g, d, l);
       jh = false;
@@ -4073,7 +4073,7 @@ function requireReactDom_production_min() {
       q = b.pendingProps;
       r2 = g.context;
       k = c.contextType;
-      "object" === typeof k && null !== k ? k = eh(k) : (k = Zf(c) ? Xf : H.current, k = Yf(b, k));
+      "object" === typeof k && null !== k ? k = eh(k) : (k = Zf(c) ? Xf : H2.current, k = Yf(b, k));
       var y = c.getDerivedStateFromProps;
       (m = "function" === typeof y || "function" === typeof g.getSnapshotBeforeUpdate) || "function" !== typeof g.UNSAFE_componentWillReceiveProps && "function" !== typeof g.componentWillReceiveProps || (h !== q || r2 !== k) && Hi(b, g, d, k);
       jh = false;
@@ -4507,7 +4507,7 @@ function requireReactDom_production_min() {
         d = b.stateNode;
         zh();
         E(Wf);
-        E(H);
+        E(H2);
         Eh();
         d.pendingContext && (d.context = d.pendingContext, d.pendingContext = null);
         if (null === a || null === a.child) Gg(b) ? b.flags |= 4 : null === a || a.memoizedState.isDehydrated && 0 === (b.flags & 256) || (b.flags |= 1024, null !== zg && (Fj(zg), zg = null));
@@ -4822,7 +4822,7 @@ function requireReactDom_production_min() {
       case 1:
         return Zf(b.type) && $f(), a = b.flags, a & 65536 ? (b.flags = a & -65537 | 128, b) : null;
       case 3:
-        return zh(), E(Wf), E(H), Eh(), a = b.flags, 0 !== (a & 65536) && 0 === (a & 128) ? (b.flags = a & -65537 | 128, b) : null;
+        return zh(), E(Wf), E(H2), Eh(), a = b.flags, 0 !== (a & 65536) && 0 === (a & 128) ? (b.flags = a & -65537 | 128, b) : null;
       case 5:
         return Bh(b), null;
       case 13:
@@ -5833,7 +5833,7 @@ function requireReactDom_production_min() {
         case 3:
           zh();
           E(Wf);
-          E(H);
+          E(H2);
           Eh();
           break;
         case 5:
@@ -6323,7 +6323,7 @@ function requireReactDom_production_min() {
         var d = b.type;
         ij(a, b);
         a = b.pendingProps;
-        var e = Yf(b, H.current);
+        var e = Yf(b, H2.current);
         ch(b, c);
         e = Nh(null, b, d, a, e, c);
         var f = Sh();
@@ -7458,9 +7458,9 @@ function springGenerator(optionsOrVisualDuration = defaultVisualDuration, bounce
     const decayAt = (rate, t) => Math.exp(t > limit ? (decay - rate) * limit - decay * t : -rate * t);
     const c = { S: 0, F: 0 };
     update = () => {
-      const P = (s.velocity + decay * s.delta) / dampedAngularFreq;
-      c.S = (s.delta + P) / 2;
-      c.F = (s.delta - P) / 2;
+      const P2 = (s.velocity + decay * s.delta) / dampedAngularFreq;
+      c.S = (s.delta + P2) / 2;
+      c.F = (s.delta - P2) / 2;
     };
     resolveSpring = (t) => s.target - c.S * decayAt(slow, t) - c.F * decayAt(fast, t);
     resolveVelocity = (t) => slow * c.S * decayAt(slow, t) + fast * c.F * decayAt(fast, t);
@@ -16862,7 +16862,7 @@ function createLucideIcon(iconDataOrName, iconNode = [], aliases = []) {
   }
   return Component;
 }
-const __iconData$14 = {
+const __iconData$15 = {
   name: "arrow-left",
   size: 24,
   node: [
@@ -16870,9 +16870,9 @@ const __iconData$14 = {
     ["path", { d: "M19 12H5", key: "x3x0zl" }]
   ]
 };
-__iconData$14.node;
-const ArrowLeft = createLucideIcon(__iconData$14);
-const __iconData$13 = {
+__iconData$15.node;
+const ArrowLeft = createLucideIcon(__iconData$15);
+const __iconData$14 = {
   name: "arrow-right",
   size: 24,
   node: [
@@ -16880,9 +16880,9 @@ const __iconData$13 = {
     ["path", { d: "m12 5 7 7-7 7", key: "xquz4c" }]
   ]
 };
-__iconData$13.node;
-const ArrowRight = createLucideIcon(__iconData$13);
-const __iconData$12 = {
+__iconData$14.node;
+const ArrowRight = createLucideIcon(__iconData$14);
+const __iconData$13 = {
   name: "arrow-up-right",
   size: 24,
   node: [
@@ -16890,9 +16890,9 @@ const __iconData$12 = {
     ["path", { d: "M7 17 17 7", key: "1vkiza" }]
   ]
 };
-__iconData$12.node;
-const ArrowUpRight = createLucideIcon(__iconData$12);
-const __iconData$11 = {
+__iconData$13.node;
+const ArrowUpRight = createLucideIcon(__iconData$13);
+const __iconData$12 = {
   name: "badge-check",
   size: 24,
   node: [
@@ -16907,9 +16907,9 @@ const __iconData$11 = {
   ],
   aliases: ["verified"]
 };
-__iconData$11.node;
-const BadgeCheck = createLucideIcon(__iconData$11);
-const __iconData$10 = {
+__iconData$12.node;
+const BadgeCheck = createLucideIcon(__iconData$12);
+const __iconData$11 = {
   name: "bell",
   size: 24,
   node: [
@@ -16923,9 +16923,9 @@ const __iconData$10 = {
     ]
   ]
 };
-__iconData$10.node;
-const Bell = createLucideIcon(__iconData$10);
-const __iconData$$ = {
+__iconData$11.node;
+const Bell = createLucideIcon(__iconData$11);
+const __iconData$10 = {
   name: "book-open-check",
   size: 24,
   node: [
@@ -16940,9 +16940,9 @@ const __iconData$$ = {
     ]
   ]
 };
-__iconData$$.node;
-const BookOpenCheck = createLucideIcon(__iconData$$);
-const __iconData$_ = {
+__iconData$10.node;
+const BookOpenCheck = createLucideIcon(__iconData$10);
+const __iconData$$ = {
   name: "book-open",
   size: 24,
   node: [
@@ -16956,9 +16956,9 @@ const __iconData$_ = {
     ]
   ]
 };
-__iconData$_.node;
-const BookOpen = createLucideIcon(__iconData$_);
-const __iconData$Z = {
+__iconData$$.node;
+const BookOpen = createLucideIcon(__iconData$$);
+const __iconData$_ = {
   name: "bookmark",
   size: 24,
   node: [
@@ -16971,9 +16971,9 @@ const __iconData$Z = {
     ]
   ]
 };
-__iconData$Z.node;
-const Bookmark = createLucideIcon(__iconData$Z);
-const __iconData$Y = {
+__iconData$_.node;
+const Bookmark = createLucideIcon(__iconData$_);
+const __iconData$Z = {
   name: "calendar-days",
   size: 24,
   node: [
@@ -16989,23 +16989,23 @@ const __iconData$Y = {
     ["path", { d: "M16 17h.01", key: "ql8jdd" }]
   ]
 };
-__iconData$Y.node;
-const CalendarDays = createLucideIcon(__iconData$Y);
-const __iconData$X = {
+__iconData$Z.node;
+const CalendarDays = createLucideIcon(__iconData$Z);
+const __iconData$Y = {
   name: "check",
   size: 24,
   node: [["path", { d: "M20 6 9 17l-5-5", key: "1gmf2c" }]]
 };
-__iconData$X.node;
-const Check = createLucideIcon(__iconData$X);
-const __iconData$W = {
+__iconData$Y.node;
+const Check = createLucideIcon(__iconData$Y);
+const __iconData$X = {
   name: "chevron-right",
   size: 24,
   node: [["path", { d: "m9 18 6-6-6-6", key: "mthhwq" }]]
 };
-__iconData$W.node;
-const ChevronRight = createLucideIcon(__iconData$W);
-const __iconData$V = {
+__iconData$X.node;
+const ChevronRight = createLucideIcon(__iconData$X);
+const __iconData$W = {
   name: "circle-check",
   size: 24,
   node: [
@@ -17014,9 +17014,9 @@ const __iconData$V = {
   ],
   aliases: ["check-circle-2"]
 };
-__iconData$V.node;
-const CircleCheck = createLucideIcon(__iconData$V);
-const __iconData$U = {
+__iconData$W.node;
+const CircleCheck = createLucideIcon(__iconData$W);
+const __iconData$V = {
   name: "circle-question-mark",
   size: 24,
   node: [
@@ -17026,9 +17026,9 @@ const __iconData$U = {
   ],
   aliases: ["help-circle", "circle-help"]
 };
-__iconData$U.node;
-const CircleQuestionMark = createLucideIcon(__iconData$U);
-const __iconData$T = {
+__iconData$V.node;
+const CircleQuestionMark = createLucideIcon(__iconData$V);
+const __iconData$U = {
   name: "clipboard-list",
   size: 24,
   node: [
@@ -17046,9 +17046,9 @@ const __iconData$T = {
     ["path", { d: "M8 16h.01", key: "18s6g9" }]
   ]
 };
-__iconData$T.node;
-const ClipboardList = createLucideIcon(__iconData$T);
-const __iconData$S = {
+__iconData$U.node;
+const ClipboardList = createLucideIcon(__iconData$U);
+const __iconData$T = {
   name: "clock",
   size: 24,
   node: [
@@ -17056,9 +17056,9 @@ const __iconData$S = {
     ["path", { d: "M12 6v6l4 2", key: "mmk7yg" }]
   ]
 };
-__iconData$S.node;
-const Clock = createLucideIcon(__iconData$S);
-const __iconData$R = {
+__iconData$T.node;
+const Clock = createLucideIcon(__iconData$T);
+const __iconData$S = {
   name: "credit-card",
   size: 24,
   node: [
@@ -17067,9 +17067,9 @@ const __iconData$R = {
     ["path", { d: "M6 14h2", key: "mk7k0u" }]
   ]
 };
-__iconData$R.node;
-const CreditCard = createLucideIcon(__iconData$R);
-const __iconData$Q = {
+__iconData$S.node;
+const CreditCard = createLucideIcon(__iconData$S);
+const __iconData$R = {
   name: "crown",
   size: 24,
   node: [
@@ -17083,9 +17083,9 @@ const __iconData$Q = {
     ["path", { d: "M5 21h14", key: "11awu3" }]
   ]
 };
-__iconData$Q.node;
-const Crown = createLucideIcon(__iconData$Q);
-const __iconData$P = {
+__iconData$R.node;
+const Crown = createLucideIcon(__iconData$R);
+const __iconData$Q = {
   name: "download",
   size: 24,
   node: [
@@ -17094,9 +17094,9 @@ const __iconData$P = {
     ["path", { d: "m7 10 5 5 5-5", key: "brsn70" }]
   ]
 };
-__iconData$P.node;
-const Download = createLucideIcon(__iconData$P);
-const __iconData$O = {
+__iconData$Q.node;
+const Download = createLucideIcon(__iconData$Q);
+const __iconData$P = {
   name: "eye-off",
   size: 24,
   node: [
@@ -17118,9 +17118,9 @@ const __iconData$O = {
     ["path", { d: "m2 2 20 20", key: "1ooewy" }]
   ]
 };
-__iconData$O.node;
-const EyeOff = createLucideIcon(__iconData$O);
-const __iconData$N = {
+__iconData$P.node;
+const EyeOff = createLucideIcon(__iconData$P);
+const __iconData$O = {
   name: "eye",
   size: 24,
   node: [
@@ -17134,9 +17134,9 @@ const __iconData$N = {
     ["circle", { cx: "12", cy: "12", r: "3", key: "1v7zrd" }]
   ]
 };
-__iconData$N.node;
-const Eye = createLucideIcon(__iconData$N);
-const __iconData$M = {
+__iconData$O.node;
+const Eye = createLucideIcon(__iconData$O);
+const __iconData$N = {
   name: "file-text",
   size: 24,
   node: [
@@ -17153,9 +17153,9 @@ const __iconData$M = {
     ["path", { d: "M16 17H8", key: "z1uh3a" }]
   ]
 };
-__iconData$M.node;
-const FileText = createLucideIcon(__iconData$M);
-const __iconData$L = {
+__iconData$N.node;
+const FileText = createLucideIcon(__iconData$N);
+const __iconData$M = {
   name: "flag",
   size: 24,
   node: [
@@ -17168,9 +17168,9 @@ const __iconData$L = {
     ]
   ]
 };
-__iconData$L.node;
-const Flag = createLucideIcon(__iconData$L);
-const __iconData$K = {
+__iconData$M.node;
+const Flag = createLucideIcon(__iconData$M);
+const __iconData$L = {
   name: "flame",
   size: 24,
   node: [
@@ -17183,9 +17183,9 @@ const __iconData$K = {
     ]
   ]
 };
-__iconData$K.node;
-const Flame = createLucideIcon(__iconData$K);
-const __iconData$J = {
+__iconData$L.node;
+const Flame = createLucideIcon(__iconData$L);
+const __iconData$K = {
   name: "gauge",
   size: 24,
   node: [
@@ -17193,9 +17193,9 @@ const __iconData$J = {
     ["path", { d: "M3.34 19a10 10 0 1 1 17.32 0", key: "19p75a" }]
   ]
 };
-__iconData$J.node;
-const Gauge = createLucideIcon(__iconData$J);
-const __iconData$I = {
+__iconData$K.node;
+const Gauge = createLucideIcon(__iconData$K);
+const __iconData$J = {
   name: "gift",
   size: 24,
   node: [
@@ -17208,9 +17208,9 @@ const __iconData$I = {
     ["rect", { x: "3", y: "7", width: "18", height: "4", rx: "1", key: "1hberx" }]
   ]
 };
-__iconData$I.node;
-const Gift = createLucideIcon(__iconData$I);
-const __iconData$H = {
+__iconData$J.node;
+const Gift = createLucideIcon(__iconData$J);
+const __iconData$I = {
   name: "graduation-cap",
   size: 24,
   node: [
@@ -17225,9 +17225,9 @@ const __iconData$H = {
     ["path", { d: "M6 12.5V16a6 3 0 0 0 12 0v-3.5", key: "1r8lef" }]
   ]
 };
-__iconData$H.node;
-const GraduationCap = createLucideIcon(__iconData$H);
-const __iconData$G = {
+__iconData$I.node;
+const GraduationCap = createLucideIcon(__iconData$I);
+const __iconData$H = {
   name: "grid-3x3",
   size: 24,
   node: [
@@ -17239,9 +17239,9 @@ const __iconData$G = {
   ],
   aliases: ["grid", "grid-3-x-3"]
 };
-__iconData$G.node;
-const Grid3x3 = createLucideIcon(__iconData$G);
-const __iconData$F = {
+__iconData$H.node;
+const Grid3x3 = createLucideIcon(__iconData$H);
+const __iconData$G = {
   name: "info",
   size: 24,
   node: [
@@ -17250,9 +17250,9 @@ const __iconData$F = {
     ["path", { d: "M12 8h.01", key: "e9boi3" }]
   ]
 };
-__iconData$F.node;
-const Info = createLucideIcon(__iconData$F);
-const __iconData$E = {
+__iconData$G.node;
+const Info = createLucideIcon(__iconData$G);
+const __iconData$F = {
   name: "layers",
   size: 24,
   node: [
@@ -17280,9 +17280,9 @@ const __iconData$E = {
   ],
   aliases: ["layers-3"]
 };
-__iconData$E.node;
-const Layers = createLucideIcon(__iconData$E);
-const __iconData$D = {
+__iconData$F.node;
+const Layers = createLucideIcon(__iconData$F);
+const __iconData$E = {
   name: "library-big",
   size: 24,
   node: [
@@ -17297,9 +17297,9 @@ const __iconData$D = {
     ]
   ]
 };
-__iconData$D.node;
-const LibraryBig = createLucideIcon(__iconData$D);
-const __iconData$C = {
+__iconData$E.node;
+const LibraryBig = createLucideIcon(__iconData$E);
+const __iconData$D = {
   name: "list-checks",
   size: 24,
   node: [
@@ -17310,17 +17310,17 @@ const __iconData$C = {
     ["path", { d: "m3 7 2 2 4-4", key: "1obspn" }]
   ]
 };
-__iconData$C.node;
-const ListChecks = createLucideIcon(__iconData$C);
-const __iconData$B = {
+__iconData$D.node;
+const ListChecks = createLucideIcon(__iconData$D);
+const __iconData$C = {
   name: "loader-circle",
   size: 24,
   node: [["path", { d: "M21 12a9 9 0 1 1-6.219-8.56", key: "13zald" }]],
   aliases: ["loader-2"]
 };
-__iconData$B.node;
-const LoaderCircle = createLucideIcon(__iconData$B);
-const __iconData$A = {
+__iconData$C.node;
+const LoaderCircle = createLucideIcon(__iconData$C);
+const __iconData$B = {
   name: "log-out",
   size: 24,
   node: [
@@ -17329,9 +17329,9 @@ const __iconData$A = {
     ["path", { d: "M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4", key: "1uf3rs" }]
   ]
 };
-__iconData$A.node;
-const LogOut = createLucideIcon(__iconData$A);
-const __iconData$z = {
+__iconData$B.node;
+const LogOut = createLucideIcon(__iconData$B);
+const __iconData$A = {
   name: "mail",
   size: 24,
   node: [
@@ -17339,8 +17339,24 @@ const __iconData$z = {
     ["rect", { x: "2", y: "4", width: "20", height: "16", rx: "2", key: "izxlao" }]
   ]
 };
+__iconData$A.node;
+const Mail = createLucideIcon(__iconData$A);
+const __iconData$z = {
+  name: "map-pin",
+  size: 24,
+  node: [
+    [
+      "path",
+      {
+        d: "M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0",
+        key: "1r0f0z"
+      }
+    ],
+    ["circle", { cx: "12", cy: "10", r: "3", key: "ilqhr7" }]
+  ]
+};
 __iconData$z.node;
-const Mail = createLucideIcon(__iconData$z);
+const MapPin = createLucideIcon(__iconData$z);
 const __iconData$y = {
   name: "medal",
   size: 24,
@@ -23450,7 +23466,7 @@ const NAV_ITEMS = [
   {
     id: "ctf",
     label: "CBT practice",
-    href: "/exams",
+    href: "/ctf/all",
     icon: /* @__PURE__ */ jsxRuntimeExports.jsx(MonitorPlay, { className: "h-4 w-4" }),
     badge: "CBT"
   },
@@ -28118,6 +28134,206 @@ function News() {
     ] })
   ] }) });
 }
+const UPDATED = "12 December 2026";
+function Page({ title, intro, children }) {
+  return /* @__PURE__ */ jsxRuntimeExports.jsx(PublicShell, { children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mx-auto max-w-[820px] px-5 pb-20 pt-4 sm:px-8", children: [
+    /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "num text-[11px] uppercase tracking-[0.14em] text-electric", children: "Legal" }),
+    /* @__PURE__ */ jsxRuntimeExports.jsx("h1", { className: "display mt-2 text-[clamp(1.75rem,5vw,2.6rem)] font-semibold leading-tight", children: title }),
+    /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-3 max-w-[62ch] text-[14.5px] leading-relaxed text-muted", children: intro }),
+    /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "mt-2 text-[12px] text-muted", children: [
+      "Last updated ",
+      UPDATED
+    ] }),
+    /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-9 space-y-8 text-[14.5px] leading-relaxed text-text", children }),
+    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-10 rounded-xl border border-line bg-surface p-5", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-2", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx(ShieldCheck, { className: "h-4 w-4 text-electric" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "text-[14px] font-semibold", children: "Questions, or want your data removed?" })
+      ] }),
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "mt-2 text-[13.5px] leading-relaxed text-muted", children: [
+        "Write to ",
+        ORG.parent,
+        " and we will action it. Account deletion removes your profile, practice history and PIN records."
+      ] }),
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("ul", { className: "mt-3 space-y-1.5 text-[13.5px]", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("li", { className: "flex items-start gap-2", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx(Mail, { className: "mt-0.5 h-3.5 w-3.5 shrink-0 text-muted" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("a", { href: `mailto:${ORG.email}`, className: "text-electric hover:underline", children: ORG.email })
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("li", { className: "flex items-start gap-2", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx(Phone, { className: "mt-0.5 h-3.5 w-3.5 shrink-0 text-muted" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: ORG.phone })
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("li", { className: "flex items-start gap-2", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx(MapPin, { className: "mt-0.5 h-3.5 w-3.5 shrink-0 text-muted" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: ORG.address })
+        ] })
+      ] })
+    ] })
+  ] }) });
+}
+function H({ children }) {
+  return /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "display text-[17px] font-semibold sm:text-[18px]", children });
+}
+function P({ children }) {
+  return /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-2.5 text-[14px] leading-relaxed text-muted", children });
+}
+function List({ items }) {
+  return /* @__PURE__ */ jsxRuntimeExports.jsx("ul", { className: "mt-2.5 space-y-1.5", children: items.map((item, i) => /* @__PURE__ */ jsxRuntimeExports.jsxs("li", { className: "flex gap-2.5 text-[14px] leading-relaxed text-muted", children: [
+    /* @__PURE__ */ jsxRuntimeExports.jsx("span", { "aria-hidden": true, className: "mt-[9px] h-1 w-1 shrink-0 rounded-full bg-electric" }),
+    /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: item })
+  ] }, i)) });
+}
+function PrivacyPolicy() {
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs(
+    Page,
+    {
+      title: "Privacy Policy",
+      intro: "ACQUIRED PREP is a study and exam-preparation service run by Acquired Edu Consult. This page explains, in plain language, what we collect when you use it, why we need it, and who else sees it.",
+      children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("section", { children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx(H, { children: "What we collect" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(P, { children: "Only what the service needs to work:" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(
+            List,
+            {
+              items: [
+                /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
+                  /* @__PURE__ */ jsxRuntimeExports.jsx("b", { className: "text-text", children: "Name, phone number and (optionally) email." }),
+                  " Your phone identifies your account, receives exam PINs by WhatsApp where possible, and lets you recover access."
+                ] }),
+                /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
+                  /* @__PURE__ */ jsxRuntimeExports.jsx("b", { className: "text-text", children: "Password." }),
+                  " Stored as a one-way hash. Nobody at Acquired Edu Consult can read it."
+                ] }),
+                /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
+                  /* @__PURE__ */ jsxRuntimeExports.jsx("b", { className: "text-text", children: "Practice activity." }),
+                  " Answers you submit, scores, timings, streaks and mock results — this is what makes progress tracking and the leaderboard work."
+                ] }),
+                /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
+                  /* @__PURE__ */ jsxRuntimeExports.jsx("b", { className: "text-text", children: "Pin orders." }),
+                  " Which exam PIN you bought, when, and the reference returned by our PIN supplier, so we can resolve delivery problems."
+                ] })
+              ]
+            }
+          ),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(P, { children: "We do not ask for your date of birth, home address, BVN, bank card details, JAMB registration number or your JAMB profile code. We do not buy data about you from anyone else." })
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("section", { children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx(H, { children: "Signing in with Google" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(P, { children: "If you use the “Continue with Google” button, Google tells us your name, email address and a stable account identifier, and confirms the email is verified. We never receive your Google password. We use that email to create or find your ACQUIRED PREP account, and we then ask for a phone number once because the rest of the service is built around it. You can keep using a phone number and password instead if you prefer." })
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("section", { children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx(H, { children: "Who else sees your information" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(P, { children: "We keep the list short and specific:" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(
+            List,
+            {
+              items: [
+                /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
+                  /* @__PURE__ */ jsxRuntimeExports.jsx("b", { className: "text-text", children: "Vtunaija" }),
+                  " — our exam-PIN supplier. When you buy a PIN we send only the exam type and the quantity. We do not send them your name, phone or email."
+                ] }),
+                /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
+                  /* @__PURE__ */ jsxRuntimeExports.jsx("b", { className: "text-text", children: "Paystack" }),
+                  " — our payment processor. Card details are typed into Paystack's own page and never touch our servers."
+                ] }),
+                /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
+                  /* @__PURE__ */ jsxRuntimeExports.jsx("b", { className: "text-text", children: "WhatsApp / SMS providers" }),
+                  " — to deliver your PIN and welcome message, we pass on your phone number."
+                ] }),
+                /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
+                  /* @__PURE__ */ jsxRuntimeExports.jsx("b", { className: "text-text", children: "Supabase and Vercel" }),
+                  " — our database and hosting providers, who store the data described above on our behalf."
+                ] }),
+                /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
+                  /* @__PURE__ */ jsxRuntimeExports.jsx("b", { className: "text-text", children: "Google" }),
+                  " — only if you choose to sign in with Google, and only to verify that identity."
+                ] })
+              ]
+            }
+          ),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(P, { children: "We do not sell your data, we do not share it with advertisers, and we do not post or message anyone on your behalf." })
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("section", { children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx(H, { children: "Where it is stored and for how long" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(P, { children: "Your account data lives in a managed PostgreSQL database (Supabase) and the application runs on Vercel. Sign-in sessions expire automatically and are not kept indefinitely. Practice records are kept for as long as your account exists so your history and streaks stay intact. Ask us to delete your account and we remove your profile, practice history and PIN records." })
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("section", { children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx(H, { children: "People under 18" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(P, { children: "Most people preparing for JAMB, WAEC and NECO are under 18, so we designed for that: we collect the minimum, we run no advertising, and we do not build behavioural profiles for marketing. If you are under 13, please use the service with a parent or guardian." })
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("section", { children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx(H, { children: "Your rights" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs(P, { children: [
+            "You can ask us to show you what we hold, correct it, or delete it. Write to",
+            " ",
+            ORG.email,
+            " and we will respond. If you signed up with Google you can still set a password and sign in without Google at any time."
+          ] })
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("section", { children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx(H, { children: "Changes to this policy" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(P, { children: "If we change how the service handles data, this page changes with it and the date at the top moves. Continuing to use ACQUIRED PREP after a change means you accept the updated policy." })
+        ] })
+      ]
+    }
+  );
+}
+function TermsOfService() {
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs(
+    Page,
+    {
+      title: "Terms of Service",
+      intro: "These terms cover your use of ACQUIRED PREP, the practice platform and the exam PIN service operated by Acquired Edu Consult. By creating an account you accept them.",
+      children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("section", { children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx(H, { children: "Your account" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(P, { children: "Give accurate details and keep your password private. You are responsible for activity on your account. One account per person — shared or resold accounts may be suspended. Tell us immediately if you think someone else has access." })
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("section", { children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx(H, { children: "Practice questions and results" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(P, { children: "Our question bank draws on past-examination material and original explanations. We work to keep it accurate, but we do not guarantee that any question, answer or explanation matches an official marking scheme, and past questions are not a prediction of what will appear in your exam. Scores you see here are practice indicators, not official results." })
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("section", { children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx(H, { children: "Exam PINs" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(P, { children: "PINs are supplied through Vtunaija, a third-party vendor, and are subject to that vendor's availability." }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(
+            List,
+            {
+              items: [
+                /* @__PURE__ */ jsxRuntimeExports.jsx(jsxRuntimeExports.Fragment, { children: "We never charge above the approved price for a PIN. The price you see at checkout is the price you pay." }),
+                /* @__PURE__ */ jsxRuntimeExports.jsx(jsxRuntimeExports.Fragment, { children: "A PIN, once delivered, is like a used scratch card — it cannot be returned. If a PIN arrives invalid or already used, contact us with your reference and we will query the vendor or replace it." }),
+                /* @__PURE__ */ jsxRuntimeExports.jsx(jsxRuntimeExports.Fragment, { children: "Wallet balances and card payments are processed by Paystack. We do not store your card details." }),
+                /* @__PURE__ */ jsxRuntimeExports.jsx(jsxRuntimeExports.Fragment, { children: "PINs are sold for the exam session they are named for and may not be valid indefinitely." })
+              ]
+            }
+          )
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("section", { children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx(H, { children: "Acceptable use" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(P, { children: "Use ACQUIRED PREP to study. Do not scrape or copy the question bank, attempt to break or overload the service, resell access or PINs, or use the platform to cheat in a live examination. We may suspend accounts that do." })
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("section", { children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx(H, { children: "Availability" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(P, { children: "We aim to keep the service running, but it depends on third parties — hosting, database, PIN vendor, payment processor and messaging. We may take it down briefly for maintenance, and we are not liable for losses caused by an outage, a missed exam date or a vendor failure. Your statutory rights are not affected." })
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("section", { children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx(H, { children: "Content and ownership" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(P, { children: "The ACQUIRED PREP name, design and question bank belong to Acquired Edu Consult. You may use the material for your own study; you may not republish it commercially." })
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("section", { children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx(H, { children: "Ending your use" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(P, { children: "You can stop using the service at any time and ask us to delete your account. We may suspend or close an account that breaches these terms, and where money is involved we will settle any undisputed balance first." })
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("section", { children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx(H, { children: "Governing law" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(P, { children: "These terms are governed by the laws of the Federal Republic of Nigeria, and disputes fall to the courts of Anambra State." })
+        ] })
+      ]
+    }
+  );
+}
 function NotFound() {
   const { navigate } = useRouter();
   return /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "grid min-h-screen place-items-center bg-bg px-5", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "w-full max-w-md text-center", children: [
@@ -28140,8 +28356,8 @@ function Routes() {
   if (route === "/forgot-password") return /* @__PURE__ */ jsxRuntimeExports.jsx(ForgotPasswordPage, {});
   if (route === "/reset-password") return /* @__PURE__ */ jsxRuntimeExports.jsx(ResetPasswordPage, {});
   if (route === "/dashboard") return /* @__PURE__ */ jsxRuntimeExports.jsx(Dashboard, {});
-  if (route === "/exams") return /* @__PURE__ */ jsxRuntimeExports.jsx(CbtClassic, { subject: "all" });
-  if (route === "/cbt") return /* @__PURE__ */ jsxRuntimeExports.jsx(CbtClassic, { subject: "all" });
+  if (route === "/exams") return /* @__PURE__ */ jsxRuntimeExports.jsx(Exams, {});
+  if (route === "/cbt" || route === "/ctf/all") return /* @__PURE__ */ jsxRuntimeExports.jsx(CbtClassic, { subject: "all" });
   if (route === "/results") return /* @__PURE__ */ jsxRuntimeExports.jsx(Results, {});
   if (route === "/profile") return /* @__PURE__ */ jsxRuntimeExports.jsx(Profile, {});
   if (route === "/bank") return /* @__PURE__ */ jsxRuntimeExports.jsx(Bank, {});
@@ -28150,7 +28366,8 @@ function Routes() {
   if (route === "/pins") return /* @__PURE__ */ jsxRuntimeExports.jsx(Pins, {});
   if (route === "/pins/history") return /* @__PURE__ */ jsxRuntimeExports.jsx(PinHistory, {});
   if (route === "/news") return /* @__PURE__ */ jsxRuntimeExports.jsx(News, {});
-  if (route === "/exams") return /* @__PURE__ */ jsxRuntimeExports.jsx(Exams, {});
+  if (route === "/privacy") return /* @__PURE__ */ jsxRuntimeExports.jsx(PrivacyPolicy, {});
+  if (route === "/terms") return /* @__PURE__ */ jsxRuntimeExports.jsx(TermsOfService, {});
   if (route === "/learn") return /* @__PURE__ */ jsxRuntimeExports.jsx(Learning, {});
   const lesson = matchPath("/learn/:id", route);
   if (lesson) return /* @__PURE__ */ jsxRuntimeExports.jsx(LessonDetail, { id: decodeURIComponent(lesson.id) });

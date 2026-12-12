@@ -22,7 +22,7 @@ export const NAV_ITEMS: NavItem[] = [
   {
     id: "ctf",
     label: "CBT practice",
-    href: "/exams",
+    href: "/ctf/all",
     icon: <MonitorPlay className="h-4 w-4" />,
     badge: "CBT",
   },

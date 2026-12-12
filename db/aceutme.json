@@ -95,6 +95,22 @@
       "session": {},
       "created_at": "2026-12-12T08:26:10.886Z",
       "updated_at": "2026-12-12T08:26:10.886Z"
+    },
+    "2348064528840": {
+      "phone": "2348064528840",
+      "name": "Google Tester",
+      "score": 0,
+      "streak": 0,
+      "longest_streak": 0,
+      "last_answer_date": null,
+      "subjects": [
+        "English"
+      ],
+      "premium_until": null,
+      "is_banned": false,
+      "session": {},
+      "created_at": "2026-12-12T08:29:35.505Z",
+      "updated_at": "2026-12-12T08:29:35.505Z"
     }
   },
   "answers": [],
@@ -152,6 +168,14 @@
       "password": "scrypt$fec04f8bcb9a8dbc31fa763c2b11eb7f$8e9d77eef8645004ba4a497b0cee1dec7cf7b8ffc445f49b111e97fa7285cc53b50bd146df667992420f63d3ff11e46a741b970556f2d8fa2bdf660b0ccb895e",
       "created_at": "2026-12-12T08:26:10.941Z",
       "updated_at": "2026-12-12T08:26:10.941Z"
+    },
+    "2348064528840": {
+      "phone": "2348064528840",
+      "email": "gt1797064175489@gmail.com",
+      "username": null,
+      "password": "scrypt$b67fa5d39c28ca7dea0295efe65b7ae5$d25cacfe83bf731e3ad87dfd74939df41251049ec4b9b9afef1deccd5ca3f95c9907e2003a2d83e9fd9cc6651a8dd3ff6965298c550c31cd7651469fd14ba32e",
+      "created_at": "2026-12-12T08:29:35.556Z",
+      "updated_at": "2026-12-12T08:29:35.556Z"
     }
   },
   "sessions": {
@@ -190,6 +214,12 @@
       "phone": "2348032755694",
       "expires_at": "2027-01-11T08:26:10.948Z",
       "created_at": "2026-12-12T08:26:10.948Z"
+    },
+    "xj362FTzeO6rsxGZm6TtfVP_E0CuvRYDnyYBcpqrN4E": {
+      "token": "xj362FTzeO6rsxGZm6TtfVP_E0CuvRYDnyYBcpqrN4E",
+      "phone": "2348064528840",
+      "expires_at": "2027-01-11T08:29:35.560Z",
+      "created_at": "2026-12-12T08:29:35.560Z"
     }
   },
   "pinOrders": {}
