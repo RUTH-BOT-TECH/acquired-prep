@@ -209,9 +209,33 @@ class PgStore {
       // it. SCHEMA only runs on an empty database, and this one is not empty —
       // which is exactly how the first version of password reset shipped and
       // then answered 500 on every request.
+      // Loudly, not quietly. The first version of this swallowed the error into
+      // a console.warn, and the feature then answered 500 in production for an
+      // hour while every local test passed — the app's database role here has
+      // no CREATE permission, so the migration never ran. A migration that
+      // fails must say so at error level with the reason, because the symptom
+      // (a 500 on one endpoint) looks nothing like the cause.
+      await this.pool.query(RESET_TOKENS_DDL).catch((err) => {
+        console.error(
+          '[pg] reset_tokens NOT created — password reset will fail until this ' +
+            'table exists. Apply it as the database owner. Reason:',
+          err.message
+        );
+      });
+
+      // Verify, rather than trust the attempt. If the table is missing we still
+      // boot — the rest of the app must not go down for one endpoint — but the
+      // next person reading the logs sees why a reset failed.
       await this.pool
-        .query(RESET_TOKENS_DDL)
-        .catch((err) => console.warn('[pg] reset_tokens migration skipped:', err.message));
+        .query(
+          `SELECT to_regclass('public.reset_tokens') AS present`
+        )
+        .then((r) => {
+          if (!r.rows[0] || !r.rows[0].present) {
+            console.error('[pg] reset_tokens is absent after migration — password reset cannot work');
+          }
+        })
+        .catch(() => undefined);
     }
     // keep cold starts fast when the instance was suspended (Neon free tier)
     this._warm = this.pool.query('SELECT 1').catch(() => {});
