@@ -2,12 +2,17 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import "./index.css";
 import App from "./App";
+import { startUpdateWatcher } from "./lib/appUpdate";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <App />
   </StrictMode>
 );
+
+// A phone resumed from the background keeps the old page and never asks for
+// the new one. This reloads once when the server has moved to a new build.
+if (import.meta.env.PROD) startUpdateWatcher();
 
 // PWA: the worker makes the app open with no connection and keeps the
 // question packs cached. It never touches API calls.

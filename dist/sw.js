@@ -17,6 +17,9 @@ const PACK_CACHE = `${VERSION}-packs`;
 
 /** Anything that must never be served from cache, ever. */
 const NEVER = [
+  // the build identity itself — asking it must always reach the server,
+  // otherwise the updater compares the new build against a cached answer
+  '/build',
   '/auth',
   '/answer',
   '/user',

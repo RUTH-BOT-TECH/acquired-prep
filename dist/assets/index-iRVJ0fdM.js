@@ -28643,9 +28643,54 @@ function App() {
     /* @__PURE__ */ jsxRuntimeExports.jsx(Routes, {})
   ] }) }) });
 }
+const RELOAD_KEY = "acquired-update-reloaded-at";
+const MIN_RELOAD_GAP_MS = 3e4;
+let bootBuild = null;
+async function serverBuild() {
+  try {
+    const res = await fetch(`/build?t=${Date.now()}`, { cache: "no-store" });
+    if (!res.ok) return null;
+    const body = await res.json();
+    return body.build ?? null;
+  } catch {
+    return null;
+  }
+}
+function recentlyReloaded() {
+  try {
+    const at2 = Number(sessionStorage.getItem(RELOAD_KEY) || 0);
+    return Date.now() - at2 < MIN_RELOAD_GAP_MS;
+  } catch {
+    return false;
+  }
+}
+async function checkForUpdate(watched) {
+  if (recentlyReloaded()) return;
+  const current = await serverBuild();
+  if (!current || current === watched || current === "unknown") return;
+  try {
+    sessionStorage.setItem(RELOAD_KEY, String(Date.now()));
+  } catch {
+  }
+  window.location.reload();
+}
+function startUpdateWatcher() {
+  if (bootBuild !== null) return;
+  void (async () => {
+    bootBuild = await serverBuild();
+    if (!bootBuild) return;
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") void checkForUpdate(bootBuild);
+    });
+    window.setInterval(() => {
+      if (document.visibilityState === "visible") void checkForUpdate(bootBuild);
+    }, 5 * 6e4);
+  })();
+}
 clientExports.createRoot(document.getElementById("root")).render(
   /* @__PURE__ */ jsxRuntimeExports.jsx(reactExports.StrictMode, { children: /* @__PURE__ */ jsxRuntimeExports.jsx(App, {}) })
 );
+startUpdateWatcher();
 if ("serviceWorker" in navigator && true) {
   window.addEventListener("load", () => {
     navigator.serviceWorker.register("/sw.js").then((reg) => {

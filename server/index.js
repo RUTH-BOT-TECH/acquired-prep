@@ -89,21 +89,29 @@ function createApp() {
   const publicDir = path.resolve(__dirname, '..', 'public');
   const dataDir = path.resolve(__dirname, '..', 'data');
 
-  // Build identity. app.js exposes it as Ace.BUILD so any page can show which
-  // deploy it is actually running — the fastest way to tell "cached old copy"
-  // from "this deploy is broken".
+  // Build identity. The cached pages use it to tell "cached old copy" from
+  // "this deploy is broken".
   const BUILD_ID = (() => {
     // Prefer the bundle's own identity: it is the thing that actually changes
     // between deploys, and it stays identical on every cold start. File mtimes
-    // are useless here — unpacking the bundle resets them.
+    // are useless here — unpacking the bundle resets them, and the source
+    // files carry a fixed 2018 timestamp, which is what this used to report.
     if (config.bundleSha) return String(config.bundleSha).slice(0, 12);
+    try {
+      const html = fs.readFileSync(path.join(publicDir, '..', 'dist', 'index.html'), 'utf8');
+      const m = html.match(/assets\/index-([A-Za-z0-9_-]+)\.js/);
+      if (m) return m[1];
+    } catch { /* fall through to mtime */ }
     try {
       const st = fs.statSync(path.join(publicDir, 'css', 'app.css'));
       return new Date(st.mtimeMs).toISOString().slice(0, 16).replace('T', ' ');
     } catch { return 'unknown'; }
   })();
 
-  app.get('/build', (_req, res) => res.json({ ok: true, build: BUILD_ID, sw: 'aceutme-v4' }));
+  app.get('/build', (_req, res) => {
+    res.set('Cache-Control', 'no-store');
+    res.json({ ok: true, build: BUILD_ID, sw: 'acquired-v1' });
+  });
 
   app.get('/health', (_req, res) => {
     const stats = questions.getStats();
@@ -174,7 +182,7 @@ function createApp() {
 
   // PWA: the service worker must be served from the root scope
   app.get('/sw.js', (_req, res) => {
-    res.set('Cache-Control', 'no-cache');
+    res.set('Cache-Control', 'no-cache, no-store, must-revalidate');
     res.type('application/javascript');
     // dist first (a fresh build), then public/ (local dev)
     const distSw = path.join(process.env.DIST_DIR || path.resolve(__dirname, '..', 'dist'), 'sw.js');
@@ -192,9 +200,22 @@ function createApp() {
   // Everything else that is not an API call belongs to the React router.
   // Hash routing means the server only ever sees "/", but deep links and
   // crawlers still get the app shell.
+  //
+  // This shell must NEVER be cached. It is the one file that points at the
+  // current hashed bundle: if a phone holds an old copy, it happily loads an
+  // old index-<hash>.js that still exists on the CDN, and the app looks
+  // stale even though the deploy succeeded. Vercel's default here is
+  // `public, max-age=0` with a strong ETag, which lets a mobile browser
+  // reuse its stored copy without asking — that is the "I updated it but my
+  // phone still shows the old thing" report. Send explicit no-store so the
+  // only cache in the path is the service worker, which fetches network-first.
   if (hasDist) {
     app.get('*', (req, res, next) => {
       if (req.path.startsWith('/api') || /\.[a-z0-9]+$/i.test(req.path)) return next();
+      res.set('Cache-Control', 'no-cache, no-store, must-revalidate');
+      res.set('Pragma', 'no-cache');
+      res.set('Expires', '0');
+      res.set('X-Ace-Build', BUILD_ID);
       res.sendFile(path.join(distDir, 'index.html'));
     });
   }
