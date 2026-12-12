@@ -12,6 +12,22 @@ try {
   PgPool = null;
 }
 
+/**
+ * Password reset tokens, created on every boot rather than only on an empty
+ * database. Stored hashed: anyone who reads this table still cannot use the
+ * tokens, and the raw value only ever exists in the email.
+ */
+const RESET_TOKENS_DDL = `
+CREATE TABLE IF NOT EXISTS reset_tokens (
+  token_hash TEXT PRIMARY KEY,
+  phone      TEXT NOT NULL,
+  expires_at TIMESTAMPTZ NOT NULL,
+  used_at    TIMESTAMPTZ,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS reset_tokens_phone_idx ON reset_tokens (phone);
+`;
+
 const SCHEMA = `
 CREATE TABLE IF NOT EXISTS users (
   phone            TEXT PRIMARY KEY,
@@ -70,16 +86,6 @@ CREATE TABLE IF NOT EXISTS sessions (
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
--- Password reset tokens. Stored hashed: anyone who reads this table still
--- cannot use the tokens, and the raw value only ever exists in the email.
-CREATE TABLE IF NOT EXISTS reset_tokens (
-  token_hash TEXT PRIMARY KEY,
-  phone      TEXT NOT NULL,
-  expires_at TIMESTAMPTZ NOT NULL,
-  used_at    TIMESTAMPTZ,
-  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
-);
-CREATE INDEX IF NOT EXISTS reset_tokens_phone_idx ON reset_tokens (phone);
 CREATE INDEX IF NOT EXISTS sessions_phone_idx ON sessions (phone);
 
 CREATE TABLE IF NOT EXISTS mock_exams (
@@ -198,6 +204,14 @@ class PgStore {
           'CREATE UNIQUE INDEX IF NOT EXISTS credentials_username_idx ON credentials (lower(username)) WHERE username IS NOT NULL'
         )
         .catch((err) => console.warn('[pg] username index skipped:', err.message));
+
+      // Added after launch, so it will never exist on a database that predates
+      // it. SCHEMA only runs on an empty database, and this one is not empty —
+      // which is exactly how the first version of password reset shipped and
+      // then answered 500 on every request.
+      await this.pool
+        .query(RESET_TOKENS_DDL)
+        .catch((err) => console.warn('[pg] reset_tokens migration skipped:', err.message));
     }
     // keep cold starts fast when the instance was suspended (Neon free tier)
     this._warm = this.pool.query('SELECT 1').catch(() => {});
