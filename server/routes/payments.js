@@ -1,30 +1,33 @@
 'use strict';
 
 /**
- * Paystack premium upgrade (₦1,000 / year, unlimited questions + full explanations).
+ * Premium upgrade (₦1,000 / year, unlimited questions + full explanations).
+ * Payments run through Flutterwave Standard Checkout.
  *
- * POST /payment/initiate   { phone }                    → Paystack checkout URL
- * GET  /payment/verify?reference=...                    → verify + activate premium
- * POST /payment/webhook                                → Paystack server webhook
- * GET  /payment/status?phone=...                       → is this student premium?
+ * POST /payment/initiate   { phone, email? }             → hosted checkout link
+ * GET  /payment/verify?tx_ref=...&transaction_id=...     → verify + activate
+ * POST /payment/verify     { tx_ref } or { trxref }      → same, for the bot
+ * POST /payment/webhook                                  → server-to-server trigger
+ * GET  /payment/status?phone=...                         → is this student premium?
  *
- * With PAYSTACK_SECRET_KEY unset the routes still respond usefully in
- * "manual mode": they hand back the public payment link so the bot can send it
- * to students while the account is being verified.
+ * The rule that matters: nothing is ever activated from the redirect back
+ * from checkout. Flutterwave's redirect is a URL a student can edit. Every
+ * path here calls gateway.confirm() first, which re-queries Flutterwave and
+ * checks status, amount, currency and reference.
  */
-const crypto = require('node:crypto');
 const express = require('express');
 const { wrap, ApiError } = require('../middleware/error');
 const { getStore } = require('../store');
 const scoring = require('../lib/scoring');
 const config = require('../config');
+const gateway = require('../lib/paymentGateway');
 const { normalisePhone, prettyPhone } = require('../lib/utils');
 
 const router = express.Router();
 
 const naira = config.premiumPriceKobo / 100;
 
-async function activatePremium(phone, reference, amount) {
+async function activatePremium(phone, reference, paidKobo) {
   const store = await getStore();
   const today = scoring.lagosDate();
   let user = await store.getUser(phone);
@@ -49,9 +52,9 @@ async function activatePremium(phone, reference, amount) {
   await store.savePayment({
     reference,
     phone,
-    amount: Number(amount || config.premiumPriceKobo),
+    amount: Number(paidKobo || config.premiumPriceKobo),
     status: 'success',
-    channel: 'paystack',
+    channel: 'flutterwave',
     paid_at: new Date().toISOString(),
   });
 
@@ -63,168 +66,188 @@ router.post(
   wrap(async (req, res) => {
     const body = req.body || {};
     const phone = normalisePhone(body.phone);
-    const email = body.email || `student-${phone}@aceutme.app`;
+    const email = body.email || `student-${phone}@acquiredprep.app`;
 
-    if (!config.paystackSecretKey) {
+    if (!gateway.configured()) {
       return res.status(503).json({
         ok: false,
-        error: 'payments not configured yet',
-        manual_link: config.paystackPublicKey
-          ? `https://paystack.com/pay/${config.paystackPublicKey}`
-          : 'https://paystack.com/pay/your-aceutme-page',
-        note: 'Set PAYSTACK_SECRET_KEY to enable automatic activation.',
+        error: 'payments are not configured yet',
+        note: 'Set FLW_SECRET_KEY and FLW_REDIRECT_URL to enable checkout.',
         price: naira,
       });
     }
 
-    const reference = `aceutme_${phone.slice(-6)}_${Date.now()}`;
+    const txRef = gateway.makeReference('premium');
     const store = await getStore();
+
+    // Stored before the student is sent anywhere, so a webhook that lands
+    // before they return still knows who and how much.
     await store.savePayment({
-      reference,
+      reference: txRef,
       phone,
       amount: config.premiumPriceKobo,
       status: 'pending',
+      channel: 'flutterwave',
       created_at: new Date().toISOString(),
     });
 
-    const resp = await fetch('https://api.paystack.co/transaction/initialize', {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${config.paystackSecretKey}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
+    let checkout;
+    try {
+      checkout = await gateway.createCheckout({
+        amountKobo: config.premiumPriceKobo,
+        txRef,
         email,
+        phone,
+        purpose: 'ACQUIRED PREP Premium (1 year)',
+        meta: { phone, product: 'premium', days: config.premiumDays },
+      });
+    } catch (err) {
+      await store.savePayment({
+        reference: txRef,
+        phone,
         amount: config.premiumPriceKobo,
-        reference,
-        currency: 'NGN',
-        callback_url: config.paystackCallbackUrl || undefined,
-        metadata: {
-          phone,
-          product: 'ACQUIRED PREP Premium (1 year)',
-          cancel_action: 'Student cancelled checkout',
-        },
-      }),
-    });
-
-    const json = await resp.json();
-    if (!resp.ok || !json.status) {
-      throw new ApiError(502, 'paystack could not create a checkout', json.message);
+        status: 'failed',
+        channel: 'flutterwave',
+      });
+      throw new ApiError(502, 'could not create a checkout', err.message);
     }
 
     res.json({
       ok: true,
       message: `ACQUIRED PREP Premium — ₦${naira} for 1 year of unlimited practice`,
-      reference,
-      authorization_url: json.data.authorization_url,
-      access_code: json.data.access_code,
+      reference: txRef,
+      authorization_url: checkout.link,
     });
   })
 );
 
-async function verifyReference(reference) {
-    if (!reference) throw new ApiError(400, 'reference is required');
-    if (!config.paystackSecretKey) throw new ApiError(503, 'payments not configured yet');
+/**
+ * Verify and activate. Accepts either the Flutterwave transaction id (the
+ * precise path) or just the tx_ref (the path a webhook leaves us with).
+ */
+async function verifyPayment({ txRef, transactionId }) {
+  if (!gateway.configured()) throw new ApiError(503, 'payments are not configured yet');
+  if (!txRef && !transactionId) throw new ApiError(400, 'tx_ref or transaction_id is required');
 
-    const store = await getStore();
-    const stored = await store.getPayment(reference);
+  const store = await getStore();
+  const stored = txRef ? await store.getPayment(txRef) : null;
+  const reference = txRef || stored?.reference;
 
-    const resp = await fetch(
-      `https://api.paystack.co/transaction/verify/${encodeURIComponent(reference)}`,
-      { headers: { Authorization: `Bearer ${config.paystackSecretKey}` } }
-    );
-    const json = await resp.json();
-    const data = json?.data;
-    if (!resp.ok || !json.status || !data) {
-      throw new ApiError(502, 'could not verify payment with paystack');
-    }
+  const result = await gateway.confirm({
+    txRef: reference,
+    transactionId,
+    expectedKobo: stored?.amount ?? config.premiumPriceKobo,
+  });
 
-    const phone = stored?.phone || data.metadata?.phone;
-    if (!phone) throw new ApiError(400, 'unknown payment reference');
+  if (!result.paid) {
+    const err = new ApiError(402, 'payment was not successful');
+    err.details = { paid: false, reason: result.reason };
+    throw err;
+  }
 
-    if (data.status !== 'success') {
-      const err = new ApiError(402, 'payment was not successful');
-      err.details = { paid: false, status: data.status };
-      throw err;
-    }
+  // The student's phone: our own record first, Flutterwave's meta second.
+  const phone = stored?.phone || result.tx?.meta?.phone || normalisePhone(result.tx?.customer?.phonenumber);
+  if (!phone) throw new ApiError(400, 'unknown payment reference');
 
-    const already = stored?.status === 'success';
-    if (!already) await activatePremium(phone, reference, data.amount);
+  const already = stored?.status === 'success';
+  if (!already) await activatePremium(phone, reference, result.paidKobo);
 
-    const user = await (await getStore()).getUser(phone);
-    return {
-      ok: true,
-      paid: true,
-      newlyActivated: !already,
-      premiumDays: config.premiumDays,
-      premiumUntil: user?.premium_until,
-      message: `✅ Payment confirmed. Welcome to ACQUIRED PREP Premium, ${user?.name || prettyPhone(phone)}!`,
-    };
+  const user = await (await getStore()).getUser(phone);
+  return {
+    ok: true,
+    paid: true,
+    newlyActivated: !already,
+    premiumDays: config.premiumDays,
+    premiumUntil: user?.premium_until,
+    message: `✅ Payment confirmed. Welcome to ACQUIRED PREP Premium, ${user?.name || prettyPhone(phone)}!`,
+  };
 }
 
-/** GET /payment/verify?reference=... — web-friendly */
+/**
+ * GET /payment/verify — the page Flutterwave sends the student back to.
+ * Flutterwave appends ?status, ?tx_ref and ?transaction_id. We ignore
+ * ?status entirely: it is a query parameter on a URL the student controls.
+ */
 router.get(
   '/payment/verify',
   wrap(async (req, res) => {
-    res.json(await verifyReference(String(req.query.reference || '').trim()));
+    const q = req.query || {};
+    res.json(
+      await verifyPayment({
+        txRef: String(q.tx_ref || q.trxref || '').trim() || undefined,
+        transactionId: String(q.transaction_id || '').trim() || undefined,
+      })
+    );
   })
 );
 
-/**
- * POST /payment/verify — the endpoint the WhatsApp bot calls.
- * Body: { reference } or { phone, reference } (phone is only used if the
- * reference is unknown so support can search for it).
- */
+/** POST /payment/verify — what the WhatsApp bot calls. */
 router.post(
   '/payment/verify',
   wrap(async (req, res) => {
     const body = req.body || {};
-    const reference = String(body.reference || body.trxref || '').trim();
-    res.json(await verifyReference(reference));
+    const txRef = String(body.tx_ref || body.trxref || body.reference || '').trim() || undefined;
+    const transactionId = String(body.transaction_id || body.id || '').trim() || undefined;
+    res.json(await verifyPayment({ txRef, transactionId }));
   })
 );
 
+/**
+ * POST /payment/webhook
+ *
+ * `verif-hash` only proves the sender knows our secret hash; it does not sign
+ * the body, so the payload is treated as a hint and nothing else. We read the
+ * tx_ref out of it, then re-verify with Flutterwave before giving value.
+ */
 router.post(
   '/payment/webhook',
   wrap(async (req, res) => {
-    // Always 200 quickly — Paystack retries aggressively on non-2xx.
-    if (!config.paystackSecretKey) return res.sendStatus(200);
+    // Always 200 quickly — Flutterwave retries aggressively on non-2xx and
+    // gives up after three attempts thirty minutes apart.
+    if (!gateway.configured()) return res.sendStatus(200);
 
-    const signature = req.get('x-paystack-signature');
-    const raw = req.rawBody || Buffer.from(JSON.stringify(req.body || {}));
-    const hash = crypto
-      .createHmac('sha512', config.paystackSecretKey)
-      .update(raw)
-      .digest('hex');
-
-    if (signature !== hash) {
-      console.warn('[paystack] webhook signature mismatch');
+    if (!gateway.webhookSecretMatches(req.get('verif-hash'))) {
+      console.warn('[flutterwave] webhook secret mismatch');
       return res.sendStatus(401);
     }
 
-    const event = req.body;
-    if (event?.event === 'charge.success') {
-      const { reference, amount, metadata } = event.data || {};
-      const phone = metadata?.phone;
+    const payload = req.body || {};
+    const data = payload.data || {};
+    const txRef = data.tx_ref;
+    const transactionId = data.id;
 
-      // A PIN purchase and a premium upgrade share this webhook. The metadata
-      // tells them apart, and a PIN order must be delivered even if the student
-      // closed the tab — that is the whole point of handling it here.
-      if (metadata?.kind === 'exam-pin' && reference) {
-        try {
-          await require('./pins').confirmAndVend(reference);
-        } catch (err) {
-          console.error('[pins] webhook delivery failed', reference, err.message);
-        }
-        return res.sendStatus(200);
+    if (!txRef && !transactionId) return res.sendStatus(200);
+
+    // Re-verify. The webhook is a trigger, never the truth.
+    const result = await gateway.confirm({ txRef, transactionId });
+
+    if (!result.paid) {
+      console.warn('[flutterwave] webhook did not verify', result.reason);
+      return res.sendStatus(200);
+    }
+
+    const store = await getStore();
+    const paid = txRef ? await store.getPayment(txRef) : null;
+    const kind = (result.tx?.meta?.kind || payload.meta?.kind || '').toString();
+
+    // A PIN purchase and a premium upgrade share this webhook; meta.kind
+    // tells them apart, and a PIN must still be delivered if the student
+    // closed the tab.
+    if (kind === 'exam-pin' && txRef) {
+      try {
+        await require('./pins').confirmAndVend(txRef);
+      } catch (err) {
+        console.error('[pins] webhook delivery failed', txRef, err.message);
       }
+      return res.sendStatus(200);
+    }
 
-      if (phone && reference) {
-        try {
-          await activatePremium(phone, reference, amount);
-        } catch (err) {
-          console.error('[paystack] activation failed', err.message);
-        }
+    const phone = (paid && paid.phone) || result.tx?.meta?.phone;
+    if (phone && txRef && paid?.status !== 'success') {
+      try {
+        await activatePremium(phone, txRef, result.paidKobo);
+      } catch (err) {
+        console.error('[flutterwave] activation failed', err.message);
       }
     }
     res.sendStatus(200);
@@ -249,3 +272,4 @@ router.get(
 );
 
 module.exports = router;
+module.exports.verifyPayment = verifyPayment;

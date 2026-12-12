@@ -42,10 +42,26 @@ const config = {
   // JAMB UTME 2027 (the exam this app is built for)
   examDate: process.env.EXAM_DATE || '2027-04-17',
 
-  // Paystack
-  paystackSecretKey: process.env.PAYSTACK_SECRET_KEY || '',
-  paystackPublicKey: process.env.PAYSTACK_PUBLIC_KEY || '',
-  paystackCallbackUrl: process.env.PAYSTACK_CALLBACK_URL || '',
+  // ---------------------------------------------------------------
+  // Payments — Flutterwave Standard Checkout (v3).
+  //
+  // The public and encryption keys are deliberately not read here. Checkout
+  // is a server-side redirect: the browser is handed a link and never sees a
+  // key. The encryption key is only needed for direct card charges, which
+  // this app does not do. Adding them would be noise that looks like
+  // security.
+  // ---------------------------------------------------------------
+  flutterwave: {
+    secretKey: process.env.FLW_SECRET_KEY || '',
+    // the hash you type into Dashboard -> Settings -> Webhooks.
+    // Flutterwave echoes it back in `verif-hash`; it does not sign the body.
+    secretHash: process.env.FLW_SECRET_HASH || '',
+    redirectUrl:
+      process.env.FLW_REDIRECT_URL ||
+      `${process.env.PUBLIC_BASE_URL || 'https://acquired-prep-ng.vercel.app'}/premium`,
+  },
+  publicBaseUrl: process.env.PUBLIC_BASE_URL || 'https://acquired-prep-ng.vercel.app',
+
   premiumPriceKobo: Number(process.env.PREMIUM_PRICE_KOBO || 100000), // ₦1,000
   premiumDays: Number(process.env.PREMIUM_DAYS || 365),
 

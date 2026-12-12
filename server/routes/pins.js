@@ -22,6 +22,7 @@ const express = require('express');
 const { wrap, ApiError } = require('../middleware/error');
 const { getStore } = require('../store');
 const config = require('../config');
+const gateway = require('../lib/paymentGateway');
 const { normalisePhone } = require('../lib/utils');
 const vendors = require('../lib/pinVendors');
 
@@ -45,7 +46,7 @@ router.get(
       reason: readiness.reason,
       vendor: config.pinVendor,
       sandbox: Boolean(config.vtuSandbox),
-      paymentsConfigured: Boolean(config.paystackSecretKey),
+      paymentsConfigured: gateway.configured(),
     });
   })
 );
@@ -152,7 +153,7 @@ router.post(
     if (!vendors.isConfigured()) {
       throw new ApiError(503, 'PIN sales are not open yet — the reseller wallet is not funded.');
     }
-    if (!config.paystackSecretKey) {
+    if (!gateway.configured()) {
       throw new ApiError(503, 'card payments are not configured yet');
     }
 
@@ -210,31 +211,22 @@ router.post(
       created_at: new Date().toISOString(),
     });
 
-    const resp = await fetch('https://api.paystack.co/transaction/initialize', {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${config.paystackSecretKey}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
+    // Flutterwave wants naira; the order above is stored in kobo. The
+    // conversion happens inside the gateway and nowhere else.
+    let checkout;
+    try {
+      checkout = await gateway.createCheckout({
+        amountKobo: kobo(item.price),
+        txRef: reference,
         email,
-        amount: kobo(item.price),
-        reference,
-        currency: 'NGN',
-        callback_url: config.paystackCallbackUrl || undefined,
-        metadata: {
-          phone,
-          kind: 'exam-pin',
-          productId,
-          product: item.label,
-        },
-      }),
-    });
-
-    const json = await resp.json();
-    if (!resp.ok || !json.status) {
+        phone,
+        name: profileCode || undefined,
+        purpose: `JAMB ${item.label} PIN`,
+        meta: { phone, kind: 'exam-pin', productId, product: item.label },
+      });
+    } catch (err) {
       await store.savePinOrder({ ...(await store.getPinOrder(reference)), error: 'checkout failed' });
-      throw new ApiError(502, 'could not create a payment link', json.message);
+      throw new ApiError(502, 'could not create a payment link', err.message);
     }
 
     res.json({
@@ -242,8 +234,7 @@ router.post(
       reference,
       amount: item.price,
       label: item.label,
-      authorization_url: json.data.authorization_url,
-      access_code: json.data.access_code,
+      authorization_url: checkout.link,
       message: `Pay ₦${item.price.toLocaleString('en-NG')} — your PIN appears here the moment payment confirms.`,
     });
   })
@@ -330,29 +321,25 @@ async function confirmAndVend(reference) {
     return { ok: true, paid: true, status: 'delivered', order };
   }
 
-  const resp = await fetch(
-    `https://api.paystack.co/transaction/verify/${encodeURIComponent(reference)}`,
-    { headers: { Authorization: `Bearer ${config.paystackSecretKey}` } }
-  );
-  const json = await resp.json();
-  const data = json?.data;
+  const result = await gateway.confirm({
+    txRef: reference,
+    expectedKobo: order.amount,
+  });
 
-  if (!resp.ok || !json.status || !data) {
+  if (!result.tx) {
     throw new ApiError(502, 'could not verify the payment');
   }
 
-  if (data.status !== 'success') {
+  if (!result.paid) {
+    if (result.reason === 'underpaid') {
+      await store.savePinOrder({ ...order, status: 'underpaid' });
+      return { ok: false, paid: false, status: 'underpaid', order };
+    }
     await store.savePinOrder({ ...order, status: 'awaiting_payment' });
-    return { ok: true, paid: false, status: data.status, order };
+    return { ok: true, paid: false, status: result.reason, order };
   }
 
-  // Guard: the amount paid must cover the price. Paystack sends kobo.
-  if (Number(data.amount) < Number(order.amount)) {
-    await store.savePinOrder({ ...order, status: 'underpaid' });
-    return { ok: false, paid: false, status: 'underpaid', order };
-  }
-
-  const vend = await vendOrder({ ...order, email: data.customer?.email });
+  const vend = await vendOrder({ ...order, email: result.tx.customer?.email });
   return {
     ok: true,
     paid: true,
