@@ -51,7 +51,7 @@ async function checkForUpdate(watched: string): Promise<void> {
   } catch {
     /* private mode — reload anyway */
   }
-  window.location.reload();
+  window.location.replace(window.location.pathname + '?v=' + current);
 }
 
 /** Call once on boot. Safe to call twice; only the first boots. */
@@ -67,7 +67,8 @@ export function startUpdateWatcher(): void {
       navigator.serviceWorker.addEventListener('message', (e) => {
         if (e.data && e.data.type === 'RELOAD_FOR_BUILD' && !recentlyReloaded()) {
           try { sessionStorage.setItem(RELOAD_KEY, String(Date.now())); } catch { /* ignore */ }
-          window.location.reload();
+          const v = String(e.data.version || Date.now());
+          window.location.replace(window.location.pathname + '?v=' + encodeURIComponent(v));
         }
       });
       navigator.serviceWorker.getRegistration().then((reg) => reg?.update()).catch(() => undefined);

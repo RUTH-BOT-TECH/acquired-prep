@@ -42,26 +42,59 @@
       (function () {
         try {
           var here = document.querySelector('meta[name="app-build"]').content;
-          var seen = localStorage.getItem('acquired-build');
-          if (!here || here.indexOf('_') === 0) return;
-          if (seen && seen !== here) {
+          if (!here || here.indexOf('_') === 0) return; // not stamped
+
+          // The problem this solves, stated exactly: a tab that is running an
+          // old bundle will keep running it, and the old bundle keeps writing
+          // localStorage, so "I stored the current build" is not evidence that
+          // the running build is current.
+          //
+          // The only trustworthy signal is the script tag actually executing
+          // in this document. So compare that, not a note we left for
+          // ourselves. Fails closed: if we cannot tell, we do not reload, which
+          // is the old behaviour rather than a reload loop.
+          var script = document.querySelector('script[type="module"][src*="/assets/"]');
+          var running = null;
+          if (script) {
+            var m = script.getAttribute('src').match(/index-([A-Za-z0-9_-]+)\.js/);
+            if (m) running = m[1];
+          }
+          if (!running) return;
+          if (running === here) {
+            // Running the build this page advertises. Record it, nothing to do.
             localStorage.setItem('acquired-build', here);
-            var clear = ('caches' in window)
-              ? caches.keys().then(function (ks) {
-                  return Promise.all(ks.map(function (k) { return caches.delete(k); }));
-                })
-              : Promise.resolve();
-            Promise.resolve(clear).then(function () {
-              if ('serviceWorker' in navigator) {
-                return navigator.serviceWorker.getRegistrations().then(function (rs) {
-                  return Promise.all(rs.map(function (r) { return r.unregister(); }));
-                });
-              }
-            }).then(function () { location.reload(); });
             return;
           }
-          localStorage.setItem('acquired-build', here);
-        } catch (e) { /* private mode: fall through to the normal load */ }
+
+          // The page is newer than the code running in it. Clear everything and
+          // reload once, then mark it so a failure cannot loop forever.
+          if (localStorage.getItem('acquired-recover') === here) return; // already tried
+          localStorage.setItem('acquired-recover', here);
+
+          var clear = ('caches' in window)
+            ? caches.keys().then(function (ks) {
+                return Promise.all(ks.map(function (k) { return caches.delete(k); }));
+              })
+            : Promise.resolve();
+
+          Promise.resolve(clear)
+            .then(function () {
+              if ('serviceWorker' in navigator) {
+                return navigator.serviceWorker
+                  .getRegistrations()
+                  .then(function (rs) {
+                    return Promise.all(rs.map(function (r) { return r.unregister(); }));
+                  });
+              }
+            })
+            .then(function () {
+              // A hard replace, not reload(): reload can be served from the
+              // back-forward cache with the old document intact.
+              location.replace(location.pathname + '?v=' + encodeURIComponent(here));
+            });
+        } catch (e) {
+          /* private mode or blocked storage: fall through to the normal load */
+        }
       })();
     </script>
     <div id="root"></div>

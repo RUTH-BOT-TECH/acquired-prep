@@ -29103,7 +29103,7 @@ async function checkForUpdate(watched) {
     sessionStorage.setItem(RELOAD_KEY, String(Date.now()));
   } catch {
   }
-  window.location.reload();
+  window.location.replace(window.location.pathname + "?v=" + current);
 }
 function startUpdateWatcher() {
   if (bootBuild !== null) return;
@@ -29117,7 +29117,8 @@ function startUpdateWatcher() {
             sessionStorage.setItem(RELOAD_KEY, String(Date.now()));
           } catch {
           }
-          window.location.reload();
+          const v = String(e.data.version || Date.now());
+          window.location.replace(window.location.pathname + "?v=" + encodeURIComponent(v));
         }
       });
       navigator.serviceWorker.getRegistration().then((reg) => reg?.update()).catch(() => void 0);
@@ -29136,9 +29137,13 @@ clientExports.createRoot(document.getElementById("root")).render(
 startUpdateWatcher();
 if ("serviceWorker" in navigator && true) {
   window.addEventListener("load", () => {
-    navigator.serviceWorker.register("/sw.js").then((reg) => {
+    navigator.serviceWorker.register("/sw.js", { updateViaCache: "none" }).then((reg) => {
       reg.addEventListener("updatefound", () => {
         reg.installing?.postMessage({ type: "SKIP_WAITING" });
+      });
+      void reg.update().catch(() => void 0);
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible") void reg.update().catch(() => void 0);
       });
     }).catch(() => void 0);
   });

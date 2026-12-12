@@ -19,11 +19,22 @@ if (import.meta.env.PROD) startUpdateWatcher();
 if ("serviceWorker" in navigator && import.meta.env.PROD) {
   window.addEventListener("load", () => {
     navigator.serviceWorker
-      .register("/sw.js")
+      // updateViaCache:'none' is the important part. Without it Chrome is
+      // allowed to satisfy the sw.js request from its own HTTP cache, so a
+      // browser can keep running a worker from months ago while the server
+      // serves a current one. That is exactly how "the site never updates on
+      // this Chrome" happens.
+      .register("/sw.js", { updateViaCache: "none" })
       .then((reg) => {
         // pick up a new worker immediately rather than on next cold start
         reg.addEventListener("updatefound", () => {
           reg.installing?.postMessage({ type: "SKIP_WAITING" });
+        });
+        // Ask for a fresh worker on every load, and again when the tab comes
+        // back. Cheap: the browser sends If-None-Match and usually gets a 304.
+        void reg.update().catch(() => undefined);
+        document.addEventListener("visibilitychange", () => {
+          if (document.visibilityState === "visible") void reg.update().catch(() => undefined);
         });
       })
       .catch(() => undefined);
