@@ -89,10 +89,16 @@ router.post(
     const txRef = gateway.makeReference('premium');
     const store = await getStore();
 
+    // The student is charged the grossed-up amount so Flutterwave's cut
+    // comes out of the charge, not out of our margin. Both numbers are
+    // stored: `amount` is what must actually settle (used for the guard),
+    // the charge is what was asked for.
+    const split = gateway.feeSplit(config.premiumPriceKobo);
+
     await store.savePayment({
       reference: txRef,
       phone,
-      amount: config.premiumPriceKobo,
+      amount: split.totalKobo,
       status: 'pending',
       channel: 'flutterwave-transfer',
       created_at: new Date().toISOString(),
@@ -104,7 +110,7 @@ router.post(
 
     try {
       account = await gateway.createVirtualAccount({
-        amountKobo: config.premiumPriceKobo,
+        amountKobo: split.totalKobo,
         txRef,
         email,
         phone,
@@ -117,7 +123,7 @@ router.post(
       console.warn('[premium] account number failed, falling back to a link:', problem);
       try {
         const co = await gateway.createCheckout({
-          amountKobo: config.premiumPriceKobo,
+          amountKobo: split.totalKobo,
           txRef,
           email,
           phone,
@@ -141,7 +147,13 @@ router.post(
       ok: true,
       message: `ACQUIRED PREP Premium — ₦${naira.toLocaleString('en-NG')} for 1 year`,
       reference: txRef,
-      amount: naira,
+      // what the student is asked to send, and what it is made of
+      amount: split.totalKobo / 100,
+      price: split.baseKobo / 100,
+      fee: {
+        charge: split.chargeKobo / 100,
+        label: 'Transfer charge',
+      },
       mode: account ? 'transfer' : 'link',
       bank: account
         ? {

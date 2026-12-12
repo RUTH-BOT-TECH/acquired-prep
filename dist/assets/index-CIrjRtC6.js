@@ -26847,6 +26847,8 @@ function Inner({ signedIn }) {
           accountNumber: data.bank.accountNumber,
           bankName: data.bank.bankName,
           amount: data.bank.amount,
+          price: data.price ?? data.bank.amount,
+          fee: data.fee?.charge ?? 0,
           expiresAt: data.bank.expiresAt
         });
         setPaid(false);
@@ -27051,6 +27053,8 @@ function TransferPanel({
   accountNumber,
   bankName,
   amount,
+  price,
+  fee,
   expiresAt,
   paid,
   onRestart
@@ -27088,15 +27092,29 @@ function TransferPanel({
     ] }),
     /* @__PURE__ */ jsxRuntimeExports.jsxs("dl", { className: "mt-3 space-y-1.5 text-[12.5px]", children: [
       /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex justify-between", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsx("dt", { className: "text-muted", children: "Amount" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("dt", { className: "text-muted", children: "Premium (1 year)" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("dd", { className: "num", children: [
+          "₦",
+          price.toLocaleString("en-NG", { minimumFractionDigits: 2 })
+        ] })
+      ] }),
+      fee > 0 && /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex justify-between", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx("dt", { className: "text-muted", children: "Transfer charge" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("dd", { className: "num", children: [
+          "₦",
+          fee.toLocaleString("en-NG", { minimumFractionDigits: 2 })
+        ] })
+      ] }),
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex justify-between border-t border-line pt-1.5", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx("dt", { className: "font-medium", children: "Total to send" }),
         /* @__PURE__ */ jsxRuntimeExports.jsxs("dd", { className: "num font-semibold", children: [
           "₦",
-          amount.toLocaleString("en-NG")
+          amount.toLocaleString("en-NG", { minimumFractionDigits: 2 })
         ] })
       ] }),
       /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex justify-between", children: [
         /* @__PURE__ */ jsxRuntimeExports.jsx("dt", { className: "text-muted", children: "Account name" }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx("dd", { className: "font-medium", children: "ACQUIRED PREP" })
+        /* @__PURE__ */ jsxRuntimeExports.jsx("dd", { className: "font-medium", children: "Flutterwave MFB" })
       ] }),
       expiresAt && /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex justify-between", children: [
         /* @__PURE__ */ jsxRuntimeExports.jsx("dt", { className: "text-muted", children: "Expires" }),
@@ -27105,8 +27123,8 @@ function TransferPanel({
     ] }),
     /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "mt-3 text-[11.5px] leading-relaxed text-muted", children: [
       "Send the ",
-      /* @__PURE__ */ jsxRuntimeExports.jsx("strong", { className: "font-semibold text-text", children: "exact amount" }),
-      " from your bank app. This page checks automatically and unlocks premium the moment it arrives — leave it open."
+      /* @__PURE__ */ jsxRuntimeExports.jsx("strong", { className: "font-semibold text-text", children: "exact total" }),
+      " from your bank app — a different amount will not match. This page checks automatically and unlocks premium the moment it arrives — leave it open."
     ] }),
     /* @__PURE__ */ jsxRuntimeExports.jsx(
       "button",

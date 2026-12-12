@@ -59,6 +59,25 @@ const config = {
     redirectUrl:
       process.env.FLW_REDIRECT_URL ||
       `${process.env.PUBLIC_BASE_URL || 'https://acquired-prep-ng.vercel.app'}/premium`,
+
+    // -------------------------------------------------------------
+    // Who pays Flutterwave's cut.
+    //
+    // Nigeria local rate is 2% (1.4% transaction + 0.6% platform) and
+    // 7.5% VAT is charged on that fee. Left alone, Flutterwave takes it
+    // out of the settlement, so a N1,000 sale puts N978 in the wallet.
+    //
+    // With passFees on we charge the student the grossed-up amount so the
+    // full N1,000 still lands. VAT on the fee cannot legally be passed to
+    // a customer, so it is folded into the same single charge and shown to
+    // the student as one "transfer charge" line.
+    //
+    // IMPORTANT: if you also switch on "Charge my customer" in the
+    // Flutterwave dashboard, the fee is added twice. Leave that off.
+    // -------------------------------------------------------------
+    feeRate: Number(process.env.FLW_FEE_RATE ?? 0.02),
+    vatRate: Number(process.env.FLW_VAT_RATE ?? 0.075),
+    passFees: (process.env.FLW_PASS_FEES ?? 'true') !== 'false',
   },
   publicBaseUrl: process.env.PUBLIC_BASE_URL || 'https://acquired-prep-ng.vercel.app',
 

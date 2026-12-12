@@ -52,6 +52,8 @@ function Inner({ signedIn }: { signedIn: boolean }) {
     accountNumber: string;
     bankName: string;
     amount: number;
+    price: number;
+    fee: number;
     expiresAt: string | null;
   } | null>(null);
   const [paid, setPaid] = useState(false);
@@ -88,6 +90,8 @@ function Inner({ signedIn }: { signedIn: boolean }) {
           accountNumber: data.bank.accountNumber,
           bankName: data.bank.bankName,
           amount: data.bank.amount,
+          price: data.price ?? data.bank.amount,
+          fee: data.fee?.charge ?? 0,
           expiresAt: data.bank.expiresAt,
         });
         setPaid(false);
@@ -363,6 +367,8 @@ function TransferPanel({
   accountNumber,
   bankName,
   amount,
+  price,
+  fee,
   expiresAt,
   paid,
   onRestart,
@@ -370,6 +376,8 @@ function TransferPanel({
   accountNumber: string;
   bankName: string;
   amount: number;
+  price: number;
+  fee: number;
   expiresAt: string | null;
   paid: boolean;
   onRestart: () => void;
@@ -416,12 +424,22 @@ function TransferPanel({
 
       <dl className="mt-3 space-y-1.5 text-[12.5px]">
         <div className="flex justify-between">
-          <dt className="text-muted">Amount</dt>
-          <dd className="num font-semibold">₦{amount.toLocaleString("en-NG")}</dd>
+          <dt className="text-muted">Premium (1 year)</dt>
+          <dd className="num">₦{price.toLocaleString("en-NG", { minimumFractionDigits: 2 })}</dd>
+        </div>
+        {fee > 0 && (
+          <div className="flex justify-between">
+            <dt className="text-muted">Transfer charge</dt>
+            <dd className="num">₦{fee.toLocaleString("en-NG", { minimumFractionDigits: 2 })}</dd>
+          </div>
+        )}
+        <div className="flex justify-between border-t border-line pt-1.5">
+          <dt className="font-medium">Total to send</dt>
+          <dd className="num font-semibold">₦{amount.toLocaleString("en-NG", { minimumFractionDigits: 2 })}</dd>
         </div>
         <div className="flex justify-between">
           <dt className="text-muted">Account name</dt>
-          <dd className="font-medium">ACQUIRED PREP</dd>
+          <dd className="font-medium">Flutterwave MFB</dd>
         </div>
         {expiresAt && (
           <div className="flex justify-between">
@@ -432,7 +450,7 @@ function TransferPanel({
       </dl>
 
       <p className="mt-3 text-[11.5px] leading-relaxed text-muted">
-        Send the <strong className="font-semibold text-text">exact amount</strong> from your bank app.
+        Send the <strong className="font-semibold text-text">exact total</strong> from your bank app — a different amount will not match.
         This page checks automatically and unlocks premium the moment it arrives — leave it open.
       </p>
 

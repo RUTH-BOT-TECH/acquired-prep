@@ -199,12 +199,17 @@ router.post(
     const email = body.email || `student-${phone}@aceutme.app`;
     const store = await getStore();
 
+    // Sell price plus the gateway's cut, so the full sell price lands in the
+    // wallet. `amount` on the order is what must settle — it is the guard
+    // that decides whether to vend — so it stays the charged total.
+    const split = gateway.feeSplit(kobo(item.price));
+
     await store.savePinOrder({
       reference,
       phone,
       product_id: productId,
       label: item.label,
-      amount: kobo(item.price),
+      amount: split.totalKobo,
       status: 'pending',
       profile_code: profileCode,
       email,
@@ -216,7 +221,7 @@ router.post(
     let checkout;
     try {
       checkout = await gateway.createCheckout({
-        amountKobo: kobo(item.price),
+        amountKobo: split.totalKobo,
         txRef: reference,
         email,
         phone,
@@ -232,10 +237,12 @@ router.post(
     res.json({
       ok: true,
       reference,
-      amount: item.price,
+      amount: split.totalKobo / 100,
+      price: item.price,
+      fee: { charge: split.chargeKobo / 100, label: 'Transfer charge' },
       label: item.label,
       authorization_url: checkout.link,
-      message: `Pay ₦${item.price.toLocaleString('en-NG')} — your PIN appears here the moment payment confirms.`,
+      message: `Pay ₦${(split.totalKobo / 100).toLocaleString('en-NG')} — your PIN appears here the moment payment confirms.`,
     });
   })
 );

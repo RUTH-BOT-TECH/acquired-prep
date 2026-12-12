@@ -43,6 +43,52 @@ function koboToNaira(kobo) {
   return Math.round(Number(kobo) || 0) / 100;
 }
 
+/**
+ * Flutterwave's cut, and how to keep it off our margin.
+ *
+ * Nigeria local rate: 2% (1.4% transaction + 0.6% platform). VAT at 7.5% is
+ * charged on that fee. By default Flutterwave takes both out of settlement,
+ * so a N1,000 sale credits N978.
+ *
+ * To have the full N1,000 land, the student is charged the amount that
+ * settles to exactly N1,000 after the fee is removed:
+ *
+ *     student = base / (1 - rate * (1 + vat))
+ *
+ * N1,000 -> N1,021.60 off the student -> fee N20.43 + VAT N1.53 -> N1,000
+ * settles. The maths is not "add 2.15%" (which leaves you short by a few
+ * kobo every time); it is solved so the remainder is exact.
+ */
+function feeSplit(baseKobo) {
+  const { feeRate, vatRate, passFees } = settings();
+  const base = Math.round(Number(baseKobo) || 0);
+  if (!passFees || !feeRate) {
+    return { baseKobo: base, totalKobo: base, feeKobo: 0, vatKobo: 0, chargeKobo: 0 };
+  }
+  const rate = feeRate * (1 + vatRate);
+  let total = Math.ceil(base / (1 - rate));
+  let fee = Math.round(total * feeRate);
+  let vat = Math.round(fee * vatRate);
+
+  // Rounding can settle a kobo short. Walk the total up until the remainder
+  // is at least the price — a kobo over is invisible, a kobo under means the
+  // sale quietly loses money on every order.
+  for (let i = 0; i < 5 && total - fee - vat < base; i += 1) {
+    total += 1;
+    fee = Math.round(total * feeRate);
+    vat = Math.round(fee * vatRate);
+  }
+
+  return {
+    baseKobo: base,
+    totalKobo: total,
+    feeKobo: fee,
+    vatKobo: vat,
+    settleKobo: total - fee - vat,
+    chargeKobo: total - base, // exactly what the student sees as the charge
+  };
+}
+
 /** Naira back to kobo, for storage and comparisons. */
 function nairaToKobo(naira) {
   return Math.round((Number(naira) || 0) * 100);
@@ -283,6 +329,7 @@ module.exports = {
   koboToNaira,
   nairaToKobo,
   makeReference,
+  feeSplit,
   createCheckout,
   createVirtualAccount,
   verifyTransaction,
