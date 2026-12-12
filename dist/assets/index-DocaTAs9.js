@@ -25391,6 +25391,25 @@ const MathRender = /* @__PURE__ */ (() => {
     }
     return { content: s.slice(i + 1), next: s.length };
   }
+  const EMPHASIS = [
+    [/\*\*([^*\n]+?)\*\*/g, "b"],
+    // bold first: ** before *
+    [/__([^_\n]+?)__/g, "u"],
+    // underline
+    [/\*([^*\n]+?)\*/g, "i"]
+    // italic
+  ];
+  function applyEmphasis(html) {
+    let out = html;
+    for (const [re, tag] of EMPHASIS) {
+      out = out.replace(re, (_, inner) => {
+        if (tag === "u") return `<u class="em-target">${inner}</u>`;
+        if (tag === "i") return `<i class="em-target">${inner}</i>`;
+        return `<b>${inner}</b>`;
+      });
+    }
+    return out;
+  }
   function formatPlain2(text) {
     let s = decodeEntities(repairPseudoLatex(text));
     const stash = [];
@@ -25411,7 +25430,10 @@ const MathRender = /* @__PURE__ */ (() => {
     s = s.replace(/\u0003(\d+)\u0003_/g, (_, i) => `<sub>${stash[Number(i)]}</sub>`);
     s = s.replace(/\u0003(\d+)\u0003/g, (_, i) => stash[Number(i)]);
     s = s.replace(/\^(?!<sup)([\w.]+)/g, "<sup>$1</sup>");
+    s = applyEmphasis(s);
+    s = s.replace(/_{2,}/g, "");
     s = s.replace(/_([\w.]+)(?!<\/sup>)/g, "<sub>$1</sub>");
+    s = s.replace(/\u0004/g, "____");
     s = s.replace(/\n/g, "<br>");
     return s;
   }

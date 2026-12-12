@@ -203,3 +203,23 @@ body {
     transition-duration: 0.001ms !important;
   }
 }
+
+/* ---------------------------------------------------------------
+   Words a question is actually asking about.
+
+   JAMB English says "the word underlined" / "the word in italics".
+   If the marking is faint the question cannot be answered, so the
+   target gets a real underline that survives a phone screen, and
+   italics keep the surrounding text upright.
+   --------------------------------------------------------------- */
+u.em-target {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  font-weight: 600;
+  color: inherit;
+}
+i.em-target {
+  font-style: italic;
+  font-weight: 600;
+}

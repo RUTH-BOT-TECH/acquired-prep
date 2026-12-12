@@ -305,6 +305,44 @@ function readGroup(s, i) {
  * Formats non-LaTeX text that still contains ^ and _ markers
  * (e.g. "100^{o}C", "H_{2}O") and keeps newlines.
  */
+/* ---------------------- emphasis (underline / italic) ---------------------- */
+
+/**
+ * JAMB English papers mark the words being asked about. "Choose the option
+ * nearest in meaning to the word in italics" is unanswerable if the word is not
+ * visibly set apart — the student cannot tell which word the question is about.
+ *
+ * Source data arrives with the marking stripped, so the target has to be
+ * recovered from the sentence. Three markers are supported:
+ *
+ *   __text__   underline   (what the cleaned data uses)
+ *   *text*     italic
+ *   **text**   bold
+ *
+ * `formatPlain` escapes everything, so this runs afterwards on the escaped
+ * string and only ever emits tags it created itself.
+ */
+const EMPHASIS = [
+  [/\*\*([^*\n]+?)\*\*/g, 'b'],   // bold first: ** before *
+  [/__([^_\n]+?)__/g, 'u'],          // underline
+  [/\*([^*\n]+?)\*/g, 'i'],         // italic
+];
+
+function applyEmphasis(html) {
+  let out = html;
+  for (const [re, tag] of EMPHASIS) {
+    out = out.replace(re, (_, inner) => {
+      // The opening/closing marks sit outside the capture, so they must be
+      // consumed here — otherwise "__remain__" renders with its underscores
+      // still visible underneath the underline.
+      if (tag === 'u') return `<u class="em-target">${inner}</u>`;
+      if (tag === 'i') return `<i class="em-target">${inner}</i>`;
+      return `<b>${inner}</b>`;
+    });
+  }
+  return out;
+}
+
 function formatPlain(text) {
   // Options and prose go through here, not texToHtml — so the pseudo-LaTeX
   // repair has to run on this path too, or fraction references stay garbled.
@@ -343,7 +381,16 @@ function formatPlain(text) {
   s = s.replace(/\u0003(\d+)\u0003/g, (_, i) => stash[Number(i)]);
 
   s = s.replace(/\^(?!<sup)([\w.]+)/g, '<sup>$1</sup>');
+  // Order matters here, and getting it wrong breaks two different features:
+  //   1. emphasis first, so __word__ is still intact when its regex runs;
+  //   2. then protect runs of 2+ underscores — those are fill-in-the-gap
+  //      blanks, and the subscript rule below would otherwise shrink a
+  //      '_____' into a floating dash and make the question unreadable;
+  //   3. then the subscript rule, which can no longer see either one.
+  s = applyEmphasis(s);
+  s = s.replace(/_{2,}/g, '\u0004');
   s = s.replace(/_([\w.]+)(?!<\/sup>)/g, '<sub>$1</sub>');
+  s = s.replace(/\u0004/g, '____');
   s = s.replace(/\n/g, '<br>');
   return s;
 }

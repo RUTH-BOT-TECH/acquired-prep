@@ -4890,6 +4890,19 @@ body {
   }
 }
 
+u.em-target {
+  text-underline-offset: 3px;
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+i.em-target {
+  font-style: italic;
+  font-weight: 600;
+}
+
 @property --tw-translate-x {
   syntax: "*";
   inherits: false;
