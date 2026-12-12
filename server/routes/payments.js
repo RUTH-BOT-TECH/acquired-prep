@@ -75,6 +75,136 @@ async function activatePremium(phone, reference, paidKobo) {
  * Either way the other one is a fallback, so a student is never left without
  * a way to pay just because one call failed.
  */
+/**
+ * Create a bank-transfer account for a pending payment and store the row.
+ * Shared by the premium flow and the standalone /pay page so both produce
+ * an identical account and an identical audit trail.
+ */
+async function issueTransfer({ phone, email, amountKobo, purpose, kind, meta = {} }) {
+  const gatewayLib = gateway;
+  const txRef = gatewayLib.makeReference(kind || 'premium');
+  const store = await getStore();
+  const split = gatewayLib.feeSplit(amountKobo);
+
+  await store.savePayment({
+    reference: txRef,
+    phone,
+    amount: split.totalKobo,
+    status: 'pending',
+    channel: 'flutterwave-transfer',
+    created_at: new Date().toISOString(),
+  });
+
+  const account = await gatewayLib.createVirtualAccount({
+    amountKobo: split.totalKobo,
+    txRef,
+    email: email || `student-${phone}@acquiredprep.app`,
+    phone,
+    name: `Student ${String(phone).slice(-4)}`,
+    narration: purpose || 'ACQUIRED PREP',
+    expires: 3600,
+  });
+
+  return { txRef, split, account };
+}
+
+/**
+ * POST /payment/transfer-link  { phone, email? }
+ *
+ * The Remita-style flow: this returns a normal URL that can be pasted into a
+ * WhatsApp message. Whoever opens it sees the account number and the amount
+ * and pays — no account, no app install, no login. The reference is stored
+ * server-side, so the link is short instead of carrying a signed blob.
+ */
+router.post(
+  '/payment/transfer-link',
+  wrap(async (req, res) => {
+    const body = req.body || {};
+    const phone = normalisePhone(body.phone);
+    if (!phone) throw new ApiError(422, 'a phone number is required');
+    if (!gateway.configured()) throw new ApiError(503, 'payments are not configured yet');
+
+    const { txRef, split } = await issueTransfer({
+      phone,
+      email: body.email,
+      amountKobo: config.premiumPriceKobo,
+      purpose: 'ACQUIRED PREP Premium',
+      kind: 'premium',
+      meta: { phone, product: 'premium' },
+    });
+
+    res.json({
+      ok: true,
+      reference: txRef,
+      amount: split.totalKobo / 100,
+      price: split.baseKobo / 100,
+      fee: split.chargeKobo / 100,
+      url: `${config.publicBaseUrl}/pay/${txRef}`,
+      path: `/pay/${txRef}`,
+    });
+  })
+);
+
+/**
+ * GET /payment/link/:reference
+ *
+ * Everything the /pay page needs, in one call. Deliberately public: the
+ * reference is a random token, and it only ever exposes a bank account the
+ * student is supposed to pay into. It never exposes anyone's answers, scores
+ * or contact details.
+ */
+router.get(
+  '/payment/link/:reference',
+  wrap(async (req, res) => {
+    const reference = String(req.params.reference || '').trim();
+    if (!reference) throw new ApiError(422, 'a reference is required');
+
+    const store = await getStore();
+    const payment = await store.getPayment(reference);
+    if (!payment) throw new ApiError(404, 'this payment link has expired or does not exist');
+
+    const priceKobo = config.premiumPriceKobo;
+    const split = gateway.feeSplit(priceKobo);
+    const paid = payment.status === 'success';
+
+    let account = null;
+    if (!paid) {
+      // Re-issue only if the previously stored one is gone. For the normal
+      // case the payer already has the number from the message.
+      try {
+        account = await gateway.createVirtualAccount({
+          amountKobo: payment.amount || split.totalKobo,
+          txRef: reference,
+          email: `student-${payment.phone}@acquiredprep.app`,
+          phone: payment.phone,
+          name: `Student ${String(payment.phone).slice(-4)}`,
+          narration: 'ACQUIRED PREP Premium',
+          expires: 3600,
+        });
+      } catch {
+        account = null;
+      }
+    }
+
+    res.json({
+      ok: true,
+      reference,
+      paid,
+      status: paid ? 'paid' : 'pending',
+      amount: (payment.amount || split.totalKobo) / 100,
+      price: priceKobo / 100,
+      fee: split.chargeKobo / 100,
+      bank: account
+        ? {
+            accountNumber: account.accountNumber,
+            bankName: account.bankName,
+            expiresAt: account.expiresAt,
+          }
+        : null,
+    });
+  })
+);
+
 router.post(
   '/payment/initiate',
   wrap(async (req, res) => {

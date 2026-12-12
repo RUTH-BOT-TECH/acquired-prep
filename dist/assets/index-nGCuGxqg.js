@@ -26821,6 +26821,8 @@ function Inner({ signedIn }) {
   const [transfer, setTransfer] = reactExports.useState(null);
   const [paid, setPaid] = reactExports.useState(false);
   const [checking, setChecking] = reactExports.useState(false);
+  const [shareBusy, setShareBusy] = reactExports.useState(false);
+  const [shareUrl, setShareUrl] = reactExports.useState(null);
   reactExports.useEffect(() => {
     fetch("/pins/catalogue").then((r2) => r2.json()).then((d) => {
       setPins(d.items || []);
@@ -26866,6 +26868,32 @@ function Inner({ signedIn }) {
       toast("Couldn't reach the payment server. Try again shortly.", "error");
     } finally {
       setLoading(false);
+    }
+  };
+  const makeShareLink = async () => {
+    setShareBusy(true);
+    try {
+      const res = await fetch("/payment/transfer-link", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ phone: user?.phone, email: user?.email })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (data?.url) {
+        setShareUrl(data.url);
+        try {
+          await navigator.clipboard.writeText(data.url);
+          toast("Payment link copied — paste it anywhere", "success");
+        } catch {
+          toast("Payment link ready", "success");
+        }
+        return;
+      }
+      toast(data?.error || "Couldn't create a link.", "error");
+    } catch {
+      toast("Couldn't reach the payment server.", "error");
+    } finally {
+      setShareBusy(false);
     }
   };
   reactExports.useEffect(() => {
@@ -26939,7 +26967,19 @@ function Inner({ signedIn }) {
           /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "mt-0.5 grid h-4 w-4 shrink-0 place-items-center rounded-full bg-correct/12", children: /* @__PURE__ */ jsxRuntimeExports.jsx(Check, { className: "h-2.5 w-2.5 text-correct" }) }),
           p
         ] }, p)) }),
-        checking ? /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-6 rounded-lg border border-line bg-surface p-4 text-center", children: [
+        shareUrl ? /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-6 rounded-lg border border-electric/30 bg-electric/5 p-4", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "label text-muted-warm", children: "Shareable payment link" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-1.5 break-all text-[12px] font-medium text-electric", children: shareUrl }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-2 text-[11.5px] leading-relaxed text-muted", children: "Anyone who opens this sees the account number and amount. No account needed." }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(
+            "a",
+            {
+              href: shareUrl,
+              className: "mt-2.5 inline-block text-[11.5px] font-medium text-electric hover:underline",
+              children: "Open it →"
+            }
+          )
+        ] }) : checking ? /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-6 rounded-lg border border-line bg-surface p-4 text-center", children: [
           /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-[13.5px] font-medium", children: "Checking your payment…" }),
           /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-1 text-[12px] text-muted", children: "Talking to Flutterwave. This takes a moment." })
         ] }) : transfer ? /* @__PURE__ */ jsxRuntimeExports.jsx(
@@ -26957,7 +26997,16 @@ function Inner({ signedIn }) {
             /* @__PURE__ */ jsxRuntimeExports.jsx(Wallet, { className: "h-4 w-4" }),
             user?.premium ? "Renew for another year" : "Pay ₦2,000 by bank transfer"
           ] }),
-          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-2.5 text-center text-[11.5px] text-muted", children: "Bank transfer only · an account number appears instantly · unlocks itself when the money lands" })
+          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-2.5 text-center text-[11.5px] text-muted", children: "Bank transfer only · an account number appears instantly · unlocks itself when the money lands" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(
+            "button",
+            {
+              onClick: makeShareLink,
+              disabled: !signedIn || shareBusy,
+              className: "mt-2 w-full text-center text-[11.5px] font-medium text-electric hover:underline disabled:opacity-40",
+              children: shareBusy ? "Creating link…" : "Or create a shareable payment link"
+            }
+          )
         ] })
       ] }),
       /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "space-y-4", children: [
@@ -28710,6 +28759,163 @@ function TermsOfService() {
     }
   );
 }
+function PayLink({ reference }) {
+  const [data, setData] = reactExports.useState(null);
+  const [error, setError] = reactExports.useState(null);
+  const [copied, setCopied] = reactExports.useState(null);
+  const [paid, setPaid] = reactExports.useState(false);
+  reactExports.useEffect(() => {
+    let alive = true;
+    fetch(`/payment/link/${encodeURIComponent(reference)}`).then((r2) => r2.json()).then((d) => {
+      if (!alive) return;
+      if (!d?.ok) {
+        setError(d?.error || "This payment link is not valid.");
+        return;
+      }
+      setData(d);
+      setPaid(Boolean(d.paid));
+    }).catch(() => {
+      if (alive) setError("Couldn't reach the payment server.");
+    });
+    return () => {
+      alive = false;
+    };
+  }, [reference]);
+  reactExports.useEffect(() => {
+    if (!data || paid) return;
+    let alive = true;
+    const tick = async () => {
+      try {
+        const r2 = await fetch(`/payment/confirm?reference=${encodeURIComponent(reference)}`);
+        const d = await r2.json();
+        if (alive && d?.paid) setPaid(true);
+      } catch {
+      }
+    };
+    const id2 = setInterval(tick, 5e3);
+    return () => {
+      alive = false;
+      clearInterval(id2);
+    };
+  }, [data, paid, reference]);
+  const copy = async (value, which) => {
+    try {
+      await navigator.clipboard.writeText(value);
+      setCopied(which);
+      setTimeout(() => setCopied(null), 2e3);
+    } catch {
+    }
+  };
+  const shell = (children) => /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "min-h-screen bg-bg px-4 py-8", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mx-auto w-full max-w-[440px]", children: [
+    /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mb-6 flex justify-center", children: /* @__PURE__ */ jsxRuntimeExports.jsx(Logo, {}) }),
+    children,
+    /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-6 text-center text-[11px] leading-relaxed text-muted", children: "ACQUIRED PREP · JAMB & WAEC practice · payments by Flutterwave" })
+  ] }) });
+  if (error) {
+    return shell(
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "rounded-[11px] border border-line bg-surface p-6 text-center", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-[14px] font-semibold", children: "This link isn't usable" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-2 text-[12.5px] leading-relaxed text-muted", children: error })
+      ] })
+    );
+  }
+  if (!data) {
+    return shell(
+      /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "grid place-items-center rounded-[11px] border border-line bg-surface p-10", children: /* @__PURE__ */ jsxRuntimeExports.jsx(LoaderCircle, { className: "h-5 w-5 animate-spin text-muted" }) })
+    );
+  }
+  if (paid) {
+    return shell(
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "rounded-[11px] border border-correct/40 bg-correct/8 p-6 text-center", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mx-auto grid h-10 w-10 place-items-center rounded-full bg-correct/15", children: /* @__PURE__ */ jsxRuntimeExports.jsx(Check, { className: "h-5 w-5 text-correct" }) }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-3 text-[16px] font-semibold text-correct", children: "Payment received" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-1.5 text-[12.5px] leading-relaxed text-muted", children: "This payment has been confirmed. Nothing more to do." }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx(
+          "a",
+          {
+            href: "/#/premium",
+            className: "mt-4 inline-block rounded-[7px] bg-electric px-4 py-2 text-[13px] font-medium text-white",
+            children: "Go to ACQUIRED PREP"
+          }
+        )
+      ] })
+    );
+  }
+  return shell(
+    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "overflow-hidden rounded-[11px] border border-line bg-surface", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "border-b border-line bg-[#fafafa] px-5 py-4", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "label text-muted-warm", children: "Payment reference" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "num mt-1 break-all text-[13px] font-medium", children: reference })
+      ] }),
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "px-5 py-5", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-2", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx(Wallet, { className: "h-4 w-4 text-electric" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("h1", { className: "text-[15px] font-semibold", children: "Bank transfer" })
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-1 text-[12.5px] leading-relaxed text-muted", children: "Transfer the exact total below from your bank app. This page confirms by itself — you can leave it open." }),
+        data.bank ? /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-4 rounded-md border border-line bg-[#fafafa] px-4 py-3", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "label text-muted-warm", children: "Account number" }),
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-1 flex items-center justify-between gap-3", children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "num text-[26px] font-semibold leading-none tracking-wide", children: data.bank.accountNumber }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx(
+                "button",
+                {
+                  onClick: () => data.bank && copy(data.bank.accountNumber, "account"),
+                  className: "shrink-0 rounded-[5px] border border-line bg-surface px-2.5 py-1.5 text-[11.5px] font-medium text-electric",
+                  children: copied === "account" ? "Copied" : "Copy"
+                }
+              )
+            ] }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-1.5 text-[12px] text-muted", children: data.bank.bankName })
+          ] }),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("dl", { className: "mt-4 space-y-2 text-[13px]", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex justify-between", children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx("dt", { className: "text-muted", children: "Premium (1 year)" }),
+              /* @__PURE__ */ jsxRuntimeExports.jsxs("dd", { className: "num", children: [
+                "₦",
+                data.price.toLocaleString("en-NG", { minimumFractionDigits: 2 })
+              ] })
+            ] }),
+            data.fee > 0 && /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex justify-between", children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx("dt", { className: "text-muted", children: "Transfer charge" }),
+              /* @__PURE__ */ jsxRuntimeExports.jsxs("dd", { className: "num", children: [
+                "₦",
+                data.fee.toLocaleString("en-NG", { minimumFractionDigits: 2 })
+              ] })
+            ] }),
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center justify-between border-t border-line pt-2", children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx("dt", { className: "font-medium", children: "Total to send" }),
+              /* @__PURE__ */ jsxRuntimeExports.jsxs("dd", { className: "flex items-center gap-2", children: [
+                /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "num text-[16px] font-semibold", children: [
+                  "₦",
+                  data.amount.toLocaleString("en-NG", { minimumFractionDigits: 2 })
+                ] }),
+                /* @__PURE__ */ jsxRuntimeExports.jsx(
+                  "button",
+                  {
+                    onClick: () => copy(String(data.amount), "amount"),
+                    className: "rounded-[4px] border border-line bg-surface px-1.5 py-0.5 text-[10.5px] font-medium text-electric",
+                    children: copied === "amount" ? "Copied" : "Copy"
+                  }
+                )
+              ] })
+            ] })
+          ] }),
+          data.bank.expiresAt && /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "mt-3 text-[11.5px] text-muted", children: [
+            "This account expires at ",
+            data.bank.expiresAt,
+            "."
+          ] }),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-4 flex items-center gap-2 rounded-md bg-electric/6 px-3 py-2.5", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx(LoaderCircle, { className: "h-3.5 w-3.5 shrink-0 animate-spin text-electric" }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-[11.5px] leading-relaxed text-electric", children: "Waiting for your transfer — this unlocks automatically." })
+          ] })
+        ] }) : /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-4 rounded-md bg-flag/8 px-3 py-3 text-[12.5px] leading-relaxed text-flag", children: "The account for this reference could not be shown. Ask for a fresh payment link." })
+      ] })
+    ] })
+  );
+}
 function NotFound() {
   const { navigate } = useRouter();
   return /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "grid min-h-screen place-items-center bg-bg px-5", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "w-full max-w-md text-center", children: [
@@ -28745,6 +28951,8 @@ function Routes() {
   if (route === "/privacy") return /* @__PURE__ */ jsxRuntimeExports.jsx(PrivacyPolicy, {});
   if (route === "/terms") return /* @__PURE__ */ jsxRuntimeExports.jsx(TermsOfService, {});
   if (route === "/learn") return /* @__PURE__ */ jsxRuntimeExports.jsx(Learning, {});
+  const payLink = matchPath("/pay/:reference", route);
+  if (payLink) return /* @__PURE__ */ jsxRuntimeExports.jsx(PayLink, { reference: decodeURIComponent(payLink.reference) });
   const lesson = matchPath("/learn/:id", route);
   if (lesson) return /* @__PURE__ */ jsxRuntimeExports.jsx(LessonDetail, { id: decodeURIComponent(lesson.id) });
   if (route === "/offline") return /* @__PURE__ */ jsxRuntimeExports.jsx(Bank, { offline: true });

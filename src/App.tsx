@@ -19,6 +19,7 @@ import Learning, { LessonDetail } from "@/pages/Learning";
 import Exams from "@/pages/Exams";
 import News from "@/pages/News";
 import { PrivacyPolicy, TermsOfService } from "@/pages/Legal";
+import PayLink from "@/pages/PayLink";
 
 function NotFound() {
   const { navigate } = useRouter();
@@ -73,6 +74,10 @@ function Routes() {
   if (route === "/privacy") return <PrivacyPolicy />;
   if (route === "/terms") return <TermsOfService />;
   if (route === "/learn") return <Learning />;
+
+  // /pay/<reference> — standalone transfer page, no auth, shareable.
+  const payLink = matchPath("/pay/:reference", route);
+  if (payLink) return <PayLink reference={decodeURIComponent(payLink.reference)} />;
 
   // /learn/<lesson-id> — a single lesson
   const lesson = matchPath("/learn/:id", route);

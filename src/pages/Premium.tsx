@@ -57,6 +57,8 @@ function Inner({ signedIn }: { signedIn: boolean }) {
   } | null>(null);
   const [paid, setPaid] = useState(false);
   const [checking, setChecking] = useState(false);
+  const [shareBusy, setShareBusy] = useState(false);
+  const [shareUrl, setShareUrl] = useState<string | null>(null);
 
   useEffect(() => {
     fetch("/pins/catalogue")
@@ -111,6 +113,38 @@ function Inner({ signedIn }: { signedIn: boolean }) {
       toast("Couldn't reach the payment server. Try again shortly.", "error");
     } finally {
       setLoading(false);
+    }
+  };
+
+  /**
+   * Ask the server for a shareable payment page. The link can be pasted into
+   * WhatsApp and opened by someone with no account — the whole point of
+   * /pay/:reference.
+   */
+  const makeShareLink = async () => {
+    setShareBusy(true);
+    try {
+      const res = await fetch("/payment/transfer-link", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ phone: user?.phone, email: user?.email }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (data?.url) {
+        setShareUrl(data.url);
+        try {
+          await navigator.clipboard.writeText(data.url);
+          toast("Payment link copied — paste it anywhere", "success");
+        } catch {
+          toast("Payment link ready", "success");
+        }
+        return;
+      }
+      toast(data?.error || "Couldn't create a link.", "error");
+    } catch {
+      toast("Couldn't reach the payment server.", "error");
+    } finally {
+      setShareBusy(false);
     }
   };
 
@@ -218,7 +252,21 @@ function Inner({ signedIn }: { signedIn: boolean }) {
             ))}
           </ul>
 
-          {checking ? (
+          {shareUrl ? (
+            <div className="mt-6 rounded-lg border border-electric/30 bg-electric/5 p-4">
+              <p className="label text-muted-warm">Shareable payment link</p>
+              <p className="mt-1.5 break-all text-[12px] font-medium text-electric">{shareUrl}</p>
+              <p className="mt-2 text-[11.5px] leading-relaxed text-muted">
+                Anyone who opens this sees the account number and amount. No account needed.
+              </p>
+              <a
+                href={shareUrl}
+                className="mt-2.5 inline-block text-[11.5px] font-medium text-electric hover:underline"
+              >
+                Open it →
+              </a>
+            </div>
+          ) : checking ? (
             <div className="mt-6 rounded-lg border border-line bg-surface p-4 text-center">
               <p className="text-[13.5px] font-medium">Checking your payment…</p>
               <p className="mt-1 text-[12px] text-muted">Talking to Flutterwave. This takes a moment.</p>
@@ -241,6 +289,13 @@ function Inner({ signedIn }: { signedIn: boolean }) {
               <p className="mt-2.5 text-center text-[11.5px] text-muted">
                 Bank transfer only · an account number appears instantly · unlocks itself when the money lands
               </p>
+              <button
+                onClick={makeShareLink}
+                disabled={!signedIn || shareBusy}
+                className="mt-2 w-full text-center text-[11.5px] font-medium text-electric hover:underline disabled:opacity-40"
+              >
+                {shareBusy ? "Creating link…" : "Or create a shareable payment link"}
+              </button>
             </>
           )}
         </Card>
