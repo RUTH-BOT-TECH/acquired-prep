@@ -339,7 +339,7 @@
     "id": "fren-075416",
     "subject": "French",
     "year": "2025",
-    "question": "Ma maison se trouve_ du port.",
+    "question": "Ma maison se trouve ______ du port.",
     "options": {
       "A": "sous",
       "B": "hors",
@@ -483,7 +483,7 @@
     "id": "fren-075570",
     "subject": "French",
     "year": "2025",
-    "question": "il reussira_ qu'il reponde a toutes les questions.",
+    "question": "il reussira ______ qu'il reponde a toutes les questions.",
     "options": {
       "A": "À condition",
       "B": "Bien que",
@@ -947,7 +947,7 @@
     "id": "fren-075879",
     "subject": "French",
     "year": "2025",
-    "question": "Le lion est fort mais_ est encore plus fort.",
+    "question": "Le lion est fort mais ______ est encore plus fort.",
     "options": {
       "A": "elle",
       "B": "nous",

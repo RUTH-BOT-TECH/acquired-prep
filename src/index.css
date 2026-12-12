@@ -223,3 +223,44 @@ i.em-target {
   font-style: italic;
   font-weight: 600;
 }
+
+/* ------------------------------------------------------------------
+   Maths typography for scraped question text.
+   The renderer emits semantic spans (.frac, .sqrt, .matrix) but the app
+   never styled them, so fractions fell back to inline text and matrices
+   ran together into one unreadable row. These rules are the only place
+   the shapes are defined; mathrender.ts emits markup only.
+   ------------------------------------------------------------------ */
+.math {
+  font-family: "Cambria Math", "Latin Modern Math", "Times New Roman", Georgia, serif;
+  font-size: 1.06em;
+  white-space: normal;
+}
+.math-text { font-family: inherit; font-style: normal; }
+
+.frac {
+  display: inline-flex;
+  flex-direction: column;
+  vertical-align: middle;
+  text-align: center;
+  margin: 0 .18em;
+  line-height: 1.15;
+}
+.frac-num { border-bottom: 1.6px solid currentColor; padding: 0 .22em .06em; }
+.frac-den { padding: .06em .22em 0; }
+
+.sqrt { display: inline-flex; align-items: flex-start; margin: 0 .08em; }
+.sqrt-index { font-size: .62em; line-height: 1; margin-left: -.15em; margin-top: -.1em; }
+.sqrt-sign { font-size: 1.25em; line-height: .92; }
+.sqrt-body { border-top: 1.6px solid currentColor; padding: .08em .18em 0 .12em; margin-left: -.06em; }
+
+.math sup, .math sub { font-size: .72em; line-height: 0; }
+
+.matrix { display: inline-flex; align-items: stretch; vertical-align: middle; gap: 2px; }
+.mx-b { font-size: 2.1em; line-height: 1; display: flex; align-items: center; font-family: serif; font-weight: 300; }
+.mx-body { display: inline-flex; flex-direction: column; gap: 3px; padding: 2px 4px; }
+.mx-row { display: flex; gap: 14px; justify-content: center; }
+.mx-cell { min-width: 16px; text-align: center; }
+
+/* keep a fraction inside a superscript from blowing up the line box */
+.math sup .frac { transform: scale(.92); transform-origin: center; }

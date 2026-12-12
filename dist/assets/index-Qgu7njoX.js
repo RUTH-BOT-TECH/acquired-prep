@@ -25099,10 +25099,19 @@ const MathRender = /* @__PURE__ */ (() => {
     "&frac14;": "¼",
     "&frac34;": "¾",
     "&sup2;": "²",
-    "&sup3;": "³"
+    "&sup3;": "³",
+    "&there4;": "∴",
+    "&therefor;": "∴",
+    "&ang;": "∠",
+    "&perp;": "⊥",
+    "&Delta;": "Δ",
+    "&mu;": "μ",
+    "&Omega;": "Ω",
+    "&sup1;": "¹",
+    "&micro;": "µ"
   };
   function decodeEntities(str) {
-    return String(str).replace(/&#(\d+);/g, (_, n) => String.fromCharCode(parseInt(n, 10))).replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCharCode(parseInt(n, 16))).replace(/&[a-zA-Z]+;/g, (m) => ENTITIES[m] ?? ENTITIES[m.toLowerCase()] ?? m);
+    return String(str).replace(/&#(\d+);/g, (_, n) => String.fromCharCode(parseInt(n, 10))).replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCharCode(parseInt(n, 16))).replace(/&[a-zA-Z][a-zA-Z0-9]*;/g, (m) => ENTITIES[m] ?? ENTITIES[m.toLowerCase()] ?? m);
   }
   const esc = (s) => String(s ?? "").replace(
     /[&<>"']/g,
@@ -25196,6 +25205,7 @@ const MathRender = /* @__PURE__ */ (() => {
       const rest = s.slice(i);
       const m = /^\\frac|^\\dfrac|^\\tfrac|^\\sqrt|^\\text|^\\mathrm/.exec(rest);
       if (m) {
+        const pendingText = buf;
         flushText();
         const cmd = m[0];
         let j = i + cmd.length;
@@ -25215,7 +25225,9 @@ const MathRender = /* @__PURE__ */ (() => {
           while (s[k] === " ") k++;
           second = readGroup(s, k);
         }
-        tokens.push({ type: "op", cmd, index: extra, args: [first.content, second ? second.content : null] });
+        const open = /([_^])\{\s*$/.exec(pendingText);
+        const script = open ? open[1] === "^" ? "sup" : "sub" : null;
+        tokens.push({ type: "op", cmd, index: extra, args: [first.content, second ? second.content : null], script });
         i = second ? second.next : first.next;
         continue;
       }
@@ -25281,23 +25293,76 @@ const MathRender = /* @__PURE__ */ (() => {
     }
     return out;
   }
+  function wrapScriptTags(str, marker, open, close) {
+    let out = "";
+    let i = 0;
+    while (i < str.length) {
+      const ch = str[i];
+      if (ch !== marker) {
+        out += ch;
+        i++;
+        continue;
+      }
+      if (str[i + 1] !== "<") {
+        out += ch;
+        i++;
+        continue;
+      }
+      let j = i + 1;
+      let depth = 0;
+      let consumed = false;
+      while (j < str.length) {
+        if (str[j] === "<") {
+          const isClose = str[j + 1] === "/";
+          const end = str.indexOf(">", j);
+          if (end === -1) break;
+          const tag = /^<\/?([a-zA-Z0-9]+)/.exec(str.slice(j, end + 1));
+          const selfClosing = /\/>$/.test(str.slice(j, end + 1));
+          if (tag && !selfClosing) depth += isClose ? -1 : 1;
+          j = end + 1;
+          consumed = true;
+          if (depth === 0) break;
+          continue;
+        }
+        if (depth === 0) break;
+        j++;
+      }
+      if (consumed && depth === 0) {
+        out += open + str.slice(i + 1, j) + close;
+        i = j;
+      } else {
+        out += ch;
+        i++;
+      }
+    }
+    return out;
+  }
   function textToHtml(raw) {
-    let t = decodeEntities(raw).replace(/\\(left|right|displaystyle|textstyle|limits|nolimits)(?![a-zA-Z])/g, "").replace(/\\[,;:! ]/g, " ").replace(/\\,/g, " ").replace(/~/g, " ");
-    t = t.replace(/\^\s*\\circ/g, "^{\\circ}");
+    let t = decodeEntities(raw).replace(/\\(left|right|displaystyle|textstyle|limits|nolimits)(?![a-zA-Z])/g, "").replace(/\\[,;:! ]/g, " ").replace(/\\,/g, " ").replace(/~/g, " ").replace(/\\(?=[%&$#_])/g, "");
+    t = t.replace(/\^\s*\\?circ/g, "^{\\circ}");
+    t = t.replace(/\^\s*([°º])/g, "^{\\circ}");
+    t = t.replace(/\$\$/g, "");
+    t = t.replace(/([_^]\{)((?:[^{}]|\{[^{}]*\})*)\}/g, (m, lead, body) => /\\text|\\mathrm/.test(body) ? lead + body.replace(/\\(?:text|mathrm)\s*\{([^{}]*)\}/g, "$1") + "}" : m);
     t = t.replace(/\\?\^\{/g, "^{").replace(/\\?_\{/g, "_{");
+    t = t.replace(/\^\{\s*$/, "^").replace(/_\{\s*$/, "_");
     const innerHtml = (tex) => texToHtml2(tex).replace(/^<span class="math">([\s\S]*)<\/span>$/, "$1");
     t = replaceScript(t, "^", (inner) => `SUP${innerHtml(inner)}`);
     t = replaceScript(t, "_", (inner) => `SUB${innerHtml(inner)}`);
     t = symbolise(t);
-    t = t.replace(/[{}]/g, "");
+    t = t.split(/([_^]\{[^{}]*\})/g).map((seg, i) => i % 2 === 1 ? seg : seg.replace(/[{}]/g, "")).join("");
     t = t.split(/([\u0001\u0002])/).map(
       (seg) => seg === "" || seg === "" ? seg : esc(seg)
     ).join("");
     t = t.replace(/\^([+\-\u2212])/g, (_, g) => `<sup>${g === "-" ? "−" : g}</sup>`);
-    t = t.replace(/\^([\w.]+)/g, (_, g) => `<sup>${g}</sup>`);
-    t = t.replace(/_([\w.]+)/g, (_, g) => `<sub>${g}</sub>`);
+    t = t.replace(/\^-(?![\w\d])/g, "<sup>−</sup>");
+    t = t.replace(/\^\+(?![\w\d])/g, "<sup>+</sup>");
+    t = t.replace(/\^\s+([\w.]+)/g, (_, g) => `<sup>${g}</sup>`);
+    t = t.replace(/\^(\d+(?:\.\d+)?|[A-Za-z][A-Za-z0-9.]*|[\u221e\u00b0])/g, (_, g) => `<sup>${g}</sup>`);
+    t = t.replace(/_(\d+(?:\.\d+)?|[A-Za-z][A-Za-z0-9.]*|[\u221e\u00b0])/g, (_, g) => `<sub>${g}</sub>`);
     t = t.replace(/\u0001SUP([\s\S]*?)\u0001/g, (_, inner) => `<sup>${inner}</sup>`);
     t = t.replace(/\u0002SUB([\s\S]*?)\u0002/g, (_, inner) => `<sub>${inner}</sub>`);
+    t = wrapScriptTags(t, "^", "<sup>", "</sup>");
+    t = wrapScriptTags(t, "_", "<sub>", "</sub>");
     t = t.split(/(<sup>[\s\S]*?<\/sup>|<sub>[\s\S]*?<\/sub>)/).map((seg) => {
       if (seg.startsWith("<sup") || seg.startsWith("<sub")) return seg;
       return seg.replace(/([=+\-\u2212])(?!\d)/g, " $1 ");
@@ -25308,7 +25373,19 @@ const MathRender = /* @__PURE__ */ (() => {
   function renderMatrix(tex) {
     const m = String(tex).match(/\\begin\{(b|p|v)?matrix\}([\s\S]*?)\\end\{(b|p|v)?matrix\}/);
     if (!m) return null;
-    const rows = m[2].split(/\\\\/).map((r2) => r2.trim()).filter(Boolean);
+    const parts = [];
+    let cell = "";
+    for (let i = 0; i < m[2].length; i++) {
+      if (m[2][i] === "\\") {
+        if (m[2][i + 1] === "\\") i++;
+        parts.push(cell);
+        cell = "";
+        continue;
+      }
+      cell += m[2][i];
+    }
+    parts.push(cell);
+    const rows = parts.map((r2) => r2.trim()).filter(Boolean);
     const cells = rows.map((r2) => r2.split("&").map((c) => texToHtml2(c.trim())));
     const bracket = m[1] === "p" ? ["(", ")"] : m[1] === "v" ? ["|", "|"] : ["[", "]"];
     const body = cells.map((r2) => `<span class="mx-row">${r2.map((c) => `<span class="mx-cell">${c}</span>`).join("")}</span>`).join("");
@@ -25316,6 +25393,7 @@ const MathRender = /* @__PURE__ */ (() => {
   }
   function repairPseudoLatex(input) {
     let t = String(input);
+    t = t.replace(/\\(begin|end)\s*\{?\s*((?:b|p|v)?matrix)\s*\}?/g, "\\\\$1{$2}");
     const readBrace = (str, openIdx) => {
       let depth = 0;
       for (let i2 = openIdx; i2 < str.length; i2++) {
@@ -25359,6 +25437,12 @@ const MathRender = /* @__PURE__ */ (() => {
     t = out;
     t = t.replace(/\^([A-Za-z0-9]+)\s*\/\s*_\{([^{}]+)\}/g, (_, n, d) => `\\frac{${n}}{${d}}`);
     t = t.replace(/\^\{([^{}]+)\}\s*\/\s*_([A-Za-z0-9]+)/g, (_, n, d) => `\\frac{${n}}{${d}}`);
+    t = t.replace(
+      /\\sqrt\s*\\frac\s*\{([^{}]*)\}\s*\{([^{}]*)\}/g,
+      (_, a, b) => `\\sqrt{\\frac{${a}}{${b}}}`
+    );
+    t = t.replace(/\\sqrt\s*(\\sum)/g, "\\sqrt{$1}");
+    t = t.split(/(\\begin\{(?:b|p|v)?matrix\}[\s\S]*?\\end\{(?:b|p|v)?matrix\})/g).map((chunk, i2) => i2 % 2 === 1 ? chunk : chunk.replace(/(\d)\\(\d)/g, "$1/$2")).join("");
     t = t.replace(/\/x([23])\b/g, "/x^{$1}");
     return t;
   }
@@ -25367,6 +25451,7 @@ const MathRender = /* @__PURE__ */ (() => {
     const mat = renderMatrix(decoded);
     if (mat) return `<span class="math">${mat}</span>`;
     const tokens = tokenise(decoded);
+    const scriptKind = tokens.map((tk) => tk.script ?? null);
     const out = tokens.map((tk) => {
       if (tk.type === "text") return textToHtml(tk.raw);
       if (tk.cmd.includes("frac")) {
@@ -25377,13 +25462,44 @@ const MathRender = /* @__PURE__ */ (() => {
         return `<span class="sqrt">${idx}<span class="sqrt-sign">√</span><span class="sqrt-body">${texToHtml2(tk.args[0])}</span></span>`;
       }
       return `<span class="math-text">${textToHtml(tk.args[0] || "")}</span>`;
-    }).join("");
-    return `<span class="math">${out.trim()}</span>`;
+    });
+    let html = "";
+    for (let i = 0; i < out.length; i++) {
+      let piece = out[i];
+      const next = out[i + 1];
+      const isMarkup = next !== void 0 && (next.startsWith('<span class="frac"') || next.startsWith('<span class="sqrt"'));
+      const scriptWord = out[i] && /^<span class="math-text">[\s\S]*<\/span>$/.test(out[i]) ? scriptKind[i] : null;
+      if (scriptWord) {
+        const lead = scriptWord === "sup" ? /\^\s*$/ : /_\s*$/;
+        if (lead.test(html)) {
+          html = html.replace(lead, "");
+          html += scriptWord === "sup" ? `<sup>${out[i]}</sup>` : `<sub>${out[i]}</sub>`;
+          continue;
+        }
+      }
+      if (isMarkup) {
+        const sup = /\^\s*$/.test(piece);
+        const sub = !sup && /_\s*$/.test(piece);
+        if (sup) {
+          html += piece.replace(/\^\s*$/, "") + "<sup>" + next + "</sup>";
+          i++;
+          continue;
+        }
+        if (sub) {
+          html += piece.replace(/_\s*$/, "") + "<sub>" + next + "</sub>";
+          i++;
+          continue;
+        }
+      }
+      html += piece;
+    }
+    return `<span class="math">${html.trim()}</span>`;
   }
   function symbolise(s) {
     let out = s;
-    for (const [cmd, ch] of Object.entries(SYMBOLS)) {
-      out = out.split(cmd).join(ch);
+    const cmds = Object.keys(SYMBOLS).sort((a, b) => b.length - a.length);
+    for (const cmd of cmds) {
+      out = out.replace(new RegExp(cmd.replace(/\\/g, "\\\\") + "(?![a-zA-Z])", "g"), SYMBOLS[cmd]);
     }
     out = out.replace(/\\([a-zA-Z]+)/g, (_, name) => name);
     return out;
@@ -25433,30 +25549,42 @@ const MathRender = /* @__PURE__ */ (() => {
     );
     s = replaceBraceGroup(s, "^", (inner) => `${keep(mk(inner))}^`);
     s = replaceBraceGroup(s, "_", (inner) => `${keep(mk(inner))}_`);
-    s = s.replace(/\\\)/g, "").replace(/\\\(/g, "").replace(/\\,|\\;|\\!/g, " ").replace(/\\(?:mathrm|text)\s*\{([^{}]*)\}/g, "$1").replace(/\\[a-zA-Z]+/g, "");
+    s = s.replace(/\\\)/g, "").replace(/\\\(/g, "").replace(/\\,|\\;|\\!/g, " ").replace(/\\(?:mathrm|text)\s*\{([^{}]*)\}/g, "$1").replace(/\\[a-zA-Z]+/g, "").replace(/\\(?=[%&$#_{}])/g, "");
     s = esc(s);
     s = s.replace(/\u0003(\d+)\u0003\^/g, (_, i) => `<sup>${stash[Number(i)]}</sup>`);
     s = s.replace(/\u0003(\d+)\u0003_/g, (_, i) => `<sub>${stash[Number(i)]}</sub>`);
     s = s.replace(/\u0003(\d+)\u0003/g, (_, i) => stash[Number(i)]);
-    s = s.replace(/\^(?!<sup)([\w.]+)/g, "<sup>$1</sup>");
+    s = s.replace(/\^\s+(?!<sup)([A-Za-z0-9.]+)/g, "<sup>$1</sup>");
+    s = s.replace(/\^(?!<sup)((\d+(?:\.\d+)?|[A-Za-z][A-Za-z0-9.]*|[∞°]))/g, "<sup>$1</sup>");
+    s = s.replace(/\^\s*-/g, "<sup>−</sup>");
+    s = s.replace(/\^\s*\+/g, "<sup>+</sup>");
+    s = s.replace(/(^|[\s(])_(?=[\s.,;:!?)])/g, "$1______");
     s = applyEmphasis(s);
     s = s.replace(/_{2,}/g, "");
-    s = s.replace(/_([\w.]+)(?!<\/sup>)/g, "<sub>$1</sub>");
+    s = s.replace(/_(\d+(?:\.\d+)?|[A-Za-z][A-Za-z0-9.]*|[∞°])(?!<\/sup>)/g, "<sub>$1</sub>");
     s = s.replace(/\u0004/g, "____");
     s = s.replace(/\n/g, "<br>");
     return s;
   }
   const looksLikeTex = (body) => /\\[a-zA-Z]+|[\^_{}]/.test(body);
-  const tidyTex = (body) => String(body).replace(/\\\)/g, "").replace(/\\(?=[^a-zA-Z0-9(])/g, "").replace(/,([a-zA-Z]+[_^])/g, " $1").trim();
+  const tidyTex = (body) => {
+    const MATRIX = /(\\begin\{(?:b|p|v)?matrix\}[\s\S]*?\\end\{(?:b|p|v)?matrix\})/g;
+    return String(body).split(MATRIX).map(
+      (chunk, i) => i % 2 === 1 ? chunk : chunk.replace(/\\\)/g, "").replace(/\\(?=[^a-zA-Z0-9(])/g, "").replace(/,([a-zA-Z]+[_^])/g, " $1")
+    ).join("").trim();
+  };
   function render(text) {
     if (!text) return "";
-    const parts = String(text).split(/(\$\$[\s\S]*?\$\$)/g);
+    let src = String(text).replace(/\^(\s*)\$\$([\s\S]*?)\$\$/g, (m, sp, body) => `^{${body}}`).replace(/_\$\$([\s\S]*?)\$\$/g, (m, body) => `_{${body}}`).replace(/\$\$_([\w.]+)\$\$/g, (m, body) => `_{${body}}`);
+    const parts = src.split(/(\$\$[\s\S]*?\$\$)/g);
     return parts.map((part) => {
       if (part.startsWith("$$") && part.endsWith("$$")) {
         const body = part.slice(2, -2);
         return looksLikeTex(body) ? texToHtml2(tidyTex(body)) : formatPlain2(body);
       }
-      return formatPlain2(part.replace(/\$\$/g, ""));
+      return formatPlain2(
+        part.replace(/\$\$+/g, "").replace(/\$([^$\n]{1,60})\$/g, "$1")
+      );
     }).join("");
   }
   function imageTag2(url, alt = "Diagram for this question") {

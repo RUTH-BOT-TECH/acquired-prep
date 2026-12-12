@@ -4903,6 +4903,103 @@ i.em-target {
   font-weight: 600;
 }
 
+.math {
+  white-space: normal;
+  font-family: Cambria Math, Latin Modern Math, Times New Roman, Georgia, serif;
+  font-size: 1.06em;
+}
+
+.math-text {
+  font-family: inherit;
+  font-style: normal;
+}
+
+.frac {
+  vertical-align: middle;
+  text-align: center;
+  flex-direction: column;
+  margin: 0 .18em;
+  line-height: 1.15;
+  display: inline-flex;
+}
+
+.frac-num {
+  border-bottom: 1.6px solid;
+  padding: 0 .22em .06em;
+}
+
+.frac-den {
+  padding: .06em .22em 0;
+}
+
+.sqrt {
+  align-items: flex-start;
+  margin: 0 .08em;
+  display: inline-flex;
+}
+
+.sqrt-index {
+  margin-top: -.1em;
+  margin-left: -.15em;
+  font-size: .62em;
+  line-height: 1;
+}
+
+.sqrt-sign {
+  font-size: 1.25em;
+  line-height: .92;
+}
+
+.sqrt-body {
+  border-top: 1.6px solid;
+  margin-left: -.06em;
+  padding: .08em .18em 0 .12em;
+}
+
+.math sup, .math sub {
+  font-size: .72em;
+  line-height: 0;
+}
+
+.matrix {
+  vertical-align: middle;
+  align-items: stretch;
+  gap: 2px;
+  display: inline-flex;
+}
+
+.mx-b {
+  align-items: center;
+  font-family: serif;
+  font-size: 2.1em;
+  font-weight: 300;
+  line-height: 1;
+  display: flex;
+}
+
+.mx-body {
+  flex-direction: column;
+  gap: 3px;
+  padding: 2px 4px;
+  display: inline-flex;
+}
+
+.mx-row {
+  justify-content: center;
+  gap: 14px;
+  display: flex;
+}
+
+.mx-cell {
+  text-align: center;
+  min-width: 16px;
+}
+
+.math sup .frac {
+  transform-origin: center;
+  transform: scale(.92);
+}
+
 @property --tw-translate-x {
   syntax: "*";
   inherits: false;

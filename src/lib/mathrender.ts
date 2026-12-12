@@ -10,12 +10,17 @@ const ENTITIES = {
   '&alpha;': 'α', '&beta;': 'β', '&theta;': 'θ', '&micro;': 'µ', '&radic;': '√',
   '&sum;': '∑', '&int;': '∫', '&rarr;': '→', '&larr;': '←', '&frac12;': '½',
   '&frac14;': '¼', '&frac34;': '¾', '&sup2;': '²', '&sup3;': '³',
+  '&there4;': '∴', '&therefor;': '∴', '&ang;': '∠', '&perp;': '⊥',
+  '&Delta;': 'Δ', '&mu;': 'μ', '&Omega;': 'Ω', '&sup1;': '¹', '&micro;': 'µ',
 };
 function decodeEntities(str) {
   return String(str)
     .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(parseInt(n, 10)))
     .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCharCode(parseInt(n, 16)))
-    .replace(/&[a-zA-Z]+;/g, (m) => ENTITIES[m] ?? ENTITIES[m.toLowerCase()] ?? m);
+    // Entity names may contain digits (&there4;, &frac12;) — the old
+    // [a-zA-Z]+ pattern silently skipped those and students saw the raw
+    // '&there4;' in the explanation text.
+    .replace(/&[a-zA-Z][a-zA-Z0-9]*;/g, (m) => ENTITIES[m] ?? ENTITIES[m.toLowerCase()] ?? m);
 }
 
 const esc = (s) =>
@@ -60,6 +65,9 @@ function tokenise(s) {
     const rest = s.slice(i);
     const m = /^\\frac|^\\dfrac|^\\tfrac|^\\sqrt|^\\text|^\\mathrm/.exec(rest);
     if (m) {
+      // capture the pending text BEFORE flushing — flushText() clears buf,
+      // and we need to know whether a script group was left open ('F_{').
+      const pendingText = buf;
       flushText();
       const cmd = m[0];
       let j = i + cmd.length;
@@ -79,7 +87,12 @@ function tokenise(s) {
         second = readGroup(s, k);
       }
 
-      tokens.push({ type: 'op', cmd, index: extra, args: [first.content, second ? second.content : null] });
+      // 'F_{\text{net}}' arrives as tokens ['F_{', '\text{net}']. Mark the
+      // text token so the join below can attach it to the script before it,
+      // instead of printing the underscore raw.
+      const open = /([_^])\{\s*$/.exec(pendingText);
+      const script = open ? (open[1] === '^' ? 'sup' : 'sub') : null;
+      tokens.push({ type: 'op', cmd, index: extra, args: [first.content, second ? second.content : null], script });
       i = second ? second.next : first.next;
       continue;
     }
@@ -141,6 +154,52 @@ function replaceScript(str, marker, build) {
  * Convert one text token. Order matters: escape FIRST, then build
  * sup/sub HTML from the escaped string so nothing is double-escaped.
  */
+/**
+ * Wrap the markup that follows a caret or underscore in sup/sub, matching
+ * nested tags. A regex cannot do this: the body is a tree, e.g.
+ *   ^<span class="frac"><span class="frac-num">-1</span>…</span>
+ * Walking characters and counting <tag>/</tag> pairs is the only reliable way.
+ */
+function wrapScriptTags(str, marker, open, close) {
+  let out = '';
+  let i = 0;
+  while (i < str.length) {
+    const ch = str[i];
+    if (ch !== marker) { out += ch; i++; continue; }
+
+    // only act when the very next thing is a tag
+    if (str[i + 1] !== '<') { out += ch; i++; continue; }
+
+    // consume the balanced tag run starting at i+1
+    let j = i + 1;
+    let depth = 0;
+    let consumed = false;
+    while (j < str.length) {
+      if (str[j] === '<') {
+        const isClose = str[j + 1] === '/';
+        const end = str.indexOf('>', j);
+        if (end === -1) break;
+        const tag = /^<\/?([a-zA-Z0-9]+)/.exec(str.slice(j, end + 1));
+        const selfClosing = /\/>$/.test(str.slice(j, end + 1));
+        if (tag && !selfClosing) depth += isClose ? -1 : 1;
+        j = end + 1;
+        consumed = true;
+        if (depth === 0) break;
+        continue;
+      }
+      if (depth === 0) break;
+      j++;
+    }
+    if (consumed && depth === 0) {
+      out += open + str.slice(i + 1, j) + close;
+      i = j;
+    } else {
+      out += ch; i++;
+    }
+  }
+  return out;
+}
+
 function textToHtml(raw) {
   let t = decodeEntities(raw)
     // Word boundary is essential: without it this also eats the 'right' inside
@@ -148,21 +207,49 @@ function textToHtml(raw) {
     .replace(/\\(left|right|displaystyle|textstyle|limits|nolimits)(?![a-zA-Z])/g, '')
     .replace(/\\[,;:! ]/g, ' ')
     .replace(/\\,/g, ' ')
-    .replace(/~/g, ' ');
+    .replace(/~/g, ' ')
+    // '80\%' — an escaped percent kept its backslash in the output
+    .replace(/\\(?=[%&$#_])/g, '');
 
   // ^{...} and _{...} may contain nested \frac / \sqrt — render recursively
   // '^\circ' (no braces) is a degree sign, not a superscripted command.
-  t = t.replace(/\^\s*\\circ/g, '^{\\circ}');
+  t = t.replace(/\^\s*\\?circ/g, '^{\\circ}');
+  // '^°' — a bare degree sign. Must be rewritten before the text is
+  // escaped, or the match runs against an escaped entity instead.
+  t = t.replace(/\^\s*([°º])/g, '^{\\circ}');
   // ^{...} and _{...} may contain nested \frac / \sqrt — render recursively
+  // Currency delimiters sometimes survive inside a script group
+  // ('^{$$\frac{3}{2}$$}'), which breaks the group match and leaves the
+  // caret raw. Strip them here — inside a group they are never money.
+  t = t.replace(/\$\$/g, '');
+  // 'F_{\\text{net}}' — a text command inside a script body arrived as
+  // 'net' inside an HTML attribute, so the underscore never matched. Flatten
+  // the inner command to its text first.
+  t = t.replace(/([_^]\{)((?:[^{}]|\{[^{}]*\})*)\}/g, (m, lead, body) =>
+    /\\text|\\mathrm/.test(body)
+      ? lead + body.replace(/\\(?:text|mathrm)\s*\{([^{}]*)\}/g, '$1') + '}'
+      : m);
   t = t.replace(/\\?\^\{/g, '^{').replace(/\\?_\{/g, '_{');
+  // The tokeniser splits a \frac out of the text first, so a script group that
+  // contains one arrives here as '^{' with its closing brace in a later chunk.
+  // Left alone, that dangling brace stops replaceScript matching and the caret
+  // is printed raw — '16^{\frac{1}{2}}' came out as '16^½'. Dropping the brace
+  // lets the caret survive as a marker for the markup wrapper further down.
+  t = t.replace(/\^\{\s*$/, '^').replace(/_\{\s*$/, '_');
   // inner maths is already wrapped in <span class="math"> — drop that
   // outer wrapper so the <sup>/<sub> contain bare inline markup
-  const innerHtml = (tex) => texToHtml(tex).replace(/^<span class="math">([\s\S]*)<\/span>$/, '$1');
+  const innerHtml = (tex) =>
+    texToHtml(tex).replace(/^<span class="math">([\s\S]*)<\/span>$/, '$1');
   t = replaceScript(t, '^', (inner) => `\u0001SUP${innerHtml(inner)}\u0001`);
   t = replaceScript(t, '_', (inner) => `\u0002SUB${innerHtml(inner)}\u0002`);
 
   t = symbolise(t);            // \alpha → α (safe on raw text)
-  t = t.replace(/[{}]/g, '');  // leftover grouping braces
+  // A brace right after '_' or '^' is a script brace, not a grouping one:
+  // 'F_{\text{net}}' must keep its underscores. Only strip the rest.
+  t = t
+    .split(/([_^]\{[^{}]*\})/g)
+    .map((seg, i) => (i % 2 === 1 ? seg : seg.replace(/[{}]/g, '')))
+    .join('');
 
   // Escape only the RAW text; script bodies (between \u0001 / \u0002
   // markers) are already safe HTML and must survive untouched.
@@ -173,12 +260,31 @@ function textToHtml(raw) {
   // A bare sign is the most common superscript in these papers — H^+, OH^-,
   // 10^-11. The \w class alone never matched it, so '^+' stayed literal.
   t = t.replace(/\^([+\-\u2212])/g, (_, g) => `<sup>${g === '-' ? '\u2212' : g}</sup>`);
-  t = t.replace(/\^([\w.]+)/g, (_, g) => `<sup>${g}</sup>`);
-  t = t.replace(/_([\w.]+)/g, (_, g) => `<sub>${g}</sub>`);
+  // 'Cl^-' and '2e^-' — chemistry writes the charge sign after the caret.
+  t = t.replace(/\^-(?![\w\d])/g, '<sup>\u2212</sup>');
+  t = t.replace(/\^\+(?![\w\d])/g, '<sup>+</sup>');
+  // 'p^ t' — a stray space after the caret means the source meant a
+  // superscript; printing the ^ raw is worse than swallowing the space.
+  t = t.replace(/\^\s+([\w.]+)/g, (_, g) => `<sup>${g}</sup>`);
+  // Note: \w includes '_', so the old class swallowed an entire formula —
+  // '_4NO_3' became one subscript containing the second underscore, and the
+  // student saw 'NO_3' with a literal underscore. A subscript body is letters,
+  // digits and dots only; a following '_' starts a new subscript.
+  // A digit-led body takes digits only — 'NH_4NO_3' means NH₄NO₃, not a
+  // subscript spanning '4NO'. A letter-led body may run on (a_n, x_rel).
+  t = t.replace(/\^(\d+(?:\.\d+)?|[A-Za-z][A-Za-z0-9.]*|[\u221e\u00b0])/g, (_, g) => `<sup>${g}</sup>`);
+  t = t.replace(/_(\d+(?:\.\d+)?|[A-Za-z][A-Za-z0-9.]*|[\u221e\u00b0])/g, (_, g) => `<sub>${g}</sub>`);
 
   // restore recursive sup/sub content (markers survived escaping as ESC chars)
   t = t.replace(/\u0001SUP([\s\S]*?)\u0001/g, (_, inner) => `<sup>${inner}</sup>`);
   t = t.replace(/\u0002SUB([\s\S]*?)\u0002/g, (_, inner) => `<sub>${inner}</sub>`);
+
+  // A superscript whose body is generated markup (a fraction, a root) has no
+  // word characters to match, so the plain rules earlier skip it and print the
+  // caret raw. This must run AFTER the recursive bodies are restored, because
+  // until then they are still opaque marker characters.
+  t = wrapScriptTags(t, '^', '<sup>', '</sup>');
+  t = wrapScriptTags(t, '_', '<sub>', '</sub>');
 
   // spacing around operators — never touch the tags we just created
   t = t.split(/(<sup>[\s\S]*?<\/sup>|<sub>[\s\S]*?<\/sub>)/).map((seg) => {
@@ -195,7 +301,23 @@ function renderMatrix(tex) {
   // \begin{bmatrix} 1 & 2 \\ 3 & 5 \end{bmatrix}
   const m = String(tex).match(/\\begin\{(b|p|v)?matrix\}([\s\S]*?)\\end\{(b|p|v)?matrix\}/);
   if (!m) return null;
-  const rows = m[2].split(/\\\\/).map((r) => r.trim()).filter(Boolean);
+  // Sources in this corpus sometimes lose one backslash from the row
+  // separator, so a valid '\\' pair and a broken lone '\' both occur. Walk the
+  // body left to right: a pair is a separator, and a lone backslash is
+  // repaired into one. A naive replace would corrupt the already-valid pairs.
+  const parts: string[] = [];
+  let cell = '';
+  for (let i = 0; i < m[2].length; i++) {
+    if (m[2][i] === '\\') {
+      if (m[2][i + 1] === '\\') i++;
+      parts.push(cell);
+      cell = '';
+      continue;
+    }
+    cell += m[2][i];
+  }
+  parts.push(cell);
+  const rows = parts.map((r) => r.trim()).filter(Boolean);
   const cells = rows.map((r) => r.split('&').map((c) => texToHtml(c.trim())));
   const bracket = m[1] === 'p' ? ['(', ')'] : m[1] === 'v' ? ['|', '|'] : ['[', ']'];
   const body = cells.map((r) => `<span class="mx-row">${r.map((c) => `<span class="mx-cell">${c}</span>`).join('')}</span>`).join('');
@@ -214,6 +336,10 @@ function renderMatrix(tex) {
  */
 function repairPseudoLatex(input) {
   let t = String(input);
+  // Some rows lost the command braces entirely: '\begin {bmatrix}' with a
+  // space, or a bare 'begin bmatrix'. Put the brace back before any other pass
+  // looks for a matrix environment.
+  t = t.replace(/\\(begin|end)\s*\{?\s*((?:b|p|v)?matrix)\s*\}?/g, '\\\\$1{$2}');
 
   const readBrace = (str, openIdx) => {
     let depth = 0;
@@ -261,6 +387,20 @@ function repairPseudoLatex(input) {
   // unbraced variants
   t = t.replace(/\^([A-Za-z0-9]+)\s*\/\s*_\{([^{}]+)\}/g, (_, n, d) => `\\frac{${n}}{${d}}`);
   t = t.replace(/\^\{([^{}]+)\}\s*\/\s*_([A-Za-z0-9]+)/g, (_, n, d) => `\\frac{${n}}{${d}}`);
+  // '\sqrt \frac{a}{b}' — an unbraced body silently dropped the fraction and
+  // left '√$frac3vπh' on screen. Give the root its argument explicitly.
+  t = t.replace(/\\sqrt\s*\\frac\s*\{([^{}]*)\}\s*\{([^{}]*)\}/g,
+                (_, a, b) => `\\sqrt{\\frac{${a}}{${b}}}`);
+  // '\sqrt\sum (x - x)^2' — same problem with a bare command body: the root
+  // swallowed nothing and '√sum' reached the page.
+  t = t.replace(/\\sqrt\s*(\\sum)/g, '\\sqrt{$1}');
+  // '1\5' / 'one-fifth (1\5)' — a lone backslash between digits is a
+  // fraction bar that lost its division sign. Inside a matrix it is the row
+  // separator, so split the string and only repair the parts outside one.
+  t = t
+    .split(/(\\begin\{(?:b|p|v)?matrix\}[\s\S]*?\\end\{(?:b|p|v)?matrix\})/g)
+    .map((chunk, i) => (i % 2 === 1 ? chunk : chunk.replace(/(\d)\\(\d)/g, '$1/$2')))
+    .join('');
   // "1/x2" → "1/x^{2}"
   t = t.replace(/\/x([23])\b/g, '/x^{$1}');
   return t;
@@ -271,6 +411,8 @@ function texToHtml(tex) {
   const mat = renderMatrix(decoded);
   if (mat) return `<span class="math">${mat}</span>`;
   const tokens = tokenise(decoded);
+  // remember which pieces came from a \text command that filled a script body
+  const scriptKind: (string | null)[] = tokens.map((tk: any) => tk.script ?? null);
   const out = tokens.map((tk) => {
     if (tk.type === 'text') return textToHtml(tk.raw);
     if (tk.cmd.includes('frac')) {
@@ -284,14 +426,46 @@ function texToHtml(tex) {
     }
     // \text / \mathrm — fix any ^{} / _{} inside, but keep it upright
     return `<span class="math-text">${textToHtml(tk.args[0] || '')}</span>`;
-  }).join('');
-  return `<span class="math">${out.trim()}</span>`;
+  });
+
+  // The tokeniser splits a \frac out of the surrounding text, so a script group
+  // that contains one ends up as a text token ending in '^' followed by a
+  // markup token. Joining them blindly printed the caret: 16^{\frac{1}{2}}
+  // came out as "16^½". Walk the tokens and put the caret's token inside a
+  // <sup> when the very next token is generated markup.
+  let html = '';
+  for (let i = 0; i < out.length; i++) {
+    let piece = out[i];
+    const next = out[i + 1];
+    const isMarkup =
+      next !== undefined && (next.startsWith('<span class="frac"') || next.startsWith('<span class="sqrt"'));
+    const scriptWord = out[i] && /^<span class="math-text">[\s\S]*<\/span>$/.test(out[i]) ? scriptKind[i] : null;
+    if (scriptWord) {
+      const lead = scriptWord === 'sup' ? /\^\s*$/ : /_\s*$/;
+      if (lead.test(html)) {
+        html = html.replace(lead, '');
+        html += scriptWord === 'sup' ? `<sup>${out[i]}</sup>` : `<sub>${out[i]}</sub>`;
+        continue;
+      }
+    }
+    if (isMarkup) {
+      const sup = /\^\s*$/.test(piece);
+      const sub = !sup && /_\s*$/.test(piece);
+      if (sup) { html += piece.replace(/\^\s*$/, '') + '<sup>' + next + '</sup>'; i++; continue; }
+      if (sub) { html += piece.replace(/_\s*$/, '') + '<sub>' + next + '</sub>'; i++; continue; }
+    }
+    html += piece;
+  }
+  return `<span class="math">${html.trim()}</span>`;
 }
 
 function symbolise(s) {
   let out = s;
-  for (const [cmd, ch] of Object.entries(SYMBOLS)) {
-    out = out.split(cmd).join(ch);
+  // Longest command first, and never let \in eat the start of \int.
+  // (Object key order put \in before \int, so every integral became '∈t'.)
+  const cmds = Object.keys(SYMBOLS).sort((a, b) => b.length - a.length);
+  for (const cmd of cmds) {
+    out = out.replace(new RegExp(cmd.replace(/\\/g, '\\\\') + '(?![a-zA-Z])', 'g'), SYMBOLS[cmd]);
   }
   // leftovers: \command → command (never show raw backslashes to students)
   out = out.replace(/\\([a-zA-Z]+)/g, (_, name) => name);
@@ -380,7 +554,8 @@ function formatPlain(text) {
     .replace(/\\\(/g, '')                       // dangling \(
     .replace(/\\,|\\;|\\!/g, ' ')              // spacing commands
     .replace(/\\(?:mathrm|text)\s*\{([^{}]*)\}/g, '$1') // \text{X} → X
-    .replace(/\\[a-zA-Z]+/g, '');              // orphaned commands
+    .replace(/\\[a-zA-Z]+/g, '')                // orphaned commands
+    .replace(/\\(?=[%&$#_{}])/g, '');           // '80\%' → '80%'
 
   // escape the remaining literal text first (tokens are safe ASCII)
   s = esc(s);
@@ -392,16 +567,26 @@ function formatPlain(text) {
   // trailing ^/_ marker, so restore it on its own
   s = s.replace(/\u0003(\d+)\u0003/g, (_, i) => stash[Number(i)]);
 
-  s = s.replace(/\^(?!<sup)([\w.]+)/g, '<sup>$1</sup>');
+  // (\w matches '_', so it must not be used for a script body — see textToHtml)
+  s = s.replace(/\^\s+(?!<sup)([A-Za-z0-9.]+)/g, '<sup>$1</sup>');
+  s = s.replace(/\^(?!<sup)((\d+(?:\.\d+)?|[A-Za-z][A-Za-z0-9.]*|[∞°]))/g, '<sup>$1</sup>');
+  // Charge signs written after the caret: 'Cl^-', '2e^-', 'Na^+'. The word
+  // rule above cannot see these because a sign is not a word character, so
+  // they reached the student as raw text.
+  s = s.replace(/\^\s*-/g, '<sup>\u2212</sup>');
+  s = s.replace(/\^\s*\+/g, '<sup>+</sup>');
   // Order matters here, and getting it wrong breaks two different features:
   //   1. emphasis first, so __word__ is still intact when its regex runs;
   //   2. then protect runs of 2+ underscores — those are fill-in-the-gap
   //      blanks, and the subscript rule below would otherwise shrink a
   //      '_____' into a floating dash and make the question unreadable;
   //   3. then the subscript rule, which can no longer see either one.
+  // A lone '_' between spaces is an answer blank ('Je _ que…'). Give it
+  // width so it reads as fill-in-the-gap, not as a stray glyph.
+  s = s.replace(/(^|[\s(])_(?=[\s.,;:!?)])/g, '$1______');
   s = applyEmphasis(s);
   s = s.replace(/_{2,}/g, '\u0004');
-  s = s.replace(/_([\w.]+)(?!<\/sup>)/g, '<sub>$1</sub>');
+  s = s.replace(/_(\d+(?:\.\d+)?|[A-Za-z][A-Za-z0-9.]*|[∞°])(?!<\/sup>)/g, '<sub>$1</sub>');
   s = s.replace(/\u0004/g, '____');
   s = s.replace(/\n/g, '<br>');
   return s;
@@ -418,16 +603,36 @@ function formatPlain(text) {
 const looksLikeTex = (body) => /\\[a-zA-Z]+|[\^_{}]/.test(body);
 
 /** Clean up stray delimiters that survive from malformed source markup. */
-const tidyTex = (body) =>
-  String(body)
-    .replace(/\\\)/g, '')          // unmatched \)
-    .replace(/\\(?=[^a-zA-Z0-9(])/g, '') // lone backslash before punctuation/space
-    .replace(/,([a-zA-Z]+[_^])/g, ' $1')
+const tidyTex = (body) => {
+  // A matrix row separator is a backslash before '&', '-', a digit — exactly
+  // what the "lone backslash" cleanup below deletes. Strip only OUTSIDE a
+  // matrix environment, or rows silently merge ('-1\\-1' became '-1-1').
+  const MATRIX = /(\\begin\{(?:b|p|v)?matrix\}[\s\S]*?\\end\{(?:b|p|v)?matrix\})/g;
+  return String(body)
+    .split(MATRIX)
+    .map((chunk, i) =>
+      i % 2 === 1 // an odd index is a matrix environment, left untouched
+        ? chunk
+        : chunk
+            .replace(/\\\)/g, '')               // unmatched \)
+            .replace(/\\(?=[^a-zA-Z0-9(])/g, '') // lone backslash before punctuation
+            .replace(/,([a-zA-Z]+[_^])/g, ' $1'),
+    )
+    .join('')
     .trim();
+};
 
 function render(text) {
   if (!text) return '';
-  const parts = String(text).split(/(\$\$[\s\S]*?\$\$)/g);
+  // A display-math pair glued to a script marker ('9^$$\frac{3}{2}$$') has its
+  // caret on one side of the split and its body on the other, so the two never
+  // meet and the caret prints raw. Pull the body back into the script group
+  // before splitting. Same for a subscript ('log$$_9$$x').
+  let src = String(text)
+    .replace(/\^(\s*)\$\$([\s\S]*?)\$\$/g, (m, sp, body) => `^{${body}}`)
+    .replace(/_\$\$([\s\S]*?)\$\$/g, (m, body) => `_{${body}}`)
+    .replace(/\$\$_([\w.]+)\$\$/g, (m, body) => `_{${body}}`);
+  const parts = src.split(/(\$\$[\s\S]*?\$\$)/g);
   return parts
     .map((part) => {
       if (part.startsWith('$$') && part.endsWith('$$')) {
@@ -435,8 +640,14 @@ function render(text) {
         // real LaTeX → typeset it; otherwise it's money like $$36 → show "36"
         return looksLikeTex(body) ? texToHtml(tidyTex(body)) : formatPlain(body);
       }
-      // stray delimiters left over from odd source markup
-      return formatPlain(part.replace(/\$\$/g, ''));
+      // stray delimiters left over from odd source markup. A SINGLE pair of $
+      // around a short word is the source's way of marking a quotation
+      // ('$na$', '$akpụ$') — drop the dollars, keep the word.
+      return formatPlain(
+        part
+          .replace(/\$\$+/g, '')
+          .replace(/\$([^$\n]{1,60})\$/g, '$1')
+      );
     })
     .join('');
 }

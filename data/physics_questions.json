@@ -3939,7 +3939,7 @@
       "D": "0.05775 $$day^{-1}$$"
     },
     "answer": "D",
-    "explanation": "$$T_ {^1/_2}$$ = 12 days ;V=?\n $$T_ {^1/_2}$$ = $$\\frac{0.693}{γ}$$\n⇒γ ⇒$$\\frac{0.693}{t_{^1/_2}}$$\n ⇒γ =$$\\frac{0.693}{12}$$\n⇒γ= 0.05775 $$day^{-1}$$",
+    "explanation": "$$T_{1/2}$$ = 12 days ;V=?\n $$T_{1/2}$$ = $$\\frac{0.693}{γ}$$\n⇒γ ⇒$$\\frac{0.693}{t_{^1/_2}}$$\n ⇒γ =$$\\frac{0.693}{12}$$\n⇒γ= 0.05775 $$day^{-1}$$",
     "source": "myschool.ng",
     "exam_type": "JAMB UTME",
     "has_math": true
@@ -8815,7 +8815,7 @@
       "D": "6.93 x 10^{18}"
     },
     "answer": "A",
-    "explanation": "The number of disintegration,∆N in time interval At, is given by\n- ∆N = N∆t\nWhere N is the number of atoms present at the time t\nBut ^ = (0.693)/T\n = 0.693 ÷ 20\n = 0.0347\n&there4; ∆N = 0.0347 $$\\times$$ 10$$^20$$\n = 3.47 $$\\times$$ 10$$^18$$",
+    "explanation": "The number of disintegration,∆N in time interval At, is given by\n- ∆N = N∆t\nWhere N is the number of atoms present at the time t\nBut λ = (0.693)/T = 0.693 ÷ 20 = 0.0347\n&there4; ∆N = 0.0347 $$\\times$$ 10$$^20$$\n = 3.47 $$\\times$$ 10$$^18$$",
     "source": "myschool.ng",
     "exam_type": "JAMB UTME",
     "has_math": true

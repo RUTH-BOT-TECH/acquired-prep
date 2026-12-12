@@ -2622,7 +2622,7 @@
     "question": "The table above shows the temperature and rainfall distribution of station Z. Study and use it to answer the question.\nWhat is the annual range of temperature for station Z",
     "options": {
       "A": "$$10^o$$C",
-      "B": "(\\54^0\\)C",
+      "B": "$$12^o$$C",
       "C": "$$22^o$$C",
       "D": "$$32^o$$C"
     },

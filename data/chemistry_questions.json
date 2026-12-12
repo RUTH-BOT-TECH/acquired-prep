@@ -152,7 +152,7 @@
     "id": "chem-074105",
     "subject": "Chemistry",
     "year": "2025",
-    "question": "NH$$_3$$ $$(_g$$) + HCl$$(_g$$) → NH$$_4$$Cl $$_(g)$$\n In the reaction above, increase in pressure will",
+    "question": "NH$$_3$$ $$(_g$$) + HCl$$(_g$$) → NH$$_4$$Cl (g)\n In the reaction above, increase in pressure will",
     "options": {
       "A": "lower the equilibrium constant",
       "B": "favour the product",
@@ -2473,7 +2473,7 @@
       "D": "1.54 s"
     },
     "answer": "A",
-    "explanation": "The half-life of a first-order reaction can be calculated using the formula t$$\\frac{1}{2}$$ = $$\\frac{0.693}{k}$$\n Where t$$\\frac{1}{2}$$ = the half-life and k = the rate constant\n From the question, we were given the value for k, which is the constant to be 4.5 x 10$$^{-3}$$ sec$$^{-1}$$\n t$$\\frac{1}{2}$$ = $$\\frac{0.693}{k}$$ = $$\\frac0.6934.5 x 10\\(^-3$$}\\)\n t$$\\frac{1}{2}$$ = 154 s",
+    "explanation": "The half-life of a first-order reaction can be calculated using the formula t$$\\frac{1}{2}$$ = $$\\frac{0.693}{k}$$\n Where t$$\\frac{1}{2}$$ = the half-life and k = the rate constant\n From the question, we were given the value for k, which is the constant to be 4.5 x 10$$^{-3}$$ sec$$^{-1}$$\n t$$\\frac{1}{2}$$ = $$\\frac{0.693}{k}$$ = $$\\frac0.6934.5 x 10^{-3}\n t$$\\frac{1}{2}$$ = 154 s",
     "source": "myschool.ng",
     "exam_type": "JAMB UTME",
     "has_math": true
@@ -7108,7 +7108,7 @@
       "D": "Washing soda"
     },
     "answer": "B",
-    "explanation": "The Blood is a mixture which consists of water, proteins, fats, oil, sugar, vitamins, hormones, enzymes,e\\ etc",
+    "explanation": "The Blood is a mixture which consists of water, proteins, fats, oil, sugar, vitamins, hormones, enzymes, etc",
     "source": "myschool.ng",
     "exam_type": "JAMB UTME"
   },
