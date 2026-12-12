@@ -680,8 +680,9 @@ export default function CbtClassic({ subject: routeSubject }: { subject: string 
                   <div className="mb-4 rounded-[9px] border border-amber-300/70 bg-amber-50 p-3.5 text-[12.5px] leading-relaxed text-amber-900">
                     <p className="mb-1 font-semibold">Passage not available</p>
                     The reading passage for this question never came through from the
-                    source, so it cannot be answered by elimination. The answer and its
-                    explanation are shown so you can still learn from it.
+                    source, so there is nothing to read and nothing to eliminate. Do not
+                    spend time on it — submit your paper and read the answer and its
+                    explanation in the review screen.
                   </div>
                 )}
                 <QuestionBody
@@ -692,12 +693,23 @@ export default function CbtClassic({ subject: routeSubject }: { subject: string 
                   onTogglePassage={() => setPassageOpen((v) => !v)}
                   className="text-text"
                 />
-                {isOrphanGap(q) && q.explanation && (
+                {isOrphanGap(q) && (
                   <div className="mt-4 rounded-[9px] border border-line bg-bg/60 p-4">
                     <p className="label mb-1.5 text-[11px] tracking-[0.08em] text-muted">
-                      ANSWER &amp; EXPLANATION
+                      {q.explanation ? "ANSWER & EXPLANATION" : "HOW TO HANDLE THIS"}
                     </p>
-                    <QuestionBody text={q.explanation} className="text-[13.5px] text-muted" />
+                    {q.explanation ? (
+                      <QuestionBody text={q.explanation} className="text-[13.5px] text-muted" />
+                    ) : (
+                      /* The exam API withholds explanations on purpose, so a
+                         student cannot read answers mid-paper. Say what they
+                         can actually do instead of showing an empty box. */
+                      <p className="text-[13px] leading-relaxed text-muted">
+                        This item is not scored against you — leave it and move on, then
+                        read the answer and full explanation in the review screen after
+                        you submit.
+                      </p>
+                    )}
                   </div>
                 )}
                 <ul className="mt-6 space-y-2.5">
