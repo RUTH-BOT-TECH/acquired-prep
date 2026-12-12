@@ -25563,6 +25563,13 @@ const MathRender = /* @__PURE__ */ (() => {
     s = s.replace(/_{2,}/g, "");
     s = s.replace(/_(\d+(?:\.\d+)?|[A-Za-z][A-Za-z0-9.]*|[∞°])(?!<\/sup>)/g, "<sub>$1</sub>");
     s = s.replace(/\u0004/g, "____");
+    s = s.replace(/([.,;:!?])\1+/g, "$1");
+    s = s.replace(/\s+([.,;:!?])(?=\s|$)/g, "$1");
+    s = s.replace(/([?!])\./g, "$1");
+    s = s.replace(/,([A-Za-z])/g, ", $1");
+    s = s.replace(/\.([A-Z][a-z])/g, ". $1");
+    s = s.replace(/\bthe the\b/g, "the");
+    s = s.replace(/\s{2,}/g, " ");
     s = s.replace(/\n/g, "<br>");
     return s;
   }

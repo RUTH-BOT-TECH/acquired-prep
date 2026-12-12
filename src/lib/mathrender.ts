@@ -588,6 +588,15 @@ function formatPlain(text) {
   s = s.replace(/_{2,}/g, '\u0004');
   s = s.replace(/_(\d+(?:\.\d+)?|[A-Za-z][A-Za-z0-9.]*|[∞°])(?!<\/sup>)/g, '<sub>$1</sub>');
   s = s.replace(/\u0004/g, '____');
+  // Scraper punctuation noise. These are the shapes that are unambiguously
+  // wrong in English prose; anything ambiguous is left alone.
+  s = s.replace(/([.,;:!?])\1+/g, '$1');          // 'debit..' → 'debit.'
+  s = s.replace(/\s+([.,;:!?])(?=\s|$)/g, '$1');   // 'soil? .' → 'soil?'
+  s = s.replace(/([?!])\./g, '$1');                // 'soil?.' → 'soil?'
+  s = s.replace(/,([A-Za-z])/g, ', $1');           // 'iron,aluminum' → 'iron, aluminum'
+  s = s.replace(/\.([A-Z][a-z])/g, '. $1');        // 'nitrification.Nitrosomonas'
+  s = s.replace(/\bthe the\b/g, 'the');            // doubled article
+  s = s.replace(/\s{2,}/g, ' ');                   // collapse runs of spaces
   s = s.replace(/\n/g, '<br>');
   return s;
 }
