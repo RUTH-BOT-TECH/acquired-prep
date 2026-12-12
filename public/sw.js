@@ -78,16 +78,52 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 2. Navigations — the network is the only source while it is reachable.
-  //    A stale shell is the single most common reason a deploy "does not show",
-  //    so the cached copy exists purely so the app opens with no connection.
+  // 2. Navigations — always the network while it is reachable.
+  //
+  //    `no-store` matters more than it looks. A phone that installed the app
+  //    months ago may be holding an HTTP cache entry for this URL, and a cached
+  //    index.html points at bundle filenames that no longer exist. The cached
+  //    copy below exists ONLY so the app opens with no connection at all.
   if (req.mode === 'navigate') {
     event.respondWith(
       (async () => {
         const cache = await caches.open(SHELL_CACHE);
         try {
           const res = await fetch(req, { cache: 'no-store' });
-          if (res.ok) cache.put('/', res.clone());
+          if (res.ok) {
+            cache.put('/', res.clone());
+
+            // Self-heal. Compare the build this document advertises against
+            // the one this worker was stamped with. If the page is newer than
+            // the worker, a newer release exists — install it now and drop the
+            // old caches, instead of waiting for the browser to get round to
+            // checking, which on an installed PWA can take days.
+            try {
+              const html = await res.clone().text();
+              const m = html.match(/name="app-build" content="([^"]+)"/);
+              const pageBuild = m && m[1];
+              if (pageBuild && pageBuild !== VERSION.replace('acquired-', '')) {
+                event.waitUntil(
+                  (async () => {
+                    try {
+                      const reg = self.registration;
+                      await reg.update();
+                      const keys = await caches.keys();
+                      await Promise.all(
+                        keys.filter((k) => !k.includes(pageBuild)).map((k) => caches.delete(k))
+                      );
+                    } catch {
+                      /* never let housekeeping break a page load */
+                    }
+                  })()
+                );
+              }
+            } catch {
+              /* header parsing is best-effort */
+            }
+
+            return res;
+          }
           return res;
         } catch {
           return (await cache.match('/')) || new Response('Offline', { status: 503 });
