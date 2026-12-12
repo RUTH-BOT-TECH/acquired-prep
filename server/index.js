@@ -159,10 +159,27 @@ function createApp() {
   if (hasDist) {
     app.use('/assets', express.static(path.join(distDir, 'assets'), { maxAge: '1y', immutable: true }));
     app.use('/fonts', express.static(path.join(publicDir, 'fonts'), { maxAge: '1y', immutable: true }));
-    app.get(['/manifest.webmanifest', '/icon.svg'], (req, res) => {
-      res.set('Cache-Control', 'public, max-age=3600');
-      res.sendFile(path.join(distDir, path.basename(req.path)));
-    });
+    // Root-level files the head and the link crawlers ask for by exact name:
+    // the manifest, the icons, and the share card. Enumerated rather than
+    // served with a directory middleware, so /index.html and /build and the
+    // rest of the app's routes keep going through their own handlers.
+    const ROOT_FILES = [
+      'manifest.webmanifest',
+      'icon.svg',
+      'icon-192.png',
+      'icon-512.png',
+      'apple-touch-icon.png',
+      'og-image.png',
+    ];
+    for (const name of ROOT_FILES) {
+      app.get(`/${name}`, (_req, res) => {
+        // Icons can be cached for a while; the share card changes when the
+        // brand does, so keep it short enough that a rebrand is not stuck in
+        // someone's preview for a day.
+        res.set('Cache-Control', name === 'og-image.png' ? 'public, max-age=600' : 'public, max-age=3600');
+        res.sendFile(path.join(distDir, name));
+      });
+    }
   }
 
   app.use('/css', express.static(path.join(publicDir, 'css'), { maxAge: '1h' }));
