@@ -16862,7 +16862,7 @@ function createLucideIcon(iconDataOrName, iconNode = [], aliases = []) {
   }
   return Component;
 }
-const __iconData$15 = {
+const __iconData$16 = {
   name: "arrow-left",
   size: 24,
   node: [
@@ -16870,9 +16870,9 @@ const __iconData$15 = {
     ["path", { d: "M19 12H5", key: "x3x0zl" }]
   ]
 };
-__iconData$15.node;
-const ArrowLeft = createLucideIcon(__iconData$15);
-const __iconData$14 = {
+__iconData$16.node;
+const ArrowLeft = createLucideIcon(__iconData$16);
+const __iconData$15 = {
   name: "arrow-right",
   size: 24,
   node: [
@@ -16880,9 +16880,9 @@ const __iconData$14 = {
     ["path", { d: "m12 5 7 7-7 7", key: "xquz4c" }]
   ]
 };
-__iconData$14.node;
-const ArrowRight = createLucideIcon(__iconData$14);
-const __iconData$13 = {
+__iconData$15.node;
+const ArrowRight = createLucideIcon(__iconData$15);
+const __iconData$14 = {
   name: "arrow-up-right",
   size: 24,
   node: [
@@ -16890,9 +16890,9 @@ const __iconData$13 = {
     ["path", { d: "M7 17 17 7", key: "1vkiza" }]
   ]
 };
-__iconData$13.node;
-const ArrowUpRight = createLucideIcon(__iconData$13);
-const __iconData$12 = {
+__iconData$14.node;
+const ArrowUpRight = createLucideIcon(__iconData$14);
+const __iconData$13 = {
   name: "badge-check",
   size: 24,
   node: [
@@ -16907,9 +16907,9 @@ const __iconData$12 = {
   ],
   aliases: ["verified"]
 };
-__iconData$12.node;
-const BadgeCheck = createLucideIcon(__iconData$12);
-const __iconData$11 = {
+__iconData$13.node;
+const BadgeCheck = createLucideIcon(__iconData$13);
+const __iconData$12 = {
   name: "bell",
   size: 24,
   node: [
@@ -16923,9 +16923,9 @@ const __iconData$11 = {
     ]
   ]
 };
-__iconData$11.node;
-const Bell = createLucideIcon(__iconData$11);
-const __iconData$10 = {
+__iconData$12.node;
+const Bell = createLucideIcon(__iconData$12);
+const __iconData$11 = {
   name: "book-open-check",
   size: 24,
   node: [
@@ -16940,9 +16940,9 @@ const __iconData$10 = {
     ]
   ]
 };
-__iconData$10.node;
-const BookOpenCheck = createLucideIcon(__iconData$10);
-const __iconData$$ = {
+__iconData$11.node;
+const BookOpenCheck = createLucideIcon(__iconData$11);
+const __iconData$10 = {
   name: "book-open",
   size: 24,
   node: [
@@ -16956,9 +16956,9 @@ const __iconData$$ = {
     ]
   ]
 };
-__iconData$$.node;
-const BookOpen = createLucideIcon(__iconData$$);
-const __iconData$_ = {
+__iconData$10.node;
+const BookOpen = createLucideIcon(__iconData$10);
+const __iconData$$ = {
   name: "bookmark",
   size: 24,
   node: [
@@ -16971,9 +16971,9 @@ const __iconData$_ = {
     ]
   ]
 };
-__iconData$_.node;
-const Bookmark = createLucideIcon(__iconData$_);
-const __iconData$Z = {
+__iconData$$.node;
+const Bookmark = createLucideIcon(__iconData$$);
+const __iconData$_ = {
   name: "calendar-days",
   size: 24,
   node: [
@@ -16989,15 +16989,22 @@ const __iconData$Z = {
     ["path", { d: "M16 17h.01", key: "ql8jdd" }]
   ]
 };
-__iconData$Z.node;
-const CalendarDays = createLucideIcon(__iconData$Z);
-const __iconData$Y = {
+__iconData$_.node;
+const CalendarDays = createLucideIcon(__iconData$_);
+const __iconData$Z = {
   name: "check",
   size: 24,
   node: [["path", { d: "M20 6 9 17l-5-5", key: "1gmf2c" }]]
 };
+__iconData$Z.node;
+const Check = createLucideIcon(__iconData$Z);
+const __iconData$Y = {
+  name: "chevron-down",
+  size: 24,
+  node: [["path", { d: "m6 9 6 6 6-6", key: "qrunsl" }]]
+};
 __iconData$Y.node;
-const Check = createLucideIcon(__iconData$Y);
+const ChevronDown = createLucideIcon(__iconData$Y);
 const __iconData$X = {
   name: "chevron-right",
   size: 24,
@@ -25526,6 +25533,7 @@ const MathRender = /* @__PURE__ */ (() => {
   ];
   function applyEmphasis(html) {
     let out = html;
+    out = out.replace(/_{2,}(\d{1,2})_{2,}/g, '<span class="cloze-gap">$1</span>');
     for (const [re, tag] of EMPHASIS) {
       out = out.replace(re, (_, inner) => {
         if (tag === "u") return `<u class="em-target">${inner}</u>`;
@@ -25628,13 +25636,68 @@ function formatClock(s) {
   const ss = String(sec).padStart(2, "0");
   return h > 0 ? `${h}:${mm}:${ss}` : `${mm}:${ss}`;
 }
+function isOrphanGap(q) {
+  if (!q?.question) return false;
+  return /gap labelled/i.test(q.question) && !q.passage;
+}
+function PassagePanel({
+  passage,
+  open,
+  onToggle
+}) {
+  const html = reactExports.useMemo(() => renderQuestionText(passage), [passage]);
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mb-4 overflow-hidden rounded-[9px] border border-line bg-bg/60", children: [
+    /* @__PURE__ */ jsxRuntimeExports.jsxs(
+      "button",
+      {
+        type: "button",
+        onClick: onToggle,
+        "aria-expanded": open,
+        "aria-controls": "passage-body",
+        className: "flex w-full items-center justify-between gap-3 px-4 py-2.5 text-left transition-colors hover:bg-surface-2",
+        children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "label text-[11px] tracking-[0.08em] text-muted", children: "PASSAGE" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "flex items-center gap-1.5 text-[12px] font-medium text-electric", children: [
+            open ? "Hide passage" : "Show passage",
+            /* @__PURE__ */ jsxRuntimeExports.jsx(
+              ChevronDown,
+              {
+                className: cn("h-3.5 w-3.5 transition-transform duration-200", open && "rotate-180")
+              }
+            )
+          ] })
+        ]
+      }
+    ),
+    open && /* @__PURE__ */ jsxRuntimeExports.jsx(
+      "div",
+      {
+        id: "passage-body",
+        className: "q-text max-h-[46vh] overflow-y-auto border-t border-line px-4 py-3.5 text-[14.5px] leading-[1.8] [&_.frac]:align-middle",
+        dangerouslySetInnerHTML: { __html: html }
+      }
+    )
+  ] });
+}
 function QuestionBody({
   text,
   image,
+  passage,
+  passageOpen,
+  onTogglePassage,
   className
 }) {
   const html = reactExports.useMemo(() => renderQuestionText(text), [text]);
   return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className, children: [
+    passage && /* @__PURE__ */ jsxRuntimeExports.jsx(
+      PassagePanel,
+      {
+        passage,
+        open: passageOpen ?? true,
+        onToggle: onTogglePassage ?? (() => {
+        })
+      }
+    ),
     /* @__PURE__ */ jsxRuntimeExports.jsx(
       "div",
       {
@@ -25664,6 +25727,7 @@ function CbtClassic({ subject: routeSubject }) {
   const [subjects, setSubjects] = reactExports.useState([]);
   const [loadingSubjects, setLoadingSubjects] = reactExports.useState(true);
   const [picked, setPicked] = reactExports.useState([]);
+  const [passageOpen, setPassageOpen] = reactExports.useState(true);
   const [count, setCount] = reactExports.useState(40);
   const [examId, setExamId] = reactExports.useState(null);
   const [questions, setQuestions] = reactExports.useState([]);
@@ -25773,6 +25837,7 @@ function CbtClassic({ subject: routeSubject }) {
       setMarked([]);
       setCurrent(0);
       submittedRef.current = false;
+      setPassageOpen(true);
       setPhase("paper");
       setReport(null);
     } catch (err) {
@@ -26009,7 +26074,7 @@ function CbtClassic({ subject: routeSubject }) {
                   }
                 ),
                 /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "px-5 py-4", children: [
-                  /* @__PURE__ */ jsxRuntimeExports.jsx(QuestionBody, { text: r2.question }),
+                  /* @__PURE__ */ jsxRuntimeExports.jsx(QuestionBody, { text: r2.question, passage: r2.passage }),
                   /* @__PURE__ */ jsxRuntimeExports.jsx("ul", { className: "mt-4 space-y-2", children: LETTERS$1.map((l) => {
                     const isAnswer = l === r2.answer;
                     const isGiven = l === r2.given;
@@ -26111,7 +26176,25 @@ function CbtClassic({ subject: routeSubject }) {
             transition: { duration: 0.22 },
             className: "mt-4 rounded-[12px] border border-line bg-surface p-5 sm:p-7",
             children: q ? /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
-              /* @__PURE__ */ jsxRuntimeExports.jsx(QuestionBody, { text: q.question, image: q.image, className: "text-text" }),
+              isOrphanGap(q) && /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mb-4 rounded-[9px] border border-amber-300/70 bg-amber-50 p-3.5 text-[12.5px] leading-relaxed text-amber-900", children: [
+                /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mb-1 font-semibold", children: "Passage not available" }),
+                "The reading passage for this question never came through from the source, so it cannot be answered by elimination. The answer and its explanation are shown so you can still learn from it."
+              ] }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx(
+                QuestionBody,
+                {
+                  text: q.question,
+                  image: q.image,
+                  passage: q.passage,
+                  passageOpen,
+                  onTogglePassage: () => setPassageOpen((v) => !v),
+                  className: "text-text"
+                }
+              ),
+              isOrphanGap(q) && q.explanation && /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-4 rounded-[9px] border border-line bg-bg/60 p-4", children: [
+                /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "label mb-1.5 text-[11px] tracking-[0.08em] text-muted", children: "ANSWER & EXPLANATION" }),
+                /* @__PURE__ */ jsxRuntimeExports.jsx(QuestionBody, { text: q.explanation, className: "text-[13.5px] text-muted" })
+              ] }),
               /* @__PURE__ */ jsxRuntimeExports.jsx("ul", { className: "mt-6 space-y-2.5", children: LETTERS$1.map((l) => {
                 const chosen = answers[q.id] === l;
                 return /* @__PURE__ */ jsxRuntimeExports.jsx("li", { children: /* @__PURE__ */ jsxRuntimeExports.jsxs(

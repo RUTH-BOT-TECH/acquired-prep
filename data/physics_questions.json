@@ -6406,7 +6406,7 @@
     "id": "phys-056913",
     "subject": "Physics",
     "year": "2020",
-    "question": "Consider the three forces acting at O and in equilibrium as shown in the figure. Which of the following equations is/are CORRECT?\n I. P$$_1$$ cos $$\\theta_1$$ = p$$_1$$ cos $$\\theta_2$$\n II. P$$_3$$ = P$$_1$$ cos $$\\theta_4$$ + P$$_2 cos_2$$\n III. P$$_1 \\sin \\theta_1 = P_2 \\sin \\theta_2$$",
+    "question": "Consider the three forces acting at O and in equilibrium as shown in the figure. Which of the following equations is/are CORRECT?\nI. P₁ cos θ₁ = P₂ cos θ₂\nII. P₃ = P₁ cos θ₁ + P₂ cos θ₂\nIII. P₁ sin θ₁ = P₂ sin θ₂",
     "options": {
       "A": "I only",
       "B": "II only",

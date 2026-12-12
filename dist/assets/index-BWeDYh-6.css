@@ -90,6 +90,9 @@
   :root, :host {
     --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
     --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+    --color-amber-50: oklch(98.7% .022 95.277);
+    --color-amber-300: oklch(87.9% .169 91.605);
+    --color-amber-900: oklch(41.4% .112 45.904);
     --color-white: #fff;
     --spacing: .25rem;
     --container-xs: 20rem;
@@ -1103,6 +1106,10 @@
     height: 1px;
   }
 
+  .max-h-\[46vh\] {
+    max-height: 46vh;
+  }
+
   .max-h-\[80vh\] {
     max-height: 80vh;
   }
@@ -1465,6 +1472,10 @@
 
   .scale-3d {
     scale: var(--tw-scale-x) var(--tw-scale-y) var(--tw-scale-z);
+  }
+
+  .rotate-180 {
+    rotate: 180deg;
   }
 
   .transform {
@@ -2003,6 +2014,16 @@
     border-color: #fedf89;
   }
 
+  .border-amber-300\/70 {
+    border-color: #ffd236b3;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .border-amber-300\/70 {
+      border-color: color-mix(in oklab, var(--color-amber-300) 70%, transparent);
+    }
+  }
+
   .border-band {
     border-color: var(--color-band);
   }
@@ -2321,6 +2342,10 @@
     background-color: #fffaeb;
   }
 
+  .bg-amber-50 {
+    background-color: var(--color-amber-50);
+  }
+
   .bg-band {
     background-color: var(--color-band);
   }
@@ -2331,6 +2356,16 @@
 
   .bg-bg-deep {
     background-color: var(--color-bg-deep);
+  }
+
+  .bg-bg\/60 {
+    background-color: #f3f3f299;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .bg-bg\/60 {
+      background-color: color-mix(in oklab, var(--color-bg) 60%, transparent);
+    }
   }
 
   .bg-bg\/88 {
@@ -3323,6 +3358,11 @@
     line-height: .85;
   }
 
+  .leading-\[1\.8\] {
+    --tw-leading: 1.8;
+    line-height: 1.8;
+  }
+
   .leading-\[1\.25\] {
     --tw-leading: 1.25;
     line-height: 1.25;
@@ -3496,6 +3536,10 @@
 
   .text-\[\#f7f7f7\] {
     color: #f7f7f7;
+  }
+
+  .text-amber-900 {
+    color: var(--color-amber-900);
   }
 
   .text-band-fg {
@@ -4998,6 +5042,17 @@ i.em-target {
 .math sup .frac {
   transform-origin: center;
   transform: scale(.92);
+}
+
+.cloze-gap {
+  text-align: center;
+  vertical-align: baseline;
+  border-bottom: 1.6px solid;
+  min-width: 2.1em;
+  padding: 0 .35em;
+  font-size: .86em;
+  font-weight: 600;
+  display: inline-block;
 }
 
 @property --tw-translate-x {

@@ -1,17 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import {
-  ArrowLeft,
-  ArrowRight,
-  Check,
-  Clock,
-  Flag,
-  Grid3X3,
-  RotateCcw,
-  Send,
-  TriangleAlert,
-  X,
-} from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Clock, Flag, Grid3X3, RotateCcw, Send, TriangleAlert, X, ChevronDown } from "lucide-react";
 import { Button, Card, Modal, Pill, Progress, useToast, Logo, EmptyState } from "@/lib/ui";
 import { useRouter } from "@/lib/router";
 import { useAuth } from "@/lib/auth";
@@ -35,19 +24,87 @@ function formatClock(s: number) {
   return h > 0 ? `${h}:${mm}:${ss}` : `${mm}:${ss}`;
 }
 
+/**
+ * A "fill the gap labelled N" item whose passage was never captured. These
+ * are counting on the reader having text that does not exist in the bank.
+ */
+function isOrphanGap(q: { question?: string; passage?: string } | null | undefined) {
+  if (!q?.question) return false;
+  return /gap labelled/i.test(q.question) && !q.passage;
+}
+
 /** Renders scraped question text safely — subscripts, fractions, diagrams. */
+/**
+ * Collapsible passage. Open by default — a student must never miss it — but
+ * collapsible so it can be folded away to reveal more question space on a
+ * phone. The open/closed choice is held by the parent so it carries across
+ * every gap question in the same passage instead of springing back open.
+ */
+function PassagePanel({
+  passage,
+  open,
+  onToggle,
+}: {
+  passage: string;
+  open: boolean;
+  onToggle: () => void;
+}) {
+  const html = useMemo(() => renderQuestionText(passage), [passage]);
+  return (
+    <div className="mb-4 overflow-hidden rounded-[9px] border border-line bg-bg/60">
+      <button
+        type="button"
+        onClick={onToggle}
+        aria-expanded={open}
+        aria-controls="passage-body"
+        className="flex w-full items-center justify-between gap-3 px-4 py-2.5 text-left transition-colors hover:bg-surface-2"
+      >
+        <span className="label text-[11px] tracking-[0.08em] text-muted">PASSAGE</span>
+        <span className="flex items-center gap-1.5 text-[12px] font-medium text-electric">
+          {open ? "Hide passage" : "Show passage"}
+          <ChevronDown
+            className={cn("h-3.5 w-3.5 transition-transform duration-200", open && "rotate-180")}
+          />
+        </span>
+      </button>
+      {open && (
+        <div
+          id="passage-body"
+          className="q-text max-h-[46vh] overflow-y-auto border-t border-line px-4 py-3.5 text-[14.5px] leading-[1.8] [&_.frac]:align-middle"
+          dangerouslySetInnerHTML={{ __html: html }}
+        />
+      )}
+    </div>
+  );
+}
+
 function QuestionBody({
   text,
   image,
+  passage,
+  passageOpen,
+  onTogglePassage,
   className,
 }: {
   text: string;
   image?: string | null;
+  /* Cloze/comprehension passages: the gap questions are unanswerable
+     without the text they refer to, and the source scraper never kept it. */
+  passage?: string | null;
+  passageOpen?: boolean;
+  onTogglePassage?: () => void;
   className?: string;
 }) {
   const html = useMemo(() => renderQuestionText(text), [text]);
   return (
     <div className={className}>
+      {passage && (
+        <PassagePanel
+          passage={passage}
+          open={passageOpen ?? true}
+          onToggle={onTogglePassage ?? (() => {})}
+        />
+      )}
       <div
         className="q-text text-[15.5px] leading-[1.75] [&_.frac]:align-middle"
         dangerouslySetInnerHTML={{ __html: html }}
@@ -79,6 +136,9 @@ export default function CbtClassic({ subject: routeSubject }: { subject: string 
   const [loadingSubjects, setLoadingSubjects] = useState(true);
 
   const [picked, setPicked] = useState<string[]>([]);
+  // Passage visibility is deliberately shared across the whole paper: a
+  // student who folds it away on gap 6 does not want it unfolding again on 7.
+  const [passageOpen, setPassageOpen] = useState(true);
   const [count, setCount] = useState(40);
 
   const [examId, setExamId] = useState<string | null>(null);
@@ -206,6 +266,7 @@ export default function CbtClassic({ subject: routeSubject }: { subject: string 
       setMarked([]);
       setCurrent(0);
       submittedRef.current = false;
+      setPassageOpen(true);
       setPhase("paper");
       setReport(null);
     } catch (err) {
@@ -493,7 +554,7 @@ export default function CbtClassic({ subject: routeSubject }: { subject: string 
                     </Pill>
                   </div>
                   <div className="px-5 py-4">
-                    <QuestionBody text={r.question} />
+                    <QuestionBody text={r.question} passage={(r as { passage?: string }).passage} />
                     <ul className="mt-4 space-y-2">
                       {LETTERS.map((l) => {
                         const isAnswer = l === r.answer;
@@ -611,7 +672,34 @@ export default function CbtClassic({ subject: routeSubject }: { subject: string 
           >
             {q ? (
               <>
-                <QuestionBody text={q.question} image={q.image} className="text-text" />
+                {/* A gap question whose passage was never captured cannot be
+                    attempted — the student has nothing to read. Rather than
+                    let them guess blind, show the answer and its reasoning
+                    up front and mark the item, so it still teaches. */}
+                {isOrphanGap(q) && (
+                  <div className="mb-4 rounded-[9px] border border-amber-300/70 bg-amber-50 p-3.5 text-[12.5px] leading-relaxed text-amber-900">
+                    <p className="mb-1 font-semibold">Passage not available</p>
+                    The reading passage for this question never came through from the
+                    source, so it cannot be answered by elimination. The answer and its
+                    explanation are shown so you can still learn from it.
+                  </div>
+                )}
+                <QuestionBody
+                  text={q.question}
+                  image={q.image}
+                  passage={(q as { passage?: string }).passage}
+                  passageOpen={passageOpen}
+                  onTogglePassage={() => setPassageOpen((v) => !v)}
+                  className="text-text"
+                />
+                {isOrphanGap(q) && q.explanation && (
+                  <div className="mt-4 rounded-[9px] border border-line bg-bg/60 p-4">
+                    <p className="label mb-1.5 text-[11px] tracking-[0.08em] text-muted">
+                      ANSWER &amp; EXPLANATION
+                    </p>
+                    <QuestionBody text={q.explanation} className="text-[13.5px] text-muted" />
+                  </div>
+                )}
                 <ul className="mt-6 space-y-2.5">
                   {LETTERS.map((l) => {
                     const chosen = answers[q.id] === l;

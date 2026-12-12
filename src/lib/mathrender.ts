@@ -516,6 +516,10 @@ const EMPHASIS = [
 
 function applyEmphasis(html) {
   let out = html;
+  // A numbered gap in a cloze passage (`__6__`) is a blank to fill, not
+  // emphasis. Turn it into a visible blank carrying its number, otherwise the
+  // student sees italic "6" and cannot tell where the gap is.
+  out = out.replace(/_{2,}(\d{1,2})_{2,}/g, '<span class="cloze-gap">$1</span>');
   for (const [re, tag] of EMPHASIS) {
     out = out.replace(re, (_, inner) => {
       // The opening/closing marks sit outside the capture, so they must be
