@@ -38,7 +38,17 @@ self.addEventListener('install', (event) => {
   event.waitUntil(
     caches
       .open(SHELL_CACHE)
-      .then((cache) => cache.addAll(['/', '/icon.svg', '/manifest.webmanifest']).catch(() => undefined))
+      .then((cache) =>
+        cache
+          .addAll([
+            '/',
+            '/icon.svg',
+            '/icon-192.png',
+            '/apple-touch-icon.png',
+            '/manifest.webmanifest',
+          ])
+          .catch(() => undefined)
+      )
       .then(() => self.skipWaiting())
   );
 });

@@ -478,6 +478,10 @@
     inset-inline: calc(var(--spacing) * 2);
   }
 
+  .inset-x-3 {
+    inset-inline: calc(var(--spacing) * 3);
+  }
+
   .inset-y-0 {
     inset-block: calc(var(--spacing) * 0);
   }
@@ -718,6 +722,10 @@
 
   .ms-2 {
     margin-inline-start: calc(var(--spacing) * 2);
+  }
+
+  .-mt-1 {
+    margin-top: calc(var(--spacing) * -1);
   }
 
   .mt-0\.5 {
@@ -2966,6 +2974,10 @@
     padding: calc(var(--spacing) * 0);
   }
 
+  .p-1 {
+    padding: calc(var(--spacing) * 1);
+  }
+
   .p-1\.5 {
     padding: calc(var(--spacing) * 1.5);
   }
@@ -3916,6 +3928,11 @@
 
   .shadow-\[0_2px_6px_rgba\(0\,0\,0\,0\.06\)\] {
     --tw-shadow: 0 2px 6px var(--tw-shadow-color, #0000000f);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+
+  .shadow-\[0_10px_40px_-12px_rgba\(17\,17\,17\,0\.35\)\] {
+    --tw-shadow: 0 10px 40px -12px var(--tw-shadow-color, #11111159);
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
   }
 

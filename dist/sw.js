@@ -10,7 +10,7 @@
  *   • API (/auth, /answer, /user, /leaderboard, /mock, /question, /payment)
  *                    → NEVER cached. Scores must be server-authoritative.
  */
-const VERSION = 'acquired-DVdd22OW';
+const VERSION = 'acquired-DPPRp3T3';
 const SHELL_CACHE = `${VERSION}-shell`;
 const IMG_CACHE = `${VERSION}-img`;
 const PACK_CACHE = `${VERSION}-packs`;
@@ -38,7 +38,17 @@ self.addEventListener('install', (event) => {
   event.waitUntil(
     caches
       .open(SHELL_CACHE)
-      .then((cache) => cache.addAll(['/', '/icon.svg', '/manifest.webmanifest']).catch(() => undefined))
+      .then((cache) =>
+        cache
+          .addAll([
+            '/',
+            '/icon.svg',
+            '/icon-192.png',
+            '/apple-touch-icon.png',
+            '/manifest.webmanifest',
+          ])
+          .catch(() => undefined)
+      )
       .then(() => self.skipWaiting())
   );
 });

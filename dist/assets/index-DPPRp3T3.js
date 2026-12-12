@@ -21696,6 +21696,86 @@ function EmptyState({
     action && /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-5", children: action })
   ] });
 }
+const DISMISSED_KEY = "ap-install-dismissed";
+function isStandalone() {
+  if (typeof window === "undefined") return false;
+  const mq = window.matchMedia?.("(display-mode: standalone)").matches;
+  const ios = window.navigator.standalone === true;
+  return Boolean(mq || ios);
+}
+function isIos() {
+  if (typeof navigator === "undefined") return false;
+  const ua = navigator.userAgent || "";
+  const iOS = /iPad|iPhone|iPod/.test(ua);
+  const ipadOs = /Macintosh/.test(ua) && (navigator.maxTouchPoints || 0) > 1;
+  return iOS || ipadOs;
+}
+function InstallPrompt() {
+  const [deferred, setDeferred] = reactExports.useState(null);
+  const [show, setShow] = reactExports.useState(false);
+  const [iosHelp, setIosHelp] = reactExports.useState(false);
+  reactExports.useEffect(() => {
+    if (isStandalone()) return;
+    try {
+      if (localStorage.getItem(DISMISSED_KEY) === "1") return;
+    } catch {
+    }
+    const onBip = (e) => {
+      e.preventDefault();
+      setDeferred(e);
+      setShow(true);
+    };
+    window.addEventListener("beforeinstallprompt", onBip);
+    if (isIos()) {
+      const t = window.setTimeout(() => setShow(true), 4e3);
+      return () => {
+        window.clearTimeout(t);
+        window.removeEventListener("beforeinstallprompt", onBip);
+      };
+    }
+    return () => window.removeEventListener("beforeinstallprompt", onBip);
+  }, []);
+  const dismiss = () => {
+    setShow(false);
+    try {
+      localStorage.setItem(DISMISSED_KEY, "1");
+    } catch {
+    }
+  };
+  const install = async () => {
+    if (isIos()) {
+      setIosHelp(true);
+      return;
+    }
+    if (!deferred) return;
+    await deferred.prompt();
+    const { outcome } = await deferred.userChoice;
+    if (outcome === "accepted") setShow(false);
+    else dismiss();
+    setDeferred(null);
+  };
+  if (!show) return null;
+  return /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "fixed inset-x-3 bottom-3 z-50 mx-auto max-w-md sm:left-auto sm:right-5 sm:mx-0", children: /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "rounded-[12px] border border-line bg-surface p-4 shadow-[0_10px_40px_-12px_rgba(17,17,17,0.35)]", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-start gap-3", children: [
+    /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "grid h-10 w-10 shrink-0 place-items-center rounded-[9px] bg-electric text-white", children: /* @__PURE__ */ jsxRuntimeExports.jsx(Download, { className: "h-4 w-4" }) }),
+    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "min-w-0 flex-1", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-[14px] font-medium", children: "Keep ACQUIRED PREP on your phone" }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-1 text-[12.5px] leading-relaxed text-muted", children: iosHelp ? "Tap the Share button at the bottom of Safari, then choose “Add to Home Screen”." : "Opens full screen, works when your data is low, and you stop hunting for the link." }),
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-3 flex items-center gap-2", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx(Button, { size: "sm", onClick: install, children: iosHelp ? "Got it" : "Install" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx(Button, { size: "sm", variant: "ghost", onClick: dismiss, children: "Not now" })
+      ] })
+    ] }),
+    /* @__PURE__ */ jsxRuntimeExports.jsx(
+      "button",
+      {
+        onClick: dismiss,
+        "aria-label": "Dismiss",
+        className: "-mr-1 -mt-1 rounded p-1 text-muted transition-colors hover:text-text",
+        children: /* @__PURE__ */ jsxRuntimeExports.jsx(X, { className: "h-4 w-4" })
+      }
+    )
+  ] }) }) });
+}
 const TOKEN_KEY = "ap-token";
 function getToken() {
   try {
@@ -29153,7 +29233,8 @@ function ThemeBoot() {
 function App() {
   return /* @__PURE__ */ jsxRuntimeExports.jsx(RouterProvider, { children: /* @__PURE__ */ jsxRuntimeExports.jsx(ToastProvider, { children: /* @__PURE__ */ jsxRuntimeExports.jsxs(AuthProvider, { children: [
     /* @__PURE__ */ jsxRuntimeExports.jsx(ThemeBoot, {}),
-    /* @__PURE__ */ jsxRuntimeExports.jsx(Routes, {})
+    /* @__PURE__ */ jsxRuntimeExports.jsx(Routes, {}),
+    /* @__PURE__ */ jsxRuntimeExports.jsx(InstallPrompt, {})
   ] }) }) });
 }
 const RELOAD_KEY = "acquired-update-reloaded-at";
