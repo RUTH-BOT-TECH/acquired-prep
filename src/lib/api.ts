@@ -187,6 +187,18 @@ export const auth = {
       method: "POST",
       body: JSON.stringify({ subjects }),
     }),
+
+  forgotPassword: (email: string) =>
+    request<{ ok: boolean; message: string }>("/auth/forgot-password", {
+      method: "POST",
+      body: JSON.stringify({ email }),
+    }),
+
+  resetPassword: (token: string, password: string) =>
+    request<{ ok: boolean; phone: string; message: string }>("/auth/reset-password", {
+      method: "POST",
+      body: JSON.stringify({ token, password }),
+    }),
 };
 
 /* -------------------------------------------------------- question bank */

@@ -69,6 +69,17 @@ CREATE TABLE IF NOT EXISTS sessions (
   expires_at TIMESTAMPTZ NOT NULL,
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+
+-- Password reset tokens. Stored hashed: anyone who reads this table still
+-- cannot use the tokens, and the raw value only ever exists in the email.
+CREATE TABLE IF NOT EXISTS reset_tokens (
+  token_hash TEXT PRIMARY KEY,
+  phone      TEXT NOT NULL,
+  expires_at TIMESTAMPTZ NOT NULL,
+  used_at    TIMESTAMPTZ,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS reset_tokens_phone_idx ON reset_tokens (phone);
 CREATE INDEX IF NOT EXISTS sessions_phone_idx ON sessions (phone);
 
 CREATE TABLE IF NOT EXISTS mock_exams (
@@ -438,6 +449,47 @@ class PgStore {
       [phone, limit]
     );
     return rows;
+  }
+
+  /* -------------------------- password reset ------------------------ */
+
+  async saveResetToken({ tokenHash, phone, expiresAt }) {
+    await this.pool.query(
+      `INSERT INTO reset_tokens (token_hash, phone, expires_at)
+       VALUES ($1, $2, $3)
+       ON CONFLICT (token_hash) DO NOTHING`,
+      [tokenHash, phone, expiresAt]
+    );
+  }
+
+  /** Returns the row only if it is unused and unexpired — one query, no race. */
+  async takeResetToken(tokenHash) {
+    const { rows } = await this.pool.query(
+      `UPDATE reset_tokens SET used_at = now()
+        WHERE token_hash = $1 AND used_at IS NULL AND expires_at > now()
+        RETURNING phone, expires_at`,
+      [tokenHash]
+    );
+    return rows[0] || null;
+  }
+
+  async purgeResetTokens(phone) {
+    await this.pool
+      .query('DELETE FROM reset_tokens WHERE phone = $1 AND (used_at IS NOT NULL OR expires_at < now())', [phone])
+      .catch(() => undefined);
+  }
+
+  async countRecentResetTokens(phone, minutes = 60) {
+    const { rows } = await this.pool.query(
+      `SELECT COUNT(*)::int AS n FROM reset_tokens
+        WHERE phone = $1 AND created_at > now() - ($2 || ' minutes')::interval`,
+      [phone, String(minutes)]
+    );
+    return rows[0] ? rows[0].n : 0;
+  }
+
+  async deleteSessionsForPhone(phone) {
+    await this.pool.query('DELETE FROM sessions WHERE phone = $1', [phone]);
   }
 
   async getCredential(phone) {

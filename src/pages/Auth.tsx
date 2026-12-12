@@ -5,7 +5,7 @@ import { GoogleSignIn } from "@/components/GoogleSignIn";
 import { useRouter } from "@/lib/router";
 import { ORG } from "@/data/site";
 import { useAuth } from "@/lib/auth";
-import { ApiError } from "@/lib/api";
+import { ApiError, auth as api } from "@/lib/api";
 import { cn } from "@/utils/cn";
 
 /* ---------------------------------------------------------------------------
@@ -529,10 +529,28 @@ export function ForgotPasswordPage() {
   const [email, setEmail] = useState("");
   const [sent, setSent] = useState(false);
 
+  const [busy, setBusy] = useState(false);
+
+  /**
+   * This used to show "a reset link is on its way" and call nothing at all.
+   * It now calls the API and, because the API answers identically whether or
+   * not the address exists, we keep the same wording on screen either way.
+   */
   const submit = async (e: FormEvent) => {
     e.preventDefault();
-    setSent(true);
-    toast("If that account exists, a reset link is on its way.", "success");
+    if (busy) return;
+    setBusy(true);
+    try {
+      const res = await api.forgotPassword(email.trim());
+      setSent(true);
+      toast(res.message, "success");
+    } catch {
+      // Still say nothing about whether the account exists. A network failure
+      // is the only honest thing to report here.
+      toast("Could not reach the server. Check your connection and try again.", "error");
+    } finally {
+      setBusy(false);
+    }
   };
 
   return (
@@ -586,12 +604,35 @@ export function ResetPasswordPage() {
   const [confirm, setConfirm] = useState("");
   const [error, setError] = useState("");
 
+  /**
+   * The token arrives in the hash: /#/reset-password?token=...
+   * Read it once on mount. Without it there is nothing to prove who this is,
+   * so say so plainly rather than letting them type a password into a void.
+   */
+  const [token] = useState(() => {
+    if (typeof window === "undefined") return "";
+    const raw = window.location.hash.split("?")[1] || "";
+    return new URLSearchParams(raw).get("token") || "";
+  });
+  const [busy, setBusy] = useState(false);
+
   const submit = async (e: FormEvent) => {
     e.preventDefault();
+    if (busy) return;
+    setError("");
+    if (!token) return setError("This link is missing its token. Request a new reset email.");
     if (password.length < 6) return setError("Use at least 6 characters.");
     if (password !== confirm) return setError("Passwords do not match.");
-    toast("Password updated. Sign in with your new password.", "success");
-    navigate("/login");
+    setBusy(true);
+    try {
+      await api.resetPassword(token, password);
+      toast("Password changed. Sign in with your new password.", "success");
+      navigate("/login");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "That link did not work. Request a new one.");
+    } finally {
+      setBusy(false);
+    }
   };
 
   return (

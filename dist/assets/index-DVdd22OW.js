@@ -21773,6 +21773,14 @@ const auth = {
   saveSubjects: (subjects) => request("/auth/subjects", {
     method: "POST",
     body: JSON.stringify({ subjects })
+  }),
+  forgotPassword: (email) => request("/auth/forgot-password", {
+    method: "POST",
+    body: JSON.stringify({ email })
+  }),
+  resetPassword: (token, password) => request("/auth/reset-password", {
+    method: "POST",
+    body: JSON.stringify({ token, password })
   })
 };
 const bank = {
@@ -23206,10 +23214,20 @@ function ForgotPasswordPage() {
   const toast = useToast();
   const [email, setEmail] = reactExports.useState("");
   const [sent, setSent] = reactExports.useState(false);
+  const [busy, setBusy] = reactExports.useState(false);
   const submit = async (e) => {
     e.preventDefault();
-    setSent(true);
-    toast("If that account exists, a reset link is on its way.", "success");
+    if (busy) return;
+    setBusy(true);
+    try {
+      const res = await auth.forgotPassword(email.trim());
+      setSent(true);
+      toast(res.message, "success");
+    } catch {
+      toast("Could not reach the server. Check your connection and try again.", "error");
+    } finally {
+      setBusy(false);
+    }
   };
   return /* @__PURE__ */ jsxRuntimeExports.jsx(
     AuthShell,
@@ -23256,12 +23274,29 @@ function ResetPasswordPage() {
   const [password, setPassword] = reactExports.useState("");
   const [confirm, setConfirm] = reactExports.useState("");
   const [error, setError] = reactExports.useState("");
+  const [token] = reactExports.useState(() => {
+    if (typeof window === "undefined") return "";
+    const raw = window.location.hash.split("?")[1] || "";
+    return new URLSearchParams(raw).get("token") || "";
+  });
+  const [busy, setBusy] = reactExports.useState(false);
   const submit = async (e) => {
     e.preventDefault();
+    if (busy) return;
+    setError("");
+    if (!token) return setError("This link is missing its token. Request a new reset email.");
     if (password.length < 6) return setError("Use at least 6 characters.");
     if (password !== confirm) return setError("Passwords do not match.");
-    toast("Password updated. Sign in with your new password.", "success");
-    navigate("/login");
+    setBusy(true);
+    try {
+      await auth.resetPassword(token, password);
+      toast("Password changed. Sign in with your new password.", "success");
+      navigate("/login");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "That link did not work. Request a new one.");
+    } finally {
+      setBusy(false);
+    }
   };
   return /* @__PURE__ */ jsxRuntimeExports.jsx(
     AuthShell,

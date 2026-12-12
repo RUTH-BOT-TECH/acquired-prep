@@ -5,6 +5,7 @@
  * Credentials are stored separately from the public `users` record so the
  * WhatsApp bot never touches password material.
  */
+const crypto = require('node:crypto');
 const express = require('express');
 const { wrap, ApiError } = require('../middleware/error');
 const { getStore } = require('../store');
@@ -12,6 +13,8 @@ const scoring = require('../lib/scoring');
 const auth = require('../lib/auth');
 const questions = require('../lib/questions');
 const { normalisePhone, cleanName, normaliseSubjects } = require('../lib/utils');
+const config = require('../config');
+const mailer = require('../lib/mailer');
 
 const router = express.Router();
 
@@ -307,6 +310,131 @@ router.delete(
     }
     auth.setSessionCookie(res, '', { clear: true });
     res.json({ ok: true, message: 'Account deleted' });
+  })
+);
+
+/* ======================================================= password reset */
+
+/**
+ * POST /auth/forgot-password   { email }
+ *
+ * Always answers the same thing, whether or not the address exists. Saying
+ * "no account with that email" would turn this endpoint into a way to test
+ * which of your students' addresses are registered.
+ *
+ * The token is stored hashed, expires in RESET_TOKEN_MINUTES, and is consumed
+ * on first use — see takeResetToken(), which marks it used inside the same
+ * statement that reads it so two taps on the same link cannot both succeed.
+ */
+router.post(
+  '/auth/forgot-password',
+  wrap(async (req, res) => {
+    const email = String((req.body || {}).email || '').trim().toLowerCase();
+    const reply = {
+      ok: true,
+      message: 'If that address is on an account, a reset link is on its way.',
+    };
+
+    if (!email || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return res.json(reply);
+
+    const store = await getStore();
+    let cred = null;
+    try {
+      cred = await store.getCredentialByLogin(email);
+    } catch {
+      cred = null;
+    }
+    // no account, or an account with no email on it — same answer either way
+    if (!cred || !cred.email || String(cred.email).toLowerCase() !== email) return res.json(reply);
+
+    // Rate limit by address: three per hour is plenty for a human and useless
+    // for someone trying to flood an inbox.
+    try {
+      const recent = await store.countRecentResetTokens(cred.phone, 60);
+      if (recent >= 3) return res.json(reply);
+    } catch {
+      /* counting is a nicety; a missing method must not block a real reset */
+    }
+
+    const raw = crypto.randomBytes(32).toString('hex');
+    const tokenHash = crypto.createHash('sha256').update(raw).digest('hex');
+    const expiresAt = new Date(Date.now() + config.resetTokenMinutes * 60_000).toISOString();
+
+    await store.saveResetToken({ tokenHash, phone: cred.phone, expiresAt });
+    try {
+      await store.purgeResetTokens(cred.phone);
+    } catch {
+      /* housekeeping only */
+    }
+
+    let user = null;
+    try {
+      user = await store.getUser(cred.phone);
+    } catch {
+      user = null;
+    }
+    const link = `${config.publicBaseUrl}/#/reset-password?token=${raw}`;
+    const { subject, html, text } = mailer.passwordReset({
+      name: user && user.name,
+      link,
+      minutes: config.resetTokenMinutes,
+    });
+
+    // Not awaited into the response path: Resend taking ten seconds must not
+    // hold the browser. mailer.send never throws, so this cannot leak.
+    mailer.send({ to: cred.email, subject, html, text });
+
+    return res.json(reply);
+  })
+);
+
+/**
+ * POST /auth/reset-password   { token, password }
+ *
+ * The token is the only proof of identity here — the student may have no
+ * session, having long since been logged out. That is why it is 32 random
+ * bytes, stored hashed, single-use and short-lived.
+ */
+router.post(
+  '/auth/reset-password',
+  wrap(async (req, res) => {
+    const body = req.body || {};
+    const token = String(body.token || '').trim();
+    const password = String(body.password || '');
+
+    if (!token) throw new ApiError(400, 'this reset link is incomplete');
+    if (password.length < 6) throw new ApiError(400, 'choose a password of at least 6 characters');
+
+    const tokenHash = crypto.createHash('sha256').update(token).digest('hex');
+    const store = await getStore();
+    const row = await store.takeResetToken(tokenHash);
+
+    if (!row) {
+      throw new ApiError(
+        400,
+        'this reset link has expired or has already been used — request a new one'
+      );
+    }
+
+    const prev = await store.getCredential(row.phone);
+    if (!prev) throw new ApiError(400, 'that account no longer exists');
+
+    await store.saveCredential({
+      phone: row.phone,
+      email: prev.email,
+      username: prev.username,
+      password: auth.hashPassword(password),
+    });
+
+    // A reset means the old password may be in someone else's hands. Kill every
+    // live session so the person resetting is the only one left holding keys.
+    try {
+      await store.deleteSessionsForPhone(row.phone);
+    } catch {
+      /* older stores may not have it; the password has still changed */
+    }
+
+    res.json({ ok: true, phone: row.phone, message: 'Password changed. You can sign in now.' });
   })
 );
 

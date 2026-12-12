@@ -22,6 +22,7 @@ const scoring = require('../lib/scoring');
 const config = require('../config');
 const gateway = require('../lib/paymentGateway');
 const { normalisePhone, prettyPhone } = require('../lib/utils');
+const mailer = require('../lib/mailer');
 
 const router = express.Router();
 
@@ -58,7 +59,43 @@ async function activatePremium(phone, reference, paidKobo) {
     paid_at: new Date().toISOString(),
   });
 
+  await sendPremiumReceipt(user, reference, paidKobo);
+
   return user;
+}
+
+/**
+ * Email the receipt for a payment that has already been applied.
+ *
+ * Called only after premium is stored, never before — the entitlement is the
+ * thing the student paid for, the email is a courtesy. A failure here is
+ * logged and forgotten: the payment must not roll back, and the student must
+ * not see an error for a purchase that succeeded.
+ *
+ * The address is read from `credentials`, which is where signup put it. Most
+ * of these students signed up with a phone number and never gave an email at
+ * all, so "no address" is the common, correct case — `mailer.send` skips it
+ * quietly.
+ */
+async function sendPremiumReceipt(user, reference, paidKobo) {
+  try {
+    const store = await getStore();
+    const cred = await store.getCredential(user.phone);
+    const to = cred && cred.email;
+    if (!to) return;
+
+    const { subject, html, text } = mailer.premiumReceipt({
+      name: user.name,
+      amountKobo: Number(paidKobo || config.premiumPriceKobo),
+      premiumUntil: user.premium_until,
+      reference,
+      months: Math.round(config.premiumDays / 30),
+    });
+
+    await mailer.send({ to, subject, html, text });
+  } catch (err) {
+    console.warn('[premium] receipt not sent:', err.message);
+  }
 }
 
 /**

@@ -76,6 +76,15 @@ CREATE TABLE IF NOT EXISTS sessions (
 );
 CREATE INDEX IF NOT EXISTS idx_sessions_phone ON sessions (phone);
 
+CREATE TABLE IF NOT EXISTS reset_tokens (
+  token_hash TEXT PRIMARY KEY,
+  phone      TEXT NOT NULL,
+  expires_at TEXT NOT NULL,
+  used_at    TEXT,
+  created_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX IF NOT EXISTS idx_reset_tokens_phone ON reset_tokens (phone);
+
 CREATE TABLE IF NOT EXISTS mock_exams (
   id          INTEGER PRIMARY KEY AUTOINCREMENT,
   phone       TEXT NOT NULL,
@@ -452,6 +461,49 @@ class SqliteStore {
   }
 
   /* --------------------------- credentials ------------------------- */
+
+  /* -------------------------- password reset ------------------------ */
+
+  async saveResetToken({ tokenHash, phone, expiresAt }) {
+    this.db
+      .prepare(
+        'INSERT OR IGNORE INTO reset_tokens (token_hash, phone, expires_at) VALUES (?, ?, ?)'
+      )
+      .run(tokenHash, phone, expiresAt);
+  }
+
+  async takeResetToken(tokenHash) {
+    const row = this.db
+      .prepare(
+        `SELECT phone, expires_at FROM reset_tokens
+          WHERE token_hash = ? AND used_at IS NULL AND expires_at > ?`
+      )
+      .get(tokenHash, new Date().toISOString());
+    if (!row) return null;
+    this.db.prepare('UPDATE reset_tokens SET used_at = ? WHERE token_hash = ?').run(
+      new Date().toISOString(),
+      tokenHash
+    );
+    return row;
+  }
+
+  async purgeResetTokens(phone) {
+    this.db
+      .prepare('DELETE FROM reset_tokens WHERE phone = ? AND (used_at IS NOT NULL OR expires_at < ?)')
+      .run(phone, new Date().toISOString());
+  }
+
+  async countRecentResetTokens(phone, minutes = 60) {
+    const since = new Date(Date.now() - minutes * 60_000).toISOString();
+    const row = this.db
+      .prepare('SELECT COUNT(*) AS n FROM reset_tokens WHERE phone = ? AND created_at > ?')
+      .get(phone, since);
+    return row ? row.n : 0;
+  }
+
+  async deleteSessionsForPhone(phone) {
+    this.db.prepare('DELETE FROM sessions WHERE phone = ?').run(phone);
+  }
 
   async getCredential(phone) {
     return this.db.prepare('SELECT * FROM credentials WHERE phone = ?').get(phone) || null;

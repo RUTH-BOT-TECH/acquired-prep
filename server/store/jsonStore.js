@@ -72,6 +72,55 @@ class JsonStore {
   /* The JSON store is the last-resort fallback. It still has to support
      sign-in, or a store problem would lock every student out of the app. */
 
+  /* -------------------------- password reset ------------------------ */
+
+  /* In-memory only, like the rest of this store: a reset link stops working
+     when the process restarts. That is worse than Postgres but better than
+     nothing, and this store is the last-resort path anyway. */
+  _resetTokens() {
+    if (!this.data.resetTokens) this.data.resetTokens = {};
+    return this.data.resetTokens;
+  }
+
+  async saveResetToken({ tokenHash, phone, expiresAt }) {
+    this._resetTokens()[tokenHash] = { phone, expiresAt, usedAt: null, createdAt: new Date().toISOString() };
+    await this.persist();
+  }
+
+  async takeResetToken(tokenHash) {
+    const row = this._resetTokens()[tokenHash];
+    if (!row || row.usedAt) return null;
+    if (new Date(row.expiresAt).getTime() <= Date.now()) return null;
+    row.usedAt = new Date().toISOString();
+    await this.persist();
+    return { phone: row.phone, expires_at: row.expiresAt };
+  }
+
+  async purgeResetTokens(phone) {
+    const bank = this._resetTokens();
+    for (const [k, v] of Object.entries(bank)) {
+      if (v.phone === phone && (v.usedAt || new Date(v.expiresAt).getTime() <= Date.now())) {
+        delete bank[k];
+      }
+    }
+    await this.persist();
+  }
+
+  async countRecentResetTokens(phone, minutes = 60) {
+    const since = Date.now() - minutes * 60_000;
+    return Object.values(this._resetTokens()).filter(
+      (t) => t.phone === phone && new Date(t.createdAt || 0).getTime() > since
+    ).length;
+  }
+
+  async deleteSessionsForPhone(phone) {
+    const bank = this.data.sessions || {};
+    for (const [k, v] of Object.entries(bank)) {
+      if ((v && v.phone) === phone) delete bank[k];
+    }
+    await this.persist();
+  }
+
   async getCredential(phone) {
     return (this.data.credentials || {})[phone] || null;
   }

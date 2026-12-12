@@ -144,6 +144,13 @@ const config = {
   // base URL of this API — lets the bot call its own payment/verify routes
   selfUrl: process.env.SELF_URL || 'http://localhost:' + (process.env.PORT || 3000),
 
+  // Transactional email (Resend). Both optional: with neither set, the app
+  // sends no mail and never fails because of it. See lib/mailer.js.
+  mailApiKey: process.env.MAIL_API_KEY || '',
+  mailFrom: process.env.MAIL_FROM || 'ACQUIRED PREP <hello@acquiredprep.com.ng>',
+  // How long a password reset link stays usable.
+  resetTokenMinutes: Number(process.env.RESET_TOKEN_MINUTES || 60),
+
   // how many days of inactivity before a streak dies
   rateLimitWindowMs: Number(process.env.RATE_LIMIT_WINDOW_MS || 60_000),
   rateLimitMax: Number(process.env.RATE_LIMIT_MAX || 120),
