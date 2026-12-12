@@ -31,6 +31,11 @@ function createApp() {
     next();
   });
 
+  // One hostname for the whole site — everything else 308s to the bare
+  // domain. Placed before body parsing: a redirect must cost nothing and must
+  // never consume a webhook's payload. See middleware-www.js for the reasons.
+  app.use(require('./middleware-www'));
+
   // Capture the raw body so webhook signatures can be checked if ever needed.
   // (Flutterwave v3 uses a shared secret header, not a body signature.)
   app.use(

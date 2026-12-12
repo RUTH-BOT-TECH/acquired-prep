@@ -56,12 +56,68 @@ function parseCookies(req) {
   return out;
 }
 
+/**
+ * The registrable domain of the site we actually serve, so one session works
+ * on both `acquiredprep.com.ng` and `www.acquiredprep.com.ng`.
+ *
+ * Without a Domain attribute a cookie is *host-only*: signing in at the bare
+ * domain leaves you signed out on `www`, and vice versa. Students reach this
+ * site both ways — some type it, some follow a link — so that is a login that
+ * appears to vanish. Naming the domain makes the cookie shared.
+ *
+ * Only safe where both hostnames are genuinely the same deployment and the
+ * API is under that domain. A vercel.app host is a public suffix — a Domain of
+ * `.vercel.app` would be rejected by the browser and would be a security
+ * problem anyway. So anything that is not our own domain stays host-only.
+ */
+function sessionCookieDomain() {
+  let host;
+  try {
+    host = new URL(config.publicBaseUrl).hostname;
+  } catch {
+    return '';
+  }
+  if (host === 'localhost' || /^\d+\.\d+\.\d+\.\d+$/.test(host)) return '';
+  if (host.endsWith('.vercel.app')) return '';
+  // A cookie Domain must be the registrable domain, never a public suffix.
+  // `.com.ng`, `.co.ke` and friends are suffixes, not domains — a browser
+  // rejects them outright. The suffix list below covers the ccTLD
+  // second-level registrations this site could plausibly live under; anything
+  // not listed falls back to the last two labels, which a browser will reject
+  // on its own if it is wrong. Rejecting our own guess is fine; shipping a
+  // silently broken login is not.
+  const MULTI_LABEL_SUFFIXES = new Set([
+    'com.ng', 'org.ng', 'net.ng', 'edu.ng', 'gov.ng', 'sch.ng', 'mil.ng', 'i.ng',
+    'co.uk', 'org.uk', 'ac.uk', 'gov.uk', 'me.uk', 'ltd.uk', 'plc.uk',
+    'co.ke', 'or.ke', 'ne.ke', 'go.ke', 'ac.ke',
+    'com.gh', 'org.gh', 'edu.gh', 'gov.gh',
+    'co.za', 'org.za', 'web.za',
+    'com.au', 'net.au', 'org.au', 'edu.au', 'gov.au',
+    'co.in', 'org.in', 'net.in', 'ac.in', 'gov.in',
+    'com.br', 'com.mx', 'com.tr', 'com.pk', 'com.eg', 'com.sa',
+    'co.jp', 'or.jp', 'ne.jp', 'ac.jp', 'go.jp',
+    'com.cn', 'net.cn', 'org.cn', 'gov.cn',
+    'com.sg', 'com.my', 'com.ph', 'com.hk', 'com.tw',
+  ]);
+
+  const labels = host.split('.');
+  if (labels.length < 2) return '';
+  let take = 2;
+  if (labels.length >= 3 && MULTI_LABEL_SUFFIXES.has(labels.slice(-2).join('.'))) take = 3;
+  const parent = labels.slice(-take).join('.');
+  // A two-label parent is only a domain if it is not itself a known suffix.
+  if (take === 2 && MULTI_LABEL_SUFFIXES.has(parent)) return '';
+  // Never emit a bare TLD.
+  if (!parent.includes('.')) return '';
+  return `; Domain=${parent}`;
+}
+
 function setSessionCookie(res, token, { clear = false } = {}) {
   const maxAge = clear ? 0 : SESSION_TTL_DAYS * 24 * 60 * 60;
   const secure = config.isProduction ? '; Secure' : '';
   res.setHeader(
     'Set-Cookie',
-    `${SESSION_COOKIE}=${clear ? '' : token}; Max-Age=${maxAge}; Path=/; HttpOnly; SameSite=Lax${secure}`
+    `${SESSION_COOKIE}=${clear ? '' : token}; Max-Age=${maxAge}; Path=/; HttpOnly; SameSite=Lax${secure}${sessionCookieDomain()}`
   );
 }
 
