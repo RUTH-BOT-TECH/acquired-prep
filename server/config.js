@@ -75,6 +75,24 @@ const config = {
     // IMPORTANT: if you also switch on "Charge my customer" in the
     // Flutterwave dashboard, the fee is added twice. Leave that off.
     // -------------------------------------------------------------
+    // -------------------------------------------------------------
+    // How the student pays.
+    //
+    //   'link'     -> Flutterwave's own hosted checkout page. They pick
+    //                 bank transfer there and Flutterwave shows them the
+    //                 account number. Our page never displays bank details.
+    //   'transfer' -> we create the account ourselves and print it inline.
+    //
+    // Default is 'link' because that is what the user asked for. Flipping
+    // it is one environment variable, not a code change.
+    //
+    // 'link' depends on Flutterwave Dashboard -> Settings -> Business
+    // Preferences -> Payment Methods -> Bank Transfer being ENABLED, and
+    // "Enable Dashboard Payment Options" being UNTICKED. Without both, the
+    // hosted page drops the method and the student sees an empty checkout.
+    // -------------------------------------------------------------
+    mode: process.env.FLW_CHECKOUT_MODE || 'link',
+
     feeRate: Number(process.env.FLW_FEE_RATE ?? 0.02),
     vatRate: Number(process.env.FLW_VAT_RATE ?? 0.075),
     passFees: (process.env.FLW_PASS_FEES ?? 'true') !== 'false',

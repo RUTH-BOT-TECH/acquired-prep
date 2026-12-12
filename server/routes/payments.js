@@ -64,11 +64,16 @@ async function activatePremium(phone, reference, paidKobo) {
 /**
  * POST /payment/initiate  { phone, email? }
  *
- * Press pay, get a bank account number, transfer into it. That is the flow
- * the user asked for, so the account is the primary path and the hosted
- * checkout link is only a fallback for when the account cannot be issued.
+ * Which checkout the student gets is decided by config.flutterwave.mode:
  *
- * The account is single-use, tied to this reference, and expires in an hour.
+ *   'link'     (default) — we hand back Flutterwave's hosted checkout URL and
+ *               the browser follows it. Flutterwave shows the account number,
+ *               on their page, not ours.
+ *   'transfer' — we create the account ourselves and return it, so it can be
+ *               printed inline on our own page.
+ *
+ * Either way the other one is a fallback, so a student is never left without
+ * a way to pay just because one call failed.
  */
 router.post(
   '/payment/initiate',
@@ -88,28 +93,32 @@ router.post(
 
     const txRef = gateway.makeReference('premium');
     const store = await getStore();
-
-    // The student is charged the grossed-up amount so Flutterwave's cut
-    // comes out of the charge, not out of our margin. Both numbers are
-    // stored: `amount` is what must actually settle (used for the guard),
-    // the charge is what was asked for.
     const split = gateway.feeSplit(config.premiumPriceKobo);
+    const wantsLink = config.flutterwave.mode !== 'transfer';
 
     await store.savePayment({
       reference: txRef,
       phone,
       amount: split.totalKobo,
       status: 'pending',
-      channel: 'flutterwave-transfer',
+      channel: 'flutterwave',
       created_at: new Date().toISOString(),
     });
 
-    let account = null;
-    let link = null;
-    let problem = null;
+    const makeLink = async () =>
+      (
+        await gateway.createCheckout({
+          amountKobo: split.totalKobo,
+          txRef,
+          email,
+          phone,
+          purpose: 'ACQUIRED PREP Premium (1 year)',
+          meta: { phone, product: 'premium', days: config.premiumDays },
+        })
+      ).link;
 
-    try {
-      account = await gateway.createVirtualAccount({
+    const makeAccount = async () =>
+      gateway.createVirtualAccount({
         amountKobo: split.totalKobo,
         txRef,
         email,
@@ -118,26 +127,30 @@ router.post(
         narration: 'ACQUIRED PREP Premium',
         expires: 3600,
       });
+
+    let link = null;
+    let account = null;
+    let problem = null;
+
+    try {
+      if (wantsLink) {
+        link = await makeLink();
+      } else {
+        account = await makeAccount();
+      }
     } catch (err) {
       problem = err.message;
-      console.warn('[premium] account number failed, falling back to a link:', problem);
+      console.warn('[premium] primary checkout failed, trying the other:', problem);
       try {
-        const co = await gateway.createCheckout({
-          amountKobo: split.totalKobo,
-          txRef,
-          email,
-          phone,
-          purpose: 'ACQUIRED PREP Premium (1 year)',
-          meta: { phone, product: 'premium', days: config.premiumDays },
-        });
-        link = co.link;
+        if (wantsLink) account = await makeAccount();
+        else link = await makeLink();
       } catch (err2) {
         await store.savePayment({
           reference: txRef,
           phone,
-          amount: config.premiumPriceKobo,
+          amount: split.totalKobo,
           status: 'failed',
-          channel: 'flutterwave-transfer',
+          channel: 'flutterwave',
         });
         throw new ApiError(502, 'could not create a payment', err2.message);
       }
@@ -147,14 +160,14 @@ router.post(
       ok: true,
       message: `ACQUIRED PREP Premium — ₦${naira.toLocaleString('en-NG')} for 1 year`,
       reference: txRef,
-      // what the student is asked to send, and what it is made of
       amount: split.totalKobo / 100,
       price: split.baseKobo / 100,
       fee: {
         charge: split.chargeKobo / 100,
         label: 'Transfer charge',
       },
-      mode: account ? 'transfer' : 'link',
+      mode: link ? 'link' : 'transfer',
+      authorization_url: link,
       bank: account
         ? {
             accountNumber: account.accountNumber,
@@ -163,7 +176,6 @@ router.post(
             expiresAt: account.expiresAt,
           }
         : null,
-      authorization_url: link,
       note: problem || undefined,
     });
   })

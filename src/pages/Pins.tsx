@@ -132,6 +132,10 @@ export function Pins() {
         }),
       });
       const data = await res.json().catch(() => ({}));
+      if (data?.mode === "link" && data?.authorization_url) {
+        window.location.href = data.authorization_url;
+        return;
+      }
       if (data?.authorization_url) {
         // Remember the reference so we can poll if the callback drops us back here.
         try {

@@ -2918,10 +2918,6 @@
     padding: calc(var(--spacing) * 0);
   }
 
-  .p-0\.5 {
-    padding: calc(var(--spacing) * .5);
-  }
-
   .p-1\.5 {
     padding: calc(var(--spacing) * 1.5);
   }

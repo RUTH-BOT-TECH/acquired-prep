@@ -82,7 +82,12 @@ function Inner({ signedIn }: { signedIn: boolean }) {
       });
       const data = await res.json().catch(() => ({}));
 
-      // Normal case: an account number appears and they transfer into it.
+      // The server decides: follow the link, or show an account number.
+      // Trust `mode` first so 'link' really means Flutterwave's own page.
+      if (data?.mode === "link" && data?.authorization_url) {
+        window.location.href = data.authorization_url;
+        return;
+      }
       if (data?.bank) {
         setTransfer({
           reference: data.reference,
@@ -231,7 +236,7 @@ function Inner({ signedIn }: { signedIn: boolean }) {
             <>
               <Button className="mt-6 w-full" size="lg" onClick={pay} loading={loading}>
                 <Wallet className="h-4 w-4" />
-                {user?.premium ? "Renew for another year" : "Get account number — ₦2,000"}
+                {user?.premium ? "Renew for another year" : "Pay ₦2,000 by bank transfer"}
               </Button>
               <p className="mt-2.5 text-center text-[11.5px] text-muted">
                 Bank transfer only · an account number appears instantly · unlocks itself when the money lands

@@ -218,20 +218,62 @@ router.post(
 
     // Flutterwave wants naira; the order above is stored in kobo. The
     // conversion happens inside the gateway and nowhere else.
-    let checkout;
+    // Same switch as premium: Flutterwave's hosted page by default, or an
+    // account number inline if FLW_CHECKOUT_MODE is set to 'transfer'.
+    const wantsLink = config.flutterwave.mode !== 'transfer';
+
+    let checkout = null;
+    let account = null;
     try {
-      checkout = await gateway.createCheckout({
-        amountKobo: split.totalKobo,
-        txRef: reference,
-        email,
-        phone,
-        name: profileCode || undefined,
-        purpose: `JAMB ${item.label} PIN`,
-        meta: { phone, kind: 'exam-pin', productId, product: item.label },
-      });
+      if (wantsLink) {
+        checkout = await gateway.createCheckout({
+          amountKobo: split.totalKobo,
+          txRef: reference,
+          email,
+          phone,
+          name: profileCode || undefined,
+          purpose: `JAMB ${item.label} PIN`,
+          meta: { phone, kind: 'exam-pin', productId, product: item.label },
+        });
+      } else {
+        account = await gateway.createVirtualAccount({
+          amountKobo: split.totalKobo,
+          txRef: reference,
+          email,
+          phone,
+          name: `Student ${phone.slice(-4)}`,
+          narration: `JAMB ${item.label} PIN`,
+          expires: 3600,
+        });
+      }
     } catch (err) {
-      await store.savePinOrder({ ...(await store.getPinOrder(reference)), error: 'checkout failed' });
-      throw new ApiError(502, 'could not create a payment link', err.message);
+      console.warn('[pins] primary checkout failed:', err.message);
+      try {
+        if (wantsLink) {
+          account = await gateway.createVirtualAccount({
+            amountKobo: split.totalKobo,
+            txRef: reference,
+            email,
+            phone,
+            name: `Student ${phone.slice(-4)}`,
+            narration: `JAMB ${item.label} PIN`,
+            expires: 3600,
+          });
+        } else {
+          checkout = await gateway.createCheckout({
+            amountKobo: split.totalKobo,
+            txRef: reference,
+            email,
+            phone,
+            name: profileCode || undefined,
+            purpose: `JAMB ${item.label} PIN`,
+            meta: { phone, kind: 'exam-pin', productId, product: item.label },
+          });
+        }
+      } catch (err2) {
+        await store.savePinOrder({ ...(await store.getPinOrder(reference)), error: 'checkout failed' });
+        throw new ApiError(502, 'could not create a payment', err2.message);
+      }
     }
 
     res.json({
@@ -241,7 +283,16 @@ router.post(
       price: item.price,
       fee: { charge: split.chargeKobo / 100, label: 'Transfer charge' },
       label: item.label,
-      authorization_url: checkout.link,
+      mode: checkout ? 'link' : 'transfer',
+      authorization_url: checkout?.link || null,
+      bank: account
+        ? {
+            accountNumber: account.accountNumber,
+            bankName: account.bankName,
+            amount: account.amount,
+            expiresAt: account.expiresAt,
+          }
+        : null,
       message: `Pay ₦${(split.totalKobo / 100).toLocaleString('en-NG')} — your PIN appears here the moment payment confirms.`,
     });
   })
