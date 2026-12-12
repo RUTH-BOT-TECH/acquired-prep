@@ -16862,7 +16862,7 @@ function createLucideIcon(iconDataOrName, iconNode = [], aliases = []) {
   }
   return Component;
 }
-const __iconData$16 = {
+const __iconData$15 = {
   name: "arrow-left",
   size: 24,
   node: [
@@ -16870,9 +16870,9 @@ const __iconData$16 = {
     ["path", { d: "M19 12H5", key: "x3x0zl" }]
   ]
 };
-__iconData$16.node;
-const ArrowLeft = createLucideIcon(__iconData$16);
-const __iconData$15 = {
+__iconData$15.node;
+const ArrowLeft = createLucideIcon(__iconData$15);
+const __iconData$14 = {
   name: "arrow-right",
   size: 24,
   node: [
@@ -16880,9 +16880,9 @@ const __iconData$15 = {
     ["path", { d: "m12 5 7 7-7 7", key: "xquz4c" }]
   ]
 };
-__iconData$15.node;
-const ArrowRight = createLucideIcon(__iconData$15);
-const __iconData$14 = {
+__iconData$14.node;
+const ArrowRight = createLucideIcon(__iconData$14);
+const __iconData$13 = {
   name: "arrow-up-right",
   size: 24,
   node: [
@@ -16890,9 +16890,9 @@ const __iconData$14 = {
     ["path", { d: "M7 17 17 7", key: "1vkiza" }]
   ]
 };
-__iconData$14.node;
-const ArrowUpRight = createLucideIcon(__iconData$14);
-const __iconData$13 = {
+__iconData$13.node;
+const ArrowUpRight = createLucideIcon(__iconData$13);
+const __iconData$12 = {
   name: "badge-check",
   size: 24,
   node: [
@@ -16907,9 +16907,9 @@ const __iconData$13 = {
   ],
   aliases: ["verified"]
 };
-__iconData$13.node;
-const BadgeCheck = createLucideIcon(__iconData$13);
-const __iconData$12 = {
+__iconData$12.node;
+const BadgeCheck = createLucideIcon(__iconData$12);
+const __iconData$11 = {
   name: "bell",
   size: 24,
   node: [
@@ -16923,9 +16923,9 @@ const __iconData$12 = {
     ]
   ]
 };
-__iconData$12.node;
-const Bell = createLucideIcon(__iconData$12);
-const __iconData$11 = {
+__iconData$11.node;
+const Bell = createLucideIcon(__iconData$11);
+const __iconData$10 = {
   name: "book-open-check",
   size: 24,
   node: [
@@ -16940,9 +16940,9 @@ const __iconData$11 = {
     ]
   ]
 };
-__iconData$11.node;
-const BookOpenCheck = createLucideIcon(__iconData$11);
-const __iconData$10 = {
+__iconData$10.node;
+const BookOpenCheck = createLucideIcon(__iconData$10);
+const __iconData$$ = {
   name: "book-open",
   size: 24,
   node: [
@@ -16956,9 +16956,9 @@ const __iconData$10 = {
     ]
   ]
 };
-__iconData$10.node;
-const BookOpen = createLucideIcon(__iconData$10);
-const __iconData$$ = {
+__iconData$$.node;
+const BookOpen = createLucideIcon(__iconData$$);
+const __iconData$_ = {
   name: "bookmark",
   size: 24,
   node: [
@@ -16971,9 +16971,9 @@ const __iconData$$ = {
     ]
   ]
 };
-__iconData$$.node;
-const Bookmark = createLucideIcon(__iconData$$);
-const __iconData$_ = {
+__iconData$_.node;
+const Bookmark = createLucideIcon(__iconData$_);
+const __iconData$Z = {
   name: "calendar-days",
   size: 24,
   node: [
@@ -16989,30 +16989,30 @@ const __iconData$_ = {
     ["path", { d: "M16 17h.01", key: "ql8jdd" }]
   ]
 };
-__iconData$_.node;
-const CalendarDays = createLucideIcon(__iconData$_);
-const __iconData$Z = {
+__iconData$Z.node;
+const CalendarDays = createLucideIcon(__iconData$Z);
+const __iconData$Y = {
   name: "check",
   size: 24,
   node: [["path", { d: "M20 6 9 17l-5-5", key: "1gmf2c" }]]
 };
-__iconData$Z.node;
-const Check = createLucideIcon(__iconData$Z);
-const __iconData$Y = {
+__iconData$Y.node;
+const Check = createLucideIcon(__iconData$Y);
+const __iconData$X = {
   name: "chevron-down",
   size: 24,
   node: [["path", { d: "m6 9 6 6 6-6", key: "qrunsl" }]]
 };
-__iconData$Y.node;
-const ChevronDown = createLucideIcon(__iconData$Y);
-const __iconData$X = {
+__iconData$X.node;
+const ChevronDown = createLucideIcon(__iconData$X);
+const __iconData$W = {
   name: "chevron-right",
   size: 24,
   node: [["path", { d: "m9 18 6-6-6-6", key: "mthhwq" }]]
 };
-__iconData$X.node;
-const ChevronRight = createLucideIcon(__iconData$X);
-const __iconData$W = {
+__iconData$W.node;
+const ChevronRight = createLucideIcon(__iconData$W);
+const __iconData$V = {
   name: "circle-check",
   size: 24,
   node: [
@@ -17021,9 +17021,9 @@ const __iconData$W = {
   ],
   aliases: ["check-circle-2"]
 };
-__iconData$W.node;
-const CircleCheck = createLucideIcon(__iconData$W);
-const __iconData$V = {
+__iconData$V.node;
+const CircleCheck = createLucideIcon(__iconData$V);
+const __iconData$U = {
   name: "circle-question-mark",
   size: 24,
   node: [
@@ -17033,9 +17033,9 @@ const __iconData$V = {
   ],
   aliases: ["help-circle", "circle-help"]
 };
-__iconData$V.node;
-const CircleQuestionMark = createLucideIcon(__iconData$V);
-const __iconData$U = {
+__iconData$U.node;
+const CircleQuestionMark = createLucideIcon(__iconData$U);
+const __iconData$T = {
   name: "clipboard-list",
   size: 24,
   node: [
@@ -17053,9 +17053,9 @@ const __iconData$U = {
     ["path", { d: "M8 16h.01", key: "18s6g9" }]
   ]
 };
-__iconData$U.node;
-const ClipboardList = createLucideIcon(__iconData$U);
-const __iconData$T = {
+__iconData$T.node;
+const ClipboardList = createLucideIcon(__iconData$T);
+const __iconData$S = {
   name: "clock",
   size: 24,
   node: [
@@ -17063,19 +17063,8 @@ const __iconData$T = {
     ["path", { d: "M12 6v6l4 2", key: "mmk7yg" }]
   ]
 };
-__iconData$T.node;
-const Clock = createLucideIcon(__iconData$T);
-const __iconData$S = {
-  name: "credit-card",
-  size: 24,
-  node: [
-    ["rect", { width: "20", height: "14", x: "2", y: "5", rx: "2", key: "ynyp8z" }],
-    ["line", { x1: "2", x2: "22", y1: "10", y2: "10", key: "1b3vmo" }],
-    ["path", { d: "M6 14h2", key: "mk7k0u" }]
-  ]
-};
 __iconData$S.node;
-const CreditCard = createLucideIcon(__iconData$S);
+const Clock = createLucideIcon(__iconData$S);
 const __iconData$R = {
   name: "crown",
   size: 24,
@@ -26830,6 +26819,8 @@ function Inner({ signedIn }) {
   const [yearly, setYearly] = reactExports.useState(true);
   const [pins, setPins] = reactExports.useState([]);
   const [pinsAvailable, setPinsAvailable] = reactExports.useState(null);
+  const [transfer, setTransfer] = reactExports.useState(null);
+  const [paid, setPaid] = reactExports.useState(false);
   reactExports.useEffect(() => {
     fetch("/pins/catalogue").then((r2) => r2.json()).then((d) => {
       setPins(d.items || []);
@@ -26846,23 +26837,53 @@ function Inner({ signedIn }) {
       const res = await fetch("/payment/initiate", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ plan: yearly ? "yearly" : "monthly", phone: user?.phone })
+        body: JSON.stringify({ phone: user?.phone, email: user?.email })
       });
       const data = await res.json().catch(() => ({}));
+      if (data?.bank) {
+        setTransfer({
+          reference: data.reference,
+          accountNumber: data.bank.accountNumber,
+          bankName: data.bank.bankName,
+          amount: data.bank.amount,
+          expiresAt: data.bank.expiresAt
+        });
+        setPaid(false);
+        return;
+      }
       if (data?.authorization_url) {
         window.location.href = data.authorization_url;
         return;
       }
-      toast(
-        data?.error || "Card checkout isn't switched on yet. Premium will open once payments are provisioned.",
-        "info"
-      );
+      toast(data?.error || "Payments aren't switched on yet.", "info");
     } catch {
       toast("Couldn't reach the payment server. Try again shortly.", "error");
     } finally {
       setLoading(false);
     }
   };
+  reactExports.useEffect(() => {
+    if (!transfer || paid) return;
+    let alive = true;
+    const tick = async () => {
+      try {
+        const r2 = await fetch(`/payment/confirm?reference=${encodeURIComponent(transfer.reference)}`);
+        const d = await r2.json();
+        if (alive && d?.paid) {
+          setPaid(true);
+          toast("Payment received — premium is active 🎉", "success");
+          setTimeout(() => window.location.reload(), 1200);
+        }
+      } catch {
+      }
+    };
+    const id2 = setInterval(tick, 5e3);
+    tick();
+    return () => {
+      alive = false;
+      clearInterval(id2);
+    };
+  }, [transfer, paid]);
   return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mx-auto max-w-[1000px]", children: [
     /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "grid gap-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]", children: [
       /* @__PURE__ */ jsxRuntimeExports.jsxs(Card, { className: "relative overflow-hidden p-6", children: [
@@ -26899,11 +26920,23 @@ function Inner({ signedIn }) {
           /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "mt-0.5 grid h-4 w-4 shrink-0 place-items-center rounded-full bg-correct/12", children: /* @__PURE__ */ jsxRuntimeExports.jsx(Check, { className: "h-2.5 w-2.5 text-correct" }) }),
           p
         ] }, p)) }),
-        /* @__PURE__ */ jsxRuntimeExports.jsxs(Button, { className: "mt-6 w-full", size: "lg", onClick: pay, loading, children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsx(CreditCard, { className: "h-4 w-4" }),
-          user?.premium ? "Renew for another year" : "Go premium — ₦1,000"
-        ] }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-2.5 text-center text-[11.5px] text-muted", children: "Paystack · card, transfer or USSD · instant activation" })
+        transfer ? /* @__PURE__ */ jsxRuntimeExports.jsx(
+          TransferPanel,
+          {
+            ...transfer,
+            paid,
+            onRestart: () => {
+              setTransfer(null);
+              setPaid(false);
+            }
+          }
+        ) : /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsxs(Button, { className: "mt-6 w-full", size: "lg", onClick: pay, loading, children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx(Wallet, { className: "h-4 w-4" }),
+            user?.premium ? "Renew for another year" : "Pay by bank transfer — ₦1,000"
+          ] }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-2.5 text-center text-[11.5px] text-muted", children: "Bank transfer only · no card needed · activates the moment it lands" })
+        ] })
       ] }),
       /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "space-y-4", children: [
         /* @__PURE__ */ jsxRuntimeExports.jsxs(Card, { className: "p-5", children: [
@@ -26979,6 +27012,77 @@ function Premium() {
     return /* @__PURE__ */ jsxRuntimeExports.jsx(AppShell, { title: "Premium", subtitle: "One payment, the whole 2027 cycle.", chromeless: true, children: /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "px-4 pb-16 pt-2 sm:px-6 lg:px-8", children: /* @__PURE__ */ jsxRuntimeExports.jsx(Inner, { signedIn: true }) }) });
   }
   return /* @__PURE__ */ jsxRuntimeExports.jsx(PublicShell, { children: /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mx-auto max-w-[1240px] px-4 pb-16 pt-6 sm:px-6 lg:px-8", children: /* @__PURE__ */ jsxRuntimeExports.jsx(Inner, { signedIn: false }) }) });
+}
+function TransferPanel({
+  accountNumber,
+  bankName,
+  amount,
+  expiresAt,
+  paid,
+  onRestart
+}) {
+  const [copied, setCopied] = reactExports.useState(false);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(accountNumber);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2e3);
+    } catch {
+    }
+  };
+  if (paid) {
+    return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-6 rounded-lg border border-correct/40 bg-correct/8 p-4 text-center", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-[14px] font-semibold text-correct", children: "Payment received" }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-1 text-[12.5px] text-muted", children: "Premium is active. Reloading…" })
+    ] });
+  }
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-6 rounded-lg border border-line bg-surface p-4", children: [
+    /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "label text-muted-warm", children: "Transfer to this account" }),
+    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-3 rounded-md border border-line bg-[#fafafa] px-3 py-3", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center justify-between gap-2", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "num text-[22px] font-semibold leading-none tracking-wide", children: accountNumber }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx(
+          "button",
+          {
+            onClick: copy,
+            className: "shrink-0 rounded-[5px] border border-line bg-surface px-2.5 py-1 text-[11.5px] font-medium text-electric",
+            children: copied ? "Copied" : "Copy"
+          }
+        )
+      ] }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-1.5 text-[12px] text-muted", children: bankName })
+    ] }),
+    /* @__PURE__ */ jsxRuntimeExports.jsxs("dl", { className: "mt-3 space-y-1.5 text-[12.5px]", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex justify-between", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx("dt", { className: "text-muted", children: "Amount" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("dd", { className: "num font-semibold", children: [
+          "₦",
+          amount.toLocaleString("en-NG")
+        ] })
+      ] }),
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex justify-between", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx("dt", { className: "text-muted", children: "Account name" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("dd", { className: "font-medium", children: "ACQUIRED PREP" })
+      ] }),
+      expiresAt && /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex justify-between", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx("dt", { className: "text-muted", children: "Expires" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("dd", { className: "text-[12px]", children: expiresAt })
+      ] })
+    ] }),
+    /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "mt-3 text-[11.5px] leading-relaxed text-muted", children: [
+      "Send the ",
+      /* @__PURE__ */ jsxRuntimeExports.jsx("strong", { className: "font-semibold text-text", children: "exact amount" }),
+      " from your bank app. This page checks automatically and unlocks premium the moment it arrives — leave it open."
+    ] }),
+    /* @__PURE__ */ jsxRuntimeExports.jsx(
+      "button",
+      {
+        onClick: onRestart,
+        className: "mt-3 text-[11.5px] font-medium text-electric hover:underline",
+        children: "Use a different number"
+      }
+    )
+  ] });
 }
 const naira$1 = (n) => `₦${n.toLocaleString("en-NG")}`;
 function CopyRow({ label, value }) {

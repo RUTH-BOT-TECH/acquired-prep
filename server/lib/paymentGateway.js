@@ -108,6 +108,66 @@ async function createCheckout({ amountKobo, txRef, email, phone, name, purpose, 
 }
 
 /**
+ * Create a dedicated bank account for one payment (Pay With Bank Transfer).
+ *
+ * We do NOT rely on Flutterwave's hosted checkout here. Its bank-transfer tab
+ * depends on "Enable Dashboard Payment Options" being switched off and the
+ * method being enabled on the account; when either is missing the page strips
+ * the method and the student sees a blank checkout. Asking the API for the
+ * account directly removes both dependencies — if this call succeeds we have
+ * an account number, and if it fails we say so plainly instead of showing a
+ * dead page.
+ *
+ * The account is single-use and expires; `expires` is in seconds.
+ */
+async function createVirtualAccount({ amountKobo, txRef, email, phone, name, narration, expires = 3600 }) {
+  if (!configured()) {
+    const err = new Error('payments are not configured');
+    err.code = 'NOT_CONFIGURED';
+    throw err;
+  }
+
+  const [firstname, ...rest] = String(name || 'ACQUIRED PREP Student').split(' ');
+
+  const res = await fetch(`${BASE}/virtual-account-numbers`, {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${config.flutterwave.secretKey}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      email: email || `student-${phone}@acquiredprep.app`,
+      amount: koboToNaira(amountKobo),
+      currency: 'NGN',
+      tx_ref: txRef,
+      phonenumber: phone || undefined,
+      firstname: firstname || 'Student',
+      lastname: rest.join(' ') || 'ACQUIRED PREP',
+      narration: String(narration || 'ACQUIRED PREP').slice(0, 35),
+      expires: Math.min(Math.max(Number(expires) || 3600, 60), 86400),
+    }),
+  });
+
+  const json = await res.json().catch(() => ({}));
+  const d = json?.data;
+  if (!res.ok || json?.status !== 'success' || !d?.account_number) {
+    const err = new Error(json?.message || 'flutterwave could not create an account number');
+    err.code = 'GATEWAY_ERROR';
+    err.detail = json;
+    throw err;
+  }
+
+  return {
+    accountNumber: String(d.account_number),
+    bankName: d.bank_name || 'Flutterwave MFB',
+    amount: Number(d.amount),
+    expiresAt: d.expiry_date || null,
+    flwRef: d.flw_ref || null,
+    note: d.note || null,
+  };
+}
+
+/**
  * Verify a transaction by the id Flutterwave gave us.
  * Returns null when it cannot be verified at all; otherwise the transaction.
  */
@@ -204,6 +264,7 @@ module.exports = {
   nairaToKobo,
   makeReference,
   createCheckout,
+  createVirtualAccount,
   verifyTransaction,
   transactionIdForReference,
   confirm,

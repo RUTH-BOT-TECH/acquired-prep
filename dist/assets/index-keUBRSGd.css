@@ -2334,6 +2334,10 @@
     background-color: #f7f7f8;
   }
 
+  .bg-\[\#fafafa\] {
+    background-color: #fafafa;
+  }
+
   .bg-\[\#fdf2f2\] {
     background-color: #fdf2f2;
   }
@@ -2390,6 +2394,16 @@
 
   .bg-correct {
     background-color: var(--color-correct);
+  }
+
+  .bg-correct\/8 {
+    background-color: #06764714;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .bg-correct\/8 {
+      background-color: color-mix(in oklab, var(--color-correct) 8%, transparent);
+    }
   }
 
   .bg-correct\/10 {

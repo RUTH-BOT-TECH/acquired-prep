@@ -61,6 +61,16 @@ async function activatePremium(phone, reference, paidKobo) {
   return user;
 }
 
+/**
+ * POST /payment/initiate  { phone, email? }
+ *
+ * Returns a real bank account number for this one payment. The student
+ * transfers, and the account is matched back to this reference.
+ *
+ * The hosted-checkout link is still returned as a fallback, but only when the
+ * account could not be created — a link that may or may not render a transfer
+ * tab is better than no way to pay at all.
+ */
 router.post(
   '/payment/initiate',
   wrap(async (req, res) => {
@@ -72,51 +82,82 @@ router.post(
       return res.status(503).json({
         ok: false,
         error: 'payments are not configured yet',
-        note: 'Set FLW_SECRET_KEY and FLW_REDIRECT_URL to enable checkout.',
         price: naira,
       });
     }
+    if (!phone) throw new ApiError(422, 'a phone number is required');
 
     const txRef = gateway.makeReference('premium');
     const store = await getStore();
 
-    // Stored before the student is sent anywhere, so a webhook that lands
-    // before they return still knows who and how much.
+    // Recorded before the student is shown anything, so a transfer that
+    // arrives while they are still on the page can still be matched.
     await store.savePayment({
       reference: txRef,
       phone,
       amount: config.premiumPriceKobo,
       status: 'pending',
-      channel: 'flutterwave',
+      channel: 'flutterwave-transfer',
       created_at: new Date().toISOString(),
     });
 
-    let checkout;
+    let account = null;
+    let fallbackLink = null;
+    let problem = null;
+
     try {
-      checkout = await gateway.createCheckout({
+      account = await gateway.createVirtualAccount({
         amountKobo: config.premiumPriceKobo,
         txRef,
         email,
         phone,
-        purpose: 'ACQUIRED PREP Premium (1 year)',
-        meta: { phone, product: 'premium', days: config.premiumDays },
+        name: `Student ${phone.slice(-4)}`,
+        narration: 'ACQUIRED PREP Premium',
+        expires: 3600,
       });
     } catch (err) {
-      await store.savePayment({
-        reference: txRef,
-        phone,
-        amount: config.premiumPriceKobo,
-        status: 'failed',
-        channel: 'flutterwave',
-      });
-      throw new ApiError(502, 'could not create a checkout', err.message);
+      // Fall back to hosted checkout rather than leaving the student stuck.
+      problem = err.message;
+      try {
+        const co = await gateway.createCheckout({
+          amountKobo: config.premiumPriceKobo,
+          txRef,
+          email,
+          phone,
+          purpose: 'ACQUIRED PREP Premium (1 year)',
+          meta: { phone, product: 'premium', days: config.premiumDays },
+        });
+        fallbackLink = co.link;
+      } catch (err2) {
+        await store.savePayment({
+          reference: txRef,
+          phone,
+          amount: config.premiumPriceKobo,
+          status: 'failed',
+          channel: 'flutterwave-transfer',
+        });
+        throw new ApiError(502, 'could not create a payment', err2.message);
+      }
+      console.warn('[premium] account number failed, using link:', problem);
     }
 
     res.json({
       ok: true,
-      message: `ACQUIRED PREP Premium — ₦${naira} for 1 year of unlimited practice`,
+      message: `ACQUIRED PREP Premium — ₦${naira.toLocaleString('en-NG')} for 1 year`,
       reference: txRef,
-      authorization_url: checkout.link,
+      amount: naira,
+      mode: account ? 'transfer' : 'link',
+      bank: account
+        ? {
+            accountNumber: account.accountNumber,
+            bankName: account.bankName,
+            amount: account.amount,
+            expiresAt: account.expiresAt,
+          }
+        : null,
+      // kept for any client that only knows how to follow a link
+      authorization_url: fallbackLink,
+      note: problem || undefined,
     });
   })
 );
@@ -162,6 +203,57 @@ async function verifyPayment({ txRef, transactionId }) {
     message: `✅ Payment confirmed. Welcome to ACQUIRED PREP Premium, ${user?.name || prettyPhone(phone)}!`,
   };
 }
+
+/**
+ * GET /payment/confirm?reference=...
+ *
+ * What the checkout page polls every few seconds. Reports the truth without
+ * throwing on "not paid yet" — a student watching the page is not an error.
+ *
+ * If the transfer has landed, this is also what activates premium, so a
+ * student who never leaves the page still gets what they paid for.
+ */
+router.get(
+  '/payment/confirm',
+  wrap(async (req, res) => {
+    const reference = String(req.query.reference || '').trim();
+    if (!reference) throw new ApiError(422, 'a reference is required');
+
+    const store = await getStore();
+    const payment = await store.getPayment(reference);
+
+    if (!payment) {
+      return res.json({ ok: true, paid: false, status: 'unknown' });
+    }
+    if (payment.status === 'success') {
+      const user = await store.getUser(payment.phone);
+      return res.json({
+        ok: true,
+        paid: true,
+        status: 'paid',
+        premiumUntil: user?.premium_until,
+      });
+    }
+
+    const result = await gateway.confirm({
+      txRef: reference,
+      expectedKobo: payment.amount,
+    });
+
+    if (!result.paid) {
+      return res.json({ ok: true, paid: false, status: 'waiting' });
+    }
+
+    await activatePremium(payment.phone, reference, result.paidKobo);
+    const user = await store.getUser(payment.phone);
+    res.json({
+      ok: true,
+      paid: true,
+      status: 'paid',
+      premiumUntil: user?.premium_until,
+    });
+  })
+);
 
 /**
  * GET /payment/verify — the page Flutterwave sends the student back to.

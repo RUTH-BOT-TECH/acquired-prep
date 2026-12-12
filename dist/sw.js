@@ -10,7 +10,7 @@
  *   • API (/auth, /answer, /user, /leaderboard, /mock, /question, /payment)
  *                    → NEVER cached. Scores must be server-authoritative.
  */
-const VERSION = 'acquired-Dz7ZLvO7';
+const VERSION = 'acquired-C5Dl5a3N';
 const SHELL_CACHE = `${VERSION}-shell`;
 const IMG_CACHE = `${VERSION}-img`;
 const PACK_CACHE = `${VERSION}-packs`;

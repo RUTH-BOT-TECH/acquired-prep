@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Check, CreditCard, Sparkles, Ticket, Wallet, Zap } from "lucide-react";
+import { Check, Sparkles, Ticket, Wallet, Zap } from "lucide-react";
 import { AppShell } from "@/components/layout/AppShell";
 import { PublicShell } from "@/components/layout/PublicShell";
 import { useAuth } from "@/lib/auth";
@@ -46,6 +46,15 @@ function Inner({ signedIn }: { signedIn: boolean }) {
   const [yearly, setYearly] = useState(true);
   const [pins, setPins] = useState<PinItem[]>([]);
   const [pinsAvailable, setPinsAvailable] = useState<boolean | null>(null);
+  // Bank-transfer checkout, shown inline so the student never leaves the page.
+  const [transfer, setTransfer] = useState<{
+    reference: string;
+    accountNumber: string;
+    bankName: string;
+    amount: number;
+    expiresAt: string | null;
+  } | null>(null);
+  const [paid, setPaid] = useState(false);
 
   useEffect(() => {
     fetch("/pins/catalogue")
@@ -64,29 +73,62 @@ function Inner({ signedIn }: { signedIn: boolean }) {
     }
     setLoading(true);
     try {
-      // Paystack checkout is wired on the backend at /payment/initiate;
-      // this front end just needs the public key switched on before launch.
       const res = await fetch("/payment/initiate", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ plan: yearly ? "yearly" : "monthly", phone: user?.phone }),
+        body: JSON.stringify({ phone: user?.phone, email: user?.email }),
       });
       const data = await res.json().catch(() => ({}));
+
+      if (data?.bank) {
+        setTransfer({
+          reference: data.reference,
+          accountNumber: data.bank.accountNumber,
+          bankName: data.bank.bankName,
+          amount: data.bank.amount,
+          expiresAt: data.bank.expiresAt,
+        });
+        setPaid(false);
+        return;
+      }
+      // No account number could be issued — fall back to the hosted link.
       if (data?.authorization_url) {
         window.location.href = data.authorization_url;
         return;
       }
-      toast(
-        data?.error ||
-          "Card checkout isn't switched on yet. Premium will open once payments are provisioned.",
-        "info"
-      );
+      toast(data?.error || "Payments aren't switched on yet.", "info");
     } catch {
       toast("Couldn't reach the payment server. Try again shortly.", "error");
     } finally {
       setLoading(false);
     }
   };
+
+  // While an account number is on screen, ask the server whether the money
+  // has landed. Stops as soon as it has, so nothing polls forever.
+  useEffect(() => {
+    if (!transfer || paid) return;
+    let alive = true;
+    const tick = async () => {
+      try {
+        const r = await fetch(`/payment/confirm?reference=${encodeURIComponent(transfer.reference)}`);
+        const d = await r.json();
+        if (alive && d?.paid) {
+          setPaid(true);
+          toast("Payment received — premium is active 🎉", "success");
+          setTimeout(() => window.location.reload(), 1200);
+        }
+      } catch {
+        /* a dropped poll is not an error; the next one will catch up */
+      }
+    };
+    const id = setInterval(tick, 5000);
+    tick();
+    return () => {
+      alive = false;
+      clearInterval(id);
+    };
+  }, [transfer, paid]);
 
   return (
     <div className="mx-auto max-w-[1000px]">
@@ -145,13 +187,26 @@ function Inner({ signedIn }: { signedIn: boolean }) {
             ))}
           </ul>
 
-          <Button className="mt-6 w-full" size="lg" onClick={pay} loading={loading}>
-            <CreditCard className="h-4 w-4" />
-            {user?.premium ? "Renew for another year" : "Go premium — ₦1,000"}
-          </Button>
-          <p className="mt-2.5 text-center text-[11.5px] text-muted">
-            Paystack · card, transfer or USSD · instant activation
-          </p>
+          {transfer ? (
+            <TransferPanel
+              {...transfer}
+              paid={paid}
+              onRestart={() => {
+                setTransfer(null);
+                setPaid(false);
+              }}
+            />
+          ) : (
+            <>
+              <Button className="mt-6 w-full" size="lg" onClick={pay} loading={loading}>
+                <Wallet className="h-4 w-4" />
+                {user?.premium ? "Renew for another year" : "Pay by bank transfer — ₦1,000"}
+              </Button>
+              <p className="mt-2.5 text-center text-[11.5px] text-muted">
+                Bank transfer only · no card needed · activates the moment it lands
+              </p>
+            </>
+          )}
         </Card>
 
         {/* pins */}
@@ -251,5 +306,97 @@ export default function Premium() {
         <Inner signedIn={false} />
       </div>
     </PublicShell>
+  );
+}
+
+/**
+ * The account details, on the page. No redirect, no hosting, nothing that can
+ * fail to render: the student reads the number here and types it into their
+ * banking app, which is what they were going to do anyway.
+ */
+function TransferPanel({
+  accountNumber,
+  bankName,
+  amount,
+  expiresAt,
+  paid,
+  onRestart,
+}: {
+  accountNumber: string;
+  bankName: string;
+  amount: number;
+  expiresAt: string | null;
+  paid: boolean;
+  onRestart: () => void;
+}) {
+  const [copied, setCopied] = useState(false);
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(accountNumber);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      /* clipboard blocked — the number is on screen anyway */
+    }
+  };
+
+  if (paid) {
+    return (
+      <div className="mt-6 rounded-lg border border-correct/40 bg-correct/8 p-4 text-center">
+        <p className="text-[14px] font-semibold text-correct">Payment received</p>
+        <p className="mt-1 text-[12.5px] text-muted">Premium is active. Reloading…</p>
+      </div>
+    );
+  }
+
+  return (
+    <div className="mt-6 rounded-lg border border-line bg-surface p-4">
+      <p className="label text-muted-warm">Transfer to this account</p>
+
+      <div className="mt-3 rounded-md border border-line bg-[#fafafa] px-3 py-3">
+        <div className="flex items-center justify-between gap-2">
+          <span className="num text-[22px] font-semibold leading-none tracking-wide">
+            {accountNumber}
+          </span>
+          <button
+            onClick={copy}
+            className="shrink-0 rounded-[5px] border border-line bg-surface px-2.5 py-1 text-[11.5px] font-medium text-electric"
+          >
+            {copied ? "Copied" : "Copy"}
+          </button>
+        </div>
+        <p className="mt-1.5 text-[12px] text-muted">{bankName}</p>
+      </div>
+
+      <dl className="mt-3 space-y-1.5 text-[12.5px]">
+        <div className="flex justify-between">
+          <dt className="text-muted">Amount</dt>
+          <dd className="num font-semibold">₦{amount.toLocaleString("en-NG")}</dd>
+        </div>
+        <div className="flex justify-between">
+          <dt className="text-muted">Account name</dt>
+          <dd className="font-medium">ACQUIRED PREP</dd>
+        </div>
+        {expiresAt && (
+          <div className="flex justify-between">
+            <dt className="text-muted">Expires</dt>
+            <dd className="text-[12px]">{expiresAt}</dd>
+          </div>
+        )}
+      </dl>
+
+      <p className="mt-3 text-[11.5px] leading-relaxed text-muted">
+        Send the <strong className="font-semibold text-text">exact amount</strong> from your bank app.
+        This page checks automatically and unlocks premium the moment it arrives — leave it open.
+      </p>
+
+      <button
+        onClick={onRestart}
+        className="mt-3 text-[11.5px] font-medium text-electric hover:underline"
+      >
+        Use a different number
+      </button>
+    </div>
   );
 }
