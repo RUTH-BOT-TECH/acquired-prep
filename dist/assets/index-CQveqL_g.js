@@ -22539,6 +22539,206 @@ function Landing() {
     ] })
   ] }) });
 }
+const GIS_SRC = "https://accounts.google.com/gsi/client";
+function loadGis() {
+  return new Promise((resolve2, reject) => {
+    if (window.google?.accounts?.id) return resolve2();
+    const existing = document.querySelector(`script[src="${GIS_SRC}"]`);
+    if (existing) {
+      existing.addEventListener("load", () => resolve2());
+      existing.addEventListener("error", () => reject(new Error("Google script failed")));
+      return;
+    }
+    const s = document.createElement("script");
+    s.src = GIS_SRC;
+    s.async = true;
+    s.defer = true;
+    s.onload = () => resolve2();
+    s.onerror = () => reject(new Error("Google script failed"));
+    document.head.appendChild(s);
+  });
+}
+function GoogleMark({ muted = false }) {
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs("svg", { width: "17", height: "17", viewBox: "0 0 48 48", "aria-hidden": "true", children: [
+    /* @__PURE__ */ jsxRuntimeExports.jsx(
+      "path",
+      {
+        fill: muted ? "#b8b8bd" : "#EA4335",
+        d: "M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"
+      }
+    ),
+    /* @__PURE__ */ jsxRuntimeExports.jsx(
+      "path",
+      {
+        fill: muted ? "#c9c9ce" : "#4285F4",
+        d: "M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"
+      }
+    ),
+    /* @__PURE__ */ jsxRuntimeExports.jsx(
+      "path",
+      {
+        fill: muted ? "#d4d4d9" : "#FBBC05",
+        d: "M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"
+      }
+    ),
+    /* @__PURE__ */ jsxRuntimeExports.jsx(
+      "path",
+      {
+        fill: muted ? "#dcdce1" : "#34A853",
+        d: "M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"
+      }
+    )
+  ] });
+}
+function GoogleSignIn({ label = "Continue with Google" }) {
+  const toast = useToast();
+  const { navigate } = useRouter();
+  const { refresh } = useAuth();
+  const buttonRef = reactExports.useRef(null);
+  const [status, setStatus] = reactExports.useState("loading");
+  const [busy, setBusy] = reactExports.useState(false);
+  const [needsPhone, setNeedsPhone] = reactExports.useState(null);
+  const [phone, setPhone] = reactExports.useState("");
+  const [saving, setSaving] = reactExports.useState(false);
+  const clientId = "139694970891-rfc8ttjjgid6vakvbkdk8jefkmcdedu0.apps.googleusercontent.com";
+  const handleCredential = reactExports.useCallback(
+    async (credential) => {
+      setBusy(true);
+      try {
+        const res = await fetch("/auth/google", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ credential })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data?.error || "Google sign-in failed");
+        if (data.needsPhone) {
+          setNeedsPhone({
+            linkToken: data.linkToken,
+            email: data.email,
+            name: data.name || ""
+          });
+          setBusy(false);
+          return;
+        }
+        setToken(data.token);
+        await refresh();
+        navigate("/dashboard");
+      } catch (err) {
+        toast(err instanceof Error ? err.message : "Google sign-in failed", "error");
+        setBusy(false);
+      }
+    },
+    [navigate, refresh, toast]
+  );
+  reactExports.useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        await loadGis();
+        if (cancelled || !window.google?.accounts?.id) return;
+        window.google.accounts.id.initialize({
+          client_id: clientId,
+          callback: (r2) => {
+            if (r2.credential) handleCredential(r2.credential);
+          },
+          cancel_on_tap_outside: true
+        });
+        if (!buttonRef.current) return;
+        buttonRef.current.innerHTML = "";
+        window.google.accounts.id.renderButton(buttonRef.current, {
+          theme: "outline",
+          size: "large",
+          width: 320,
+          text: "continue_with",
+          shape: "rectangular"
+        });
+        if (!cancelled) setStatus("ready");
+      } catch {
+        if (!cancelled) setStatus("failed");
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [clientId, handleCredential]);
+  if (needsPhone) {
+    const finish = async () => {
+      if (phone.replace(/\D/g, "").length < 11) {
+        toast("Enter your 11-digit phone number", "error");
+        return;
+      }
+      setSaving(true);
+      try {
+        const res = await fetch("/auth/google/phone", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ linkToken: needsPhone.linkToken, phone, name: needsPhone.name })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data?.error || "Could not finish sign-up");
+        setToken(data.token);
+        await refresh();
+        navigate("/dashboard");
+      } catch (err) {
+        toast(err instanceof Error ? err.message : "Could not finish sign-up", "error");
+        setSaving(false);
+      }
+    };
+    return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "rounded-xl border border-line bg-surface p-4", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-2", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx(Phone, { className: "h-4 w-4 text-electric" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("h3", { className: "text-[14px] font-semibold", children: "One more thing" })
+      ] }),
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "mt-1.5 text-[12.5px] leading-relaxed text-muted", children: [
+        "We have your Google account",
+        needsPhone.email ? /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
+          " ",
+          "(",
+          /* @__PURE__ */ jsxRuntimeExports.jsx("b", { className: "text-text", children: needsPhone.email }),
+          ")"
+        ] }) : null,
+        ". Add a phone number so we can send your PINs."
+      ] }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx(
+        "input",
+        {
+          value: phone,
+          onChange: (e) => setPhone(e.target.value.replace(/[^\d+]/g, "").slice(0, 14)),
+          placeholder: "08031234567",
+          inputMode: "tel",
+          autoFocus: true,
+          className: "mt-3 h-11 w-full rounded-[9px] border-[1.5px] border-line bg-surface px-3 text-[14px] font-semibold tracking-wide outline-none focus:border-electric"
+        }
+      ),
+      /* @__PURE__ */ jsxRuntimeExports.jsx(Button, { className: "mt-2.5 w-full", onClick: finish, loading: saving, children: "Create my account" }),
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "mt-2 flex items-start gap-1.5 text-[11px] leading-relaxed text-muted", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx(ShieldCheck, { className: "mt-0.5 h-3 w-3 shrink-0 text-correct" }),
+        "Used only for exam PINs and account recovery. We never post or message anyone."
+      ] })
+    ] });
+  }
+  {
+    return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "w-full", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "relative w-full min-h-[44px]", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx("div", { ref: buttonRef, className: "flex justify-center" }),
+        status !== "ready" && /* @__PURE__ */ jsxRuntimeExports.jsxs(
+          "button",
+          {
+            type: "button",
+            disabled: true,
+            className: "absolute inset-0 inline-flex w-full cursor-wait items-center justify-center gap-2.5 rounded-[9px] border border-line bg-surface px-4 py-2.5 text-[13.5px] font-medium text-muted",
+            children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx(GoogleMark, { muted: true }),
+              status === "failed" ? "Google sign-in is unavailable right now" : label
+            ]
+          }
+        )
+      ] }),
+      busy && /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-2 text-center text-[11.5px] text-muted", children: "Signing you in…" })
+    ] });
+  }
+}
 const LABEL = "mb-2 inline-block text-[14px] font-medium text-text";
 const INPUT = "block h-[50px] w-full rounded-[16px] border border-[#C3C5C9] bg-white px-4 text-[16px] text-text placeholder:text-[#A1A1B2] outline-none transition-colors focus:border-electric focus:ring-[3px] focus:ring-electric/15 disabled:opacity-60";
 const BTN = "flex h-10 w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-electric px-5 text-[14px] font-semibold text-white transition-colors hover:bg-brand-deep disabled:pointer-events-none disabled:opacity-60";
@@ -22659,28 +22859,8 @@ function FieldError({ children }) {
   if (!children) return null;
   return /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-1.5 text-[12.5px] text-wrong", children });
 }
-function GoogleMark() {
-  return /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "grid h-6 w-6 place-items-center rounded-[3px] bg-white", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("svg", { viewBox: "0 0 48 48", className: "h-4 w-4", "aria-hidden": "true", children: [
-    /* @__PURE__ */ jsxRuntimeExports.jsx("path", { fill: "#4285F4", d: "M45.1 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8c-.5 2.7-2 5-4.4 6.6v5.5h7.1c4.1-3.8 6.6-9.4 6.6-16.1z" }),
-    /* @__PURE__ */ jsxRuntimeExports.jsx("path", { fill: "#34A853", d: "M24 46c5.9 0 10.9-2 14.5-5.4l-7.1-5.5c-2 1.3-4.5 2.1-7.4 2.1-5.7 0-10.6-3.9-12.3-9.1H4.4v5.7C8 41.1 15.4 46 24 46z" }),
-    /* @__PURE__ */ jsxRuntimeExports.jsx("path", { fill: "#FBBC05", d: "M11.7 28.1c-.4-1.3-.7-2.7-.7-4.1s.2-2.8.7-4.1v-5.7H4.4A22 22 0 0 0 2 24c0 3.5.8 6.9 2.4 9.8l7.3-5.7z" }),
-    /* @__PURE__ */ jsxRuntimeExports.jsx("path", { fill: "#EA4335", d: "M24 10.8c3.2 0 6.1 1.1 8.4 3.3l6.3-6.3C34.9 4.2 29.9 2 24 2 15.4 2 8 6.9 4.4 14.2l7.3 5.7c1.7-5.2 6.6-9.1 12.3-9.1z" })
-  ] }) });
-}
 function GoogleButton({ label }) {
-  const toast = useToast();
-  return /* @__PURE__ */ jsxRuntimeExports.jsxs(
-    "button",
-    {
-      type: "button",
-      onClick: () => toast("Google sign-in isn't connected yet. Use your username and password for now.", "info"),
-      className: "flex h-[50px] w-full items-center justify-center gap-3 rounded-full bg-[#0b5cab] text-[15px] font-semibold text-white transition-colors hover:bg-brand-deep",
-      children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsx(GoogleMark, {}),
-        label
-      ]
-    }
-  );
+  return /* @__PURE__ */ jsxRuntimeExports.jsx(GoogleSignIn, { label });
 }
 const OR = () => /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-3", children: [
   /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "h-px flex-1 bg-[#E6E6EA]" }),
@@ -22876,6 +23056,8 @@ function RegisterPage() {
       ] }),
       children: /* @__PURE__ */ jsxRuntimeExports.jsxs("form", { onSubmit: submit, noValidate: true, className: "space-y-4", children: [
         serverError && /* @__PURE__ */ jsxRuntimeExports.jsx(ErrorNote, { children: serverError }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx(GoogleButton, { label: "Sign up with Google" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx(OR, {}),
         /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "grid grid-cols-2 gap-3", children: [
           /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
             /* @__PURE__ */ jsxRuntimeExports.jsx("label", { htmlFor: "first", className: LABEL, children: "First Name" }),

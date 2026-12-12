@@ -69,6 +69,11 @@ const config = {
   // markup applied on top of the seller's price, in naira
   pinMarkupNaira: Number(process.env.PIN_MARKUP_NAIRA || 0),
 
+  // Sign in with Google. With these unset the button stays disabled and
+  // nothing else changes.
+  googleClientId: process.env.GOOGLE_CLIENT_ID || '',
+  googleClientSecret: process.env.GOOGLE_CLIENT_SECRET || '',
+
   // Notifications. All optional — with none set, nothing is sent and
   // nothing breaks.
   appName: process.env.APP_NAME || 'ACQUIRED PREP',

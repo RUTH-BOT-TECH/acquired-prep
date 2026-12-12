@@ -1,6 +1,7 @@
 import { useState, type FormEvent, type ReactNode } from "react";
 import { Check, Eye, EyeOff, Mail } from "lucide-react";
 import { useToast } from "@/lib/ui";
+import { GoogleSignIn } from "@/components/GoogleSignIn";
 import { useRouter } from "@/lib/router";
 import { ORG } from "@/data/site";
 import { useAuth } from "@/lib/auth";
@@ -177,32 +178,8 @@ function FieldError({ children }: { children?: string }) {
   return <p className="mt-1.5 text-[12.5px] text-wrong">{children}</p>;
 }
 
-/* Google's mark, drawn inline so it renders without any external asset. */
-function GoogleMark() {
-  return (
-    <span className="grid h-6 w-6 place-items-center rounded-[3px] bg-white">
-      <svg viewBox="0 0 48 48" className="h-4 w-4" aria-hidden="true">
-        <path fill="#4285F4" d="M45.1 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8c-.5 2.7-2 5-4.4 6.6v5.5h7.1c4.1-3.8 6.6-9.4 6.6-16.1z" />
-        <path fill="#34A853" d="M24 46c5.9 0 10.9-2 14.5-5.4l-7.1-5.5c-2 1.3-4.5 2.1-7.4 2.1-5.7 0-10.6-3.9-12.3-9.1H4.4v5.7C8 41.1 15.4 46 24 46z" />
-        <path fill="#FBBC05" d="M11.7 28.1c-.4-1.3-.7-2.7-.7-4.1s.2-2.8.7-4.1v-5.7H4.4A22 22 0 0 0 2 24c0 3.5.8 6.9 2.4 9.8l7.3-5.7z" />
-        <path fill="#EA4335" d="M24 10.8c3.2 0 6.1 1.1 8.4 3.3l6.3-6.3C34.9 4.2 29.9 2 24 2 15.4 2 8 6.9 4.4 14.2l7.3 5.7c1.7-5.2 6.6-9.1 12.3-9.1z" />
-      </svg>
-    </span>
-  );
-}
-
 function GoogleButton({ label }: { label: string }) {
-  const toast = useToast();
-  return (
-    <button
-      type="button"
-      onClick={() => toast("Google sign-in isn't connected yet. Use your username and password for now.", "info")}
-      className="flex h-[50px] w-full items-center justify-center gap-3 rounded-full bg-[#0b5cab] text-[15px] font-semibold text-white transition-colors hover:bg-brand-deep"
-    >
-      <GoogleMark />
-      {label}
-    </button>
-  );
+  return <GoogleSignIn label={label} />;
 }
 
 const OR = () => (
@@ -420,6 +397,10 @@ export function RegisterPage() {
     >
       <form onSubmit={submit} noValidate className="space-y-4">
         {serverError && <ErrorNote>{serverError}</ErrorNote>}
+
+        {/* Google first: one tap beats typing five fields on a phone. */}
+        <GoogleButton label="Sign up with Google" />
+        <OR />
 
         <div className="grid grid-cols-2 gap-3">
           <div>

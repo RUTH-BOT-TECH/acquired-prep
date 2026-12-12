@@ -6,6 +6,7 @@ const router = express.Router();
 
 const auth = require('./auth');
 router.use(auth.router);
+router.use(require('./googleAuth').router);
 router.use(require('./mock'));
 router.use(require('./questions'));
 router.use(require('./answers'));
