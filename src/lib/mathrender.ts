@@ -12,6 +12,34 @@ const ENTITIES = {
   '&frac14;': '¼', '&frac34;': '¾', '&sup2;': '²', '&sup3;': '³',
   '&there4;': '∴', '&therefor;': '∴', '&ang;': '∠', '&perp;': '⊥',
   '&Delta;': 'Δ', '&mu;': 'μ', '&Omega;': 'Ω', '&sup1;': '¹', '&micro;': 'µ',
+  /* Accented Latin. These are not decoration: in Yoruba ì / ò / á are TONE
+   * MARKS that change the word, and French and Portuguese depend on them
+   * equally. 56 entity names were missing from this map, most of them vowels
+   * with accents, so a Yoruba candidate was reading
+   *     "&Egrave;wo n&iacute;n&uacute; àwọn ọ̀rọ̀"
+   * where the paper says
+   *     "Èwo nínú àwọn ọ̀rọ̀"
+   * — an unreadable question in the subject with the most of them (567). */
+  '&iacute;': 'í', '&igrave;': 'ì', '&icirc;': 'î', '&iuml;': 'ï',
+  '&aacute;': 'á', '&agrave;': 'à', '&acirc;': 'â', '&atilde;': 'ã', '&auml;': 'ä',
+  '&uacute;': 'ú', '&ugrave;': 'ù', '&ucirc;': 'û', '&uuml;': 'ü',
+  '&oacute;': 'ó', '&ograve;': 'ò', '&ocirc;': 'ô', '&otilde;': 'õ', '&ouml;': 'ö',
+  '&eacute;': 'é', '&egrave;': 'è', '&ecirc;': 'ê', '&euml;': 'ë',
+  '&ntilde;': 'ñ', '&ccedil;': 'ç', '&yacute;': 'ý', '&yuml;': 'ÿ',
+  '&aelig;': 'æ', '&oslash;': 'ø', '&thorn;': 'þ', '&eth;': 'ð', '&szlig;': 'ß',
+  '&oeelig;': 'œ', '&oelig;': 'œ',
+  '&Iacute;': 'Í', '&Igrave;': 'Ì', '&Icirc;': 'Î', '&Iuml;': 'Ï',
+  '&Aacute;': 'Á', '&Agrave;': 'À', '&Acirc;': 'Â', '&Atilde;': 'Ã', '&Auml;': 'Ä',
+  '&Uacute;': 'Ú', '&Ugrave;': 'Ù', '&Ucirc;': 'Û', '&Uuml;': 'Ü',
+  '&Oacute;': 'Ó', '&Ograve;': 'Ò', '&Ocirc;': 'Ô', '&Otilde;': 'Õ', '&Ouml;': 'Ö',
+  '&Eacute;': 'É', '&Egrave;': 'È', '&Ecirc;': 'Ê', '&Euml;': 'Ë',
+  '&Ntilde;': 'Ñ', '&Ccedil;': 'Ç', '&Yacute;': 'Ý', '&OElig;': 'Œ',
+  '&Oslash;': 'Ø', '&Aring;': 'Å', '&aring;': 'å',
+  /* Greek and maths that also turned up in the bank. */
+  '&chi;': 'χ', '&rho;': 'ρ', '&epsilon;': 'ε', '&omicron;': 'ο', '&Phi;': 'Φ',
+  '&prop;': '∝', '&equiv;': '≡', '&cong;': '≅', '&oplus;': '⊕', '&otimes;': '⊗',
+  '&sdot;': '⋅', '&forall;': '∀', '&prime;': '′', '&darr;': '↓', '&hArr;': '⇔',
+  '&middot;': '·', '&bull;': '•', '&cent;': '¢', '&shy;': '',
 };
 function decodeEntities(str) {
   return String(str)

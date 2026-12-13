@@ -1,0 +1,449 @@
+{
+  "subjects": {
+    "English": {
+      "status": "ok",
+      "ids": 60,
+      "scraped": 1455,
+      "kept": 600,
+      "dropped": 26,
+      "withoutExplanation": 22,
+      "years": {
+        "2022": 36,
+        "2023": 97,
+        "2024": 218,
+        "2025": 249
+      },
+      "seconds": 45,
+      "file": "data/english_questions.json",
+      "cached": true
+    },
+    "Mathematics": {
+      "status": "ok",
+      "ids": 600,
+      "scraped": 1385,
+      "kept": 600,
+      "dropped": 24,
+      "withoutExplanation": 2,
+      "years": {
+        "2006": 42,
+        "2007": 45,
+        "2008": 45,
+        "2009": 45,
+        "2010": 20,
+        "2012": 35,
+        "2013": 31,
+        "2014": 40,
+        "2020": 37,
+        "2021": 35,
+        "2022": 40,
+        "2023": 80,
+        "2024": 50,
+        "2025": 55
+      },
+      "seconds": 114,
+      "file": "data/mathematics_questions.json"
+    },
+    "Physics": {
+      "status": "ok",
+      "ids": 600,
+      "scraped": 1545,
+      "kept": 600,
+      "dropped": 57,
+      "withoutExplanation": 19,
+      "years": {
+        "2007": 5,
+        "2008": 49,
+        "2009": 46,
+        "2010": 46,
+        "2011": 45,
+        "2014": 8,
+        "2020": 38,
+        "2021": 31,
+        "2022": 40,
+        "2023": 64,
+        "2024": 125,
+        "2025": 103
+      },
+      "seconds": 298,
+      "file": "data/physics_questions.json"
+    },
+    "Chemistry": {
+      "status": "ok",
+      "ids": 600,
+      "scraped": 1543,
+      "kept": 600,
+      "dropped": 40,
+      "withoutExplanation": 20,
+      "years": {
+        "2007": 29,
+        "2008": 44,
+        "2009": 48,
+        "2010": 47,
+        "2020": 31,
+        "2021": 40,
+        "2022": 39,
+        "2023": 82,
+        "2024": 136,
+        "2025": 104
+      },
+      "seconds": 388,
+      "file": "data/chemistry_questions.json"
+    },
+    "Biology": {
+      "status": "ok",
+      "ids": 600,
+      "scraped": 1268,
+      "kept": 600,
+      "dropped": 3,
+      "withoutExplanation": 153,
+      "years": {
+        "1987": 32,
+        "1988": 48,
+        "1989": 41,
+        "1990": 45,
+        "1991": 14,
+        "2020": 37,
+        "2021": 33,
+        "2022": 41,
+        "2023": 79,
+        "2024": 118,
+        "2025": 112
+      },
+      "seconds": 476,
+      "file": "data/biology_questions.json"
+    },
+    "Agricultural Science": {
+      "status": "ok",
+      "ids": 600,
+      "scraped": 1268,
+      "kept": 600,
+      "dropped": 20,
+      "withoutExplanation": 50,
+      "years": {
+        "2013": 34,
+        "2015": 48,
+        "2019": 78,
+        "2020": 76,
+        "2021": 80,
+        "2022": 80,
+        "2023": 79,
+        "2024": 46,
+        "2025": 79
+      },
+      "seconds": 180,
+      "file": "data/agric_questions.json"
+    },
+    "Computer Studies": {
+      "status": "ok",
+      "ids": 53,
+      "scraped": 253,
+      "kept": 200,
+      "dropped": 6,
+      "withoutExplanation": 0,
+      "years": {
+        "2022": 111,
+        "2023": 40,
+        "2024": 49
+      },
+      "seconds": 44,
+      "file": "data/computer_questions.json",
+      "cached": true
+    },
+    "Physical & Health Education": {
+      "status": "ok",
+      "ids": 74,
+      "scraped": 234,
+      "kept": 200,
+      "dropped": 7,
+      "withoutExplanation": 0,
+      "years": {
+        "2023": 42,
+        "2024": 79,
+        "2025": 79
+      },
+      "seconds": 66,
+      "file": "data/physical_education_questions.json",
+      "cached": true
+    },
+    "Economics": {
+      "status": "ok",
+      "ids": 79,
+      "scraped": 239,
+      "kept": 200,
+      "dropped": 4,
+      "withoutExplanation": 0,
+      "years": {
+        "2023": 43,
+        "2024": 80,
+        "2025": 77
+      },
+      "seconds": 60,
+      "file": "data/economics_questions.json",
+      "cached": true
+    },
+    "Government": {
+      "status": "ok",
+      "ids": 79,
+      "scraped": 256,
+      "kept": 200,
+      "dropped": 1,
+      "withoutExplanation": 0,
+      "years": {
+        "2023": 25,
+        "2024": 66,
+        "2025": 109
+      },
+      "seconds": 91,
+      "file": "data/government_questions.json",
+      "cached": true
+    },
+    "Commerce": {
+      "status": "ok",
+      "ids": 79,
+      "scraped": 239,
+      "kept": 200,
+      "dropped": 0,
+      "withoutExplanation": 0,
+      "years": {
+        "2023": 42,
+        "2024": 80,
+        "2025": 78
+      },
+      "seconds": 55,
+      "file": "data/commerce_questions.json",
+      "cached": true
+    },
+    "Principles of Accounts": {
+      "status": "ok",
+      "ids": 80,
+      "scraped": 240,
+      "kept": 200,
+      "dropped": 7,
+      "withoutExplanation": 1,
+      "years": {
+        "2023": 49,
+        "2024": 75,
+        "2025": 76
+      },
+      "seconds": 86,
+      "file": "data/accounts_questions.json",
+      "cached": true
+    },
+    "Geography": {
+      "status": "ok",
+      "ids": 75,
+      "scraped": 235,
+      "kept": 200,
+      "dropped": 12,
+      "withoutExplanation": 2,
+      "years": {
+        "2023": 51,
+        "2024": 79,
+        "2025": 70
+      },
+      "seconds": 38,
+      "file": "data/geography_questions.json",
+      "cached": true
+    },
+    "History": {
+      "status": "ok",
+      "ids": 78,
+      "scraped": 237,
+      "kept": 200,
+      "dropped": 0,
+      "withoutExplanation": 0,
+      "years": {
+        "2023": 41,
+        "2024": 80,
+        "2025": 79
+      },
+      "seconds": 78,
+      "file": "data/history_questions.json",
+      "cached": true
+    },
+    "Literature in English": {
+      "status": "ok",
+      "ids": 84,
+      "scraped": 224,
+      "kept": 200,
+      "dropped": 0,
+      "withoutExplanation": 2,
+      "years": {
+        "2023": 60,
+        "2024": 32,
+        "2025": 108
+      },
+      "seconds": 57,
+      "file": "data/literature_questions.json",
+      "cached": true
+    },
+    "Christian Religious Studies": {
+      "status": "ok",
+      "ids": 200,
+      "scraped": 302,
+      "kept": 200,
+      "dropped": 2,
+      "withoutExplanation": 87,
+      "years": {
+        "1980": 46,
+        "1981": 49,
+        "1982": 5,
+        "2025": 100
+      },
+      "seconds": 165,
+      "file": "data/crs_questions.json",
+      "cached": true
+    },
+    "Islamic Studies": {
+      "status": "ok",
+      "ids": 76,
+      "scraped": 233,
+      "kept": 200,
+      "dropped": 14,
+      "withoutExplanation": 0,
+      "years": {
+        "2023": 54,
+        "2024": 69,
+        "2025": 77
+      },
+      "seconds": 17,
+      "file": "data/irs_questions.json",
+      "cached": true
+    },
+    "Music": {
+      "status": "ok",
+      "ids": 94,
+      "scraped": 602,
+      "kept": 56,
+      "dropped": 228,
+      "withoutExplanation": 45,
+      "years": {
+        "2018": 45,
+        "2025": 10,
+        "2026": 1
+      },
+      "seconds": 2,
+      "file": "data/music_questions.json"
+    },
+    "Art": {
+      "status": "ok",
+      "ids": 144,
+      "scraped": 944,
+      "kept": 136,
+      "dropped": 56,
+      "withoutExplanation": 44,
+      "years": {
+        "2018": 50,
+        "2025": 72,
+        "2026": 14
+      },
+      "seconds": 18,
+      "file": "data/art_questions.json"
+    },
+    "Home Economics": {
+      "status": "ok",
+      "ids": 40,
+      "scraped": 240,
+      "kept": 200,
+      "dropped": 11,
+      "withoutExplanation": 0,
+      "years": {
+        "2021": 25,
+        "2022": 37,
+        "2023": 26,
+        "2024": 36,
+        "2025": 76
+      },
+      "seconds": 56,
+      "file": "data/home_economics_questions.json",
+      "cached": true
+    },
+    "Hausa": {
+      "status": "ok",
+      "ids": 40,
+      "scraped": 240,
+      "kept": 200,
+      "dropped": 7,
+      "withoutExplanation": 30,
+      "years": {
+        "2021": 31,
+        "2022": 34,
+        "2023": 32,
+        "2024": 24,
+        "2025": 79
+      },
+      "seconds": 23,
+      "file": "data/hausa_questions.json",
+      "cached": true
+    },
+    "Igbo": {
+      "status": "ok",
+      "ids": 40,
+      "scraped": 280,
+      "kept": 200,
+      "dropped": 2,
+      "withoutExplanation": 0,
+      "years": {
+        "2020": 32,
+        "2021": 23,
+        "2022": 22,
+        "2023": 23,
+        "2024": 20,
+        "2025": 80
+      },
+      "seconds": 68,
+      "file": "data/igbo_questions.json",
+      "cached": true
+    },
+    "Yoruba": {
+      "status": "ok",
+      "ids": 158,
+      "scraped": 1027,
+      "kept": 149,
+      "dropped": 55,
+      "withoutExplanation": 0,
+      "years": {
+        "2025": 78,
+        "2026": 71
+      },
+      "seconds": 27,
+      "file": "data/yoruba_questions.json"
+    },
+    "French": {
+      "status": "ok",
+      "ids": 200,
+      "scraped": 360,
+      "kept": 200,
+      "dropped": 8,
+      "withoutExplanation": 46,
+      "years": {
+        "2011": 46,
+        "2024": 80,
+        "2025": 74
+      },
+      "seconds": 105,
+      "file": "data/french_questions.json",
+      "cached": true
+    },
+    "Arabic": {
+      "status": "ok",
+      "ids": 102,
+      "scraped": 692,
+      "kept": 10,
+      "dropped": 622,
+      "withoutExplanation": 0,
+      "years": {
+        "2025": 10
+      },
+      "seconds": 18,
+      "file": "data/arabic_questions.json"
+    }
+  },
+  "startedAt": "2026-12-08T11:25:54.767Z",
+  "totals": {
+    "kept": 4551,
+    "withoutExplanation": 258
+  },
+  "rateLimitHits": 205,
+  "finishedAt": "2026-12-07T15:06:12.764Z"
+}
