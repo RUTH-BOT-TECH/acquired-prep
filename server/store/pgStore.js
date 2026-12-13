@@ -223,6 +223,32 @@ class PgStore {
         'Postgres driver selected but "pg" is not installed. Run: npm install pg'
       );
     }
+    /* Supabase's pooler has two doors and they are not interchangeable.
+     *
+     *   5432  session mode    — each client holds its connection for the whole
+     *                           request. pool_size 15 is the hard ceiling for
+     *                           the entire project. A classroom signing up at
+     *                           once exhausted it and 7 of 15 registrations
+     *                           failed with a 500.
+     *   6543  transaction     — a client borrows a connection per statement and
+     *                           hands it straight back. This is the one a
+     *                           serverless app must use.
+     *
+     * Getting this wrong is invisible until traffic arrives, so it is checked
+     * at construction: on a hosted pooler, a 5432 URL is rewritten to 6543 and
+     * said out loud rather than left to fail at the worst possible moment.
+     */
+    if (/pooler\.supabase\.com:5432/.test(connectionString) &&
+        (process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME || process.env.FORCE_POOLER_MODE)) {
+      const fixed = connectionString.replace(':5432/', ':6543/');
+      console.warn(
+        '[pg] DATABASE_URL uses Supabase session mode (5432), which caps the whole ' +
+          'project at 15 concurrent clients. Using transaction mode (6543) instead. ' +
+          'Set DATABASE_URL to the 6543 string to silence this.'
+      );
+      connectionString = fixed;
+    }
+
     // Serverless-safe pool settings.
     //   • Supabase pooler caps connections, so keep the pool tiny — one
     //     connection per warm lambda, not five.
