@@ -85,6 +85,18 @@ for (const file of files.sort()) {
       continue;
     }
 
+    // 4b. "Choose the word in italics …" with nothing in italics is not a
+    //     formatting nicety — the candidate cannot tell WHICH word is meant, so
+    //     the question is unanswerable. 55 rows were in this state.
+    const ASKS_ITALIC = /\bin italics?\b|\bin italic\b|\bitalicis?ed\b/i.test(q);
+    const ASKS_UNDER = /\bunderlined?\b/i.test(q);
+    const HAS_UNDER = /__[^_]{1,60}__/.test(q);
+    const HAS_STAR = /(?<!\*)\*[^*\n]{1,60}\*(?!\*)/.test(q);
+    if ((ASKS_ITALIC || ASKS_UNDER) && !HAS_UNDER && !HAS_STAR && !hasPassage) {
+      problem('asks for a marked word, marks nothing', row, q.split('\n').pop().slice(0, 70));
+      continue;
+    }
+
     // 5. The answer must exist among the options.
     const opts = row.options && typeof row.options === 'object' ? row.options : null;
     if (!opts || !row.answer) {
