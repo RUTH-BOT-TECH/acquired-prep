@@ -81,7 +81,9 @@ async function sendPremiumReceipt(user, reference, paidKobo) {
   try {
     const store = await getStore();
     const cred = await store.getCredential(user.phone);
-    const to = cred && cred.email;
+    // Fall back to any address the payment page captured, so a student who
+    // typed one at checkout is not skipped just because signup left it blank.
+    const to = (cred && cred.email) || (user && user.email) || null;
     if (!to) return;
 
     const { subject, html, text } = mailer.premiumReceipt({
@@ -247,7 +249,24 @@ router.post(
   wrap(async (req, res) => {
     const body = req.body || {};
     const phone = normalisePhone(body.phone);
-    const email = body.email || `student-${phone}@acquiredprep.app`;
+
+    // A real address the student typed at checkout is worth keeping: it is the
+    // only way a phone-only signup can ever receive a receipt. Flutterwave
+    // requires *an* email field, so a placeholder is used when there is none —
+    // but a placeholder must never be written back as the account address.
+    const typed = String(body.email || '').trim().toLowerCase();
+    const realEmail = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(typed) ? typed : '';
+    const email = realEmail || `student-${phone}@acquiredprep.app`;
+
+    if (realEmail) {
+      try {
+        const store = await getStore();
+        await store.setCredentialEmail(phone, realEmail);
+      } catch (err) {
+        // never fail a purchase because an address would not stick
+        console.warn('[premium] could not store email:', err.message);
+      }
+    }
 
     if (!gateway.configured()) {
       return res.status(503).json({

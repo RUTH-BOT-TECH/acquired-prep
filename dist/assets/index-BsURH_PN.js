@@ -27439,6 +27439,8 @@ function Inner({ signedIn }) {
   const [transfer, setTransfer] = reactExports.useState(null);
   const [paid, setPaid] = reactExports.useState(false);
   const [checking, setChecking] = reactExports.useState(false);
+  const [receiptEmail, setReceiptEmail] = reactExports.useState("");
+  const needsEmail = !user?.email;
   const [shareBusy, setShareBusy] = reactExports.useState(false);
   const [shareUrl, setShareUrl] = reactExports.useState(null);
   reactExports.useEffect(() => {
@@ -27452,12 +27454,18 @@ function Inner({ signedIn }) {
       navigate("/login?next=%2Fpremium");
       return;
     }
+    const typed = receiptEmail.trim();
+    const looksWrong = typed.length > 0 && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(typed);
+    if (looksWrong) {
+      toast("That email does not look right — check it, or leave it empty", "error");
+      return;
+    }
     setLoading(true);
     try {
       const res = await fetch("/payment/initiate", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ phone: user?.phone, email: user?.email })
+        body: JSON.stringify({ phone: user?.phone, email: typed || user?.email })
       });
       const data = await res.json().catch(() => ({}));
       if (data?.reference) {
@@ -27627,7 +27635,34 @@ function Inner({ signedIn }) {
             }
           }
         ) : /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsxs(Button, { className: "mt-6 w-full", size: "lg", onClick: pay, loading, children: [
+          needsEmail && /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-6", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx(
+              "label",
+              {
+                htmlFor: "receipt-email",
+                className: "mb-1.5 block text-[12.5px] font-medium text-ink",
+                children: "Where should we send your receipt?"
+              }
+            ),
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "relative", children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx(Mail, { className: "pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx(
+                "input",
+                {
+                  id: "receipt-email",
+                  type: "email",
+                  inputMode: "email",
+                  autoComplete: "email",
+                  value: receiptEmail,
+                  onChange: (e) => setReceiptEmail(e.target.value),
+                  placeholder: "you@example.com",
+                  className: "h-11 w-full rounded-[7px] border border-line bg-surface pl-9 pr-3 text-[14px] outline-none focus:border-electric"
+                }
+              )
+            ] }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-1.5 text-[11.5px] text-muted", children: "Optional — but without it we cannot email you proof of payment." })
+          ] }),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs(Button, { className: "mt-4 w-full", size: "lg", onClick: pay, loading, children: [
             /* @__PURE__ */ jsxRuntimeExports.jsx(Wallet, { className: "h-4 w-4" }),
             user?.premium ? "Renew for another year" : "Pay ₦2,000 by bank transfer"
           ] }),

@@ -125,6 +125,17 @@ class JsonStore {
     return (this.data.credentials || {})[phone] || null;
   }
 
+  /** Fill in a missing email at purchase time. Never replaces one. */
+  async setCredentialEmail(phone, email) {
+    const clean = String(email || '').trim().toLowerCase();
+    const cred = (this.data.credentials || {})[phone];
+    if (!cred || !clean || cred.email) return null;
+    cred.email = clean;
+    cred.updated_at = new Date().toISOString();
+    await this.persist();
+    return cred;
+  }
+
   async getCredentialByLogin(login) {
     const v = String(login || '').trim().toLowerCase();
     if (!v) return null;

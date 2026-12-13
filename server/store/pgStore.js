@@ -535,6 +535,31 @@ class PgStore {
     return rows[0] || null;
   }
 
+  /**
+   * Attach an email to an account that does not have one.
+   *
+   * Signup treats email as optional, so most students arrived with a phone
+   * number only. When one of them pays, the receipt has nowhere to go. This
+   * fills that address in at the point of purchase without touching their
+   * password — saveCredential() would overwrite it.
+   *
+   * Never replaces an existing address: an email someone already signed in
+   * with must not be changed by a typed-at-checkout value.
+   */
+  async setCredentialEmail(phone, email) {
+    const clean = String(email || '').trim().toLowerCase();
+    if (!phone || !clean) return null;
+    const { rows } = await this.pool.query(
+      `UPDATE credentials
+          SET email = $2, updated_at = now()
+        WHERE phone = $1
+          AND (email IS NULL OR email = '')
+        RETURNING *`,
+      [phone, clean]
+    );
+    return rows[0] || null;
+  }
+
   async getCredentialByLogin(login) {
     const v = String(login || '').trim();
     try {

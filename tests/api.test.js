@@ -535,3 +535,45 @@ test('a comprehension item is never served without the passage it refers to', ()
     'a question with its passage attached should be usable'
   );
 });
+
+test('a student who signed up with only a phone number can still get a receipt', async () => {
+  const JsonStore = require('../server/store/jsonStore');
+  const os = require('node:os');
+  const fs = require('node:fs');
+  const path = require('node:path');
+
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'acq-receipt-'));
+  const store = new JsonStore(dir);
+  await store.init();
+
+  await store.saveCredential({ phone: '08011112222', email: null, password: 'x' });
+  assert.strictEqual(
+    (await store.getCredential('08011112222')).email,
+    null,
+    'email is optional at signup — this is the case that was losing receipts'
+  );
+
+  await store.setCredentialEmail('08011112222', '  Ada@Example.COM ');
+  assert.strictEqual(
+    (await store.getCredential('08011112222')).email,
+    'ada@example.com',
+    'the address typed at checkout should be stored, trimmed and lowercased'
+  );
+
+  // A typed-at-checkout value must never replace an address someone signs in with.
+  await store.setCredentialEmail('08011112222', 'attacker@evil.test');
+  assert.strictEqual(
+    (await store.getCredential('08011112222')).email,
+    'ada@example.com',
+    'an existing address must not be overwritten'
+  );
+
+  // And it must not invent an account for a number that never signed up.
+  assert.strictEqual(await store.setCredentialEmail('08999999999', 'ghost@x.test'), null);
+
+  // With no mail provider configured the send is skipped, never thrown.
+  const mailer = require('../server/lib/mailer');
+  const res = await mailer.send({ to: 'ada@example.com', subject: 'x', html: '<p>x</p>' });
+  assert.strictEqual(res.ok, false);
+  assert.ok(res.skipped, 'unconfigured mail must skip rather than throw');
+});

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Check, Sparkles, Ticket, Wallet, Zap } from "lucide-react";
+import { Check, Mail, Sparkles, Ticket, Wallet, Zap } from "lucide-react";
 import { AppShell } from "@/components/layout/AppShell";
 import { PublicShell } from "@/components/layout/PublicShell";
 import { useAuth } from "@/lib/auth";
@@ -57,6 +57,11 @@ function Inner({ signedIn }: { signedIn: boolean }) {
   } | null>(null);
   const [paid, setPaid] = useState(false);
   const [checking, setChecking] = useState(false);
+  // The receipt needs somewhere to go. Signup makes email optional, so most
+  // students have only a phone number — ask once, here, at the moment it
+  // starts to matter. Asked only when the account has no address on file.
+  const [receiptEmail, setReceiptEmail] = useState("");
+  const needsEmail = !user?.email;
   const [shareBusy, setShareBusy] = useState(false);
   const [shareUrl, setShareUrl] = useState<string | null>(null);
 
@@ -75,12 +80,21 @@ function Inner({ signedIn }: { signedIn: boolean }) {
       navigate("/login?next=%2Fpremium");
       return;
     }
+    // A missing address is not a reason to block the sale — the student can
+    // pay without one. It only costs them the receipt, so warn rather than
+    // refuse, and only when they typed something that looks wrong.
+    const typed = receiptEmail.trim();
+    const looksWrong = typed.length > 0 && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(typed);
+    if (looksWrong) {
+      toast("That email does not look right — check it, or leave it empty", "error");
+      return;
+    }
     setLoading(true);
     try {
       const res = await fetch("/payment/initiate", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ phone: user?.phone, email: user?.email }),
+        body: JSON.stringify({ phone: user?.phone, email: typed || user?.email }),
       });
       const data = await res.json().catch(() => ({}));
 
@@ -300,7 +314,34 @@ function Inner({ signedIn }: { signedIn: boolean }) {
             />
           ) : (
             <>
-              <Button className="mt-6 w-full" size="lg" onClick={pay} loading={loading}>
+              {needsEmail && (
+                <div className="mt-6">
+                  <label
+                    htmlFor="receipt-email"
+                    className="mb-1.5 block text-[12.5px] font-medium text-ink"
+                  >
+                    Where should we send your receipt?
+                  </label>
+                  <div className="relative">
+                    <Mail className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
+                    <input
+                      id="receipt-email"
+                      type="email"
+                      inputMode="email"
+                      autoComplete="email"
+                      value={receiptEmail}
+                      onChange={(e) => setReceiptEmail(e.target.value)}
+                      placeholder="you@example.com"
+                      className="h-11 w-full rounded-[7px] border border-line bg-surface pl-9 pr-3 text-[14px] outline-none focus:border-electric"
+                    />
+                  </div>
+                  <p className="mt-1.5 text-[11.5px] text-muted">
+                    Optional — but without it we cannot email you proof of payment.
+                  </p>
+                </div>
+              )}
+
+              <Button className="mt-4 w-full" size="lg" onClick={pay} loading={loading}>
                 <Wallet className="h-4 w-4" />
                 {user?.premium ? "Renew for another year" : "Pay ₦2,000 by bank transfer"}
               </Button>

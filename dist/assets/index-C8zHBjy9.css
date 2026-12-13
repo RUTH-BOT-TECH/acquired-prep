@@ -3279,6 +3279,10 @@
     padding-right: calc(var(--spacing) * 1);
   }
 
+  .pr-3 {
+    padding-right: calc(var(--spacing) * 3);
+  }
+
   .pr-9 {
     padding-right: calc(var(--spacing) * 9);
   }
