@@ -126,7 +126,10 @@ CREATE TABLE IF NOT EXISTS payments (
   status       TEXT NOT NULL DEFAULT 'pending',
   channel      TEXT,
   created_at   TIMESTAMPTZ NOT NULL DEFAULT now(),
-  paid_at      TIMESTAMPTZ
+  paid_at      TIMESTAMPTZ,
+  -- The account number handed to this student, kept so reopening checkout
+  -- shows the same one instead of minting another.
+  virtual_account TEXT
 );
 
 CREATE TABLE IF NOT EXISTS pin_orders (
@@ -589,19 +592,42 @@ class PgStore {
   }
 
   async savePayment(payment) {
+    // Only ever write columns this table is known to have. The payments table
+    // predates virtual_account on live databases, and that column is added by
+    // the owner — writing it unconditionally would 500 every payment on a
+    // database that has not been migrated yet.
+    const hasAccount = payment.virtual_account !== undefined;
     const { rows } = await this.pool.query(
-      `INSERT INTO payments (reference, phone, amount, status, channel, paid_at)
-       VALUES ($1,$2,$3,$4,$5,$6)
-       ON CONFLICT (reference) DO UPDATE SET status = EXCLUDED.status, paid_at = EXCLUDED.paid_at
-       RETURNING *`,
-      [
-        payment.reference,
-        payment.phone,
-        payment.amount,
-        payment.status || 'pending',
-        payment.channel || null,
-        payment.paid_at || null,
-      ]
+      hasAccount
+        ? `INSERT INTO payments (reference, phone, amount, status, channel, paid_at, virtual_account)
+           VALUES ($1,$2,$3,$4,$5,$6,$7)
+           ON CONFLICT (reference) DO UPDATE SET
+             status = EXCLUDED.status,
+             paid_at = EXCLUDED.paid_at,
+             virtual_account = COALESCE(EXCLUDED.virtual_account, payments.virtual_account)
+           RETURNING *`
+        : `INSERT INTO payments (reference, phone, amount, status, channel, paid_at)
+           VALUES ($1,$2,$3,$4,$5,$6)
+           ON CONFLICT (reference) DO UPDATE SET status = EXCLUDED.status, paid_at = EXCLUDED.paid_at
+           RETURNING *`,
+      hasAccount
+        ? [
+            payment.reference,
+            payment.phone,
+            payment.amount,
+            payment.status || 'pending',
+            payment.channel || null,
+            payment.paid_at || null,
+            payment.virtual_account ? JSON.stringify(payment.virtual_account) : null,
+          ]
+        : [
+            payment.reference,
+            payment.phone,
+            payment.amount,
+            payment.status || 'pending',
+            payment.channel || null,
+            payment.paid_at || null,
+          ]
     );
     return rows[0];
   }

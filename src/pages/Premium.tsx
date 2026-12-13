@@ -57,6 +57,13 @@ function Inner({ signedIn }: { signedIn: boolean }) {
   } | null>(null);
   const [paid, setPaid] = useState(false);
   const [checking, setChecking] = useState(false);
+  // A payment started earlier and not yet finished — the way back to the
+  // account number after a trip to the banking app.
+  const [pending, setPending] = useState<{
+    reference: string;
+    amount: number;
+    price: number;
+  } | null>(null);
   // The receipt needs somewhere to go. Signup makes email optional, so most
   // students have only a phone number — ask once, here, at the moment it
   // starts to matter. Asked only when the account has no address on file.
@@ -64,6 +71,45 @@ function Inner({ signedIn }: { signedIn: boolean }) {
   const needsEmail = !user?.email;
   const [shareBusy, setShareBusy] = useState(false);
   const [shareUrl, setShareUrl] = useState<string | null>(null);
+
+  /* A bank transfer means the student leaves this tab — to their banking app,
+   * to read a USSD prompt, or because the phone locked. Coming back to a page
+   * that has forgotten the reference strands them: the money is sent, the
+   * account number is gone, and nothing on screen proves they paid.
+   *
+   * The reference is kept per account, so two students sharing a phone never
+   * see each other's checkout, and the same tab can always find its way back
+   * to the order it started. */
+  const holdKey = user?.phone ? `ap-pay-${user.phone}` : null;
+
+  // Coming back from a banking app: offer the order again instead of a fresh one.
+  useEffect(() => {
+    if (!holdKey || !signedIn) return;
+    let held: string | null = null;
+    try {
+      held = window.localStorage.getItem(holdKey);
+    } catch {
+      return;
+    }
+    if (!held) return;
+    fetch(`/payment/link/${encodeURIComponent(held)}`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        // Paid, or superseded: either way the old reference is finished with.
+        if (!d?.ok) {
+          try { window.localStorage.removeItem(holdKey); } catch { /* private mode */ }
+          return;
+        }
+        if (d.paid) {
+          setPaid(true);
+          return;
+        }
+        setPending({ reference: held as string, amount: d.amount, price: d.price });
+      })
+      .catch(() => {
+        /* offline: the offer simply does not appear */
+      });
+  }, [holdKey, signedIn]);
 
   useEffect(() => {
     fetch("/pins/catalogue")
@@ -102,6 +148,11 @@ function Inner({ signedIn }: { signedIn: boolean }) {
       // Never drop a bank account on this screen — that reads as a pop-up,
       // not a checkout.
       if (data?.reference) {
+        try {
+          if (holdKey) window.localStorage.setItem(holdKey, data.reference);
+        } catch {
+          /* private mode — the trip to the banking app just gets riskier */
+        }
         navigate(`/checkout/${data.reference}`);
         return;
       }
@@ -222,6 +273,11 @@ function Inner({ signedIn }: { signedIn: boolean }) {
         const d = await r.json();
         if (alive && d?.paid) {
           setPaid(true);
+          try {
+            if (holdKey) window.localStorage.removeItem(holdKey);
+          } catch {
+            /* private mode */
+          }
           toast("Payment received — premium is active 🎉", "success");
           setTimeout(() => window.location.reload(), 1200);
         }
@@ -314,6 +370,42 @@ function Inner({ signedIn }: { signedIn: boolean }) {
             />
           ) : (
             <>
+              {pending && !transfer && (
+                /* The evidence that this student already started paying. Without
+                 * it, a student back from their banking app sees the same
+                 * "Pay ₦2,000" button and pays a second time. */
+                <div className="mt-5 rounded-[9px] border border-brand/25 bg-brand/[0.06] p-4">
+                  <p className="text-[13px] font-semibold text-ink">
+                    You have a payment waiting to be completed
+                  </p>
+                  <p className="mt-1 text-[12px] leading-relaxed text-muted">
+                    ₦{pending.amount.toLocaleString("en-NG")} — finish the transfer and this
+                    unlocks by itself. Don&rsquo;t start a second payment.
+                  </p>
+                  <div className="mt-3 flex gap-2">
+                    <Button
+                      className="flex-1"
+                      onClick={() => navigate(`/checkout/${pending.reference}`)}
+                    >
+                      Show my account number
+                    </Button>
+                    <Button
+                      variant="ghost"
+                      onClick={() => {
+                        setPending(null);
+                        try {
+                          if (holdKey) window.localStorage.removeItem(holdKey);
+                        } catch {
+                          /* private mode */
+                        }
+                      }}
+                    >
+                      Cancel
+                    </Button>
+                  </div>
+                </div>
+              )}
+
               {needsEmail && (
                 <div className="mt-6">
                   <label
@@ -343,10 +435,11 @@ function Inner({ signedIn }: { signedIn: boolean }) {
 
               <Button className="mt-4 w-full" size="lg" onClick={pay} loading={loading}>
                 <Wallet className="h-4 w-4" />
-                {user?.premium ? "Renew for another year" : "Pay ₦2,000 by bank transfer"}
+                {user?.premium ? "Renew for another year" : "Continue to bank transfer"}
               </Button>
               <p className="mt-2.5 text-center text-[11.5px] text-muted">
-                Bank transfer only · an account number appears instantly · unlocks itself when the money lands
+                ₦2,000 plus Flutterwave&rsquo;s transfer charge, confirmed on the next screen
+                · an account number appears instantly · unlocks itself when the money lands
               </p>
               <button
                 onClick={makeShareLink}

@@ -46,7 +46,15 @@ export function PaywallCard({
           <span className="text-[13px] text-muted">ACQUIRED PREP Premium</span>
           <span className="num text-[17px] font-semibold text-ink">₦2,000</span>
         </div>
-        <p className="mt-1 text-left text-[11.5px] text-muted">One payment · a full year · all 25 subjects</p>
+        <p className="mt-1 text-left text-[11.5px] text-muted">
+          One payment · a full year · all 25 subjects
+        </p>
+        {/* Flutterwave adds its transfer charge on top, and the checkout shows
+            the total. Saying so here stops the student believing they were
+            overcharged the first time they see ₦2,043.95. */}
+        <p className="mt-1 text-left text-[11px] text-muted">
+          Flutterwave adds its transfer charge at checkout — about ₦44.
+        </p>
       </div>
 
       <Button className="mx-auto mt-5 w-full max-w-[320px]" size="lg" onClick={() => navigate("/premium")}>

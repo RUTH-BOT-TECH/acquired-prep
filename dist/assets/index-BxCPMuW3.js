@@ -27006,7 +27006,8 @@ function PaywallCard({
         /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-[13px] text-muted", children: "ACQUIRED PREP Premium" }),
         /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "num text-[17px] font-semibold text-ink", children: "₦2,000" })
       ] }),
-      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-1 text-left text-[11.5px] text-muted", children: "One payment · a full year · all 25 subjects" })
+      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-1 text-left text-[11.5px] text-muted", children: "One payment · a full year · all 25 subjects" }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-1 text-left text-[11px] text-muted", children: "Flutterwave adds its transfer charge at checkout — about ₦44." })
     ] }),
     /* @__PURE__ */ jsxRuntimeExports.jsxs(Button, { className: "mx-auto mt-5 w-full max-w-[320px]", size: "lg", onClick: () => navigate("/premium"), children: [
       /* @__PURE__ */ jsxRuntimeExports.jsx(Sparkles, { className: "h-4 w-4" }),
@@ -27497,10 +27498,37 @@ function Inner({ signedIn }) {
   const [transfer, setTransfer] = reactExports.useState(null);
   const [paid, setPaid] = reactExports.useState(false);
   const [checking, setChecking] = reactExports.useState(false);
+  const [pending, setPending] = reactExports.useState(null);
   const [receiptEmail, setReceiptEmail] = reactExports.useState("");
   const needsEmail = !user?.email;
   const [shareBusy, setShareBusy] = reactExports.useState(false);
   const [shareUrl, setShareUrl] = reactExports.useState(null);
+  const holdKey = user?.phone ? `ap-pay-${user.phone}` : null;
+  reactExports.useEffect(() => {
+    if (!holdKey || !signedIn) return;
+    let held2 = null;
+    try {
+      held2 = window.localStorage.getItem(holdKey);
+    } catch {
+      return;
+    }
+    if (!held2) return;
+    fetch(`/payment/link/${encodeURIComponent(held2)}`).then((r2) => r2.ok ? r2.json() : null).then((d) => {
+      if (!d?.ok) {
+        try {
+          window.localStorage.removeItem(holdKey);
+        } catch {
+        }
+        return;
+      }
+      if (d.paid) {
+        setPaid(true);
+        return;
+      }
+      setPending({ reference: held2, amount: d.amount, price: d.price });
+    }).catch(() => {
+    });
+  }, [holdKey, signedIn]);
   reactExports.useEffect(() => {
     fetch("/pins/catalogue").then((r2) => r2.json()).then((d) => {
       setPins(d.items || []);
@@ -27527,6 +27555,10 @@ function Inner({ signedIn }) {
       });
       const data = await res.json().catch(() => ({}));
       if (data?.reference) {
+        try {
+          if (holdKey) window.localStorage.setItem(holdKey, data.reference);
+        } catch {
+        }
         navigate(`/checkout/${data.reference}`);
         return;
       }
@@ -27626,6 +27658,10 @@ function Inner({ signedIn }) {
         const d = await r2.json();
         if (alive && d?.paid) {
           setPaid(true);
+          try {
+            if (holdKey) window.localStorage.removeItem(holdKey);
+          } catch {
+          }
           toast("Payment received — premium is active 🎉", "success");
           setTimeout(() => window.location.reload(), 1200);
         }
@@ -27693,6 +27729,41 @@ function Inner({ signedIn }) {
             }
           }
         ) : /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
+          pending && !transfer && /* The evidence that this student already started paying. Without
+          * it, a student back from their banking app sees the same
+          * "Pay ₦2,000" button and pays a second time. */
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-5 rounded-[9px] border border-brand/25 bg-brand/[0.06] p-4", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-[13px] font-semibold text-ink", children: "You have a payment waiting to be completed" }),
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "mt-1 text-[12px] leading-relaxed text-muted", children: [
+              "₦",
+              pending.amount.toLocaleString("en-NG"),
+              " — finish the transfer and this unlocks by itself. Don’t start a second payment."
+            ] }),
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-3 flex gap-2", children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx(
+                Button,
+                {
+                  className: "flex-1",
+                  onClick: () => navigate(`/checkout/${pending.reference}`),
+                  children: "Show my account number"
+                }
+              ),
+              /* @__PURE__ */ jsxRuntimeExports.jsx(
+                Button,
+                {
+                  variant: "ghost",
+                  onClick: () => {
+                    setPending(null);
+                    try {
+                      if (holdKey) window.localStorage.removeItem(holdKey);
+                    } catch {
+                    }
+                  },
+                  children: "Cancel"
+                }
+              )
+            ] })
+          ] }),
           needsEmail && /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-6", children: [
             /* @__PURE__ */ jsxRuntimeExports.jsx(
               "label",
@@ -27722,9 +27793,9 @@ function Inner({ signedIn }) {
           ] }),
           /* @__PURE__ */ jsxRuntimeExports.jsxs(Button, { className: "mt-4 w-full", size: "lg", onClick: pay, loading, children: [
             /* @__PURE__ */ jsxRuntimeExports.jsx(Wallet, { className: "h-4 w-4" }),
-            user?.premium ? "Renew for another year" : "Pay ₦2,000 by bank transfer"
+            user?.premium ? "Renew for another year" : "Continue to bank transfer"
           ] }),
-          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-2.5 text-center text-[11.5px] text-muted", children: "Bank transfer only · an account number appears instantly · unlocks itself when the money lands" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-2.5 text-center text-[11.5px] text-muted", children: "₦2,000 plus Flutterwave’s transfer charge, confirmed on the next screen · an account number appears instantly · unlocks itself when the money lands" }),
           /* @__PURE__ */ jsxRuntimeExports.jsx(
             "button",
             {

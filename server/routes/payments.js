@@ -206,10 +206,24 @@ router.get(
     const split = gateway.feeSplit(priceKobo);
     const paid = payment.status === 'success';
 
+    /* Reuse the account already issued for this reference.
+     *
+     * Reopening checkout used to mint a brand-new virtual account every time,
+     * which is wrong in two ways: a student who refreshes sees a different
+     * number and may pay the old one from muscle memory, and a classroom of
+     * thirty refreshing after a dropped connection requests thirty accounts
+     * from Flutterwave.
+     */
     let account = null;
-    if (!paid) {
-      // Re-issue only if the previously stored one is gone. For the normal
-      // case the payer already has the number from the message.
+    if (!paid && payment.virtual_account) {
+      try {
+        account = JSON.parse(payment.virtual_account);
+      } catch {
+        account = null;
+      }
+    }
+    if (!paid && !account) {
+      // Nothing stored yet: issue one, and keep it so the next load matches.
       try {
         account = await gateway.createVirtualAccount({
           amountKobo: payment.amount || split.totalKobo,
@@ -222,6 +236,11 @@ router.get(
         });
       } catch {
         account = null;
+      }
+      if (account) {
+        await store
+          .savePayment({ ...payment, virtual_account: account })
+          .catch((err) => console.warn('[payments] could not keep account number:', err.message));
       }
     }
 
@@ -323,6 +342,20 @@ router.post(
         link = await makeLink();
       } else {
         account = await makeAccount();
+        if (account) {
+          await store
+            .savePayment({
+              reference: txRef,
+              phone,
+              amount: split.totalKobo,
+              status: 'pending',
+              channel: 'flutterwave',
+              virtual_account: account,
+            })
+            .catch(() => {
+              /* the number is still shown; only reuse is lost */
+            });
+        }
       }
     } catch (err) {
       problem = err.message;
@@ -330,6 +363,20 @@ router.post(
       try {
         if (wantsLink) account = await makeAccount();
         else link = await makeLink();
+        if (account) {
+          await store
+            .savePayment({
+              reference: txRef,
+              phone,
+              amount: split.totalKobo,
+              status: 'pending',
+              channel: 'flutterwave',
+              virtual_account: account,
+            })
+            .catch(() => {
+              /* the number is still shown; only reuse is lost */
+            });
+        }
       } catch (err2) {
         await store.savePayment({
           reference: txRef,
