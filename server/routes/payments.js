@@ -244,6 +244,28 @@ router.get(
       }
     }
 
+    /* A hosted checkout as the way out when no transfer account can be made.
+     * Flutterwave's page accepts card, transfer and USSD, so a student whose
+     * bank rejects the dedicated account is not simply stuck. It is created
+     * only when it is needed — every load of this page asking Flutterwave for
+     * a new checkout would be as wasteful as the accounts used to be. */
+    let hostedUrl = null;
+    if (!paid && !account) {
+      try {
+        const made = await gateway.createCheckout({
+          amountKobo: payment.amount || split.totalKobo,
+          txRef: reference,
+          email: `student-${payment.phone}@acquiredprep.app`,
+          phone: payment.phone,
+          purpose: 'ACQUIRED PREP Premium (1 year)',
+          meta: { phone: payment.phone, product: 'premium', days: config.premiumDays },
+        });
+        hostedUrl = made.link;
+      } catch {
+        hostedUrl = null;
+      }
+    }
+
     res.json({
       ok: true,
       reference,
@@ -252,6 +274,7 @@ router.get(
       amount: (payment.amount || split.totalKobo) / 100,
       price: priceKobo / 100,
       fee: split.chargeKobo / 100,
+      hostedUrl,
       bank: account
         ? {
             accountNumber: account.accountNumber,
@@ -603,9 +626,40 @@ router.get(
   wrap(async (req, res) => {
     const phone = normalisePhone(req.query.phone);
     const store = await getStore();
-    const user = await store.getUser(phone);
+    let user = await store.getUser(phone);
     if (!user) throw new ApiError(404, 'student not found');
     const today = scoring.lagosDate();
+
+    /* Chase our own pending payment before answering "no".
+     *
+     * Coming back from hosted checkout only verifies if the redirect carries
+     * tx_ref. When it does not — a student who cancelled, a browser that
+     * stripped the query, a payment that landed while they were still on
+     * Flutterwave's page — this is the only thing that would notice the money
+     * arrived. The webhook is the backstop, and webhooks are late by nature.
+     *
+     * Only our most recent pending payment is checked, so this can never walk
+     * a student's whole history, and a failure here answers from the database
+     * rather than throwing.
+     */
+    if (!scoring.isPremium(user, today)) {
+      try {
+        const pending = await store.getLatestPendingPayment?.(phone);
+        if (pending?.reference) {
+          const result = await gateway.confirm({
+            txRef: pending.reference,
+            expectedKobo: pending.amount,
+          });
+          if (result.paid) {
+            await activatePremium(phone, pending.reference, result.paidKobo);
+            user = (await store.getUser(phone)) || user;
+          }
+        }
+      } catch (err) {
+        console.warn('[premium] status check could not chase payment:', err.message);
+      }
+    }
+
     res.json({
       ok: true,
       premium: scoring.isPremium(user, today),

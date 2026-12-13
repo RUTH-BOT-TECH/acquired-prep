@@ -22,6 +22,7 @@ type LinkState = {
   price: number;
   fee: number;
   bank: { accountNumber: string; bankName: string; expiresAt: string | null } | null;
+  hostedUrl?: string | null;
 };
 
 export default function Checkout({ reference }: { reference: string }) {
@@ -281,9 +282,27 @@ export default function Checkout({ reference }: { reference: string }) {
             </button>
           </>
         ) : (
-          <p className="rounded-md bg-flag/8 px-3 py-3 text-[12.5px] leading-relaxed text-flag">
-            The account for this checkout could not be created. Go back and try again.
-          </p>
+          <div className="rounded-md bg-flag/8 px-3 py-3">
+            <p className="text-[12.5px] leading-relaxed text-flag">
+              We couldn&rsquo;t create a transfer account for this checkout. You can still pay on
+              Flutterwave&rsquo;s own page — card, transfer or USSD, whichever your bank supports.
+            </p>
+            <button
+              onClick={() => {
+                if (data.hostedUrl) {
+                  window.location.href = data.hostedUrl;
+                  return;
+                }
+                navigate("/premium");
+              }}
+              className="mt-3 w-full rounded-[7px] bg-electric px-4 py-2.5 text-[13px] font-medium text-white"
+            >
+              {data.hostedUrl ? "Pay on Flutterwave" : "Back to Premium"}
+            </button>
+            <p className="mt-2 text-center text-[11px] text-muted">
+              Premium still unlocks by itself once the payment lands.
+            </p>
+          </div>
         )}
       </div>
     </div>

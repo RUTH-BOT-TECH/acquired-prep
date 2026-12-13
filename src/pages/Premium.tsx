@@ -39,7 +39,7 @@ const COMPARE = [
 ];
 
 function Inner({ signedIn }: { signedIn: boolean }) {
-  const { user } = useAuth();
+  const { user, refresh: refreshUser } = useAuth();
   const { navigate } = useRouter();
   const toast = useToast();
   const [loading, setLoading] = useState(false);
@@ -144,21 +144,28 @@ function Inner({ signedIn }: { signedIn: boolean }) {
       });
       const data = await res.json().catch(() => ({}));
 
-      // Always continue on our own checkout page: review, then pay.
-      // Never drop a bank account on this screen — that reads as a pop-up,
-      // not a checkout.
+      /* Record the reference first, whichever door we send them through. It is
+       * what brings them back to this order after leaving the tab. */
       if (data?.reference) {
         try {
           if (holdKey) window.localStorage.setItem(holdKey, data.reference);
         } catch {
           /* private mode — the trip to the banking app just gets riskier */
         }
-        navigate(`/checkout/${data.reference}`);
-        return;
       }
-      // Only if the server gave us a hosted link and nothing else.
+
+      /* Hosted checkout is checked FIRST, and that order matters.
+       *
+       * Every response carries a reference, so the "if we have a reference,
+       * go to our own checkout page" branch always won and this one never
+       * ran — the Flutterwave page was unreachable no matter how the server
+       * was configured. */
       if (data?.mode === "link" && data?.authorization_url) {
         window.location.href = data.authorization_url;
+        return;
+      }
+      if (data?.reference) {
+        navigate(`/checkout/${data.reference}`);
         return;
       }
       if (data?.bank) {
@@ -224,17 +231,31 @@ function Inner({ signedIn }: { signedIn: boolean }) {
     }
   };
 
-  // Coming back from Flutterwave, the URL carries tx_ref and transaction_id.
-  // Those are only a hint — the server re-checks with the API — but it is what
-  // lets a student who paid actually end up with premium.
+  /* Coming back from Flutterwave.
+   *
+   * The redirect goes to /premium?tx_ref=...&transaction_id=... — but this app
+   * routes on the hash, so those are real query parameters sitting outside it,
+   * which is why they are read from window.location.search and not from the
+   * router.
+   *
+   * The payment is verified even when the tab has no memory of starting one:
+   * a webview, or a student who paid on a friend's phone, arrives exactly like
+   * this. Premium is granted server-side by the reference, so there is nothing
+   * to guess — `/payment/verify` finds the payer from our own record.
+   */
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    const txRef = params.get("tx_ref") || params.get("trxref");
+    const txRef =
+      params.get("tx_ref") ||
+      params.get("trxref") ||
+      params.get("reference") ||
+      new URLSearchParams(window.location.hash.split("?")[1] || "").get("tx_ref");
     const transactionId = params.get("transaction_id");
     if (!txRef && !transactionId) return;
 
     setChecking(true);
     const finish = async () => {
+      const clean = () => window.history.replaceState(null, "", "/premium#/premium");
       try {
         const r = await fetch("/payment/verify", {
           method: "POST",
@@ -244,8 +265,19 @@ function Inner({ signedIn }: { signedIn: boolean }) {
         const d = await r.json().catch(() => ({}));
         if (d?.paid) {
           setPaid(true);
+          try {
+            if (holdKey) window.localStorage.removeItem(holdKey);
+          } catch {
+            /* private mode */
+          }
+          // The account object in memory still says "free". Without this the
+          // student is sent back to a page that contradicts the toast.
+          await refreshUser().catch(() => {});
           toast("Payment confirmed — premium is active 🎉", "success");
-          setTimeout(() => window.location.replace("/premium"), 1500);
+          clean();
+          // A full load, not a route change: the header, the paywall and the
+          // practice screen all read premium from different places.
+          setTimeout(() => window.location.replace("/#/premium"), 1500);
           return;
         }
         // Not paid (or cancelled). Say so plainly and drop the query string
@@ -255,13 +287,53 @@ function Inner({ signedIn }: { signedIn: boolean }) {
         toast("Couldn't confirm the payment. Check again in a minute.", "error");
       } finally {
         setChecking(false);
-        window.history.replaceState(null, "", "/premium");
+        clean();
       }
     };
     finish();
     // Deliberately once, on mount.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  /* Waiting on a payment whose outcome this page cannot see.
+   *
+   * After hosted checkout the student may arrive with no tx_ref at all, and a
+   * bank transfer can land minutes later. Asking the server is what turns
+   * "I think I paid" into premium, without the student having to know that a
+   * webhook exists. Cheap: one call every 6s, and only while something is
+   * actually outstanding. */
+  useEffect(() => {
+    if (!signedIn || user?.premium || paid) return;
+    const outstanding = Boolean(pending) || checking;
+    if (!outstanding) return;
+    let alive = true;
+    const tick = async () => {
+      try {
+        const r = await fetch(`/payment/status?phone=${encodeURIComponent(user?.phone || "")}`);
+        const d = await r.json().catch(() => ({}));
+        if (alive && d?.premium) {
+          setPaid(true);
+          try {
+            if (holdKey) window.localStorage.removeItem(holdKey);
+          } catch {
+            /* private mode */
+          }
+          await refreshUser().catch(() => {});
+          toast("Payment confirmed — premium is active 🎉", "success");
+          setTimeout(() => window.location.replace("/#/premium"), 1200);
+        }
+      } catch {
+        /* a dropped poll is not an error; the next one catches up */
+      }
+    };
+    const id = setInterval(tick, 6000);
+    tick();
+    return () => {
+      alive = false;
+      clearInterval(id);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [signedIn, user?.premium, user?.phone, paid, pending, checking]);
 
   // Only used in the fallback case where we had to show an account number.
   useEffect(() => {

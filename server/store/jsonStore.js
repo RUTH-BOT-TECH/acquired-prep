@@ -328,6 +328,14 @@ class JsonStore {
     return this.data.payments[reference] || null;
   }
 
+  async getLatestPendingPayment(phone) {
+    const list = (this.data.payments || []).filter(
+      (p) => p.phone === phone && p.status !== 'success'
+    );
+    list.sort((a, b) => String(b.created_at || '').localeCompare(String(a.created_at || '')));
+    return list[0] || null;
+  }
+
   async savePayment(payment) {
     this.data.payments[payment.reference] = payment;
     await this.persist();

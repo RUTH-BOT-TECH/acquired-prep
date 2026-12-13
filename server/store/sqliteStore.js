@@ -410,6 +410,16 @@ class SqliteStore {
     return this.db.prepare('SELECT * FROM payments WHERE reference = ?').get(reference) || null;
   }
 
+  async getLatestPendingPayment(phone) {
+    const row = this.db
+      .prepare(
+        `SELECT * FROM payments WHERE phone = ? AND status <> 'success'
+          ORDER BY created_at DESC LIMIT 1`
+      )
+      .get(phone);
+    return row || null;
+  }
+
   async savePayment(payment) {
     this.db
       .prepare(

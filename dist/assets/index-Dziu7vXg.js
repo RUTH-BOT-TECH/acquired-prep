@@ -27489,7 +27489,7 @@ const COMPARE = [
   { k: "Price", free: "₦0 forever", premium: "₦2,000 / year" }
 ];
 function Inner({ signedIn }) {
-  const { user } = useAuth();
+  const { user, refresh: refreshUser } = useAuth();
   const { navigate } = useRouter();
   const toast = useToast();
   const [loading, setLoading] = reactExports.useState(false);
@@ -27559,11 +27559,13 @@ function Inner({ signedIn }) {
           if (holdKey) window.localStorage.setItem(holdKey, data.reference);
         } catch {
         }
-        navigate(`/checkout/${data.reference}`);
-        return;
       }
       if (data?.mode === "link" && data?.authorization_url) {
         window.location.href = data.authorization_url;
+        return;
+      }
+      if (data?.reference) {
+        navigate(`/checkout/${data.reference}`);
         return;
       }
       if (data?.bank) {
@@ -27621,11 +27623,12 @@ function Inner({ signedIn }) {
   };
   reactExports.useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    const txRef = params.get("tx_ref") || params.get("trxref");
+    const txRef = params.get("tx_ref") || params.get("trxref") || params.get("reference") || new URLSearchParams(window.location.hash.split("?")[1] || "").get("tx_ref");
     const transactionId = params.get("transaction_id");
     if (!txRef && !transactionId) return;
     setChecking(true);
     const finish = async () => {
+      const clean = () => window.history.replaceState(null, "", "/premium#/premium");
       try {
         const r2 = await fetch("/payment/verify", {
           method: "POST",
@@ -27635,8 +27638,15 @@ function Inner({ signedIn }) {
         const d = await r2.json().catch(() => ({}));
         if (d?.paid) {
           setPaid(true);
+          try {
+            if (holdKey) window.localStorage.removeItem(holdKey);
+          } catch {
+          }
+          await refreshUser().catch(() => {
+          });
           toast("Payment confirmed — premium is active 🎉", "success");
-          setTimeout(() => window.location.replace("/premium"), 1500);
+          clean();
+          setTimeout(() => window.location.replace("/#/premium"), 1500);
           return;
         }
         toast(d?.reason || "That payment was not completed.", "info");
@@ -27644,11 +27654,41 @@ function Inner({ signedIn }) {
         toast("Couldn't confirm the payment. Check again in a minute.", "error");
       } finally {
         setChecking(false);
-        window.history.replaceState(null, "", "/premium");
+        clean();
       }
     };
     finish();
   }, []);
+  reactExports.useEffect(() => {
+    if (!signedIn || user?.premium || paid) return;
+    const outstanding = Boolean(pending) || checking;
+    if (!outstanding) return;
+    let alive = true;
+    const tick = async () => {
+      try {
+        const r2 = await fetch(`/payment/status?phone=${encodeURIComponent(user?.phone || "")}`);
+        const d = await r2.json().catch(() => ({}));
+        if (alive && d?.premium) {
+          setPaid(true);
+          try {
+            if (holdKey) window.localStorage.removeItem(holdKey);
+          } catch {
+          }
+          await refreshUser().catch(() => {
+          });
+          toast("Payment confirmed — premium is active 🎉", "success");
+          setTimeout(() => window.location.replace("/#/premium"), 1200);
+        }
+      } catch {
+      }
+    };
+    const id2 = setInterval(tick, 6e3);
+    tick();
+    return () => {
+      alive = false;
+      clearInterval(id2);
+    };
+  }, [signedIn, user?.premium, user?.phone, paid, pending, checking]);
   reactExports.useEffect(() => {
     if (!transfer || paid) return;
     let alive = true;
@@ -29786,7 +29826,24 @@ function Checkout({ reference }) {
             children: "← Back to order"
           }
         )
-      ] }) : /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "rounded-md bg-flag/8 px-3 py-3 text-[12.5px] leading-relaxed text-flag", children: "The account for this checkout could not be created. Go back and try again." }) })
+      ] }) : /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "rounded-md bg-flag/8 px-3 py-3", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-[12.5px] leading-relaxed text-flag", children: "We couldn’t create a transfer account for this checkout. You can still pay on Flutterwave’s own page — card, transfer or USSD, whichever your bank supports." }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx(
+          "button",
+          {
+            onClick: () => {
+              if (data.hostedUrl) {
+                window.location.href = data.hostedUrl;
+                return;
+              }
+              navigate("/premium");
+            },
+            className: "mt-3 w-full rounded-[7px] bg-electric px-4 py-2.5 text-[13px] font-medium text-white",
+            children: data.hostedUrl ? "Pay on Flutterwave" : "Back to Premium"
+          }
+        ),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-2 text-center text-[11px] text-muted", children: "Premium still unlocks by itself once the payment lands." })
+      ] }) })
     ] })
   );
 }

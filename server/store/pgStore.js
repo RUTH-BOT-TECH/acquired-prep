@@ -591,6 +591,28 @@ class PgStore {
     return rows[0] || null;
   }
 
+  /**
+   * The most recent unpaid payment for this student, if any.
+   *
+   * Used to chase a transfer that arrived without a usable redirect. Returns
+   * null on a database that predates the query rather than throwing — a
+   * missing row must never turn "check my status" into an error.
+   */
+  async getLatestPendingPayment(phone) {
+    try {
+      const { rows } = await this.pool.query(
+        `SELECT * FROM payments
+          WHERE phone = $1 AND status <> 'success'
+          ORDER BY created_at DESC
+          LIMIT 1`,
+        [phone]
+      );
+      return rows[0] || null;
+    } catch {
+      return null;
+    }
+  }
+
   async savePayment(payment) {
     // Only ever write columns this table is known to have. The payments table
     // predates virtual_account on live databases, and that column is added by
