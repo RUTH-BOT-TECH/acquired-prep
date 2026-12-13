@@ -22710,7 +22710,7 @@ function GoogleSignIn({ label = "Continue with Google" }) {
   const [needsPhone, setNeedsPhone] = reactExports.useState(null);
   const [phone, setPhone] = reactExports.useState("");
   const [saving, setSaving] = reactExports.useState(false);
-  const clientId = "139694970891-rfc8ttjjgid6vakvbkdk8jefkmcdedu0.apps.googleusercontent.com";
+  const clientId = "139694870891-x";
   const handleCredential = reactExports.useCallback(
     async (credential) => {
       setBusy(true);

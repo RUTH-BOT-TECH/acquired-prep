@@ -306,6 +306,8 @@ async function harvest(spec, opts, signal) {
     state.written = (state.written || 0) + t.questions.length;
     writeJson(statePath, state);
 
+    // Silence is the failure mode that is easiest to miss, so say something
+    // every 20 pages and make it cheap to confirm progress from the outside.
     if (page % 20 === 0 || page === 1) {
       const pct = state.lastPage ? ((page / state.lastPage) * 100).toFixed(1) : '?';
       console.log(
@@ -324,7 +326,7 @@ async function harvest(spec, opts, signal) {
     else delay = Math.max(opts.delay, delay - 50);
 
     await sleep(delay);
-    if (signal.deadline && Date.now() > signal.deadline) {
+    if (signal.elapsed() > signal.budgetMs) {
       console.log('  · time budget reached — stopping cleanly at page', state.page);
       break;
     }
@@ -405,7 +407,7 @@ async function main() {
   if (a.merge !== undefined) return merge(a.merge === true ? null : a.merge);
 
   const hours = Number(a.hours) || 6;
-  const delay = Number(a.delay) || 2000;
+  const delay = Number(a.delay) || 4500;
   const wanted = a.subjects
     ? String(a.subjects)
         .split(',')
@@ -422,7 +424,21 @@ async function main() {
     process.exit(1);
   }
 
-  const signal = { stop: false, deadline: Date.now() + hours * 3600 * 1000 };
+  /*
+   * Budget by elapsed time measured from THIS start, not by comparing two
+   * wall-clock timestamps. The previous version did the latter and died inside
+   * one loop iteration when the host clock jumped several hours mid-run: the
+   * deadline was suddenly in the past, and because the check sits after
+   * `await sleep(delay)` the loop exited before fetching another page. From
+   * outside it looked like the source had rate-limited us. It had not — a
+   * direct probe answered 200 in 0.35s while the harvester sat still.
+   *
+   * Date.now() is also not monotonic: it can move backwards. performance.now()
+   * cannot.
+   */
+  const started = performance.now();
+  const budgetMs = hours * 3600 * 1000;
+  const signal = { stop: false, elapsed: () => performance.now() - started, budgetMs };
   const onStop = () => {
     console.log('\n· stop requested — finishing the current page, then saving');
     signal.stop = true;
@@ -434,7 +450,7 @@ async function main() {
 
   const totals = { written: 0, rejected: 0, scanned: 0 };
   for (const spec of queue) {
-    if (signal.stop || Date.now() > signal.deadline) break;
+    if (signal.stop || signal.elapsed() > signal.budgetMs) break;
     const r = await harvest(spec, { delay }, signal);
     totals.written += r.written;
     totals.rejected += r.rejected;
