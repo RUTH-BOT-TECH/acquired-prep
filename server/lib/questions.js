@@ -123,6 +123,10 @@ function load(force = false) {
           // missing here, which meant the ONE comprehension item in the bank
           // that does carry its text was still served as an orphan.
           ...(q.passage ? { passage: q.passage } : {}),
+          // Topics. Same whitelist trap a third time — a field not named here
+          // simply vanishes, which is why "topic by topic" could not exist.
+          ...(q.topic ? { topic: q.topic } : {}),
+          ...(q.topic_confidence ? { topic_confidence: q.topic_confidence } : {}),
           ...(q.exam_type ? { exam_type: q.exam_type } : {}),
         };
         list.push(clean);
@@ -161,18 +165,42 @@ const getAllSubjects = () => {
   }));
 };
 
+/**
+ * Topics available in a subject, with counts. A subject with no topic data
+ * reports an empty list rather than inventing one.
+ */
+function getTopics(subject) {
+  load();
+  const pool = bank.bySubject[subject] || [];
+  const counts = {};
+  for (const q of pool) {
+    const t = q.topic || 'General';
+    counts[t] = (counts[t] || 0) + 1;
+  }
+  const list = Object.entries(counts)
+    .map(([name, questions]) => ({ name, questions }))
+    .sort((a, b) => b.questions - a.questions || a.name.localeCompare(b.name));
+  return { subject, topics: list, total: pool.length };
+}
+
 function getYears(subject) {
   load();
   return bank.years[subject] || [];
 }
 
-function randomQuestion(subject, { year = null } = {}) {
+function randomQuestion(subject, { year = null, topic = null } = {}) {
   load();
   const pool = bank.bySubject[subject];
   if (!pool || pool.length === 0) return null;
   let candidates = pool;
-  if (year) candidates = pool.filter((q) => String(q.year) === String(year));
-  if (candidates.length === 0) candidates = pool;
+  if (topic) {
+    const inTopic = pool.filter((q) => (q.topic || 'General') === topic);
+    if (inTopic.length) candidates = inTopic;
+  }
+  if (year) {
+    const inYear = candidates.filter((q) => String(q.year) === String(year));
+    if (inYear.length) candidates = inYear;
+  }
   return candidates[crypto.randomInt(candidates.length)];
 }
 
@@ -207,14 +235,21 @@ function randomUnseen(subject, seenIds = []) {
  *   fresh     — true when this question has never been answered by them
  *   remaining — how many questions in this pool they have not yet seen
  */
-function pickForStudent(subject, seenIds = [], { year = null } = {}) {
+function pickForStudent(subject, seenIds = [], { year = null, topic = null } = {}) {
   load();
   const pool = bank.bySubject[subject];
   if (!pool || pool.length === 0) return { question: null, fresh: false, remaining: 0 };
 
   let base = pool;
+  /* Topic narrows first, then year narrows inside it. Both fall back to the
+   * wider pool rather than returning nothing: a student revising one topic
+   * should not hit a dead end because that topic is thin in a given year. */
+  if (topic) {
+    const inTopic = pool.filter((q) => (q.topic || 'General') === topic);
+    if (inTopic.length) base = inTopic;
+  }
   if (year) {
-    const ofYear = pool.filter((q) => String(q.year) === String(year));
+    const ofYear = base.filter((q) => String(q.year) === String(year));
     if (ofYear.length) base = ofYear;
   }
 
@@ -260,6 +295,7 @@ module.exports = {
   getSubjects,
   getAllSubjects,
   getYears,
+  getTopics,
   randomQuestion,
   randomUnseen,
   pickForStudent,

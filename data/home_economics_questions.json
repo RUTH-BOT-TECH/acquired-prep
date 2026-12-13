@@ -13,7 +13,9 @@
     "answer": "C",
     "explanation": "Poor personal hygiene, such as not washing hands frequently or properly, can lead to food contamination and increase the risk of food borne\nillnesses.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Food & Nutrition",
+    "topic_confidence": "high"
   },
   {
     "id": "home-074910",
@@ -29,7 +31,9 @@
     "answer": "B",
     "explanation": "Cake flour has a lower protein content than all-purpose or bread flour, making it ideal for delicate pastries and cakes. Its tender texture and subtle\nflavor help create a light and fluffy crumb.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Food & Nutrition",
+    "topic_confidence": "low"
   },
   {
     "id": "home-074911",
@@ -45,7 +49,9 @@
     "answer": "D",
     "explanation": "Using a pattern or template ensures accuracy, reduces fabric waste, and can increase speed by providing a clear guide for cutting.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Clothing & Textiles",
+    "topic_confidence": "high"
   },
   {
     "id": "home-074912",
@@ -61,7 +67,9 @@
     "answer": "A",
     "explanation": "The scope of Home Economics is broad and encompasses a range of topics, including food and nutrition, household management, personal\ndevelopment, and family relationships. It provides individuals with a comprehensive understanding of how to manage their households and\nimprove their overall well-being.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Food & Nutrition",
+    "topic_confidence": "high"
   },
   {
     "id": "home-074913",
@@ -77,7 +85,9 @@
     "answer": "B",
     "explanation": "Proper hand hygiene is essential in maintaining sanitation in the home kitchen. Washing hands frequently, especially after handling raw foods, helps\nprevent cross-contamination and reduces the risk of food borne illnesses.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Food & Nutrition",
+    "topic_confidence": "high"
   },
   {
     "id": "home-074915",
@@ -93,7 +103,9 @@
     "answer": "B",
     "explanation": "A solution is a homogeneous mixture where particles are evenly distributed and cannot be seen. Examples include sugar dissolved in water or salt\ndissolved in broth",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "General",
+    "topic_confidence": "none"
   },
   {
     "id": "home-074916",
@@ -109,7 +121,9 @@
     "answer": "C",
     "explanation": "Labor is characterized by regular uterine contractions that intensify over time, becoming more frequent and intense. These contractions help move\nthe baby down the birth canal, ultimately leading to delivery.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "General",
+    "topic_confidence": "none"
   },
   {
     "id": "home-074917",
@@ -125,7 +139,9 @@
     "answer": "A",
     "explanation": "High-touch areas in the home, such as doorknobs and light switches, can harbor germs and viruses. Disinfecting these areas with a product\ncontaining EPA-registered disinfectants can help reduce the spread of illnesses.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Clothing & Textiles",
+    "topic_confidence": "low"
   },
   {
     "id": "home-074918",
@@ -141,7 +157,9 @@
     "answer": "B",
     "explanation": "To maintain hardwood floors, it's essential to sweep or vacuum regularly to remove dirt and debris. When cleaning, use a gentle product specifically\ndesigned for hardwood floors to avoid damaging the finish or wood.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Home Management",
+    "topic_confidence": "high"
   },
   {
     "id": "home-074919",
@@ -157,7 +175,9 @@
     "answer": "B",
     "explanation": "Meal planning helps reduce grocery bills by allowing individuals to plan and purchase only the necessary ingredients, reducing food waste and\nimpulse buys.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Food & Nutrition",
+    "topic_confidence": "high"
   },
   {
     "id": "home-074920",
@@ -173,7 +193,9 @@
     "answer": "B",
     "explanation": "Premarital counseling aims to prepare couples for the realities of marriage, discussing topics like communication, conflict resolution, financial\nmanagement, and expectations. This helps couples build a strong foundation for their relationship and address potential issues before they become\nmajor problems",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Child Development",
+    "topic_confidence": "low"
   },
   {
     "id": "home-074921",
@@ -189,7 +211,9 @@
     "answer": "A",
     "explanation": "RCTs involve randomly assigning participants to treatment or control groups, minimizing bias and ensuring that groups are comparable. This design\nhelps establish cause-and-effect relationships between interventions and outcomes.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "General",
+    "topic_confidence": "none"
   },
   {
     "id": "home-074922",
@@ -205,7 +229,9 @@
     "answer": "D",
     "explanation": "Effective home management involves applying principles of decision-making, problem-solving, and time management. Planning and organization\nare essential to manage resources effectively, prioritize tasks, and achieve family goals. These principles help individuals make informed decisions,\nsolve problems efficiently, and manage their time wisely.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Home Management",
+    "topic_confidence": "medium"
   },
   {
     "id": "home-074923",
@@ -221,7 +247,9 @@
     "answer": "B",
     "explanation": "The primary goal of home management is to manage resources, such as time, money, and energy, effectively to achieve family goals and improve\noverall well-being. This involves making informed decisions about resource allocation and prioritizing needs and wants.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Home Management",
+    "topic_confidence": "high"
   },
   {
     "id": "home-074924",
@@ -237,7 +265,9 @@
     "answer": "B",
     "explanation": "Carbohydrates are a vital source of energy for the human body. They are broken down into glucose, which is then used by cells to produce energy.\nCarbohydrates come in various forms, including sugars, starches, and fibers.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Food & Nutrition",
+    "topic_confidence": "low"
   },
   {
     "id": "home-074925",
@@ -253,7 +283,9 @@
     "answer": "D",
     "explanation": "Human resources play a vital role in managing an organization's workforce. Their primary function is to recruit, train, and develop employees to\nachieve organizational goals. This includes tasks like talent acquisition, employee onboarding, training, performance management, and benefits\nadministration.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "General",
+    "topic_confidence": "none"
   },
   {
     "id": "home-074926",
@@ -269,7 +301,9 @@
     "answer": "C",
     "explanation": "Stainless steel sinks can be prone to water spots, which can detract from their appearance. Regular drying with a soft cloth can help maintain their\nshine and prevent water spots.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Clothing & Textiles",
+    "topic_confidence": "low"
   },
   {
     "id": "home-074927",
@@ -285,7 +319,9 @@
     "answer": "A",
     "explanation": "Synthetic fibers like polyester and nylon are often durable and easy to care for, making them suitable for a wide range of applications.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "General",
+    "topic_confidence": "none"
   },
   {
     "id": "home-074928",
@@ -301,7 +337,9 @@
     "answer": "B",
     "explanation": "Blanching vegetables before freezing helps preserve their color, texture, and nutrients by inactivating enzymes that can cause Spoilage",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Food & Nutrition",
+    "topic_confidence": "high"
   },
   {
     "id": "home-074929",
@@ -317,7 +355,9 @@
     "answer": "D",
     "explanation": "The placenta is a vital organ that develops in the uterus during pregnancy. Its primary function is to supply oxygen and nutrients to the fetus, while\nalso removing waste products. This ensures the fetus grows and develops properly.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Child Development",
+    "topic_confidence": "high"
   },
   {
     "id": "home-074930",
@@ -333,7 +373,9 @@
     "answer": "D",
     "explanation": "Home Economics encompasses a broad range of skills and knowledge that enable individuals to manage their households effectively, make informed\ndecisions about resources, and improve the overall well-being of their families",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Food & Nutrition",
+    "topic_confidence": "medium"
   },
   {
     "id": "home-074931",
@@ -349,7 +391,9 @@
     "answer": "D",
     "explanation": "Biology is closely related to Home Economics in the area of nutrition and dietetics because it provides a foundation in understanding human\nphysiology, nutrition, and health. Knowledge of biology is essential for understanding how nutrients are absorbed and utilized by the body.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Food & Nutrition",
+    "topic_confidence": "high"
   },
   {
     "id": "home-074932",
@@ -365,7 +409,9 @@
     "answer": "A",
     "explanation": "Setting in the sleeve cap involves carefully sewing the sleeve into the armhole, ensuring a smooth fit and finish.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Clothing & Textiles",
+    "topic_confidence": "high"
   },
   {
     "id": "home-074933",
@@ -381,7 +427,9 @@
     "answer": "B",
     "explanation": "Home Economics applies economic principles, such as budgeting and resource allocation, to manage household resources effectively. This includes\nmaking decisions about spending, saving, and investing resources to achieve household goals.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Home Management",
+    "topic_confidence": "high"
   },
   {
     "id": "home-074934",
@@ -397,7 +445,9 @@
     "answer": "D",
     "explanation": "One of the primary objectives of Home Economics is to equip individuals with the skills and knowledge necessary to live independently and make\ninformed decisions about their lives, including managing their households, nutrition, and personal resources.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Food & Nutrition",
+    "topic_confidence": "high"
   },
   {
     "id": "home-074935",
@@ -413,7 +463,9 @@
     "answer": "D",
     "explanation": "Scammers often use high-pressure tactics, demanding immediate payment or threatening consequences if payment is not made. Legitimate\ncompanies typically provide clear information and don't use such tactics.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "General",
+    "topic_confidence": "none"
   },
   {
     "id": "home-074936",
@@ -429,7 +481,9 @@
     "answer": "A",
     "explanation": "Material resources are tangible assets used by an organization to operate and produce goods or services. Examples include office equipment,\nmachinery, raw materials, and technology. Office equipment, such as printers and computers, are essential material resources for most businesses",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "General",
+    "topic_confidence": "none"
   },
   {
     "id": "home-074937",
@@ -445,7 +499,9 @@
     "answer": "C",
     "explanation": "A dietitian is a healthcare professional who specializes in nutrition and dietetics. Home Economics professionals can pursue careers in dietetics,\nproviding expert advice on nutrition and healthy eating to individuals, communities, and organizations.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Food & Nutrition",
+    "topic_confidence": "high"
   },
   {
     "id": "home-074938",
@@ -461,7 +517,9 @@
     "answer": "C",
     "explanation": "When selecting a housing location for a family, safety and security of the neighborhood are crucial considerations. A safe environment ensures the\nwell-being and protection of family members, especially children, and provides peace of mind for parents.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Child Development",
+    "topic_confidence": "low"
   },
   {
     "id": "home-074939",
@@ -477,7 +535,9 @@
     "answer": "C",
     "explanation": "In a healthy sexual relationship, both partners feel comfortable communicating their desires, boundaries, and needs. This open communication\nhelps build trust, intimacy, and mutual respect, leading to a more fulfilling relationship.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "General",
+    "topic_confidence": "none"
   },
   {
     "id": "home-074940",
@@ -493,7 +553,9 @@
     "answer": "C",
     "explanation": "Interior designers apply principles of Home Economics to design functional and beautiful interior spaces that meet the needs of individuals and\nfamilies. They consider factors such as lighting, color, texture, and space planning to create healthy and comfortable environments.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "General",
+    "topic_confidence": "none"
   },
   {
     "id": "home-074941",
@@ -509,7 +571,9 @@
     "answer": "D",
     "explanation": "Mulching and hand-weeding are effective methods for controlling weeds in home gardens, reducing competition for water and nutrients.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "General",
+    "topic_confidence": "none"
   },
   {
     "id": "home-074942",
@@ -525,7 +589,9 @@
     "answer": "C",
     "explanation": "Slow cookers are ideal for hands-off cooking, allowing individuals to prepare meals that simmer for hours, tenderizing tough cuts of meat and\nblending flavors.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Food & Nutrition",
+    "topic_confidence": "high"
   },
   {
     "id": "home-074943",
@@ -541,7 +607,9 @@
     "answer": "C",
     "explanation": "Healthy family relationships are built on open and honest communication, where family members feel comfortable sharing their thoughts, feelings,\nand needs. This helps to prevent misunderstandings, resolve conflicts, and foster a sense of trust and respect.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "General",
+    "topic_confidence": "none"
   },
   {
     "id": "home-074944",
@@ -557,7 +625,9 @@
     "answer": "D",
     "explanation": "When comparing prices of different products, it's essential to consider the unit price, which is the price per unit of measurement (e.g., price per\nounce or pound). This helps consumers make informed decisions and get the best value for their money.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "General",
+    "topic_confidence": "none"
   },
   {
     "id": "home-074945",
@@ -573,7 +643,9 @@
     "answer": "B",
     "explanation": "Fashion design is one area of specialization in Home Economics, where professionals can apply their knowledge of textiles, clothing, and aesthetics\nto create functional and beautiful clothing and accessories.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Clothing & Textiles",
+    "topic_confidence": "high"
   },
   {
     "id": "home-074946",
@@ -589,7 +661,9 @@
     "answer": "A",
     "explanation": "Blended families, where one or both partners have children from previous relationships, often face unique challenges. These can include financial\nstrain, difficulties in emotional bonding between step-siblings, and establishing a unified parenting style. Effective communication, patience, and\nunderstanding are essential in overcoming these challenges.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Child Development",
+    "topic_confidence": "low"
   },
   {
     "id": "home-074947",
@@ -605,7 +679,9 @@
     "answer": "B",
     "explanation": "Home Economics is important because it helps individuals develop skills that are essential for employment, such as food preparation, budgeting,\nand time management. Additionally, it promotes sustainable living and resource management, enabling individuals to make informed decisions\nabout their resources and reduce waste.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Food & Nutrition",
+    "topic_confidence": "low"
   },
   {
     "id": "home-074948",
@@ -621,7 +697,9 @@
     "answer": "D",
     "explanation": "Maintaining a clean and hygienic home environment requires implementing a regular cleaning schedule. This helps prevent the buildup of dirt, dust,\nand germs, reducing the risk of illnesses and creating a healthy living space for family members.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Home Management",
+    "topic_confidence": "high"
   },
   {
     "id": "home-074949",
@@ -637,7 +715,9 @@
     "answer": "B",
     "explanation": "A healthy diet emphasizes a variety of whole, unprocessed foods, including fruits, vegetables, whole grains, lean proteins, and healthy fats. This\napproach provides essential nutrients, fiber, and satiety, while minimizing the risk of chronic diseases.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Food & Nutrition",
+    "topic_confidence": "high"
   },
   {
     "id": "home-074950",
@@ -653,7 +733,9 @@
     "answer": "B",
     "explanation": "Storing food in airtight containers helps prevent moisture, pests, and other contaminants from entering, keeping food fresh for longer.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Food & Nutrition",
+    "topic_confidence": "high"
   },
   {
     "id": "home-074951",
@@ -669,7 +751,9 @@
     "answer": "D",
     "explanation": "Interfacing is used to add stability, support, or structure to specific areas of a garment, such as collars or buttonholes.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Clothing & Textiles",
+    "topic_confidence": "high"
   },
   {
     "id": "home-074953",
@@ -685,7 +769,9 @@
     "answer": "D",
     "explanation": "Storing perishable foods at 40°F (4℃) or below helps slow down bacterial growth, reducing the risk of food borne illnesses.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Food & Nutrition",
+    "topic_confidence": "high"
   },
   {
     "id": "home-074954",
@@ -701,7 +787,9 @@
     "answer": "A",
     "explanation": "Natural fibers like cotton and wool can be prone to wrinkles and shrinkage due to their natural fibers and properties.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "General",
+    "topic_confidence": "none"
   },
   {
     "id": "home-074955",
@@ -717,7 +805,9 @@
     "answer": "D",
     "explanation": "Cooking in bulk and freezing meals can save time during meal preparation by allowing individuals to prepare large batches of food at once and\nreheat them as needed. This approach is especially helpful for busy households.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Food & Nutrition",
+    "topic_confidence": "high"
   },
   {
     "id": "home-074956",
@@ -733,7 +823,9 @@
     "answer": "A",
     "explanation": "Observational studies involve observing and recording data without manipulating variables. This method can help identify associations between\ndietary habits and health outcomes.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Food & Nutrition",
+    "topic_confidence": "medium"
   },
   {
     "id": "home-074957",
@@ -749,7 +841,9 @@
     "answer": "C",
     "explanation": "Cotton is a natural fiber known for its softness, breathability, and absorbency, making it a popular choice for clothing.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Clothing & Textiles",
+    "topic_confidence": "medium"
   },
   {
     "id": "home-074958",
@@ -765,7 +859,9 @@
     "answer": "A",
     "explanation": "Regularly scheduled date nights can help couples maintain a strong marital relationship by providing dedicated time for each other, away from\ndistractions. This allows them to reconnect, communicate, and strengthen their bond. While other factors like communication, trust, and mutual\nrespect are also essential, date nights can be a valuable addition to a couple's routine",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Child Development",
+    "topic_confidence": "low"
   },
   {
     "id": "home-074959",
@@ -781,7 +877,9 @@
     "answer": "D",
     "explanation": "To prevent accidents, it's essential to keep fingers curled under and away from the blade when handling sharp knives.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "General",
+    "topic_confidence": "none"
   },
   {
     "id": "home-074960",
@@ -797,7 +895,9 @@
     "answer": "D",
     "explanation": "Antenatal care, also known as prenatal care, is essential for monitoring the mother's and fetus's health, detecting potential complications, and\nproviding guidance on pregnancy, childbirth, and parenting. Regular check-ups help identify and manage any issues that may arise during pregnancy.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Child Development",
+    "topic_confidence": "high"
   },
   {
     "id": "home-074961",
@@ -813,7 +913,9 @@
     "answer": "D",
     "explanation": "An emulsion is a mixture of two or more liquids that don't normally mix, such as oil and water. Examples include mayonnaise or vinaigrette, where\nan emulsifier helps stabilize the mixture.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "General",
+    "topic_confidence": "none"
   },
   {
     "id": "home-074963",
@@ -829,7 +931,9 @@
     "answer": "D",
     "explanation": "Seeds require adequate moisture and warmth to germinate. Providing the right conditions can help ensure successful seed germination.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "General",
+    "topic_confidence": "none"
   },
   {
     "id": "home-074964",
@@ -845,7 +949,9 @@
     "answer": "C",
     "explanation": "The zigzag stitch allows for flexibility and stretch, making it suitable for sewing stretchy fabrics.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Clothing & Textiles",
+    "topic_confidence": "high"
   },
   {
     "id": "home-074965",
@@ -861,7 +967,9 @@
     "answer": "B",
     "explanation": "The presser foot helps hold the fabric in place, ensuring smooth and even feeding of the fabric under the needle.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Clothing & Textiles",
+    "topic_confidence": "high"
   },
   {
     "id": "home-074966",
@@ -877,7 +985,9 @@
     "answer": "B",
     "explanation": "Emotional intimacy in a marital relationship fosters a deeper connection and trust between partners. When both partners feel seen, heard, and\nunderstood, they can build a stronger bond, leading to a more fulfilling and resilient relationship.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "General",
+    "topic_confidence": "none"
   },
   {
     "id": "home-074967",
@@ -893,7 +1003,9 @@
     "answer": "C",
     "explanation": "A control group provides a baseline or standard for comparison, allowing researchers to isolate the effect of a specific variable or intervention.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "General",
+    "topic_confidence": "none"
   },
   {
     "id": "home-074968",
@@ -909,7 +1021,9 @@
     "answer": "C",
     "explanation": "A well-organized home reduces stress and improves productivity by allowing family members to easily find what they need, manage their time\neffectively, and focus on important tasks. This, in turn, can lead to a more harmonious and efficient household.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Home Management",
+    "topic_confidence": "low"
   },
   {
     "id": "home-074969",
@@ -925,7 +1039,9 @@
     "answer": "A",
     "explanation": "Health Education is integrated with Home Economics in the area of food preparation and safety because it provides knowledge on how to prepare\nand handle food safely to prevent food borne illnesses. Home Economics professionals apply principles of health education to promote healthy\neating habits and food safety practices.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Food & Nutrition",
+    "topic_confidence": "high"
   },
   {
     "id": "home-074970",
@@ -941,7 +1057,9 @@
     "answer": "A",
     "explanation": "The decision-making process in home management involves several essential steps, including identifying alternatives, evaluating consequences, and\nmaking a choice. By following these steps, individuals can make informed decisions that align with their values and goals, and manage resources\neffectively to achieve desired outcomes.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Home Management",
+    "topic_confidence": "medium"
   },
   {
     "id": "home-074971",
@@ -957,7 +1075,9 @@
     "answer": "A",
     "explanation": "Zigzag stitch, overlock stitch, and binding are all seam finishes used to prevent fraying on raw edges.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Clothing & Textiles",
+    "topic_confidence": "high"
   },
   {
     "id": "home-074972",
@@ -973,7 +1093,9 @@
     "answer": "D",
     "explanation": "Sanitizing kitchen utensils and equipment after each use helps prevent the buildup of bacteria and other microorganisms, reducing the risk of\ncontamination.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "General",
+    "topic_confidence": "none"
   },
   {
     "id": "home-074973",
@@ -989,7 +1111,9 @@
     "answer": "B",
     "explanation": "Studying Home Economics helps individuals develop essential life skills, including decision-making and problem-solving. It enables them to make\ninformed decisions about their resources, nutrition, and personal lives, and to solve problems effectively in their households.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Food & Nutrition",
+    "topic_confidence": "medium"
   },
   {
     "id": "home-074974",
@@ -1005,7 +1129,9 @@
     "answer": "A",
     "explanation": "Family and consumer sciences educators work with families and communities to promote healthy living, resource management, and personal\ndevelopment. They apply principles of Home Economics to empower individuals and families to make informed decisions about their lives and\nresources.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Child Development",
+    "topic_confidence": "low"
   },
   {
     "id": "home-074975",
@@ -1021,7 +1147,9 @@
     "answer": "D",
     "explanation": "Preventing pest infestations in the home requires proper food storage and cleanliness. Storing food in sealed containers and cleaning up crumbs and\nspills promptly can help reduce the attractiveness of the home to pests, such as rodents and cockroaches",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Food & Nutrition",
+    "topic_confidence": "high"
   },
   {
     "id": "home-074977",
@@ -1037,7 +1165,9 @@
     "answer": "A",
     "explanation": "For cleaning glass surfaces like windows and mirrors, it's best to spray a gentle cleaner directly onto the surface and wipe with a microfiber cloth.\nThis helps prevent streaks and scratches, leaving the glass clean and clear.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Clothing & Textiles",
+    "topic_confidence": "high"
   },
   {
     "id": "home-074978",
@@ -1053,7 +1183,9 @@
     "answer": "A",
     "explanation": "Companion planting involves growing different plants together to improve growth, reduce pests, and increase biodiversity.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "General",
+    "topic_confidence": "none"
   },
   {
     "id": "home-074979",
@@ -1069,7 +1201,9 @@
     "answer": "B",
     "explanation": "The kitchen workflow or \"triangle\" design aims to optimize efficiency by creating a clear path between the three main workstations: sink, stove,\nand refrigerator.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "General",
+    "topic_confidence": "none"
   },
   {
     "id": "home-074980",
@@ -1085,7 +1219,9 @@
     "answer": "A",
     "explanation": "When shopping online, it's crucial to verify the website's security by looking for HTTPS (Hypertext Transfer Protocol Secure) and a lock icon in the\naddress bar. This indicates that the site uses encryption to protect sensitive information, reducing the risk of identity theft and financial fraud",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "General",
+    "topic_confidence": "none"
   },
   {
     "id": "home-074981",
@@ -1101,7 +1237,9 @@
     "answer": "B",
     "explanation": "A suspension is a heterogeneous mixture where particles will settle over time due to gravity. Examples include mud in water or particles in a\nshaken bottle of medicine.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "General",
+    "topic_confidence": "none"
   },
   {
     "id": "home-074982",
@@ -1117,7 +1255,9 @@
     "answer": "D",
     "explanation": "Cleaning up spills immediately and placing warning signs can help prevent slips and falls, reducing the risk of injury.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Home Management",
+    "topic_confidence": "high"
   },
   {
     "id": "home-074983",
@@ -1133,7 +1273,9 @@
     "answer": "C",
     "explanation": "Interfacing should be selected based on the fabric weight and stability required for the garment, ensuring support and structure.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Clothing & Textiles",
+    "topic_confidence": "high"
   },
   {
     "id": "home-074984",
@@ -1149,7 +1291,9 @@
     "answer": "A",
     "explanation": "A serger is used to finish seams and prevent fraying by encasing the seam allowance in a thread casing.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Clothing & Textiles",
+    "topic_confidence": "high"
   },
   {
     "id": "home-074985",
@@ -1165,7 +1309,9 @@
     "answer": "D",
     "explanation": "Bread flour has a high protein content, which helps create a strong gluten network, making it ideal for chewy breads and pizza crusts. Its strength\nand elasticity allow for a crispy crust and a satisfying chew.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Food & Nutrition",
+    "topic_confidence": "low"
   },
   {
     "id": "home-074986",
@@ -1181,7 +1327,9 @@
     "answer": "C",
     "explanation": "A walking foot attachment helps guide thick or bulky fabrics smoothly under the needle, reducing drag and bunching.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Clothing & Textiles",
+    "topic_confidence": "high"
   },
   {
     "id": "home-074987",
@@ -1197,7 +1345,9 @@
     "answer": "D",
     "explanation": "Effective human resource management leads to numerous benefits, including improved employee productivity, retention, and job satisfaction. By\nrecruiting, training, and developing employees, organizations can boost performance, reduce turnover rates, and achieve their goals more efficiently.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "General",
+    "topic_confidence": "none"
   },
   {
     "id": "home-074988",
@@ -1213,7 +1363,9 @@
     "answer": "D",
     "explanation": "Pressure cooking reduces cooking time and liquid requirements, allowing for faster and more efficient cooking. This method is ideal for cooking\ntough cuts of meat, legumes, and grains",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Food & Nutrition",
+    "topic_confidence": "high"
   },
   {
     "id": "home-073168",
@@ -1229,7 +1381,9 @@
     "answer": "D",
     "explanation": "Liver and beans are both rich in vitamins, particularly:\n Vitamin A (liver)\n Folate (beans)\n Vitamin B12 (liver)\n Vitamin K (liver)\n While liver and beans do contain other nutrients like proteins, carbohydrates, and fats, they are most notable for their high vitamin content.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Food & Nutrition",
+    "topic_confidence": "high"
   },
   {
     "id": "home-073169",
@@ -1245,7 +1399,9 @@
     "answer": "D",
     "explanation": "When selecting meat for soup, it's important to choose meat that is moist and has a good balance of connective tissue, as this will help to create a rich and flavorful broth. Moist meat will also be more tender and easier to cook, making it ideal for soup.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Food & Nutrition",
+    "topic_confidence": "low"
   },
   {
     "id": "home-073170",
@@ -1261,7 +1417,9 @@
     "answer": "C",
     "explanation": "Paper is the most suitable support for drawing because it is:\n Smooth and even\n Absorbent, allowing for a range of drawing media (pencils, pens, markers, etc.)\n Portable and easy to handle\n Available in various textures and weights, suitable for different drawing techniques",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "General",
+    "topic_confidence": "none"
   },
   {
     "id": "home-073171",
@@ -1277,7 +1435,9 @@
     "answer": "B",
     "explanation": "Evaluation is the process of assessing the strengths and weaknesses of a design, product, or system. It involves judging the quality, effectiveness, and performance of a design against certain criteria, standards, or requirements. Evaluation helps identify what works well and what doesn’t, providing valuable feedback for improvement.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "General",
+    "topic_confidence": "none"
   },
   {
     "id": "home-073172",
@@ -1293,7 +1453,9 @@
     "answer": "C",
     "explanation": "Fish caught with chemicals, such as pesticides or heavy metals, can contain harmful toxins that can cause poisoning if consumed. Chemical contamination of fish can lead to foodborne illness, which can cause symptoms like nausea, vomiting, diarrhea, abdominal cramps, paralysis, or even death. It’s important to ensure fish are caught and handled safely to minimize foodborne illness risk.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Food & Nutrition",
+    "topic_confidence": "medium"
   },
   {
     "id": "home-073173",
@@ -1309,7 +1471,9 @@
     "answer": "D",
     "explanation": "Heat transfer by conduction occurs when two objects are in direct physical contact, and heat energy is transferred from the hotter object to the cooler one through contact. This happens because atoms or molecules collide and transfer energy from one object to another.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "General",
+    "topic_confidence": "none"
   },
   {
     "id": "home-073174",
@@ -1325,7 +1489,9 @@
     "answer": "C",
     "explanation": "Violet is a secondary colour created by mixing two primary colours: red and blue. Mixing them in different ratios produces various shades of violet — from bright pinkish-purple to deep plum tones.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "General",
+    "topic_confidence": "none"
   },
   {
     "id": "home-073175",
@@ -1341,7 +1507,9 @@
     "answer": "D",
     "explanation": "Canning is not a common cassava preservation method, as it requires a high-acid environment to prevent bacterial growth. Cassava’s low acidity makes it unsuitable, and canning also needs specialized facilities that are often unavailable in cassava-growing areas.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Food & Nutrition",
+    "topic_confidence": "medium"
   },
   {
     "id": "home-073176",
@@ -1357,7 +1525,9 @@
     "answer": "A",
     "explanation": "A sketch is a quick and rough drawing made to capture the essence or main features of a subject. It is often done rapidly, with minimal detail, and may be used as a preliminary step in the creative process or as a way to explore ideas. Sketches can be made with various media, including pencils, charcoal, or paint.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "General",
+    "topic_confidence": "none"
   },
   {
     "id": "home-073177",
@@ -1373,7 +1543,9 @@
     "answer": "B",
     "explanation": "Replacing furniture is not a maintenance task but rather a replacement or upgrade of the furniture itself. Preventive maintenance tasks help extend the life of furniture, prevent damage, and maintain its functionality and appearance.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "General",
+    "topic_confidence": "none"
   },
   {
     "id": "home-073178",
@@ -1389,7 +1561,9 @@
     "answer": "C",
     "explanation": "A napkin is a small piece of cloth or paper used to wipe one's mouth and clean hands before and after eating. In table laying, the napkin’s purpose is to provide a hygienic and elegant way to clean the mouth and hands during a meal.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Food & Nutrition",
+    "topic_confidence": "low"
   },
   {
     "id": "home-073179",
@@ -1405,7 +1579,9 @@
     "answer": "D",
     "explanation": "A developed cylinder is a 2D representation of a 3D cylinder, where the curved surface is unfolded and laid flat. When developed, it forms a rectangular shape — the height of the cylinder becomes the rectangle’s length, and the circumference becomes its width.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "General",
+    "topic_confidence": "none"
   },
   {
     "id": "home-073180",
@@ -1421,7 +1597,9 @@
     "answer": "A",
     "explanation": "A kaba is a traditional Yoruba garment from Nigeria. A double-stitch seam can be used decoratively on it to add visual interest and emphasize construction details. Double-stitch seams often serve decorative purposes on cultural garments.\nIn contrast, on garments like jeans or track suits, they are mostly used for reinforcement rather than decoration.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Clothing & Textiles",
+    "topic_confidence": "high"
   },
   {
     "id": "home-073181",
@@ -1437,7 +1615,9 @@
     "answer": "B",
     "explanation": "Linen has similar properties to cotton, as it is also a natural fiber known for its breathability, softness, and durability. While the options provided do not include the best match, bamboo fabric is considered to be the most similar to cotton due to its soft and breathable nature.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Clothing & Textiles",
+    "topic_confidence": "low"
   },
   {
     "id": "home-073182",
@@ -1453,7 +1633,9 @@
     "answer": "A",
     "explanation": "Temporary stitches are used to hold fabric in place temporarily and are removed once they have served their purpose. Examples include:\n Basting stitches\n Tacking stitches\n Gathering stitches\n These are used to:\n Hold fabric in place while sewing\n Mark guidelines or patterns\n Gather or pleat fabric\n Once the project is complete, the temporary stitches are removed, leaving only the permanent ones.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Clothing & Textiles",
+    "topic_confidence": "high"
   },
   {
     "id": "home-073183",
@@ -1469,7 +1651,9 @@
     "answer": "C",
     "explanation": "Complementary colours are pairs of colours opposite each other on the colour wheel, creating the highest contrast when used together.\nExamples include:\n Red and green\n Blue and orange",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "General",
+    "topic_confidence": "none"
   },
   {
     "id": "home-073184",
@@ -1485,7 +1669,9 @@
     "answer": "A",
     "explanation": "Conduction is a method of cooking where heat is transferred through direct contact between the food and a heat source (like a pot or pan). Frying, boiling, and roasting all use conduction.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Food & Nutrition",
+    "topic_confidence": "high"
   },
   {
     "id": "home-073185",
@@ -1501,7 +1687,9 @@
     "answer": "B",
     "explanation": "Frying uses oil or fat to cook food quickly, producing a crispy exterior and tender interior. It is expensive because it requires a large amount of oil and energy to heat it to high temperatures.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Food & Nutrition",
+    "topic_confidence": "high"
   },
   {
     "id": "home-073186",
@@ -1517,7 +1705,9 @@
     "answer": "D",
     "explanation": "Dry methods of cooking use hot air or direct heat to cook food without adding liquid or moisture. Grilling is a dry cooking method that uses direct heat, usually over high heat, for a short period.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Food & Nutrition",
+    "topic_confidence": "high"
   },
   {
     "id": "home-073187",
@@ -1533,7 +1723,9 @@
     "answer": "B",
     "explanation": "The specification that the artifact should hold a normal-sized candle is a functional requirement since it defines the purpose or use of the artifact. In this case, the item serves as a candle holder, and holding the candle is its primary function.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "General",
+    "topic_confidence": "none"
   },
   {
     "id": "home-073189",
@@ -1549,7 +1741,9 @@
     "answer": "B",
     "explanation": "Tough cuts of meat like chuck or brisket are best cooked using moist heat methods such as stewing. Stewing involves cooking the meat slowly in liquid, which breaks down connective tissues and adds flavor and tenderness.\nIt:\n Breaks down collagen and connective tissue\n Adds moisture and flavor\n Cooks the meat slowly and evenly",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Food & Nutrition",
+    "topic_confidence": "high"
   },
   {
     "id": "home-073190",
@@ -1565,7 +1759,9 @@
     "answer": "C",
     "explanation": "Meal planning should prioritize the nutritional needs of the family to ensure everyone gets a balanced diet. This includes considering:\n Age and gender of family members\n Dietary restrictions or allergies\n Nutrient requirements for optimal health",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Food & Nutrition",
+    "topic_confidence": "high"
   },
   {
     "id": "home-073191",
@@ -1581,7 +1777,9 @@
     "answer": "D",
     "explanation": "Tapes and buttons are fasteners that can be used to add a decorative touch to a renovated article, such as a garment, accessory, or home décor item. They come in a variety of colors, shapes, and sizes, and can be used to create a visually appealing and stylish look. Buttons, in particular, can be used as a decorative element, with intricate designs, patterns, or even embellishments like rhinestones or embroidery. Tapes, like ribbons or lace, can also add a touch of elegance and sophistication.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Clothing & Textiles",
+    "topic_confidence": "medium"
   },
   {
     "id": "home-073192",
@@ -1597,7 +1795,9 @@
     "answer": "B",
     "explanation": "A permanent stitch is a stitch that is intended to be durable and long-lasting, used to construct or repair a garment or textile.\nBackstitch is an example of a permanent stitch, as it is a strong and secure stitch used for sewing two pieces of fabric together, outlining designs, or reinforcing stress points.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Clothing & Textiles",
+    "topic_confidence": "high"
   },
   {
     "id": "home-073193",
@@ -1613,7 +1813,9 @@
     "answer": "B",
     "explanation": "Cooking food has several reasons, including:\n I. To help food digest faster: Cooking breaks down complex nutrients, making them easier to digest.\n II. To make the food soft: Cooking tenderizes food, making it more palatable and easier to chew.\n IV. To make the food last longer: Cooking can preserve food by killing bacteria and other microorganisms, allowing it to be stored for longer periods.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Food & Nutrition",
+    "topic_confidence": "high"
   },
   {
     "id": "home-073194",
@@ -1629,7 +1831,9 @@
     "answer": "C",
     "explanation": "An indirect risk to a sewing industry refers to a factor that can potentially impact the industry’s operations, finances, or reputation, but is not directly related to the production or quality of the products.\nInflation controls, such as government regulations or economic policies, can indirectly affect the sewing industry by:\n Increasing the cost of raw materials and supplies\n Affecting consumer spending habits and demand for products\n Impacting the industry’s ability to invest in new equipment or technology",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Clothing & Textiles",
+    "topic_confidence": "high"
   },
   {
     "id": "home-073195",
@@ -1645,7 +1849,9 @@
     "answer": "B",
     "explanation": "Graphic designers create visual communications that are intended to be seen and read, such as:\n Logos\n Typography\n Images\n Graphics\n Text\n Their work is primarily visual and designed to convey information, ideas, and messages through a combination of text and images. While graphic designers may also work on projects that incorporate sound or touch (such as interactive displays or packaging design), the primary focus of their work is on visual communication that can be seen and read.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "General",
+    "topic_confidence": "none"
   },
   {
     "id": "home-073197",
@@ -1661,7 +1867,9 @@
     "answer": "B",
     "explanation": "Analyzing is the process of examining and interpreting the characteristics, properties, and performance of an artifact to identify its strengths and weaknesses. This involves a systematic evaluation of the artifact's design, materials, construction, and functionality to determine its capabilities, limitations, and potential areas for improvement.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "General",
+    "topic_confidence": "none"
   },
   {
     "id": "home-073198",
@@ -1677,7 +1885,9 @@
     "answer": "D",
     "explanation": "Smoking is an old preservation method that involves exposing food to smoke to prevent spoilage and to add flavor. The smoke acts as a natural preservative by dehydrating the meat and preventing bacteria from growing. Smoking also adds a smoky flavor to the meat, which is a popular taste in Ghana.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Food & Nutrition",
+    "topic_confidence": "high"
   },
   {
     "id": "home-073199",
@@ -1693,7 +1903,9 @@
     "answer": "A",
     "explanation": "A landscape drawing typically depicts natural scenery, such as vegetation, trees, hills, and buildings, and often captures the relationship between these elements and the surrounding environment.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "General",
+    "topic_confidence": "none"
   },
   {
     "id": "home-073200",
@@ -1709,7 +1921,9 @@
     "answer": "D",
     "explanation": "Seaming is the process of joining two or more pieces of fabric together using stitches, typically with a needle and thread. This is a fundamental technique in sewing, tailoring, and textile construction.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Clothing & Textiles",
+    "topic_confidence": "high"
   },
   {
     "id": "home-073202",
@@ -1725,7 +1939,9 @@
     "answer": "B",
     "explanation": "The color code for a live wire can be either red or black, depending on the country and the type of electrical circuit. In the United States and Canada, a black wire is used for hot wires that carry current, while red wires are used for the second hot wire in 240-volt installations.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "General",
+    "topic_confidence": "none"
   },
   {
     "id": "home-073203",
@@ -1741,7 +1957,9 @@
     "answer": "D",
     "explanation": "Composition refers to the arrangement of visual elements, such as shapes, lines, and colors, in an artwork or picture. It involves the placement and organization of these elements to create a cohesive and aesthetically pleasing whole.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "General",
+    "topic_confidence": "none"
   },
   {
     "id": "home-073204",
@@ -1757,7 +1975,9 @@
     "answer": "C",
     "explanation": "Printing is a method of producing multiple identical copies of an image or design, typically using a master template or mold. This can include techniques such as:\n Relief printing (e.g., woodblock printing)\n Intaglio printing (e.g., etching)\n Lithography\n Screen printing\n Digital printing",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "General",
+    "topic_confidence": "none"
   },
   {
     "id": "home-073206",
@@ -1773,7 +1993,9 @@
     "answer": "B",
     "explanation": "Grilling is a method of cooking where heat travels directly to the food through direct contact with a heat source, such as a flame or hot coals. This direct heat transfer allows for quick cooking and caramelization of the food’s surface, resulting in a crispy exterior and tender interior.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Food & Nutrition",
+    "topic_confidence": "high"
   },
   {
     "id": "home-073207",
@@ -1789,7 +2011,9 @@
     "answer": "B",
     "explanation": "Knowledge on the classification of food helps individuals to:\n Understand the different food groups (e.g., protein, carbohydrates, fats, fruits, vegetables, etc.)\n Identify the nutrient content of various foods\n Plan balanced and nutritious meals\n Ensure adequate intake of essential nutrients\n By understanding food classification, individuals can plan meals that meet their nutritional needs, which is essential for maintaining good health and well-being.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Food & Nutrition",
+    "topic_confidence": "high"
   },
   {
     "id": "home-073208",
@@ -1805,7 +2029,9 @@
     "answer": "B",
     "explanation": "Sleeve length is the body measurement taken from the shoulder to the wrist, typically measured from the center back of the neck, over the shoulder, and down to the wrist. This measurement is used to determine the length of a garment’s sleeve, such as a shirt or dress.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Clothing & Textiles",
+    "topic_confidence": "low"
   },
   {
     "id": "home-073209",
@@ -1821,7 +2047,9 @@
     "answer": "B",
     "explanation": "Tricycles and balls are examples of muscular play materials, which are designed to help children develop their physical strength, coordination, and gross motor skills through active play. Muscular play materials encourage children to engage in physical activities like riding, throwing, catching, and kicking, which help build their overall physical fitness and development.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Child Development",
+    "topic_confidence": "high"
   },
   {
     "id": "home-073210",
@@ -1837,7 +2065,9 @@
     "answer": "C",
     "explanation": "A block is a basic pattern drafted to the exact size of the body, serving as a foundation for creating garments. It is a precise, customized pattern made to fit an individual's measurements, used as a starting point for designing and creating various garments.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Clothing & Textiles",
+    "topic_confidence": "high"
   },
   {
     "id": "home-073211",
@@ -1853,7 +2083,9 @@
     "answer": "A",
     "explanation": "When buying food, the dialect of the food seller is not a relevant factor to consider. What matters is the quality, freshness, and safety of the food, as well as your personal preferences and dietary needs.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Food & Nutrition",
+    "topic_confidence": "high"
   },
   {
     "id": "home-073214",
@@ -1869,7 +2101,9 @@
     "answer": "D",
     "explanation": "A turkey sandwich is typically considered a snack, whereas chicken jollof rice is a more substantial dish, often served as a main meal.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Food & Nutrition",
+    "topic_confidence": "medium"
   },
   {
     "id": "home-073216",
@@ -1885,7 +2119,9 @@
     "answer": "A",
     "explanation": "Discarding soft foods that are moldy is a safe food handling practice, as mold can produce harmful toxins that cause foodborne illness.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Food & Nutrition",
+    "topic_confidence": "high"
   },
   {
     "id": "home-073217",
@@ -1901,7 +2137,9 @@
     "answer": "B",
     "explanation": "Perishable foods, such as meat, dairy products, and fruits and vegetables, require a cool and controlled environment to prevent spoilage and bacterial growth.\nA refrigerator maintains a consistent temperature below 40°F (4°C), making it ideal for perishable foods.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Food & Nutrition",
+    "topic_confidence": "high"
   },
   {
     "id": "home-073218",
@@ -1917,7 +2155,9 @@
     "answer": "D",
     "explanation": "Turpentine is a solvent that can dissolve and remove fresh paint. It’s commonly used as a paint thinner and helps break down and strip away fresh paint.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "General",
+    "topic_confidence": "none"
   },
   {
     "id": "home-073220",
@@ -1933,7 +2173,9 @@
     "answer": "D",
     "explanation": "Seam allowance is the space between the stitching line and the cutting line, typically measured in inches or centimeters. It is the amount of fabric allowed between two sewn pieces, usually &frac14; or &frac12; inch, to prevent fraying and provide a clean finish.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Clothing & Textiles",
+    "topic_confidence": "high"
   },
   {
     "id": "home-073224",
@@ -1949,7 +2191,9 @@
     "answer": "B",
     "explanation": "When the edges of a garment are turned to the wrong side and stitched, it is called facing. Facing is a technique used to finish the raw edges of a garment, such as the front edge of a dress or the armhole of a sleeve. It involves folding the edge of the fabric to the wrong side and stitching it in place, creating a neat and tidy finish.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Clothing & Textiles",
+    "topic_confidence": "high"
   },
   {
     "id": "home-073225",
@@ -1965,7 +2209,9 @@
     "answer": "B",
     "explanation": "Using tongs to pick up snacks allows you to handle them without direct hand contact, which can help prevent the spread of germs and keep your hands clean.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Home Management",
+    "topic_confidence": "low"
   },
   {
     "id": "home-073226",
@@ -1981,7 +2227,9 @@
     "answer": "B",
     "explanation": "Sedentary workers are those whose jobs involve minimal physical activity, often requiring them to sit or stand for long periods. Examples include office workers, computer operators, and professionals who work in a desk-bound environment.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "General",
+    "topic_confidence": "none"
   },
   {
     "id": "home-073227",
@@ -1997,7 +2245,9 @@
     "answer": "B",
     "explanation": "Healthy handling practices help ensure food safety, which is critical for preventing foodborne illnesses and ensuring the well-being of consumers.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Food & Nutrition",
+    "topic_confidence": "high"
   },
   {
     "id": "home-073228",
@@ -2013,7 +2263,9 @@
     "answer": "B",
     "explanation": "Decision making is the process of selecting a course of action from among multiple alternatives, based on preferences, values, and goals. It involves weighing options, considering consequences, and choosing the best option.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "General",
+    "topic_confidence": "none"
   },
   {
     "id": "home-073229",
@@ -2029,7 +2281,9 @@
     "answer": "A",
     "explanation": "The temperature of the baby bath water should be tested with the inside of your elbow, as this is a sensitive area that can detect slight changes in temperature.\nReasons:\n It’s sensitive and detects temperature changes easily.\n It’s close to the baby’s skin temperature.\n It’s a safe and gentle method to test water temperature.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "General",
+    "topic_confidence": "none"
   },
   {
     "id": "home-073230",
@@ -2045,7 +2299,9 @@
     "answer": "C",
     "explanation": "Soy milk is a nutritious and suitable drink for school children, providing essential nutrients like protein, calcium, and vitamins. It’s also a good alternative for those with lactose intolerance or dietary restrictions.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Food & Nutrition",
+    "topic_confidence": "high"
   },
   {
     "id": "home-073232",
@@ -2061,7 +2317,9 @@
     "answer": "A",
     "explanation": "The development of breasts and the onset of menstrual flow (menarche) are two of the most significant physical changes that occur during puberty in girls. Puberty is the stage of development when a child's body begins to transition into adulthood, typically occurring between ages 10–14 for girls.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Child Development",
+    "topic_confidence": "high"
   },
   {
     "id": "home-073233",
@@ -2077,7 +2335,9 @@
     "answer": "B",
     "explanation": "The mixture of sugar, salt, and water is known as Oral Rehydration Solution (ORS) or oral rehydration therapy (ORT). It is used to treat diarrhea in children and adults, helping to replace lost fluids and electrolytes.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Child Development",
+    "topic_confidence": "medium"
   },
   {
     "id": "home-073235",
@@ -2093,7 +2353,9 @@
     "answer": "A",
     "explanation": "A right is a freedom or benefit that is guaranteed to individuals by law, ensuring that they are treated fairly and without discrimination. Rights are universal and inalienable, meaning they cannot be taken away. Examples of rights include the right to life, liberty, and security of person, freedom of speech and expression, and the right to education.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "General",
+    "topic_confidence": "none"
   },
   {
     "id": "home-073237",
@@ -2109,7 +2371,9 @@
     "answer": "D",
     "explanation": "Unhealthy eating habits can lead to various negative effects, but optimal growth is not one of them. In fact, unhealthy eating habits can hinder optimal growth and development, particularly in children and adolescents.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Child Development",
+    "topic_confidence": "medium"
   },
   {
     "id": "home-073238",
@@ -2125,7 +2389,9 @@
     "answer": "C",
     "explanation": "The size of the house (D) is not a direct factor in selecting household linen, as linen is chosen based on personal preferences, family needs, and durability, rather than the physical size of the living space. However, the size of the house may indirectly influence the amount of linen needed, as a larger house may require more linen to furnish and equip it.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Clothing & Textiles",
+    "topic_confidence": "low"
   },
   {
     "id": "home-073240",
@@ -2141,7 +2407,9 @@
     "answer": "A",
     "explanation": "A bucket is a container used to hold liquids, materials, or other items, but it is not a cleaning equipment itself. While it may be used in conjunction with cleaning tools such as a mop or duster, it is not a tool used to clean surfaces or remove dirt and debris.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Home Management",
+    "topic_confidence": "high"
   },
   {
     "id": "home-073241",
@@ -2157,7 +2425,9 @@
     "answer": "B",
     "explanation": "Cotton is a natural fiber that can turn yellow or gray with age due to exposure to light, air, and moisture. This is because cotton contains lignin, a natural pigment that can break down over time, causing the fiber to discolor.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "General",
+    "topic_confidence": "none"
   },
   {
     "id": "home-073243",
@@ -2173,7 +2443,9 @@
     "answer": "A",
     "explanation": "A child typically develops a good posture around 6 months of age. At this stage, they start to gain control over their neck and back muscles, allowing them to maintain a straighter posture while sitting and standing.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Child Development",
+    "topic_confidence": "medium"
   },
   {
     "id": "home-073246",
@@ -2189,7 +2461,9 @@
     "answer": "C",
     "explanation": "Wool is a natural fiber that is suitable for the Harmattan season, which is characterized by cold and dry weather. Wool provides warmth, insulation, and protection against cold, making it an ideal choice for clothing during this time.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Clothing & Textiles",
+    "topic_confidence": "low"
   },
   {
     "id": "home-073247",
@@ -2205,7 +2479,9 @@
     "answer": "B",
     "explanation": "By setting a budget and prioritizing expenses, families can avoid making impulsive purchases and make more intentional financial decisions. Hence, encouraging impulsive buying is not an advantage of budgeting.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Home Management",
+    "topic_confidence": "high"
   },
   {
     "id": "home-073248",
@@ -2221,7 +2497,9 @@
     "answer": "C",
     "explanation": "The fishbone stitch (similar to the herringbone stitch) is a strong, flexible stitch used to finish raw edges—especially on curved seams like set-in sleeves. It helps:\n i) Prevent fraying ii) Add a decorative touch iii) Create a neat, professional finish\n Simple and effective, it gives garments a polished look.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Clothing & Textiles",
+    "topic_confidence": "high"
   },
   {
     "id": "home-073249",
@@ -2237,7 +2515,9 @@
     "answer": "A",
     "explanation": "Depositing daily sales in a bank is the safest way to keep money secure. Banks provide:\n i) Strong security systems (alarms, cameras, vaults) ii) Insurance for deposits iii) Controlled access and authentication iv) Regular audits and accurate records\n This keeps your money safe from loss, theft, or damage.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Clothing & Textiles",
+    "topic_confidence": "low"
   },
   {
     "id": "home-073250",
@@ -2253,7 +2533,9 @@
     "answer": "A",
     "explanation": "The advantage of taking breakfast is that it provides energy and improves focus for the day.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Food & Nutrition",
+    "topic_confidence": "medium"
   },
   {
     "id": "home-073252",
@@ -2269,7 +2551,9 @@
     "answer": "A",
     "explanation": "The figure refers to a person’s body shape or outline, including their proportions, contours, height, weight, and overall appearance.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "General",
+    "topic_confidence": "none"
   },
   {
     "id": "home-073253",
@@ -2285,7 +2569,9 @@
     "answer": "A",
     "explanation": "Family budgeting actually helps to discourage impulsive buying, as it involves planning and prioritizing expenses.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Home Management",
+    "topic_confidence": "medium"
   },
   {
     "id": "home-073255",
@@ -2301,7 +2587,9 @@
     "answer": "D",
     "explanation": "Scalds are burns caused by wet heat, such as hot water or steam, that damage the skin and can be serious if extensive, so hot liquids should be handled with care.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Home Management",
+    "topic_confidence": "low"
   },
   {
     "id": "home-073256",
@@ -2317,7 +2605,9 @@
     "answer": "A",
     "explanation": "In family goals, a standard is a benchmark that measures the quality, quantity, and method of achieving goals. It helps families track progress, make decisions, and improve areas like finances, education, health, and relationships.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "General",
+    "topic_confidence": "none"
   },
   {
     "id": "home-073257",
@@ -2333,7 +2623,9 @@
     "answer": "B",
     "explanation": "Grilling is a cooking method where food is placed directly over or under a heat source, cooking it quickly with direct heat to create a crispy outside and juicy inside.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Food & Nutrition",
+    "topic_confidence": "high"
   },
   {
     "id": "home-073258",
@@ -2349,7 +2641,9 @@
     "answer": "C",
     "explanation": "Tapes, also called diaper tabs or snap tapes, are used as fastenings on baby garments like diapers and onesies. They are easy to use, adjustable, and provide a secure fit.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Clothing & Textiles",
+    "topic_confidence": "medium"
   },
   {
     "id": "home-073259",
@@ -2365,7 +2659,9 @@
     "answer": "C",
     "explanation": "Ginning is the process of separating cotton fibers from seeds and debris using a machine called a cotton gin, which cleans the fibers for spinning into yarn.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Home Management",
+    "topic_confidence": "medium"
   },
   {
     "id": "home-073260",
@@ -2381,7 +2677,9 @@
     "answer": "C",
     "explanation": "Seam allowance is the space between the stitching line and the fabric edge, allowing room for sewing, preventing fraying, and giving the seam a neat, professional finish.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Clothing & Textiles",
+    "topic_confidence": "high"
   },
   {
     "id": "home-073261",
@@ -2397,7 +2695,9 @@
     "answer": "C",
     "explanation": "Fibre is the basic unit of raw materials used in making yarns. Fibres are the individual strands or threads that are spun together to create yarn, which can then be woven or knitted into fabric.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Clothing & Textiles",
+    "topic_confidence": "medium"
   },
   {
     "id": "home-073262",
@@ -2413,7 +2713,9 @@
     "answer": "B",
     "explanation": "A person who serves food to the public must handle and serve it hygienically, keeping it properly covered to prevent contamination and ensure food safety.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Food & Nutrition",
+    "topic_confidence": "high"
   },
   {
     "id": "home-073263",
@@ -2429,7 +2731,9 @@
     "answer": "D",
     "explanation": "Corduroy is a durable fabric made from cotton, wool, or synthetic fibers, featuring vertical ridges called wales formed by interwoven fibers in a thick twill weave.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Clothing & Textiles",
+    "topic_confidence": "medium"
   },
   {
     "id": "home-073266",
@@ -2445,7 +2749,9 @@
     "answer": "C",
     "explanation": "The amount of fabric needed for a six-year-old girl’s uniform depends on her measurements—chest, waist, hip, and height—since garment size determines fabric use. Standard size charts help estimate fabric based on these measurements.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Clothing & Textiles",
+    "topic_confidence": "high"
   },
   {
     "id": "home-073268",
@@ -2461,7 +2767,9 @@
     "answer": "C",
     "explanation": "Shading is an art technique used to create the illusion of depth and form by varying light and dark tones. It uses methods like hatching, cross-hatching, stippling, and blending to show shape, texture, and volume, making drawings appear more realistic.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "General",
+    "topic_confidence": "none"
   },
   {
     "id": "home-073270",
@@ -2477,7 +2785,9 @@
     "answer": "B",
     "explanation": "Pinking shears are scissors with zigzag blades that prevent fabric from fraying. They’re used in sewing to neaten seams, trim excess fabric, and keep raw edges from unraveling.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Clothing & Textiles",
+    "topic_confidence": "high"
   },
   {
     "id": "home-073271",
@@ -2493,7 +2803,9 @@
     "answer": "A",
     "explanation": "A double-stitched seam is a strong, durable seam made with two parallel lines of stitching. It’s ideal for boys’ jeans, providing extra strength and resistance to wear and tear.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Clothing & Textiles",
+    "topic_confidence": "high"
   },
   {
     "id": "home-073273",
@@ -2509,7 +2821,9 @@
     "answer": "A",
     "explanation": "A gallery is a space, physical or online, where artworks are displayed and sold. It showcases paintings, sculptures, photos, and more, often representing artists and earning commissions from sales. Galleries support artists and help audiences discover new art.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "General",
+    "topic_confidence": "none"
   },
   {
     "id": "home-073274",
@@ -2525,7 +2839,9 @@
     "answer": "A",
     "explanation": "Handling food properly means storing, preparing, and serving it safely to prevent contamination and foodborne illness. This includes washing hands and utensils, separating raw and cooked foods, cooking thoroughly, and storing at the right temperature to protect consumers’ health.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Food & Nutrition",
+    "topic_confidence": "high"
   },
   {
     "id": "home-073275",
@@ -2541,7 +2857,9 @@
     "answer": "D",
     "explanation": "The main purpose of repairing a garment is to extend its life by fixing damage or wear, preventing replacement, and helping to save resources and reduce waste.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Clothing & Textiles",
+    "topic_confidence": "medium"
   },
   {
     "id": "home-073276",
@@ -2557,7 +2875,9 @@
     "answer": "B",
     "explanation": "Decision-making is the process of choosing the best course of action from several options by weighing alternatives, considering consequences, and aligning with goals or values.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "General",
+    "topic_confidence": "none"
   },
   {
     "id": "home-073277",
@@ -2573,7 +2893,9 @@
     "answer": "A",
     "explanation": "The development of breasts and the start of menstruation (menarche) are key physical changes in girls during puberty, signaling hormonal shifts and the onset of reproductive maturity.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Child Development",
+    "topic_confidence": "medium"
   },
   {
     "id": "home-073278",
@@ -2589,7 +2911,9 @@
     "answer": "A",
     "explanation": "Seam finishing is the process of neatening raw fabric edges to prevent fraying, using methods such as folding, hemming, or serging.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Clothing & Textiles",
+    "topic_confidence": "low"
   },
   {
     "id": "home-073279",
@@ -2605,7 +2929,9 @@
     "answer": "B",
     "explanation": "Marriage is a legally recognized union between two people that forms a lifelong partnership involving legal, emotional, and financial commitments, often formalized through a wedding ceremony.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "General",
+    "topic_confidence": "none"
   },
   {
     "id": "home-073280",
@@ -2621,7 +2947,9 @@
     "answer": "D",
     "explanation": "A stiletto is a sharp, pointed tool used to punch small holes in fabric, leather, or similar materials. It’s essential for crafts like sewing, embroidery, leather work, and shoemaking, often used to make eyelet holes for laces or fasteners.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Clothing & Textiles",
+    "topic_confidence": "medium"
   },
   {
     "id": "home-073281",
@@ -2637,7 +2965,9 @@
     "answer": "A",
     "explanation": "Dialogue is a peaceful way of seeking redress by discussing issues or grievances to find a fair resolution or solution.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "General",
+    "topic_confidence": "none"
   },
   {
     "id": "home-073284",
@@ -2653,7 +2983,9 @@
     "answer": "B",
     "explanation": "The size of a house does not directly affect the choice of household linen, but it can influence the quantity needed, since a larger home may require more items like bedding, towels, and tablecloths.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Clothing & Textiles",
+    "topic_confidence": "low"
   },
   {
     "id": "home-073286",
@@ -2669,7 +3001,9 @@
     "answer": "A",
     "explanation": "Throwing, or throwing silk, is the process of twisting silk fibers together to form a strong, continuous yarn by aligning and tightly twisting the fibers in the same direction.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "General",
+    "topic_confidence": "none"
   },
   {
     "id": "home-073288",
@@ -2685,7 +3019,9 @@
     "answer": "D",
     "explanation": "Table d’h&ocirc;te (French for “table of the host”) is a set menu offering a complete meal—usually with several courses—at a fixed price determined by the restaurant.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Food & Nutrition",
+    "topic_confidence": "medium"
   },
   {
     "id": "home-073291",
@@ -2701,7 +3037,9 @@
     "answer": "B",
     "explanation": "Courtship is a period of interaction between two people intending to form a romantic relationship, allowing them to understand each other, build emotional closeness, and assess compatibility for long-term commitment.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "General",
+    "topic_confidence": "none"
   },
   {
     "id": "home-073294",
@@ -2717,7 +3055,9 @@
     "answer": "D",
     "explanation": "Purchasing is the act of buying or acquiring goods and services, such as food items needed for meal preparation, from markets, stores, or other sources.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Food & Nutrition",
+    "topic_confidence": "high"
   },
   {
     "id": "home-073296",
@@ -2733,7 +3073,9 @@
     "answer": "C",
     "explanation": "Renovating means transforming an old or used item into something new or useful, as the mother does by turning her old wrapper into a gown for her daughter.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Clothing & Textiles",
+    "topic_confidence": "low"
   },
   {
     "id": "home-073298",
@@ -2749,7 +3091,9 @@
     "answer": "B",
     "explanation": "Oxidation is the main culprit behind the browning of peeled bananas, which is why they turn brown when exposed to air.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "General",
+    "topic_confidence": "none"
   },
   {
     "id": "home-073300",
@@ -2765,7 +3109,9 @@
     "answer": "D",
     "explanation": "When frying fish on a large scale, a strainer is the most appropriate equipment to drain off excess fat and oil from the fried fish. A strainer is a kitchen tool with a perforated surface that allows liquids to pass through, making it ideal for separating solids from liquids.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "General",
+    "topic_confidence": "none"
   },
   {
     "id": "home-073302",
@@ -2781,7 +3127,9 @@
     "answer": "A",
     "explanation": "In design, elements are the basic building blocks of visual composition, including: Texture: how a surface feels or looks. Color: how an object appears based on the light it reflects or emits. Shape: a defined area with height, width, and depth.\n These elements help designers create visuals, express ideas, and convey meaning.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "General",
+    "topic_confidence": "none"
   },
   {
     "id": "home-073304",
@@ -2797,7 +3145,9 @@
     "answer": "A",
     "explanation": "Poaching and steaming are moist-heat cooking methods that preserve nutrients, retain flavor, and keep food tender. They’re gentle on the digestive system, making dishes easily digested and ideal for people with sensitive stomachs or dietary needs.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Food & Nutrition",
+    "topic_confidence": "high"
   },
   {
     "id": "home-073306",
@@ -2813,7 +3163,9 @@
     "answer": "A",
     "explanation": "An adolescent who does not want to be guided by their parent is likely experiencing an adjustment problem, specifically a struggle for autonomy and independence. This is a normal part of adolescent development, as young people begin to assert their individuality and test boundaries.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Child Development",
+    "topic_confidence": "low"
   },
   {
     "id": "home-073316",
@@ -2829,7 +3181,9 @@
     "answer": "C",
     "explanation": "Embroidery is the art of decorating fabric or other materials using a threaded needle to create decorative designs or patterns.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Clothing & Textiles",
+    "topic_confidence": "high"
   },
   {
     "id": "home-073320",
@@ -2845,7 +3199,9 @@
     "answer": "B",
     "explanation": "Carbohydrates do not play a significant role in maintaining body temperature. Instead, they serve as a primary source of energy for the body, particularly for the brain and nervous system.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "General",
+    "topic_confidence": "none"
   },
   {
     "id": "home-073324",
@@ -2861,7 +3217,9 @@
     "answer": "A",
     "explanation": "The first immunization given to a baby is typically the Polio vaccine, which is administered at birth or within the first few weeks of life. This is usually followed by a series of other vaccinations.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "General",
+    "topic_confidence": "none"
   },
   {
     "id": "home-073328",
@@ -2877,7 +3235,9 @@
     "answer": "D",
     "explanation": "The leg starts from the hip and consists of the following, except knee. Or, if we assume the question is referring to the foot.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "General",
+    "topic_confidence": "none"
   },
   {
     "id": "home-073335",
@@ -2893,7 +3253,9 @@
     "answer": "D",
     "explanation": "Constant verbal attacks—like name-calling, insults, or humiliation—are forms of emotional abuse. This kind of abuse can hurt a child as deeply as physical violence and leave lasting scars on their mental health and well-being.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Clothing & Textiles",
+    "topic_confidence": "low"
   },
   {
     "id": "home-073340",
@@ -2909,7 +3271,9 @@
     "answer": "A",
     "explanation": "A crisis is a major event that disrupts family life and forces members to adjust and find new ways to cope.\n It can be caused by events such as: i) Serious illness or injury, ii) Death of a loved one, iii) Financial hardship, iv) Relationship problem,s v)Natural disasters\n A crisis often creates a sense of urgency, pushing the family to rethink their routines and adapt to new realities.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "General",
+    "topic_confidence": "none"
   },
   {
     "id": "home-073343",
@@ -2925,7 +3289,9 @@
     "answer": "A",
     "explanation": "A tracing wheel is a small tool with a sharp, spoked wheel used to transfer patterns onto fabric. By rolling it over a design, it leaves tiny marks or holes that serve as guides for cutting or sewing.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Clothing & Textiles",
+    "topic_confidence": "high"
   },
   {
     "id": "home-073345",
@@ -2941,7 +3307,9 @@
     "answer": "A",
     "explanation": "When meat is cooked, its proteins (like albumin and globulin) denature and solidify, making the meat firm. This process is known as coagulation.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Food & Nutrition",
+    "topic_confidence": "medium"
   },
   {
     "id": "home-073347",
@@ -2957,7 +3325,9 @@
     "answer": "B",
     "explanation": "Convalescent patients—those recovering from illness—need foods that are soft, nutritious, and easy to digest.\n Steaming and stewing are ideal because they: i) Preserve nutrients and natural flavors, ii) Make food tender and moist, iii) Are gentle on the stomach and easy to digest. v) Avoid excess oil or high heat that can upset digestion.\n Hence, steaming and stewing are the most suitable cooking methods for convalescent meals",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Food & Nutrition",
+    "topic_confidence": "high"
   },
   {
     "id": "home-073350",
@@ -2973,7 +3343,9 @@
     "answer": "D",
     "explanation": "A freezer is ideal for storing fruits and vegetables because it keeps the temperature around 0°C (32°F), which helps to: i) Slow down spoilage and decay ii) Preserve nutrients and flavor, iii) Stop the growth of microorganisms",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Food & Nutrition",
+    "topic_confidence": "low"
   },
   {
     "id": "home-073351",
@@ -2989,7 +3361,9 @@
     "answer": "B",
     "explanation": "Using physical violence is not a proper method of conflict resolution. It only worsens the situation and can cause injury or lasting resentment.\n Effective conflict resolution should involve: i) Calm communication, ii) Listening and understanding the other person’s viewpoint, iii) Finding compromise or agreement, iv) Staying respectful and peaceful. Violence never solves conflicts—it only creates more.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "General",
+    "topic_confidence": "none"
   },
   {
     "id": "home-073352",
@@ -3005,7 +3379,9 @@
     "answer": "A",
     "explanation": "Linen is a natural, absorbent, and durable fabric made from flax. It’s an excellent choice for tea towels in Nigeria because it: i) Dries dishes effectively, ii) Absorbs spills quickly, iii) Withstands heat and humidity common in Nigerian kitchens",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Clothing & Textiles",
+    "topic_confidence": "low"
   },
   {
     "id": "home-073353",
@@ -3021,7 +3397,9 @@
     "answer": "B",
     "explanation": "Vertical lines are most suitable for a tall and slender figure because they enhance height and emphasize a sleek, graceful appearance.\n They can be created through: i) Vertical stripes or seams, ii) Long, flowing outfits, iii) Accessories that guide the eyes upward\n Vertical designs highlight the body’s natural proportions and maintain a balanced, elegant look.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "General",
+    "topic_confidence": "none"
   },
   {
     "id": "home-073356",
@@ -3037,7 +3415,9 @@
     "answer": "D",
     "explanation": "A child’s development is measured by growth in skills, knowledge, and abilities, including:\n i) Cognitive skills: problem-solving, thinking, and learning, ii) Social skills: communication, relationships, and empathy, iii) Emotional skills: self-awareness, self-control, and expression, iv) Physical skills: movement, coordination, and motor control, v) Language skills: speaking, listening, reading, and writing",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Food & Nutrition",
+    "topic_confidence": "low"
   },
   {
     "id": "home-073357",
@@ -3053,7 +3433,9 @@
     "answer": "A",
     "explanation": "Uli (also called uruku or uli ocholo) is a natural cosmetic traditionally used by the Igbo people of Nigeria as an eyeliner. It is made from the seeds of the uli tree (Baphia nitida) and is used to beautify and protect the eyes.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "General",
+    "topic_confidence": "none"
   },
   {
     "id": "home-073358",
@@ -3069,7 +3451,9 @@
     "answer": "A",
     "explanation": "Washing the tops of cans before opening is an important food hygiene practice. It removes dirt, dust, and germs that may be on the surface, preventing them from falling into the food when the can is opened.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Food & Nutrition",
+    "topic_confidence": "high"
   },
   {
     "id": "home-073360",
@@ -3085,7 +3469,9 @@
     "answer": "A",
     "explanation": "Cotton fabrics should not be stored in damp places because moisture promotes mildew, which can weaken, stain, and produce bad odors. Cotton absorbs moisture easily, making it prone to mildew growth.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Clothing & Textiles",
+    "topic_confidence": "medium"
   },
   {
     "id": "home-073361",
@@ -3101,7 +3487,9 @@
     "answer": "B",
     "explanation": "Humans do not have hair on their palms or the soles of their feet. These are the only parts of the body that are naturally hairless.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "General",
+    "topic_confidence": "none"
   },
   {
     "id": "home-073363",
@@ -3117,7 +3505,9 @@
     "answer": "B",
     "explanation": "An overlaid seam (or Flat Fell Seam) is used to enclose and flatten the raw edges of the fabric together, effectively \"blinding\" them. This technique creates a very strong and durable seam with a neat finish on both the inside and outside, making it ideal for items like jeans, work clothes, or pajamas.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Clothing & Textiles",
+    "topic_confidence": "high"
   },
   {
     "id": "home-073365",
@@ -3133,7 +3523,9 @@
     "answer": "C",
     "explanation": "Pinking shears are a type of scissors used for cutting and trimming fabric, specifically designed to prevent fraying and give a clean, finished edge.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Clothing & Textiles",
+    "topic_confidence": "medium"
   },
   {
     "id": "home-073367",
@@ -3149,7 +3541,9 @@
     "answer": "B",
     "explanation": "A person with a desk job is sedentary and has low energy needs. Beans are high in protein and calories, which provide the high energy needed for physical labor, but are unnecessary in large amounts for a secretary's diet.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "Food & Nutrition",
+    "topic_confidence": "high"
   },
   {
     "id": "home-073369",
@@ -3165,7 +3559,9 @@
     "answer": "A",
     "explanation": "The top-most shelf is typically the coolest part of the refrigerator. This is because cold air sinks, and the cooling elements (coils) are often located near the top of the unit, making the air there initially colder before it circulates downward.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "General",
+    "topic_confidence": "none"
   },
   {
     "id": "home-073371",
@@ -3181,7 +3577,9 @@
     "answer": "C",
     "explanation": "Hair is not a sense organ. While it provides protection and aids in sensation (e.g., feeling touch or vibrations), it does not detect specific sensory information.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "General",
+    "topic_confidence": "none"
   },
   {
     "id": "home-073372",
@@ -3197,6 +3595,8 @@
     "answer": "C",
     "explanation": "Hair that is not washed regularly and not properly cared for may become infected with fungi, bacteria, or parasites, leading to conditions like dandruff, itchiness, or even hair loss.",
     "source": "myschool.ng",
-    "exam_type": "JAMB UTME"
+    "exam_type": "JAMB UTME",
+    "topic": "General",
+    "topic_confidence": "none"
   }
 ]

@@ -35,6 +35,7 @@ function resolveSubject(raw) {
 const questionHandler = wrap(async (req, res) => {
   const subject = resolveSubject(req.query.subject || 'Biology');
   const year = req.query.year ? String(req.query.year) : null;
+  const topic = req.query.topic ? String(req.query.topic) : null;
 
   // Exam-safe by default: the answer is withheld unless explicitly asked for.
   // The website's practice screen opts in (?answer=true) so it can mark the
@@ -80,7 +81,7 @@ const questionHandler = wrap(async (req, res) => {
   let seenCount = 0;
 
   if (wantRandom) {
-    picked.question = questions.randomQuestion(subject, { year });
+    picked.question = questions.randomQuestion(subject, { year, topic });
   } else {
     // A signed-in student never sees the same question twice until they have
     // worked through the whole subject — the same behaviour as a paper past-
@@ -106,8 +107,8 @@ const questionHandler = wrap(async (req, res) => {
       // Never let history lookup break practice — fall through to a plain pick.
       seenIds = [];
     }
-    picked = questions.pickForStudent(subject, seenIds, { year });
-    if (!picked.question) picked.question = questions.randomQuestion(subject, { year });
+    picked = questions.pickForStudent(subject, seenIds, { year, topic });
+    if (!picked.question) picked.question = questions.randomQuestion(subject, { year, topic });
   }
 
   const q = picked.question;
@@ -193,6 +194,20 @@ router.get(
       })),
       byGroup: groups,
     });
+  })
+);
+
+/**
+ * GET /topics?subject=Biology → every topic in the subject with a count.
+ * This is what makes "Topic by Topic" possible: without it a candidate
+ * revising photosynthesis reads 598 Biology questions to find the eleven.
+ */
+router.get(
+  '/topics',
+  wrap(async (req, res) => {
+    const subject = resolveSubject(req.query.subject || 'Biology');
+    const { topics, total } = questions.getTopics(subject);
+    res.json({ ok: true, subject, total, topics });
   })
 );
 

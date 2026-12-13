@@ -38,10 +38,13 @@ function QuestionCard({
   q,
   index,
   locked,
+  onGraded,
 }: {
   q: ApiQuestion;
   index: number;
   locked: "capped" | "anonymous" | null;
+  /** Fires once per question with whether the first pick was right. */
+  onGraded?: (correct: boolean) => void;
 }) {
   const [revealed, setRevealed] = useState(false);
   const [picked, setPicked] = useState<string | null>(null);
@@ -76,7 +79,10 @@ function QuestionCard({
             return (
               <li key={l}>
                 <button
-                  onClick={() => setPicked(l)}
+                  onClick={() => {
+                    if (picked === null && !capped) onGraded?.(l === q.answer);
+                    setPicked(l);
+                  }}
                   className={cn(
                     "flex w-full items-start gap-2.5 rounded-[8px] border px-3.5 py-2.5 text-left text-[14.5px] leading-[1.6] transition-all",
                     isKey
@@ -172,6 +178,18 @@ function BankInner({ offlineHint }: { offlineHint?: boolean }) {
   //   null        — the key came back; practice as normal.
   const [locked, setLocked] = useState<"capped" | "anonymous" | null>(null);
   const [query, setQuery] = useState("");
+  /* Topics. myschool lets a candidate revise one syllabus area at a time; ours
+   * only offered subject + year, so revising photosynthesis meant reading 598
+   * Biology questions. */
+  const [topics, setTopics] = useState<{ name: string; questions: number }[]>([]);
+  /* A practice session you cannot end is not a practice session. myschool lets
+   * a candidate finish and see a score; ours only offered "next question",
+   * forever, with no record of how you did. */
+  const [session, setSession] = useState<{ answered: number; correct: number }>({
+    answered: 0,
+    correct: 0,
+  });
+  const [topic, setTopic] = useState<string>("");
 
   useEffect(() => {
     bank
@@ -188,10 +206,16 @@ function BankInner({ offlineHint }: { offlineHint?: boolean }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const draw = async (subj = subject, yr = year) => {
+  const draw = async (subj = subject, yr = year, tp = topic) => {
     setLoadingQ(true);
     try {
-      const res = await bank.question({ subject: subj, year: yr || undefined, answer: true, random: true });
+      const res = await bank.question({
+        subject: subj,
+        year: yr || undefined,
+        topic: tp || undefined,
+        answer: true,
+        random: true,
+      });
       setQ(res.question);
       setLocked(res.locked ?? (res.question.answer ? null : "capped"));
       setHistory((h) => [res.question, ...h].slice(0, 6));
@@ -204,7 +228,13 @@ function BankInner({ offlineHint }: { offlineHint?: boolean }) {
 
   useEffect(() => {
     bank.years(subject).then((r) => setYears(r.years || [])).catch(() => setYears([]));
+    bank
+      .topics(subject)
+      .then((r) => setTopics(r.topics || []))
+      .catch(() => setTopics([]));
     setYear("");
+    setTopic("");
+    setSession({ answered: 0, correct: 0 });
   }, [subject]);
 
   useEffect(() => {
@@ -280,6 +310,7 @@ function BankInner({ offlineHint }: { offlineHint?: boolean }) {
           <div>
             <h2 className="text-[17px] font-semibold">
               {subject}
+              {topic && <span className="ml-2 text-[13px] font-normal text-muted">· {topic}</span>}
             </h2>
             <p className="mt-1 text-[12.5px] text-muted">
               Questions across all {catalogue.length || 25} subjects, each with
@@ -303,11 +334,73 @@ function BankInner({ offlineHint }: { offlineHint?: boolean }) {
                 </option>
               ))}
             </Select>
+            {session.answered > 0 && (
+              <div className="flex items-center gap-2 rounded-[7px] border border-line bg-surface-2 px-3 py-1.5">
+                <span className="label text-muted-warm">This session</span>
+                <span className="num text-[12.5px] font-semibold">
+                  {session.correct}/{session.answered}
+                </span>
+                <span className="num text-[11.5px] text-muted">
+                  {Math.round((session.correct / session.answered) * 100)}%
+                </span>
+                <button
+                  onClick={() => setSession({ answered: 0, correct: 0 })}
+                  className="ml-1 text-[11px] text-muted underline-offset-2 hover:text-text hover:underline"
+                >
+                  reset
+                </button>
+              </div>
+            )}
             <Button size="sm" onClick={() => draw()} loading={loadingQ}>
               Next question
             </Button>
           </div>
         </div>
+
+        {topics.length > 1 && (
+          <div className="mt-4">
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="label mr-1 text-muted-warm">Topic</span>
+              <button
+                onClick={() => {
+                  setTopic("");
+                  draw(subject, year, "");
+                }}
+                className={cn(
+                  "rounded-full border px-3 py-1 text-[12px] font-medium transition-all",
+                  !topic
+                    ? "border-electric bg-electric text-white"
+                    : "border-line bg-surface text-muted hover:border-line-strong hover:text-text"
+                )}
+              >
+                All
+              </button>
+              {topics.map((t) => {
+                const on = topic === t.name;
+                return (
+                  <button
+                    key={t.name}
+                    onClick={() => {
+                      setTopic(t.name);
+                      draw(subject, year, t.name);
+                    }}
+                    className={cn(
+                      "rounded-full border px-3 py-1 text-[12px] font-medium transition-all",
+                      on
+                        ? "border-electric bg-electric text-white"
+                        : "border-line bg-surface text-muted hover:border-line-strong hover:text-text"
+                    )}
+                  >
+                    {t.name}
+                    <span className={cn("num ml-1.5 text-[10.5px]", on ? "text-white/70" : "text-muted-warm")}>
+                      {t.questions}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
 
         {chosen && (
           <div className="mt-4 flex items-center gap-3">
@@ -345,7 +438,16 @@ function BankInner({ offlineHint }: { offlineHint?: boolean }) {
               }}
             />
           ) : q ? (
-            <QuestionCard key={q.id} q={q} index={0} locked={locked} />
+            <QuestionCard
+              key={q.id}
+              q={q}
+              index={0}
+              locked={locked}
+              onGraded={(ok) => setSession((v) => ({
+                answered: v.answered + 1,
+                correct: v.correct + (ok ? 1 : 0),
+              }))}
+            />
           ) : (
             <EmptyState
               icon={<BookOpenCheck className="h-5 w-5" />}

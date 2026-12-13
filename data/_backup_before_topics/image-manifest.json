@@ -1,0 +1,2396 @@
+{
+  "cleaned": 243,
+  "failed": 111,
+  "rewritten_refs": 0,
+  "note": "myschool.ng watermarks removed; images now served from /img/q/",
+  "images": {
+    "https://myschool.ng/storage/classroom/0CfjaNms40h8oE6oAhz3rzIyXO6ZOesEyTj4DhEV.png": {
+      "local": "/img/q/00f41d56182005c995cf.jpg",
+      "mode": "photo",
+      "w": 800,
+      "h": 336,
+      "bytes": 18523,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/0HqeHTW1CKqpKSjDtSl6Ie1M6qopMjuONhioBHwp.png": {
+      "local": "/img/q/adf65ad4be32d412b7eb.jpg",
+      "mode": "photo",
+      "w": 700,
+      "h": 484,
+      "bytes": 14872,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/0XqAEEUjDI7GFXbv8Ut2MsBHn9BbMBcQAD72XcFb.png": {
+      "local": "/img/q/4e2d3dcf8150c586928b.jpg",
+      "mode": "photo",
+      "w": 728,
+      "h": 100,
+      "bytes": 9063,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/0ZRTo7hb4wPxPnHaJ6SGqvldXzeJca4DFn1Yw6xO.jpeg": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/0plrv4xW3wwFKfaxT7jFc2JGEk5FdkD7mrP0f7eg.png": {
+      "local": "/img/q/788bb8ccc2a86b74a527.png",
+      "mode": "lineart",
+      "w": 775,
+      "h": 305,
+      "bytes": 1638,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/10177959379_12650341_1006120236119310_699351736_n.jpg": {
+      "local": "/img/q/305138eeffda60f4b225.png",
+      "mode": "lineart",
+      "w": 598,
+      "h": 459,
+      "bytes": 7944,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/10847944560_math200632.jpg": {
+      "local": "/img/q/d1d476abb111b0156e95.png",
+      "mode": "lineart",
+      "w": 298,
+      "h": 246,
+      "bytes": 2155,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/10862098312_math201030.jpg": {
+      "local": "/img/q/b0861042d530a0c44fe3.png",
+      "mode": "lineart",
+      "w": 454,
+      "h": 391,
+      "bytes": 2727,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/12171316122_chem 2008 41.png": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/12203227674_math20068.jpg": {
+      "local": "/img/q/0c690a72d252b7843a7f.png",
+      "mode": "lineart",
+      "w": 258,
+      "h": 246,
+      "bytes": 1960,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/13559117210_math20066.jpg": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/1355997508_math200635.jpg": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/13564651310_math200741.jpg": {
+      "local": "/img/q/d467d836c764e3506788.png",
+      "mode": "lineart",
+      "w": 502,
+      "h": 214,
+      "bytes": 1774,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/1356599207_math200818.jpg": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/1356631219_math200831.jpg": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/13567385130_math200842.jpg": {
+      "local": "/img/q/1ab4dab28d794bbe40be.png",
+      "mode": "lineart",
+      "w": 590,
+      "h": 246,
+      "bytes": 1244,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/1357657709_math201012.jpg": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/13641559390_phy201034a.jpg": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/14915407155_math200621.jpg": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/14916908050_Math20071.jpg": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/14922921849_math200828.jpg": {
+      "local": "/img/q/8a2935f4448ff80be7b1.png",
+      "mode": "lineart",
+      "w": 188,
+      "h": 234,
+      "bytes": 664,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/14926060600_math200914.jpg": {
+      "local": "/img/q/73346953d21fc7d9a492.png",
+      "mode": "lineart",
+      "w": 562,
+      "h": 245,
+      "bytes": 1204,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/15005233331_phy200926.jpg": {
+      "local": "/img/q/370860f18e3a12115146.png",
+      "mode": "lineart",
+      "w": 590,
+      "h": 305,
+      "bytes": 2578,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/15005318856_phy20108a.jpg": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/16231830192_chem200940.gif": {
+      "local": "/img/q/db131080cba2f2ea7ac4.png",
+      "mode": "lineart",
+      "w": 315,
+      "h": 143,
+      "bytes": 779,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/16272170808_math200639.jpg": {
+      "local": "/img/q/9b1e02b89f8ccb159094.png",
+      "mode": "lineart",
+      "w": 429,
+      "h": 246,
+      "bytes": 1954,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/16277589168_math200745.jpg": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/16367684100_phy20088.jpg": {
+      "local": "/img/q/c5a221b563cfa93793d9.png",
+      "mode": "lineart",
+      "w": 562,
+      "h": 134,
+      "bytes": 701,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/16370417304_phy201037a.jpg": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/16370431332_phy20112.jpg": {
+      "local": "/img/q/2f27d147073bcc8f9f1a.png",
+      "mode": "lineart",
+      "w": 362,
+      "h": 282,
+      "bytes": 491,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/16b2RocX0KMao6ojZdltT3kBGygj5kx5fKcQIKsv.png": {
+      "local": "/img/q/b6cecbd7c52c61f1aa56.png",
+      "mode": "lineart",
+      "w": 654,
+      "h": 594,
+      "bytes": 6157,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/17580954326_chem200927.png": {
+      "local": "/img/q/1dbb488e0215dd705b00.png",
+      "mode": "lineart",
+      "w": 518,
+      "h": 327,
+      "bytes": 2462,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/17628106093_math200636b.jpg": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/17731695150_phy200814.jpg": {
+      "local": "/img/q/c30c03923971e28ccf3a.png",
+      "mode": "lineart",
+      "w": 139,
+      "h": 336,
+      "bytes": 1377,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/17733488513_phy200940.jpg": {
+      "local": "/img/q/067d61f3775d151600b2.png",
+      "mode": "lineart",
+      "w": 502,
+      "h": 251,
+      "bytes": 776,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/17734599181_phy201038.jpg": {
+      "local": "/img/q/971533cfdb8a42470018.png",
+      "mode": "lineart",
+      "w": 356,
+      "h": 296,
+      "bytes": 1385,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/18509764793_tree.png": {
+      "local": "/img/q/e684bb1f167c134584e9.png",
+      "mode": "lineart",
+      "w": 394,
+      "h": 436,
+      "bytes": 2737,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/18933790120_bio19881.png": {
+      "local": "/img/q/7a11c864f97c27ee8d6f.png",
+      "mode": "lineart",
+      "w": 597,
+      "h": 312,
+      "bytes": 5176,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/18937174774_bio19908 and 9.gif": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/18982773964_math20067.jpg": {
+      "local": "/img/q/61310750278162c56660.png",
+      "mode": "lineart",
+      "w": 582,
+      "h": 124,
+      "bytes": 1116,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/18983884220_math200631b.jpg": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/18985210468_math20073.jpg": {
+      "local": "/img/q/aeee4a86f488d6b793ac.png",
+      "mode": "lineart",
+      "w": 573,
+      "h": 246,
+      "bytes": 1520,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/18992798384_math200827jpg.jpg": {
+      "local": "/img/q/7fceffe90d3ede90744f.png",
+      "mode": "lineart",
+      "w": 253,
+      "h": 246,
+      "bytes": 1696,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/18999045548_math200928.jpg": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/18999625778_math200930.jpg": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/19098223536_phy201036.jpg": {
+      "local": "/img/q/a80097809324da2364d8.png",
+      "mode": "lineart",
+      "w": 588,
+      "h": 337,
+      "bytes": 2844,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/1ImYK0mW2LqcON9rrW1oybK9jlLcOdY2zwql7ltr.jpeg": {
+      "local": "/img/q/290ec5436a563b96f1fe.jpg",
+      "mode": "photo",
+      "w": 560,
+      "h": 408,
+      "bytes": 30940,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/1sLaaACJOOnmPc1z6UzC6ewpBmTG3ezyyH8Tl3AM.jpeg": {
+      "local": "/img/q/6cefcce7b54440fde8f3.jpg",
+      "mode": "photo",
+      "w": 678,
+      "h": 454,
+      "bytes": 13694,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/20362397190_math200943.jpg": {
+      "local": "/img/q/4a810c57273c2639967a.png",
+      "mode": "lineart",
+      "w": 450,
+      "h": 400,
+      "bytes": 3645,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/20363336025_math200947.jpg": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/20422277148_pa.jpg": {
+      "local": "/img/q/00e843b641aa2b426789.png",
+      "mode": "lineart",
+      "w": 540,
+      "h": 284,
+      "bytes": 2151,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/20461779795_phy20107.jpg": {
+      "local": "/img/q/1757a1685b2c11d9339c.png",
+      "mode": "lineart",
+      "w": 595,
+      "h": 187,
+      "bytes": 2754,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/21642502816_bio19908 and 9.gif": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/21643519840_Bio199042and43.gif": {
+      "local": "/img/q/98c6ca10a52cbaa22df6.png",
+      "mode": "lineart",
+      "w": 406,
+      "h": 208,
+      "bytes": 2188,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/21695345536_math200630.jpg": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/21696227744_math200639.jpg": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/21697893088_math20077.jpg": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/21706055296_math200827a.jpg": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/21707671872_math200834.jpg": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/21713155776_math200927.jpg": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/21722975424_maths201028.jpg": {
+      "local": "/img/q/b3511908d4381313bbf3.png",
+      "mode": "lineart",
+      "w": 541,
+      "h": 265,
+      "bytes": 2610,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/22995048334_chem200929.png": {
+      "local": "/img/q/e1dbf1faa4af89002ccd.png",
+      "mode": "lineart",
+      "w": 490,
+      "h": 313,
+      "bytes": 2279,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/22995509102_bio199030a.gif": {
+      "local": "/img/q/47190e3ed6c943d46783.png",
+      "mode": "lineart",
+      "w": 380,
+      "h": 328,
+      "bytes": 2556,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/23051191803_math200627.jpg": {
+      "local": "/img/q/4e8dff9a013315cb0d7e.png",
+      "mode": "lineart",
+      "w": 258,
+      "h": 200,
+      "bytes": 853,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/24343442046_bio19881.png": {
+      "local": "/img/q/1add3677f855a6c25764.png",
+      "mode": "lineart",
+      "w": 597,
+      "h": 312,
+      "bytes": 5176,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/24409556316_math20073a.jpg": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/24439729914_math201031a.jpg": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/25701655205_bio199038.gif": {
+      "local": "/img/q/994096fef5b776f96242.png",
+      "mode": "lineart",
+      "w": 254,
+      "h": 342,
+      "bytes": 2070,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/25764155059_math200636.jpg": {
+      "local": "/img/q/f5b6a39a873b2872f312.png",
+      "mode": "lineart",
+      "w": 498,
+      "h": 230,
+      "bytes": 1099,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/25778609119_math200846.jpg": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/25781398509_math200916.jpg": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/25797722910_math201039.jpg": {
+      "local": "/img/q/46086df356d9954dc505.png",
+      "mode": "lineart",
+      "w": 514,
+      "h": 374,
+      "bytes": 2043,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/25919826239_phy201040.jpg": {
+      "local": "/img/q/a9c6be30cd16ae28f638.png",
+      "mode": "lineart",
+      "w": 575,
+      "h": 242,
+      "bytes": 2159,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/25920045917_phy201140.jpg": {
+      "local": "/img/q/fa45133ec510d0b6e84d.png",
+      "mode": "lineart",
+      "w": 310,
+      "h": 311,
+      "bytes": 1637,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/2712931908_math200746.jpg": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/2727953822_phy200823.jpg": {
+      "local": "/img/q/6c6f67881579016f3fb0.png",
+      "mode": "lineart",
+      "w": 520,
+      "h": 321,
+      "bytes": 1159,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/27279551640_phy200827.jpg": {
+      "local": "/img/q/203b8b0177e057a482b6.png",
+      "mode": "lineart",
+      "w": 534,
+      "h": 221,
+      "bytes": 1667,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/2728235260_phy20103a.jpg": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/2VhEn4hxdAysbBADAkNYXV36UmSjyeB7mu8YQeQI.png": {
+      "local": "/img/q/4906faeddbab16e987aa.png",
+      "mode": "lineart",
+      "w": 647,
+      "h": 418,
+      "bytes": 4304,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/2aIucRDBQZBXaXO9dINurPcRM8FxPIaKeXdxu2tt.jpeg": {
+      "local": "/img/q/31e59ab87c12adbddbe2.jpg",
+      "mode": "photo",
+      "w": 512,
+      "h": 412,
+      "bytes": 14746,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/31e6T5VbOGQMcD0kI5ij4gGiCi0pRWvctsG4fH35.png": {
+      "local": "/img/q/76c440ea47d84cc88b76.jpg",
+      "mode": "photo",
+      "w": 664,
+      "h": 674,
+      "bytes": 30756,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/3D7G4jH6WO7hGn4EA5eGp3l0CJl6pqZeuxkRN5Ob.png": {
+      "local": "/img/q/fbe524f521bbd91eb6d8.jpg",
+      "mode": "photo",
+      "w": 800,
+      "h": 118,
+      "bytes": 7856,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/3Qw6W0PjuqD57BbKtnUWdNtDZPq2C6CVvPkQ4wgx.png": {
+      "local": "/img/q/385cdc574325b1b01215.png",
+      "mode": "lineart",
+      "w": 786,
+      "h": 501,
+      "bytes": 13746,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/3dx6wRh7GDyd2cm94PJ1d7CUU9AjBiegmCqU0cpR.png": {
+      "local": "/img/q/8fa39546d8b82f64a7dd.jpg",
+      "mode": "photo",
+      "w": 412,
+      "h": 218,
+      "bytes": 5820,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/3f4aqwkQxGSVvLlHEfLyqsxrt01I8QWoGA5ZUfBV.png": {
+      "local": "/img/q/66bccfc42f6b8684f11e.png",
+      "mode": "lineart",
+      "w": 464,
+      "h": 376,
+      "bytes": 2029,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/3hMKLkc2QxGXqMhzaR6YRiWHD75GfVoMhnOzwubI.png": {
+      "local": "/img/q/83afcf10e6f5b09b0497.jpg",
+      "mode": "photo",
+      "w": 498,
+      "h": 564,
+      "bytes": 21824,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/4067719956_math20061.jpg": {
+      "local": "/img/q/ec4ac715272a59973714.png",
+      "mode": "lineart",
+      "w": 600,
+      "h": 219,
+      "bytes": 1164,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/4068270978_math20075.jpg": {
+      "local": "/img/q/d7727d1eef34f010e972.png",
+      "mode": "lineart",
+      "w": 261,
+      "h": 228,
+      "bytes": 2418,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/4069783479_math200810.jpg": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/4071349947_math200931.jpg": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/4091967714_phy200844.jpg": {
+      "local": "/img/q/e87e1fd00e3e07cce674.png",
+      "mode": "lineart",
+      "w": 564,
+      "h": 62,
+      "bytes": 913,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/4092609036_phy20114.jpg": {
+      "local": "/img/q/eb86711a4a18a321f519.png",
+      "mode": "lineart",
+      "w": 564,
+      "h": 187,
+      "bytes": 1834,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/4YWoHYyeB6vw4RjF2fSfbL8EuU9dbd6JuM6MyKn6.png": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/4daOSAFjMsnETKmF0285yPu1fUBkweXBp6NZZbCw.jpeg": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/4tlJWt8pAU6Ijy9wutqNbjHubEBbEAzIM2F3M9Ag.png": {
+      "local": "/img/q/2c0dff590f33f8d744fa.png",
+      "mode": "lineart",
+      "w": 476,
+      "h": 482,
+      "bytes": 3406,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/52ADKc462xkwbJ480qIlPXOIpjAmf2dTsIVk23vH.png": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/5410889904_bio19911&2.gif": {
+      "local": "/img/q/8c6b91ce94ebf1e5d30e.png",
+      "mode": "lineart",
+      "w": 485,
+      "h": 290,
+      "bytes": 3469,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/5456632140_phy201035a.jpg": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/5AgSVvT4PuTana3HC7zIlLbmk8VFKK7q6k3JQJye.png": {
+      "local": "/img/q/9fa2bfb698e942b4d761.jpg",
+      "mode": "photo",
+      "w": 508,
+      "h": 334,
+      "bytes": 12411,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/5QwKU2MEhUS9OCo6In4pbpaR1cBVz2x8wfPUy6c4.png": {
+      "local": "/img/q/0993c039422f4324e4ac.jpg",
+      "mode": "photo",
+      "w": 670,
+      "h": 652,
+      "bytes": 29854,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/5TpverHQqyvSnhnzPF7RUDOMCfSok7QOm4fOOFXS.jpeg": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/5Yx1rOzle3wT789MXB6RnnKzNd8cBYo9imAWeNw4.png": {
+      "local": "/img/q/ea5586a056d8c0233cdf.jpg",
+      "mode": "photo",
+      "w": 536,
+      "h": 800,
+      "bytes": 97916,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/5jM2dqdDuKSmTxUHXmKCweIZRzhuMglfMgpYk7QF.jpeg": {
+      "local": "/img/q/91801922c5e0813bef93.jpg",
+      "mode": "photo",
+      "w": 800,
+      "h": 96,
+      "bytes": 11724,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/5oH3Ch2HNGhjJ7D5i7AmfHeWdUtnBlZNzIi7dMhG.png": {
+      "local": "/img/q/75ce7708cf17405fcb05.jpg",
+      "mode": "photo",
+      "w": 556,
+      "h": 164,
+      "bytes": 6674,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/5p6pD30djBv9ICt9LR07iUiFNWGqbhOS2M9xuoLf.jpeg": {
+      "local": "/img/q/0af9269b34bc19b1d8f9.jpg",
+      "mode": "photo",
+      "w": 800,
+      "h": 646,
+      "bytes": 16153,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/6762068555_bio19881.png": {
+      "local": "/img/q/6f12cf158c1583fc215f.png",
+      "mode": "lineart",
+      "w": 597,
+      "h": 312,
+      "bytes": 5176,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/6820293435_phy20093.jpg": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/6aC3qS7VdVhWzkm79Op7uAB0xu79DvqqRs38zOMJ.jpeg": {
+      "local": "/img/q/8c48b88496e2f3b6eb1b.jpg",
+      "mode": "photo",
+      "w": 800,
+      "h": 396,
+      "bytes": 22686,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/6k8uswkfsZ7ib7MjGIHavte9zQ5QjvwbfBV1Zi3y.png": {
+      "local": "/img/q/10265622adada5a34493.jpg",
+      "mode": "photo",
+      "w": 288,
+      "h": 272,
+      "bytes": 6083,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/6qfjXT27BOiOP7uGGzT7PyzoSiuznjxJP84ewxst.png": {
+      "local": "/img/q/03b1354f163d63ae3579.png",
+      "mode": "lineart",
+      "w": 488,
+      "h": 173,
+      "bytes": 584,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/8135950380_math200631.jpg": {
+      "local": "/img/q/4298017bc91f1d0219cf.png",
+      "mode": "lineart",
+      "w": 382,
+      "h": 196,
+      "bytes": 1254,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/8135958426_math200632.jpg": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/8135977638_math200634.jpg": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/8138799072_math200750.jpg": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/8146629642_math201034.jpg": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/8184384432_phy200913.jpg": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/8184705780_phy20103.jpg": {
+      "local": "/img/q/dd6679f2acc1a4a38e3d.png",
+      "mode": "lineart",
+      "w": 525,
+      "h": 275,
+      "bytes": 1282,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/847zMAKl6AfRLfsxwMH2sg2mP1KSz7uU3x7RVQnd.png": {
+      "local": "/img/q/2742d7c8756911e6fa53.jpg",
+      "mode": "photo",
+      "w": 636,
+      "h": 294,
+      "bytes": 9283,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/8542969608_tree.png": {
+      "local": "/img/q/9a3e2d54e861c2bdde92.png",
+      "mode": "lineart",
+      "w": 394,
+      "h": 436,
+      "bytes": 2737,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/85rAb72GIJ0L5fnF4VoJiAOHDfIcNy2glkvsuuUB.png": {
+      "local": "/img/q/befae79e75acce9e5dfc.png",
+      "mode": "lineart",
+      "w": 783,
+      "h": 351,
+      "bytes": 4697,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/8KvpOVoOjFrxdsuvzBAhyuAQuVOwC1ePYUvk6aH7.png": {
+      "local": "/img/q/68f8351dab551b7111b7.png",
+      "mode": "lineart",
+      "w": 680,
+      "h": 629,
+      "bytes": 12527,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/8QoaAoSISXmCzVjRzamSVgtOBSJbUQVExvnwrnx0.png": {
+      "local": "/img/q/870a94624d87cee82132.jpg",
+      "mode": "photo",
+      "w": 800,
+      "h": 498,
+      "bytes": 26444,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/8VOag39NJLuEilLIKJmrvSd3MwIMHMq5h8C7PDLk.png": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/8Y7BjStqQdxFWDbogjMGJzW53qzfRI2WWdaUfN9U.png": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/8m7siNFQgpsF9Anxp5BT1swrfKtQBGwdGJfEN5ww.jpeg": {
+      "local": "/img/q/6f4a3738dc397fdef89f.png",
+      "mode": "lineart",
+      "w": 454,
+      "h": 412,
+      "bytes": 4001,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/8sR7NVLyJLCT4NqeHX0tt7kwxgzGgqBbBmz5WD43.png": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/9464983332_chem08 9.png": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/9491677559_math200628.jpg": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/9492635943_math20076.jpg": {
+      "local": "/img/q/d7c06aa7cfa7d0fd68a3.png",
+      "mode": "lineart",
+      "w": 540,
+      "h": 163,
+      "bytes": 986,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/9495255924_math200741a.jpg": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/9547921418_phy200839.jpg": {
+      "local": "/img/q/3960ad3e5fac26e52c13.png",
+      "mode": "lineart",
+      "w": 500,
+      "h": 282,
+      "bytes": 1059,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/9548787269_phy200915.jpg": {
+      "local": "/img/q/7024cf400c30787383eb.png",
+      "mode": "lineart",
+      "w": 453,
+      "h": 336,
+      "bytes": 1626,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/9NxhyDpTWDNvpn1TFoadSMIA7CVA07JIAYWTEKg3.png": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/9RZOf0P5ljgz6Ny7D076b7JA2c9cbpRWWKcmji76.jpeg": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/9eqV4rrJw2EapU9OfsjSF91eUc9omg7lNeCGkHRJ.png": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/9lKjgWjGaMr4T9DL0HwSbE5B2afkyspmH7WwOxsh.jpeg": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/AFQ55lqg6mKuuy7ROoGt1ygqPLqaL8039PgdwhLp.png": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/ALLS30zImJqRTKDyBKGQXxHujBZAoVA75LVPwVmI.png": {
+      "local": "/img/q/67c0b326214dedff8e18.jpg",
+      "mode": "photo",
+      "w": 800,
+      "h": 336,
+      "bytes": 14360,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/AVG3qECzMkFkQxAioIjOwxrcB2S2eV3g5vE75Zd1.png": {
+      "local": "/img/q/28d00e41f94d1f794274.jpg",
+      "mode": "photo",
+      "w": 800,
+      "h": 120,
+      "bytes": 9483,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/AmLOARBsqCvAUgZfWeTbqhCQOwcQWwMPI8V5NkgA.png": {
+      "local": "/img/q/44c09d4b753557ddd3ed.png",
+      "mode": "lineart",
+      "w": 720,
+      "h": 124,
+      "bytes": 2213,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/Aqd3xlKBgl1RMMt58odjB1Vfl4FpOD6GEuA0s08J.jpeg": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/Av006bOkhpEuaWZRJhN1qrD0oKEMjBSmaCOkv9tP.jpeg": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/B3MPHBeh2ykkcwgXzs5xl1z8cC6R0nV6j0SLK7cz.png": {
+      "local": "/img/q/f8e7f6c1cc56833183cc.jpg",
+      "mode": "photo",
+      "w": 550,
+      "h": 496,
+      "bytes": 25448,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/B92Ga8G8Bm3yRqFxOLX3HfdXvCZrYfrKtMy7t8Pn.png": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/BMMsIHGQTrb9eX0PBHKGGTDhIvukc9K9YLIIg5QL.png": {
+      "local": "/img/q/f6b1cbdd2f8de91f5989.jpg",
+      "mode": "photo",
+      "w": 472,
+      "h": 344,
+      "bytes": 14554,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/BNH6ec8I0BRy3WE82xjaWTl5pOelu3fruqTjqL2m.png": {
+      "local": "/img/q/6504c2caec7688476783.png",
+      "mode": "lineart",
+      "w": 783,
+      "h": 351,
+      "bytes": 4697,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/BUAzSRmN5JjpBfFdYJsii2ackrdg3FWi8UPNUUiG.jpeg": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/BrleVCCTR9vyYWrymiwk2FVS1vSuSdD4QKHv5SkC.png": {
+      "local": "/img/q/6719c86597cfc523f66b.jpg",
+      "mode": "photo",
+      "w": 500,
+      "h": 418,
+      "bytes": 15322,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/CC1Uk7MSIZrqQ34KY7bmIm9ChUFjuMYbdfcBa91H.png": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/CuhSVieJX6M1U3Jw4MguxYo9MR76CQV8fWppnyLI.png": {
+      "local": "/img/q/386b92f3863a43f08a7b.jpg",
+      "mode": "photo",
+      "w": 652,
+      "h": 438,
+      "bytes": 16036,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/CvnXmcVfQ6tTmynSBaNORnY5Njui0EMX7RKPnEEy.png": {
+      "local": "/img/q/4da12e95bd9edd1be3f6.jpg",
+      "mode": "photo",
+      "w": 420,
+      "h": 572,
+      "bytes": 16967,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/DAYlbdnSyXd1zOjihowDluJYbcFmcHg4BTO1eHb3.jpeg": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/DDqRXbtV9tNYbrUrPt2njdbn8avGYcPxLMtugL4K.png": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/DFVCbl5oR6lhje2PpZJ8q0mjAE5SvaBRNO6JMDAB.png": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/DMdlpdmaj3dLUBnPCLqXWrYIMwoXZASTJr3K5OfH.png": {
+      "local": "/img/q/a83bda69257258594c53.png",
+      "mode": "lineart",
+      "w": 396,
+      "h": 168,
+      "bytes": 1178,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/DTcIaSq7iXL1Dsa1aanT8L7rGzDhAX6SLe8ioWnA.png": {
+      "local": "/img/q/8ac038352262cbf50e6a.jpg",
+      "mode": "photo",
+      "w": 512,
+      "h": 638,
+      "bytes": 28692,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/DY5IwHUFqLN10SwOQI26zyQ9aiGAONxP3dbregOv.jpeg": {
+      "local": "/img/q/fb69f9195dee0c668c2a.png",
+      "mode": "lineart",
+      "w": 567,
+      "h": 266,
+      "bytes": 2121,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/Dm73PEAaqoQpYVpCymu0j4ahvEFYHBiJJPrIIlro.png": {
+      "local": "/img/q/bb52503550c25ebae332.jpg",
+      "mode": "photo",
+      "w": 626,
+      "h": 340,
+      "bytes": 12783,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/DottEs590ERmcaouhKNeUbf4wSTEgtAg9JdtRM1v.png": {
+      "local": "/img/q/aea25f4e55df06b2b319.png",
+      "mode": "lineart",
+      "w": 576,
+      "h": 374,
+      "bytes": 3927,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/E783MJIN033GeTWVzgqyQHT7SmJe8th882LD0zGO.png": {
+      "local": "/img/q/95a0e7faa82b2cc28954.png",
+      "mode": "lineart",
+      "w": 644,
+      "h": 368,
+      "bytes": 4009,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/EFvkph2zRnUUcI9kcO7mx9td08RHbSXCGFHa5hQY.png": {
+      "local": "/img/q/0523a37abab39661dd77.png",
+      "mode": "lineart",
+      "w": 662,
+      "h": 675,
+      "bytes": 7545,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/EgkSSs56LKmhXTOSnQuvwd2zNIGTuGhSiOrwmMvt.png": {
+      "local": "/img/q/08bb3ca32465891cce45.png",
+      "mode": "lineart",
+      "w": 460,
+      "h": 357,
+      "bytes": 1617,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/EkKLa5byYBjsBtkCgYo1cgfY3MY8sSfkDNE7NlZr.png": {
+      "local": "/img/q/e1f77bf32e1b483522a6.jpg",
+      "mode": "photo",
+      "w": 800,
+      "h": 84,
+      "bytes": 10922,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/Frc60rgdLliLTEIbXssLze1FCU8ev4jGK7z4flyo.png": {
+      "local": "/img/q/ef7c42381b21648c3172.png",
+      "mode": "lineart",
+      "w": 547,
+      "h": 408,
+      "bytes": 5717,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/G64aNMf7HmJVH7IAlEnlXCQClu9XRNk07B3f1UdQ.png": {
+      "local": "/img/q/22b411f44770b96f9cb1.jpg",
+      "mode": "photo",
+      "w": 800,
+      "h": 128,
+      "bytes": 12028,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/GpfPiQtI900YDIJyuICaCPpwf2EegceAbt0HeD9z.png": {
+      "local": "/img/q/b9fe64279cac32ab40bb.png",
+      "mode": "lineart",
+      "w": 654,
+      "h": 594,
+      "bytes": 6157,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/GsAEzddLOVukqHyRHcNJ5Vieq4qnf1Kg7lVomCMW.png": {
+      "local": "/img/q/1a31063d0b370fdec9ac.png",
+      "mode": "lineart",
+      "w": 673,
+      "h": 298,
+      "bytes": 1125,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/HzngxbA2hFJXtrjywoilatzVKzx04i0bdRdw5V2b.jpeg": {
+      "local": "/img/q/739b3301b8945674b7d9.jpg",
+      "mode": "photo",
+      "w": 456,
+      "h": 398,
+      "bytes": 10730,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/I21uf5czJ56LnfvO1QoEAYtWZD5SKoL24h1ePVcf.png": {
+      "local": "/img/q/179ec9bcc1578d4e07d8.png",
+      "mode": "lineart",
+      "w": 726,
+      "h": 132,
+      "bytes": 1746,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/I5npx5qjrEeTaAsdFyCSMJ3Qm1cqmhQF1SjYHbWc.jpeg": {
+      "local": "/img/q/f2e0ee4a3a084505da61.png",
+      "mode": "lineart",
+      "w": 580,
+      "h": 278,
+      "bytes": 2867,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/IIBP0T6fOMaYMH6RUKSL3l4er61fqCxFkCHmpDJT.jpeg": {
+      "local": "/img/q/2b5d1a29fcc4cf1a807c.png",
+      "mode": "lineart",
+      "w": 570,
+      "h": 544,
+      "bytes": 6580,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/ILylAYxBEBJR8DgPu3zDC6yH21sDZ83rXyyhrMby.png": {
+      "local": "/img/q/5bd8ef634698c5dc99f7.jpg",
+      "mode": "photo",
+      "w": 800,
+      "h": 464,
+      "bytes": 23016,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/IPmqTVgzTjalOhAs4EymeNRrBAp32sEs2iR9khaV.png": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/Iuhey0GCjXjwlCPaV7wQEkWelw2GdZNRmwIZf3dq.png": {
+      "local": "/img/q/2c0c7f8dd8c2aed2ea83.png",
+      "mode": "lineart",
+      "w": 422,
+      "h": 210,
+      "bytes": 1462,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/J5lRy5quHQXSO4dhRxbNsBm2SxjSGPFTaOZoPfn7.jpeg": {
+      "local": "/img/q/dc43bfc725a0df1ae1dc.jpg",
+      "mode": "photo",
+      "w": 800,
+      "h": 618,
+      "bytes": 52388,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/JFKYLepSdSYWt6Ic8mDN8l52HumRxiUt5AW9MPAC.png": {
+      "local": "/img/q/b0297d297721df344646.jpg",
+      "mode": "photo",
+      "w": 632,
+      "h": 294,
+      "bytes": 16550,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/JKCn2HzwNRN2Nt7chTwkRJfCMIHJ06Pb8N4uWpAo.png": {
+      "local": "/img/q/5843c2b295b0dbc14d88.png",
+      "mode": "lineart",
+      "w": 682,
+      "h": 714,
+      "bytes": 3528,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/JTVQPJQMmiEbTmXEkovMQKJ58gcIX1gQQWkmkte7.jpeg": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/JtxuAkHioPrWOAIn44Z4kShSjjK3uiDNpFaB8EHH.png": {
+      "local": "/img/q/8776f3f38f1e16ea7424.jpg",
+      "mode": "photo",
+      "w": 790,
+      "h": 586,
+      "bytes": 19794,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/KKjkSE2g84UjOorrok3YPsQVsa4MygTJKqZYVB26.jpeg": {
+      "local": "/img/q/7fe06ddc86602b1e2ca0.jpg",
+      "mode": "photo",
+      "w": 800,
+      "h": 638,
+      "bytes": 26536,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/KP7II0T9r2TqCnieMlyW8IodEdEQW4aN5ai6nJ3W.png": {
+      "local": "/img/q/a8fb7942d7bdf8fa72b3.jpg",
+      "mode": "photo",
+      "w": 718,
+      "h": 278,
+      "bytes": 7581,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/KWpabYKTAxvSiXIcMmdE6VLJ2LnCMUtOHCPiT2kj.png": {
+      "local": "/img/q/a9517d9213f0e3c39e90.jpg",
+      "mode": "photo",
+      "w": 758,
+      "h": 714,
+      "bytes": 31868,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/KsctAvbyqTx1Cv6EQdmJNb5iNrOlGEESsKtfV7j2.png": {
+      "local": "/img/q/de34340b67a940150a45.png",
+      "mode": "lineart",
+      "w": 705,
+      "h": 493,
+      "bytes": 2863,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/Ku9VTtRKMeUoxSJBQAS28zFR2xogr1f2nyfwftQU.png": {
+      "local": "/img/q/c6de26823c77ea9a9a0a.jpg",
+      "mode": "photo",
+      "w": 624,
+      "h": 302,
+      "bytes": 9713,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/KxaIT5zhLZwqsQLSDLbxC1ERGsnDxo0JKpBuiiV8.png": {
+      "local": "/img/q/e779722aa94ce6c337e7.png",
+      "mode": "lineart",
+      "w": 654,
+      "h": 594,
+      "bytes": 6157,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/L2YW2MNduRzWVRVeR0JdexOiqtYrjDhbKWvpH88v.jpeg": {
+      "local": "/img/q/ce67dcda72979e8fb841.png",
+      "mode": "lineart",
+      "w": 757,
+      "h": 274,
+      "bytes": 2630,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/LaCeWRJYnQBX82aXXlOnTDziya6OnPH7ABRVozWB.png": {
+      "local": "/img/q/d8665090d869827dd97c.png",
+      "mode": "lineart",
+      "w": 760,
+      "h": 311,
+      "bytes": 3351,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/LgZHyZml1wF9auEVGuzUKvz48kG4HiQ4NNeTfnTx.jpeg": {
+      "local": "/img/q/6420c519cf3b4a2cb36c.jpg",
+      "mode": "photo",
+      "w": 782,
+      "h": 412,
+      "bytes": 61522,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/M1YVoiuBzjgsDPcKkc7rPMlDbS9VG8CiRR7QglEt.png": {
+      "local": "/img/q/a88ca96cba0874dc9465.png",
+      "mode": "lineart",
+      "w": 780,
+      "h": 296,
+      "bytes": 2464,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/M5MmrjUbwUKQyO8g11iUx9yVUx0qHESCYXUSQSt1.png": {
+      "local": "/img/q/88214cb68ca0ad5f0b12.jpg",
+      "mode": "photo",
+      "w": 436,
+      "h": 112,
+      "bytes": 4073,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/MJ4pHv48De7bnPI7GXSWwBCuvlPCDBdU8nbfTOl6.png": {
+      "local": "/img/q/a4698d507f9f7fc62a2c.png",
+      "mode": "lineart",
+      "w": 368,
+      "h": 194,
+      "bytes": 1392,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/MTXU2CpguFZAMcxjFrJKfL1ZqWshfdqFdO8WOjwQ.jpeg": {
+      "local": "/img/q/197ee815237d3829ad9f.jpg",
+      "mode": "photo",
+      "w": 800,
+      "h": 264,
+      "bytes": 21221,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/MXLV3WfWCSO4vcymV5rLTXDF1rBorhHtEzwwhofc.png": {
+      "local": "/img/q/f00dba5f2ec7e4d29083.png",
+      "mode": "lineart",
+      "w": 576,
+      "h": 410,
+      "bytes": 2249,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/MjuWSz5ImzxjsV5gZ26Eb9HiIWb9rne17gbaavYd.png": {
+      "local": "/img/q/cb48d21b2fc9d5f5b153.png",
+      "mode": "lineart",
+      "w": 776,
+      "h": 162,
+      "bytes": 2335,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/MmLSheQORKL5ExryMvAJZFfj59EIhEsqQJQTdNMN.png": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/MoDFQu4BqOYBLDPpuTSaZIZiapRQ5CGrWnBqcOz1.png": {
+      "local": "/img/q/6a3927d7faaaa4c7714a.jpg",
+      "mode": "photo",
+      "w": 596,
+      "h": 484,
+      "bytes": 24820,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/N3NBvB9P7V0d4QT1bibIFBgWiiYQySnXKlcmOYab.jpeg": {
+      "local": "/img/q/609ac5e2a271bb79f413.jpg",
+      "mode": "photo",
+      "w": 800,
+      "h": 264,
+      "bytes": 21221,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/NAOuwQnbKhCOHJxkPHRRJU2Bubli4te1dVqWUWfk.jpeg": {
+      "local": "/img/q/feb293954ccae8ee25e9.jpg",
+      "mode": "photo",
+      "w": 516,
+      "h": 412,
+      "bytes": 18249,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/NLTSeAQsiEdq7kdLV8JsIanlEitBHNSYzrE5t6uq.png": {
+      "local": "/img/q/754ed6960a184bf11446.png",
+      "mode": "lineart",
+      "w": 705,
+      "h": 192,
+      "bytes": 2602,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/NdYkqLFIYjPXvWMm3JNJJstGNctCogPaEBtUDaKW.jpeg": {
+      "local": "/img/q/4b58436536f7e0e38c40.jpg",
+      "mode": "photo",
+      "w": 436,
+      "h": 412,
+      "bytes": 18548,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/OqnCw7Fx1d8VjS4sysqUjSfEeMf66iTSEUgwIPBN.png": {
+      "local": "/img/q/8a9b4c6b7dfc505efe97.png",
+      "mode": "lineart",
+      "w": 637,
+      "h": 534,
+      "bytes": 4961,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/PTYqQJW5qzZFs9jXiwLhK3TR8O7zxqmbUrnKw5NK.jpeg": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/PpP7VygEGHeLAS9n5YR0E3OSwFcErVQ8McWSor2G.png": {
+      "local": "/img/q/a510182ad5dfbe15207c.png",
+      "mode": "lineart",
+      "w": 543,
+      "h": 115,
+      "bytes": 1360,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/QNKZdOPAcPwD1vZxII3Xb9iibSedjK5YJ9Aq1hGX.png": {
+      "local": "/img/q/881fda408bd86aa5d793.png",
+      "mode": "lineart",
+      "w": 786,
+      "h": 501,
+      "bytes": 13746,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/QSgVfh882HdCaV4oCjfS29SlQubqB2OjPmJwkzQc.png": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/Qvtx4fWKxvooXUyOYd3tqIdasCCzeZ3mzSuVrBes.jpeg": {
+      "local": "/img/q/477521aaeeb6b7e4fd37.jpg",
+      "mode": "photo",
+      "w": 592,
+      "h": 402,
+      "bytes": 16349,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/RRITsxZs4MWnkUk68xSaG1hAcEQ9XeUzAOmSktYI.png": {
+      "local": "/img/q/fbc8203da1bcf6b04148.png",
+      "mode": "lineart",
+      "w": 104,
+      "h": 100,
+      "bytes": 367,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/RSOH8zRASiPmySxjCDWPsPundpczLgOrFIjpmW4z.jpeg": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/RWaj6nyVntjhlIVdX5C5ygMsHos2lCQYa1VCyvw8.png": {
+      "local": "/img/q/6e4d46785cb46bae5a09.jpg",
+      "mode": "photo",
+      "w": 800,
+      "h": 158,
+      "bytes": 12285,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/RXLmMceIuK19FIcXLVrArexJsnBHXq2Y5C7PIaBd.png": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/RYzF1W3iJxiuHMNIGLcwcLEgfwkMVo2jGHo7ehcl.png": {
+      "local": "/img/q/1ed57864d5e62d3a8098.jpg",
+      "mode": "photo",
+      "w": 462,
+      "h": 274,
+      "bytes": 12306,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/Rh8nhohN1DSB0ARJ5XXXM6jVTg2cwEYIGPHouD3f.jpeg": {
+      "local": "/img/q/d55ebb1885636ae34532.png",
+      "mode": "lineart",
+      "w": 454,
+      "h": 260,
+      "bytes": 1049,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/SYq9uQIDdyyLwX3vH536j0zFDKoL8jCJkym0K0Vy.jpeg": {
+      "local": "/img/q/3c2ae2fd4c0103366638.png",
+      "mode": "lineart",
+      "w": 600,
+      "h": 378,
+      "bytes": 3719,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/T2Zb3aa9TxlLCwSzRvDF8gHGe6O2HPCcW7SJnO6T.png": {
+      "local": "/img/q/45db8ca9568775bc7c1d.jpg",
+      "mode": "photo",
+      "w": 416,
+      "h": 320,
+      "bytes": 7632,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/TU9ZBoobkKF9JlbXs73a9L5D4eGVY1kkUUVhqh7H.jpeg": {
+      "local": "/img/q/391fb0a99880e085d4a5.jpg",
+      "mode": "photo",
+      "w": 800,
+      "h": 506,
+      "bytes": 22014,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/TZKt5Cep8OdRGSykckKMu9i7ROFZBTQQqg9Cobj7.png": {
+      "local": "/img/q/3f499caee268a95ad203.png",
+      "mode": "lineart",
+      "w": 678,
+      "h": 262,
+      "bytes": 1751,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/TlrMuFZmOxdApvXNLbeGJGyF2wqvNwvKimJUBGiQ.png": {
+      "local": "/img/q/962f2b8c3c454ba91874.png",
+      "mode": "lineart",
+      "w": 505,
+      "h": 244,
+      "bytes": 1042,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/TnA2YnKBeC1nDUvbprmQKIAtm9ktvxTxbhKrDXcB.jpeg": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/Tpxv7MwjFjgwxoPtdYr2xHa4vV8OZDeyc3goefQQ.jpeg": {
+      "local": "/img/q/95febd4318c3e7d809d2.jpg",
+      "mode": "photo",
+      "w": 800,
+      "h": 356,
+      "bytes": 18069,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/Tv50tEuiVspBni66n9JVFARIaGIEwvqsXqdXmj9h.png": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/U6honKaxgiXrrM0GgU9TZkaxfpg7EwaeRXhUTRQt.png": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/UXC7blVYfQCgp6FXD9KF0Ggnfj63SnKAbE1fHzXL.jpeg": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/Uc07fBz6cnNEYbjRk4PG630LkBcGNMQGODVAeME4.jpeg": {
+      "local": "/img/q/1c21f919ff01f16e75d5.jpg",
+      "mode": "photo",
+      "w": 800,
+      "h": 556,
+      "bytes": 20369,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/V2D2NXWJ8LTIneWDsozbHVFSqE6Twa98AU8GINK9.png": {
+      "local": "/img/q/13a5735a64ad43e483e6.png",
+      "mode": "lineart",
+      "w": 684,
+      "h": 146,
+      "bytes": 1858,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/VHsttMSUqFAUdE2b59vbZKRqlWlgWkZ7mE3aWcKv.jpeg": {
+      "local": "/img/q/fba059442229397de795.jpg",
+      "mode": "photo",
+      "w": 438,
+      "h": 412,
+      "bytes": 13084,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/VZS2B12A2okYfmXjUS6n4svtPJV4c1kloye9Qzoo.png": {
+      "local": "/img/q/dbf4b09ef5a5b38d543f.jpg",
+      "mode": "photo",
+      "w": 392,
+      "h": 414,
+      "bytes": 19364,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/Ve4SOQBCenAdlTWib46BhC48831x1IFBcdI4NfMk.png": {
+      "local": "/img/q/ac78d418f2f2fb6560d3.png",
+      "mode": "lineart",
+      "w": 578,
+      "h": 590,
+      "bytes": 2175,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/VvVkinvXC1MeomdpxOBZr3jbrjrFndz0kAQW8WaI.png": {
+      "local": "/img/q/ed9db8476eeecf716b34.jpg",
+      "mode": "photo",
+      "w": 502,
+      "h": 462,
+      "bytes": 17787,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/WFUlwyLwHojXbgTNxDzlvCh2XoUZYuWJVOAE8xPj.png": {
+      "local": "/img/q/8a6c26f4611f57e66f32.jpg",
+      "mode": "photo",
+      "w": 800,
+      "h": 278,
+      "bytes": 14596,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/WJ8KJBaCMOFFrKTG7WxohKX9OuAH53VeRGYgJTKW.png": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/WMXIaeLBDT5fADriYAKrCrH4KVPzJE7sIrpzF89I.jpeg": {
+      "local": "/img/q/8352d854d4c94a446d7a.jpg",
+      "mode": "photo",
+      "w": 690,
+      "h": 412,
+      "bytes": 23106,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/WZZidg4Lu3U3q6TyeWnQySRMwGDw3WO7mOKjP9Z8.png": {
+      "local": "/img/q/ab4ce0796ec63ccf1480.png",
+      "mode": "lineart",
+      "w": 530,
+      "h": 386,
+      "bytes": 982,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/WfcHosBCJkzIlSYEM6wiJa0z26vStONMPY51rxCA.png": {
+      "local": "/img/q/c22a8f64bf8f52eb47be.png",
+      "mode": "lineart",
+      "w": 367,
+      "h": 216,
+      "bytes": 1022,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/XOBMAeH9JZS4Y5LD0dtgJjzGmC1sGpvtj9FZPQR8.jpeg": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/XRcAUv11FlppEWf1cj8fArM532Ra0ZIe0GhE0Xop.png": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/Y3uquK5rvQU0E0XXh0VlLbDOAkhDjUAJpEiVzQyZ.png": {
+      "local": "/img/q/388af9ac5a19dbdebbcf.jpg",
+      "mode": "photo",
+      "w": 742,
+      "h": 298,
+      "bytes": 13191,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/YGpJldeLPouIgwLwpRSbkK1Q9aV2ycrWrjmQ9Ggj.jpeg": {
+      "local": "/img/q/17605f24a502c03a7b82.png",
+      "mode": "lineart",
+      "w": 338,
+      "h": 783,
+      "bytes": 4488,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/YYYQmqrgBMk1bF4xn2GnL9mUzT2JZao7fqH3RCQv.png": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/Yt34h0jeQ9T7YKh4e9cKwA9gcYO9RS4k10boXcbW.png": {
+      "local": "/img/q/8e68b9c420b805445790.jpg",
+      "mode": "photo",
+      "w": 800,
+      "h": 506,
+      "bytes": 23760,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/ZHVKfPba5LHQrJ0SPjPiFBnF1JNN3gpwdEBkL3wq.png": {
+      "local": "/img/q/8f1ba54189dcea9e4840.jpg",
+      "mode": "photo",
+      "w": 752,
+      "h": 504,
+      "bytes": 14667,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/ZMtKbRUYN5Pbj5Ivxeg1jHFV3M0nIQyUPRkl6cfb.jpeg": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/Zr7tiR8CYxONgdj4oO7ECjPUpnMncUqgOVrRI98J.jpeg": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/ZuIPdgCCbR09xB62LSh7F0wzPPTTrFCRBxHH3snA.png": {
+      "local": "/img/q/3a7c6d4463d4c1d64132.jpg",
+      "mode": "photo",
+      "w": 360,
+      "h": 228,
+      "bytes": 3659,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/aAx8n6dU1Jj6ddpLidKHlnogSGZaPTqoSqXzzTIR.png": {
+      "local": "/img/q/0d45f5fb0f22e301e6f3.jpg",
+      "mode": "photo",
+      "w": 314,
+      "h": 384,
+      "bytes": 10782,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/b8PiSoTjNFR1jy8y0ZDVHwGfLdh6lusw2LSsQntj.png": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/beezZpAx4ssVD5cIqH8I1Xp1xJdVj7ja6Dr6MXl3.png": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/bpZ1JnlFppW4Q2AiLWxVqlBQDWsMGMbdiKNft5BY.png": {
+      "local": "/img/q/2034353682188dda1747.jpg",
+      "mode": "photo",
+      "w": 800,
+      "h": 158,
+      "bytes": 9641,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/bruU1HwWcHDKT8RCv4SMRBl646fjv5yZGUFiS3c0.png": {
+      "local": "/img/q/b030f6d9c406847529e1.png",
+      "mode": "lineart",
+      "w": 414,
+      "h": 356,
+      "bytes": 2203,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/buDwD21gYIUOadmxiyzGtaaTbOLb28ra4pCCigsm.png": {
+      "local": "/img/q/eef488ed5a800299e7be.jpg",
+      "mode": "photo",
+      "w": 776,
+      "h": 580,
+      "bytes": 46657,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/bwA19eAmGmfKR9o2VVUPtnC7wcjL4x0pdIwTp0aS.png": {
+      "local": "/img/q/c710e81f574b38093cda.png",
+      "mode": "lineart",
+      "w": 769,
+      "h": 457,
+      "bytes": 2972,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/c0DmqdZioar6fq6veC3SBG8L3BJEWho4yiArDO8h.png": {
+      "local": "/img/q/9d6de8e18e660fd60fb9.jpg",
+      "mode": "photo",
+      "w": 392,
+      "h": 378,
+      "bytes": 19631,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/c87NoBgdFQsz5Bcj2pBm6keqs7NOiiULAfMGq3ke.png": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/cQ5mbtQdfDn5pVlVtNKJvKJuO4ZdxR8IErZsQldH.jpeg": {
+      "local": "/img/q/293651e01bf957ac831e.png",
+      "mode": "lineart",
+      "w": 600,
+      "h": 370,
+      "bytes": 3115,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/d386De6qPvenFwyL7qZkCNWDhaHClwnS8tWfWOkK.png": {
+      "local": "/img/q/3c43e5f9a31d2f0755f5.jpg",
+      "mode": "photo",
+      "w": 696,
+      "h": 394,
+      "bytes": 12506,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/d4zEWJmspnhs5Fo0EdpVhj4hJrqYuE5ZNrKEYyv6.png": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFcAAABhCAYAAACj6z3cAAABf0lEQVR4nO3XUWrDMBAGYd0fesFcRn0pRrg21CGj/aXOgF+9ux8h4NYNq1UvsHPigokLJi6YuGDigokLJi6YuGDigokLJi6YuGDigokLJi6YuGDigokLJi6YuGDigokLJi6YuGDigokLJi6YuGDigokLJi6YuGDigi2D21q7fJLL3u6nO9h05Mythv4Cmwqct9HQE1hxH/YUNw04a5tT4oKJCyYunLhwqwLnbHLRO38LSdBxuJ8ATcGOwaVRK5AjcGfDzgIux62CnQFcilsNSwOX4VaDbotbjSnuBsDTcasRxRX3zYEBkDNgexd3L9zes4DRO9G33w0NQKVhe//HHxFTbpwy5W74pqjHfVOnXS2wIepxW8nUU7uhHneVTj+1A+hYziZDK4OOZW7V+y+0FTDPrbHlookLJi6YuGDigokLJi6YuGDigokLJi6YuGDigokLJi6YuGDiUr2+xCUTF0xcMHHBxAUTF0xcMHHBQNwX9+pF8pcLJi6YuGDign0DzfCUYk98EEwAAAAASUVORK5CYII=": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/data:image/png;base64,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": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAM8AAABjCAYAAAA8X1TKAAANrklEQVR4nO2dOVBUTReGPxVECFFcAhMRIixFtAxVBCNLUVnUQFlLrRJEY1cMLUBNJFCgighkSwERQ0XHwDJA66MIERcycAE8X/K/5+9p753lMjMMM+9bdYK5c/suffu5c/r06Z5/JIn1588fP6OocPTPSl8ARa1WER6K8ijCE0MtLCzIwsKC/Pz5U37+/Cm/f//2s1+/fv1ldCnjV4QnhiI8iSXCE0MRnsQS4Ymhvn79Kl+/fpWWlhZpaWmR3t5e6e3tlfn5eZmfn5eHDx+qDQ0NydDQEOGJYxGeGIrwJJaiDs/S0pIsLS1pwzFdErgr2CfR9eXLF/ny5YtcvXpVrl69KllZWZKVlSW3b9+W27dvy5EjR9T6+/ulv78/aepmNYrwxFCEJ7EUdXgWFxdlcXFRiouLpbi4WB49eqQ2Nzcnc3NzSdNAEDDASyMtLU3S0tLk8uXLcvnyZb/gAfal2xa/IjwxFOFJLEUcHjxsQPPixQt58eKFpKamSmpqquzYsUMN7lsiwmPnzf3580fBQKi6sLBQCgsLpaOjQzo6OhxdWsITvyI8URLhSXxFHB6AgPBrY2OjNDY2yp07d/4yhGMBWqIKAACMjx8/ysePHzVgUF1dLdXV1Vpn8/PzClgivlgSRYQnBiI8iamIw4OOLhrKgQMH5MCBAxqmff78uRpCtCiTSDLdNbwc8NIoKSmRkpISaW9vl/b2dtm4caNs3LhR3bjCwkL58eOH/PjxIybwoP4XFhYS/kUWSRGeKInwJL6i5rbh4R8/flyOHz+un588eaIGly4RXRPc09LSkjbIW7duya1bt2R8fFzGx8f1BYN6wPbx8XGtr1gEDJzcRSq4CE+URHgSX4QnSiI8ia+Q4MGYw759+2Tfvn3y5s0bNZ/PJz6fT8dzxsbGZGxsTKanp2V6elr2798v+/fvl/T0dElPT9fxntTUVOnr65O+vr6/ykbC0K8aHR1VGxkZkZGREf0O5w3HBgYGZGBgQAYHB2VwcNDv+KOjo9LV1SVdXV2aOd3S0qL3iSxqfEYfCH2/WBnOe/fuXbl7965kZ2erYZu9D+z06dNy+vRpvzy82tpaqa2tlWPHjsmxY8d0e1lZmZSVlWk/7vDhw66GfaqqqqSqqkp27twpO3fu1DFBtJnPnz+rrfQYGOEhPITHo0KCBxeJSoFL4WRwUeB+ZGZmSmZmpt78hQsX1OAi2HlckTC4TE7bbHcKFs7xUQbuDlyyDx8+yIcPH/yOa9ejfQyn80dT9nWYIMCVDLVsoDpfzjUBXkQkAdenT5/UCA/hITwOx004eHADcDv6+vrk2bNn8uzZM3WFsH3Tpk2yadMmWb9+vaxfv17WrVsn69at8ys7PDwsw8PD6moFc99M98lpW6DtgQwPI1BZN7dwYmJCJiYmtNOPezLHTtwaG+Y42XlsTmY/i0gYoD116pSa27VE4/yBALThgXtnvqgJD+EhPIkMDxpBUVGRFBUV+WUJoKPc3Nwszc3NOkfFDhCgUZllTZDMwAFmUWI/hLZRke3t7dr57+npkZ6eHnn69Kk8ffpUO+ltbW3S1tam19Xc3KygFxQUSEFBgQINw7XCBXvw4IEattmGTjjcHmw3c/jsDvvNmzfl5s2b+tnt2E6GsnB9MSsV+XHV1dXa0CorK6WyslLBPnTokBw6dOivzvqWLVvULl68KBcvXtT7CdTJD2Y4H4518uRJOXnypG43DS/mhoYGaWho0ODU0aNH5ejRo5oHaM55IjyEh/AkAzz5+fmSn5/vOO8EFZSSkiIpKSka0kRoF5CZZdHZxvHxk23PuLTzrhYXF/UY+AlH8MFeE83chmxmwLJ27VpZu3atfkaOmdP6afY12tcKENBAkL9WUlKioVUcC3UBIAC3k6tnd8Lt+8JsXNOdcasbey04mBnEse/XSzDFvnb7mk0A7H1wfrwk8AIFkE51tFIiPISH8HhUSPCgAnEDGOzr7e3VRrNhwwY/g4v0+PFjefz4sbowcLdMQwXZn+3BzVA68jCUNd3EpqYmaWpqUvcMwQxcMxoQ9g8UtMDnmZkZmZmZUZdpampKpqam1H1NS0tTlxUuJ7bjRYPrwcDr4OCg4wtjcXHxr+32S8xsgPZnGyJ8Nl0+e59oDCOY14oXKO4HMNkuLdw7wkN4CE+ywIOLRafObPjofCM0baeemOk4qamp2mBSUlK00SIggLJ2wADbzTQRuxNuVzbOb6bO3LhxQ27cuCHXr1+X69ev6/EBOoIDoaTN2LNiEepFHaFeCgoKtAzqAPAAXhjgbmpqcpx5a6bL2Oc1O+pIxoULCaupqZGamhq9RtTD5s2b1eBqhpJSEyxQ4GbmvCUEoewADL5HGbQZwkN4CA/hITyEh/AEFPzfvXv3yt69e/18VlQ6xhvgwyIujygcGpLZX8I+eGAo65SX5maQW6THNABvL6Ie7NhOwj54kGjMZ8+elbNnz8q3b9/UUH/IEMaYyokTJ+TEiROaBxgozy7YdQSKdiEih/4MXhp4Dvfv31dzi8jFSjgf6hP9xYMHD8rBgwf9nudKi/AQHsLjUSHBg0oHCBjV7+np0Z9TjGa3trZKa2uruiJwwc6fPy/nz5/3yxLA3A24M3aULVA+mlsUzDbTbbty5YpcuXJFx1WC5by9fPlSze18OHZ3d7d0d3fLq1ev5NWrV35jRPYC7/Z4h52RHs4CHKG8YF6/fi2vX7/Wl5WdbwjXqaioKGhum5drsl9iTt/ZnwEP/nKF8BAewpOs8CDfyMxHQ4MAAMgtg4sHN6a+vl7q6+v9Rt4BI2YNunX+I2XmuUtKSoLub14L8sPwGWNCeCmgU477NY+D79B48aLB9/hsdqSXk1PmlrtmByqQf2gGNyJxPtwDni/qCgEK1GVjY6OOL507d07OnTun0OBYgBovacJDeAhPssGDynfKo0IYFBWF76f+N+IOd8DMo8rJyZGcnBwF0V5iNpAFc1WcythuoVtZe/TeHK238+5s18spLw5ZCMjXskf4YeHMag2nbuCm4gWHYQU0VKecwHBcL7f6s7MIAtWRndmAa7Nz25zqaKVEeAgP4fGokODBzWMlHKe8NIQU4RLBFcNPNYID5qAggEO2M1bkQSUj1Ivt//77rxpmYdq5X3aOlGn4Kw+EaN3K2A/f6c+m3BoXGoG5FhrggYuL+/OSN+aWt2bD7AS2DUgoZWGB6jVUcwLRDc579+7JvXv39JnBFTSvaaVFeAgP4fGosAZJ3717J+/evdPOf319vXb0KioqpKKiQv8iENvRgT5z5oycOXNGtm/froZ1vfBdeXm5lJeX62eUtfczv8N5URaGMua2PXv2yJ49e2T37t2ye/du1zL2emOFhYUa1l2zZk1Aw6CxmVWN88JtysjIkIyMDJ1PFOyYpm3btk22bdumx8rLy5O8vDy/lxKuFZ3s0tJSKS0tDVg3MOxr14W93alsJG3Xrl1+tnXrVtm6devqTc8hPISH8PxfhIfwEB6PCmuhdycf3LyZhYUF7evg4aLx2VOQR0dHdeQ72Kh6oD5AsDKmH41+GaJNGLWGoYEEWsTDnjptL2yCezOXhcXSw8iIjvZDx/2izoPJqY8TiWnYyzG7D2S3M8JDeKIiwhMbLRse3BwiS3AdAA8idIj0YGmhhoYGefv2rbx9+zYq8DiVRYQQ8MCtgfuEa8d2012yFwtxc+PM+Ur2NGvAgzqLlsKtI6eydjRspbWcNhAtER7C41iW8ATXsv/cCj+hGEu4du2aXLt2TRtMXV2d1NXVaS4T8rgqKyt1nkm4mcThyKxkt5F93AOW3YXrNeawoAiyxJEZbs/wRD6X6Q7CdcX4kr2MFbU6RXgID+VRy4YHDdMercfyt2hcaHROI/rR/Pl1cjHdOqWB/vLD7Ri2OY3Eu51vpd0OankiPISH8qiIwWM3EHuRPqflauNF8dYRpVaHCI8QHsqbIgaP/TkUizfF+/UFktMLzB5gdBsINc12WePtRRdPIjyG4v36AonwxF7LhoeKD5nwAA4MRiN4A8NwAga2zVSiS5cuyaVLlxhOD0GEJ0FEeGIvwpMgIjyxV1LBgwyDzs5O6ezs1IULJycnZXJyUnw+n/h8Pm04geT2/zhOU6tjIfN8uAYstIKF9DGFHTl3AAbLDw8NDel/ucbLIhvxLMJDeAiPRyUVPHBTkJeGBUiwRDAWIkHOWyDBnUFOH5bZff/+vbx//94vghVroeHjL1WQTY77wt+SACoszlJVVSWzs7MyOzu7qiOPsRLhITyEx6OSCh405u/fv8v3798lOztbsrOztQNtj484yd4Hi7hjjhAW51vJTArcJ2a/YpYroMLsV9y/uRBlJBZ6TxYRHsJDeDwqqeCxR80xrwhuXDjHQAO1l5K1/905WvOUAgnuGWbx2ostIsiRm5srubm5urBgR0fHirmaq1GEh/AQHo9KKnggAIDOsZcGE2wuUDy4bQiEYC6VHU7H7FjzLyA5KBq6CA/hITwelZTwRELxnCluz6VyW7Q9XhZMX60iPB5FeCjCQ1EeRXgoyqMID0V5FOGhKI8iPBTlUYSHojyK8FCURxEeivIowkNRHkV4KMqjCA9FeRThoSiPIjwU5VGEh6I8ivBQlEcRHoryKMJDUR5FeCjKowgPRXkU4aEojyI8FOVRhIeiPIrwUJRH/QeZwbmbzmDNKwAAAABJRU5ErkJggg==": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/e7S3PGl1tx92PIjuTHck9juItciQPwxCT7HAgCQV.png": {
+      "local": "/img/q/240af9021b817b191b9c.png",
+      "mode": "lineart",
+      "w": 750,
+      "h": 295,
+      "bytes": 1888,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/eAvDjWwAjyEh0FbCPSN1AilyuvBTBBnCpMfqroM3.jpeg": {
+      "local": "/img/q/881b69345e6e6cf0016e.jpg",
+      "mode": "photo",
+      "w": 800,
+      "h": 638,
+      "bytes": 26536,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/eMutiMEM3kTJ6rP7eTzl6NYRBvBKji6XTGsk30UM.png": {
+      "local": "/img/q/f5f24899a16395b2e8ec.png",
+      "mode": "lineart",
+      "w": 382,
+      "h": 200,
+      "bytes": 1347,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/eSWtIuLKoNrAY8XLP45mkQ1vAKnA6UBHAo2nII4E.png": {
+      "local": "/img/q/922c094ff30276c1e24e.jpg",
+      "mode": "photo",
+      "w": 550,
+      "h": 540,
+      "bytes": 12806,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/ec8abCMroXDVQz3D6TOjlGKxnL2wRkkOd9EIVNud.png": {
+      "local": "/img/q/59e05f9e6673a08668ab.jpg",
+      "mode": "photo",
+      "w": 656,
+      "h": 178,
+      "bytes": 5442,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/fHaGhE4qLwF3p2C0pwdQgqPc6ny1TFLUslamOXUK.png": {
+      "local": "/img/q/27127a8c36cf5491e33a.jpg",
+      "mode": "photo",
+      "w": 800,
+      "h": 176,
+      "bytes": 8795,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/fPKyPrRfExG0DQ15j7J8J0g1Z3jZPpDRLpBNhcGx.png": {
+      "local": "/img/q/46a63df0ec7a9ab234ec.png",
+      "mode": "lineart",
+      "w": 578,
+      "h": 336,
+      "bytes": 2703,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/fm6dg25hB9EtduaWu8y7CcReSM2XSPwfTpOb0wBX.png": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/fr744TadbaHhb7ZX8hnc0nAhGVqBDkxuRKHX3Zwu.png": {
+      "local": "/img/q/2fe786e960ae739c23b0.jpg",
+      "mode": "photo",
+      "w": 800,
+      "h": 116,
+      "bytes": 11661,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/g7dvnPa01WFXr7m16uPDVpuRt5lPWe7gHAdF52wr.png": {
+      "local": "/img/q/d2820c7929240652214b.png",
+      "mode": "lineart",
+      "w": 710,
+      "h": 153,
+      "bytes": 3279,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/gRXJ3QOkgnEDBIbqK54L1xwkq4t9ebfbukVQR1wk.jpeg": {
+      "local": "/img/q/5d90f0d3b958d4b56237.png",
+      "mode": "lineart",
+      "w": 598,
+      "h": 165,
+      "bytes": 2009,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/gWWvArxW5l6sxoKgUaCKK9EmwitMFsbamOA2oRiI.png": {
+      "local": "/img/q/2dff5fffc844091c4cac.jpg",
+      "mode": "photo",
+      "w": 780,
+      "h": 464,
+      "bytes": 32919,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/gXmkkYGaRzreX5PHKeVg7hQp8W4PgAlBlrRV10sy.jpeg": {
+      "local": "/img/q/266ffb95530db6f91a85.jpg",
+      "mode": "photo",
+      "w": 334,
+      "h": 412,
+      "bytes": 12951,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/gqNICwxXAJokklOc52GMCDM0dJ8JvQYkW6hB7zQg.jpeg": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/h1d4SdDMrc3GDVEjMJTJWc7F7DIrIkiQNKlbQ4zj.png": {
+      "local": "/img/q/c744109d1c7a40b3c75b.jpg",
+      "mode": "photo",
+      "w": 462,
+      "h": 344,
+      "bytes": 13747,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/h6fYJ8HwMutcPNiBV3C72OIoK4i7TZnU1qYfwNxh.jpeg": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/hdlQA7azX1cqSPDtYvmFh9XAidiaNqUp7Cxx0yD7.png": {
+      "local": "/img/q/3898cb0504aa29053d3c.jpg",
+      "mode": "photo",
+      "w": 318,
+      "h": 374,
+      "bytes": 13429,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/hiha09FMG4BWkgKvVj2aDfeSc1Bj0LPxexVMhiV4.png": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/hrZAJtLL5CehHAqwf7ZFGhR4kIC1yeAhvcPGMi2Y.jpeg": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/iGeGMbTKunMMLt2eaO7BpxC9Q73Hcjojqfmj8ygv.jpeg": {
+      "local": "/img/q/f8afc8991fbb43d026b7.jpg",
+      "mode": "photo",
+      "w": 640,
+      "h": 408,
+      "bytes": 22243,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/iPbQhzl7l8BqnnJ1gENKIQutSBOsvylFMgRtP548.png": {
+      "local": "/img/q/f9cef019f3ec03a82f5c.jpg",
+      "mode": "photo",
+      "w": 564,
+      "h": 430,
+      "bytes": 10550,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/j4cbJeLF3dUDz0wlJVVErER3ZwP1REDVJbnrcg4R.jpeg": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/j9JvCaKFZI3AdqlsJ8FYjBa4yZUfzeGnuWN8BuCw.jpeg": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/jXAxJMffM4XAjYtBeYuK4f15HcLUrhgoCCpqOHzR.png": {
+      "local": "/img/q/d01390125d43344268f9.png",
+      "mode": "lineart",
+      "w": 320,
+      "h": 150,
+      "bytes": 1829,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/jqs3HQZ9LPCntnmTsZsO0HBEEHiQ8ofREMek58iS.jpeg": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/kCAj5lyerKxkM0wrEDCZXyRYbzn595Sj6UldCwwa.png": {
+      "local": "/img/q/3f66aa556a456638c6e7.jpg",
+      "mode": "photo",
+      "w": 384,
+      "h": 414,
+      "bytes": 9662,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/kPvUriBmb25h4ccDvsZInHjPfzG4pfR7umd8qO3N.png": {
+      "local": "/img/q/0bb73fa90b88677fb96b.png",
+      "mode": "lineart",
+      "w": 736,
+      "h": 116,
+      "bytes": 1298,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/kc42GvqdISt79g8QkArVnnKSQI4YeeUtjfCjE4DD.png": {
+      "local": "/img/q/33a0684055ea57a2153e.jpg",
+      "mode": "photo",
+      "w": 170,
+      "h": 128,
+      "bytes": 2726,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/kcofwrg02uh6ocsAfB5Bv4X3wmZirTmI9dttOMrG.png": {
+      "local": "/img/q/04434574cb41c9184469.png",
+      "mode": "lineart",
+      "w": 644,
+      "h": 368,
+      "bytes": 4009,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/l5Tccvcrr0m5FtN2PCyHNZzomrwpNoHHLjVCuowB.png": {
+      "local": "/img/q/4c644e351dd2f1de6098.jpg",
+      "mode": "photo",
+      "w": 356,
+      "h": 222,
+      "bytes": 4491,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/l5Zn1vRUPHfjjmNPUKT5BlH19iqDOMuvgOna7eN6.png": {
+      "local": "/img/q/d644b1070c3d2b162646.png",
+      "mode": "lineart",
+      "w": 734,
+      "h": 121,
+      "bytes": 1823,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/l9oVGP5HZTjVzTaEclzFmFH5Fb8nG4FuDJIZZ5KN.png": {
+      "local": "/img/q/b8b67081e117295b71ed.png",
+      "mode": "lineart",
+      "w": 786,
+      "h": 501,
+      "bytes": 13746,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/lUWf8v5pP2w4z6AY59qJWE3dJ5K0csLlI1PC7RRa.png": {
+      "local": "/img/q/6d4050d30b25a364761f.png",
+      "mode": "lineart",
+      "w": 626,
+      "h": 544,
+      "bytes": 5242,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/lamvKPYmehk8sUXknC7qZQ0r0vjXQepkX5w4A7ur.png": {
+      "local": "/img/q/fcea8957ae6e1d0bc341.png",
+      "mode": "lineart",
+      "w": 723,
+      "h": 125,
+      "bytes": 2442,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/lk502iHbAF1SDF4NdGBY1WjIm7tXCICx2V5afhnc.jpeg": {
+      "local": "/img/q/e15c04383747b0a264fa.jpg",
+      "mode": "photo",
+      "w": 800,
+      "h": 618,
+      "bytes": 52388,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/mCvXaEiI8vAc2orNzSQVWs2ZthkWDljQdBSzBK2k.png": {
+      "local": "/img/q/b0944d6f28f360c98abc.png",
+      "mode": "lineart",
+      "w": 740,
+      "h": 181,
+      "bytes": 1949,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/mY0UzXWPsAhdE8mgUvZfDc0ceQS4FHeUPa0uVGTe.png": {
+      "local": "/img/q/9bd0da2045e23ed856cd.png",
+      "mode": "lineart",
+      "w": 791,
+      "h": 130,
+      "bytes": 1899,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/mgrjEQbd2XWagjzR8ln6irjIhOyIr973WUJexs4i.png": {
+      "local": "/img/q/dae7cedb8b37f89f83c7.png",
+      "mode": "lineart",
+      "w": 336,
+      "h": 436,
+      "bytes": 1122,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/nNYsGPnD1C6HuXnqW44rJBMKF9EV7rvfYDNDVTAb.png": {
+      "local": "/img/q/5a1572fd2c7a971a5e93.png",
+      "mode": "lineart",
+      "w": 785,
+      "h": 507,
+      "bytes": 12583,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/nSQFPHPsI9QzEYMyL4tJuIkEOtV9iH9V79BEcbg2.png": {
+      "local": "/img/q/dfb064ff82dda8eb1202.png",
+      "mode": "lineart",
+      "w": 700,
+      "h": 438,
+      "bytes": 5765,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/nUh8h0glVGKPuRTxcSMm32HMKzkuVftBSsfVuIvn.png": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/nUjMYKSBLMNfBkKQlUmPqQlPdeOcuUA2bUtMMIPj.png": {
+      "local": "/img/q/69c33990d968cd788cbd.png",
+      "mode": "lineart",
+      "w": 758,
+      "h": 163,
+      "bytes": 3384,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/oCZ9Bz3lIZ54odVNqc5PinvVA9jA1amePLepBe0Q.png": {
+      "local": "/img/q/58cc9bf71a76648d5206.jpg",
+      "mode": "photo",
+      "w": 402,
+      "h": 346,
+      "bytes": 13710,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/oI50DlwZN8y1Y9yEvoEayG1WKzu5FkzwWLl8Dlk5.png": {
+      "local": "/img/q/5e187543fbe21812a007.png",
+      "mode": "lineart",
+      "w": 793,
+      "h": 345,
+      "bytes": 1477,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/opWHC0fyVyZoSNe2uWmtLSW76f2VyiS9xKei85cF.png": {
+      "local": "/img/q/787709389163c2640f48.jpg",
+      "mode": "photo",
+      "w": 800,
+      "h": 534,
+      "bytes": 21199,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/p3lUWm27O8lo9d6SDvFDyCDdy7vO5sdRPtMNc8ZZ.png": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/p8Nlf37fEwrn8AGT2sUQnl8e4S80s7ApkhQuckqv.png": {
+      "local": "/img/q/9c128c5e187deeb02d44.png",
+      "mode": "lineart",
+      "w": 710,
+      "h": 153,
+      "bytes": 3279,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/p8e2fPmBN5KV0iBs3mEzF1bR5Oi5zwmgx7KM85KX.jpeg": {
+      "local": "/img/q/7915cfe3bf6323d000bd.jpg",
+      "mode": "photo",
+      "w": 798,
+      "h": 412,
+      "bytes": 24941,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/pGtiKvCqlRLc3rlFfkEpPnZLYxg9ljJcYxuCi279.png": {
+      "local": "/img/q/130192bd267daf6317c1.jpg",
+      "mode": "photo",
+      "w": 688,
+      "h": 370,
+      "bytes": 40078,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/pIJxGvLumaxYpHogM3qC7hQG5OWTwZUqOM4v138U.png": {
+      "local": "/img/q/db4c08c214b0783f10a8.png",
+      "mode": "lineart",
+      "w": 567,
+      "h": 276,
+      "bytes": 1818,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/pdFYgUEMATw3yt4Dd21Kq5cipArxdq9CVd0tmt55.jpeg": {
+      "local": "/img/q/3cc875b8a87497b9ba7c.jpg",
+      "mode": "photo",
+      "w": 640,
+      "h": 408,
+      "bytes": 22243,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/ppYVZLSKTDr4S1zFos8uLkIUPkjpZ1dqmsC2kYzL.png": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/q0kYadIaICKWtn8DXOu9JWTRwyd4b7VBTrL9IR9e.png": {
+      "local": "/img/q/62403e3917dc9d2bc1e6.png",
+      "mode": "lineart",
+      "w": 144,
+      "h": 158,
+      "bytes": 656,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/q639VlHDpy5YQ6chohTVjM259DVF8DdygUFGlufp.png": {
+      "local": "/img/q/45c93de91c2328409a58.png",
+      "mode": "lineart",
+      "w": 710,
+      "h": 153,
+      "bytes": 3279,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/qfbHpHGuQf9MiReZC75k0crrYlSeQgDWqkMvo8dL.png": {
+      "local": "/img/q/f463a76b0e37b37b7ae6.jpg",
+      "mode": "photo",
+      "w": 564,
+      "h": 568,
+      "bytes": 39322,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/qpBmhif0HoOlRGoBHnJs2UtMzb2czwEtz36n4vkp.jpeg": {
+      "local": "/img/q/7b8b12ba275e4fad0c67.jpg",
+      "mode": "photo",
+      "w": 800,
+      "h": 366,
+      "bytes": 11885,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/rBWCYuXgXPuRFpfiYvKbLVeNpU9J1OE4SbLIjH7y.jpeg": {
+      "local": "/img/q/8eec8c0949960862660a.jpg",
+      "mode": "photo",
+      "w": 800,
+      "h": 502,
+      "bytes": 27691,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/rY6rGvicUu8G18VzhS2V56wdOH8YvP9YXhC76ANv.png": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/s4LOpCd0Oy42wbinKjRb4WySN4R6UQe2ofrDiOZE.png": {
+      "local": "/img/q/90196dc4006eb84157ca.png",
+      "mode": "lineart",
+      "w": 786,
+      "h": 129,
+      "bytes": 1951,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/s6QlNZAcojjpkIgzWkxg8HpY8iqZYxDGGFmlL8IA.png": {
+      "local": "/img/q/07424629b2eeadff6020.jpg",
+      "mode": "photo",
+      "w": 530,
+      "h": 364,
+      "bytes": 7762,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/sDqGa3vw7lMmTxPDq5wWE7NB9NwbZmt0onFqRrg6.jpeg": {
+      "local": "/img/q/7e0a793ad4c90f31b0fc.jpg",
+      "mode": "photo",
+      "w": 548,
+      "h": 412,
+      "bytes": 17128,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/sYCy2aHkhVj9uJvgEUfCv76E8EOnsJB330lCuQec.png": {
+      "local": "/img/q/a0b295e13e943bfe89ef.jpg",
+      "mode": "photo",
+      "w": 536,
+      "h": 800,
+      "bytes": 97916,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/snYtU8NQy9oYA2yuP7Xg2kuQTol1K6On8k0oGFoh.png": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/stFru5b9O0F2UFv7uD9jVBnJQEVJErudrFXJt8Lc.png": {
+      "local": "/img/q/072661248de353041f28.png",
+      "mode": "lineart",
+      "w": 718,
+      "h": 513,
+      "bytes": 2881,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/tdpGrZXImWMAb9lqz7MK87gp75TgovHnu1Yf18E8.png": {
+      "local": "/img/q/79aeba1e7670176542a6.png",
+      "mode": "lineart",
+      "w": 476,
+      "h": 482,
+      "bytes": 3406,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/tmLMhASmkI6IGEjSZDrPCatxB3UIJYyKYFEXVfHG.png": {
+      "local": "/img/q/240ea707e629eba9d2d9.png",
+      "mode": "lineart",
+      "w": 700,
+      "h": 438,
+      "bytes": 5765,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/ttO1JqV5h6aLKRTxARNyzQRTK6x3p3CJhLA6RNJp.png": {
+      "local": "/img/q/b56109415f507926f423.png",
+      "mode": "lineart",
+      "w": 654,
+      "h": 594,
+      "bytes": 6157,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/tzZCvA5EI0BAvOS0qdtp1cius4OlVxB3brjAOIqD.png": {
+      "local": "/img/q/bcbefd12cf7545e415c7.png",
+      "mode": "lineart",
+      "w": 731,
+      "h": 308,
+      "bytes": 2395,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/u4HIrklh7jDDBlbxlZ0tWumkNFo1Lw1mUj06GARg.jpeg": {
+      "local": "/img/q/d577d89e7860fa5ad35a.jpg",
+      "mode": "photo",
+      "w": 800,
+      "h": 348,
+      "bytes": 14173,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/uRbuwoyJcJCz5YCjaQVEsDxpaxk0tMLI9C1Hnca6.jpeg": {
+      "local": "/img/q/fe1b1d7b7c076ffec72e.jpg",
+      "mode": "photo",
+      "w": 480,
+      "h": 402,
+      "bytes": 14039,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/upntEWSa2AUPh4LiIaesGJnLAUNfe1BrV5BDSEu5.png": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/v3l2962Se6vSXOAmd5BDAh0Ga05ymYzMVVU46Kof.png": {
+      "local": "/img/q/197c0bf3a07c0f47819b.png",
+      "mode": "lineart",
+      "w": 500,
+      "h": 250,
+      "bytes": 1821,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/vJSIrW8Ihk4WRBhowm2oN4X4Qz2XO5P5flt6WJhi.png": {
+      "local": "/img/q/0e8e5e440246cb38a611.jpg",
+      "mode": "photo",
+      "w": 452,
+      "h": 486,
+      "bytes": 22599,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/vNJOjt8M1GriAE1g3AneDWi2UM0s5g26eOFCsMlJ.jpeg": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/vSg3jiNxyLM653zRLb6zRfO3CwtM7qKYkPfoflnB.png": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/vpXxzDykN1pkkYUTBzMWcuzxKeaFrhGceRYRPGAv.png": {
+      "local": "/img/q/e6e2237fb0cba9ef2a8d.png",
+      "mode": "lineart",
+      "w": 714,
+      "h": 446,
+      "bytes": 4274,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/vuDv9um9FnqQhJuD9r6fS41GtM2ktl04zYmInY8F.jpg": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/wevvxNS5Ehz1Nh0cgyn01EU6LO290pzVXvdGwCg9.png": {
+      "local": "/img/q/31d9b2af037da88f8983.png",
+      "mode": "lineart",
+      "w": 785,
+      "h": 507,
+      "bytes": 12583,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/wmMo2ZR02p8Ktl0lXpkEy3VUGDx01YZTjayQ3XI3.jpeg": {
+      "local": "/img/q/2e7a3e60607b99e3e020.jpg",
+      "mode": "photo",
+      "w": 800,
+      "h": 502,
+      "bytes": 27691,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/wxE4ry1oLyUBAcdRuCYxBsvEvIpobGYR0bIQ0SXq.jpeg": {
+      "local": "/img/q/fbc16c95e843bb300cdb.jpg",
+      "mode": "photo",
+      "w": 692,
+      "h": 510,
+      "bytes": 15880,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/wysYz0Fxms21pfX4iOZ3SdhNCJgA29NKPpdAIHvs.png": {
+      "local": "/img/q/038180e258e68d193a8b.png",
+      "mode": "lineart",
+      "w": 412,
+      "h": 328,
+      "bytes": 1430,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/x1MczMAQM2BY2leqwJgaPKWDtimSE9FvozqKXBNU.png": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/x21lm9UtjC6QSPRcLGVgMkiaG8pl6p34BfWATGxj.png": {
+      "local": "/img/q/48a0e4a970068cc02e5e.png",
+      "mode": "lineart",
+      "w": 789,
+      "h": 244,
+      "bytes": 1518,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/x583WFveZl1kbMfVdKZVQxHavl3uFaXmKMIhUoq0.png": {
+      "local": "/img/q/9e28b66679047b036bf7.png",
+      "mode": "lineart",
+      "w": 162,
+      "h": 94,
+      "bytes": 349,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/xqKJ2fzSBQUyQojS8c68eb9F4trN3lC9IaK5u8M7.png": {
+      "local": "/img/q/98a4ebc6bf9b81b1c657.png",
+      "mode": "lineart",
+      "w": 786,
+      "h": 501,
+      "bytes": 13746,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/y5GBLQVPWEI9dZKzVkuDLvb0JiLwvlWGfASX4DOB.png": {
+      "local": "/img/q/b649b66724b308dca1a2.jpg",
+      "mode": "photo",
+      "w": 668,
+      "h": 388,
+      "bytes": 17818,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/y74OWYIxPmtBNRsTHrKTarK2JRUZvZHz3bfLlmXX.png": {
+      "local": "/img/q/38ee044b207f8a32a0a6.png",
+      "mode": "lineart",
+      "w": 786,
+      "h": 501,
+      "bytes": 13746,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/yOdV6fFyEDBzwuVtNTTyln09dertXFLSHkFT5YeI.png": {
+      "local": "/img/q/d0426a689d92f31eabc8.jpg",
+      "mode": "photo",
+      "w": 666,
+      "h": 618,
+      "bytes": 22646,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/yOtLzWeEbGuF6MpThFWAphUStlfAmKY9ebHRbtcS.png": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/yfGU6oHnc2rwUFrfEiMPZesMK2BMkLyXmJy9alQI.jpeg": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/yp0NilMk5hvognwR8mmsqRM9GiOtegWTNVmOS12a.jpeg": {
+      "local": "/img/q/6cd904af988f3ded7a75.jpg",
+      "mode": "photo",
+      "w": 800,
+      "h": 618,
+      "bytes": 52388,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/yyaph8C098X71rb01R1PiMgTvE1cEvjTNTPKl1PG.png": {
+      "local": "/img/q/3fa6f4bfba44149ba92e.png",
+      "mode": "lineart",
+      "w": 720,
+      "h": 124,
+      "bytes": 2213,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/zDlZHReWJWTmBGOk1orDZTLO5KLhyQYwabGso35s.png": {
+      "local": "/img/q/265acf41a86387d9cc9b.png",
+      "mode": "lineart",
+      "w": 686,
+      "h": 426,
+      "bytes": 804,
+      "used_by": 1
+    },
+    "https://myschool.ng/storage/classroom/zEFIoYj76AaEqAtjGSAe7t8gairtYMFM8YMWRoqg.jpeg": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/zcgmW1uJGck7f6u0N0fFLMnjibOEB3KOdmPW2K1f.png": {
+      "local": null,
+      "error": "unavailable at source"
+    },
+    "https://myschool.ng/storage/classroom/zn5LAZvLd9IuWTZpiVlyuVkmyaNgnkFimlSXMbMs.jpg": {
+      "local": null,
+      "error": "unavailable at source"
+    }
+  }
+}

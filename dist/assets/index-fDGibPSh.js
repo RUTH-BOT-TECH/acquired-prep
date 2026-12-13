@@ -21956,11 +21956,14 @@ const bank = {
   question: (params) => {
     const qs = new URLSearchParams({ subject: params.subject });
     if (params.year) qs.set("year", params.year);
+    if (params.topic) qs.set("topic", params.topic);
     if (params.answer) qs.set("answer", "true");
     if (params.random) qs.set("random", "true");
     return request(`/question?${qs}`);
   },
   years: (subject) => request(`/years?subject=${encodeURIComponent(subject)}`),
+  /* Topics in a subject, with counts — the spine of "browse by topic". */
+  topics: (subject) => request(`/topics?subject=${encodeURIComponent(subject)}`),
   answer: (body) => request("/answer", { method: "POST", body: JSON.stringify(body) }),
   daily: (subject) => request(
     `/daily-question${subject ? `?subject=${encodeURIComponent(subject)}` : ""}`
@@ -27206,7 +27209,8 @@ function Figure({ image }) {
 function QuestionCard({
   q,
   index,
-  locked
+  locked,
+  onGraded
 }) {
   const [revealed, setRevealed] = reactExports.useState(false);
   const [picked, setPicked] = reactExports.useState(null);
@@ -27240,7 +27244,10 @@ function QuestionCard({
         return /* @__PURE__ */ jsxRuntimeExports.jsx("li", { children: /* @__PURE__ */ jsxRuntimeExports.jsxs(
           "button",
           {
-            onClick: () => setPicked(l),
+            onClick: () => {
+              if (picked === null && !capped) onGraded?.(l === q.answer);
+              setPicked(l);
+            },
             className: cn(
               "flex w-full items-start gap-2.5 rounded-[8px] border px-3.5 py-2.5 text-left text-[14.5px] leading-[1.6] transition-all",
               isKey ? "border-correct/45 bg-correct/[0.08]" : isWrongPick ? "border-wrong/40 bg-wrong/[0.06]" : picked === l ? "border-electric/50 bg-electric/[0.05]" : "border-line hover:border-line-strong hover:bg-surface-2"
@@ -27319,6 +27326,12 @@ function BankInner({ offlineHint }) {
   const [history, setHistory] = reactExports.useState([]);
   const [locked, setLocked] = reactExports.useState(null);
   const [query, setQuery] = reactExports.useState("");
+  const [topics, setTopics] = reactExports.useState([]);
+  const [session, setSession] = reactExports.useState({
+    answered: 0,
+    correct: 0
+  });
+  const [topic, setTopic] = reactExports.useState("");
   reactExports.useEffect(() => {
     bank.subjects().then((r2) => {
       setCatalogue(r2.subjects);
@@ -27328,10 +27341,16 @@ function BankInner({ offlineHint }) {
       }
     }).catch(() => toast("Could not load the question bank.", "error")).finally(() => setLoadingCatalogue(false));
   }, []);
-  const draw = async (subj = subject, yr = year) => {
+  const draw = async (subj = subject, yr = year, tp = topic) => {
     setLoadingQ(true);
     try {
-      const res = await bank.question({ subject: subj, year: yr || void 0, answer: true, random: true });
+      const res = await bank.question({
+        subject: subj,
+        year: yr || void 0,
+        topic: tp || void 0,
+        answer: true,
+        random: true
+      });
       setQ(res.question);
       setLocked(res.locked ?? (res.question.answer ? null : "capped"));
       setHistory((h) => [res.question, ...h].slice(0, 6));
@@ -27343,7 +27362,10 @@ function BankInner({ offlineHint }) {
   };
   reactExports.useEffect(() => {
     bank.years(subject).then((r2) => setYears(r2.years || [])).catch(() => setYears([]));
+    bank.topics(subject).then((r2) => setTopics(r2.topics || [])).catch(() => setTopics([]));
     setYear("");
+    setTopic("");
+    setSession({ answered: 0, correct: 0 });
   }, [subject]);
   reactExports.useEffect(() => {
     draw(subject, "");
@@ -27409,7 +27431,13 @@ function BankInner({ offlineHint }) {
     /* @__PURE__ */ jsxRuntimeExports.jsxs("main", { className: "min-w-0", children: [
       /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex flex-wrap items-end justify-between gap-3", children: [
         /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "text-[17px] font-semibold", children: subject }),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("h2", { className: "text-[17px] font-semibold", children: [
+            subject,
+            topic && /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "ml-2 text-[13px] font-normal text-muted", children: [
+              "· ",
+              topic
+            ] })
+          ] }),
           /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "mt-1 text-[12.5px] text-muted", children: [
             "Questions across all ",
             catalogue.length || 25,
@@ -27432,9 +27460,67 @@ function BankInner({ offlineHint }) {
               ]
             }
           ),
+          session.answered > 0 && /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-2 rounded-[7px] border border-line bg-surface-2 px-3 py-1.5", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "label text-muted-warm", children: "This session" }),
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "num text-[12.5px] font-semibold", children: [
+              session.correct,
+              "/",
+              session.answered
+            ] }),
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "num text-[11.5px] text-muted", children: [
+              Math.round(session.correct / session.answered * 100),
+              "%"
+            ] }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx(
+              "button",
+              {
+                onClick: () => setSession({ answered: 0, correct: 0 }),
+                className: "ml-1 text-[11px] text-muted underline-offset-2 hover:text-text hover:underline",
+                children: "reset"
+              }
+            )
+          ] }),
           /* @__PURE__ */ jsxRuntimeExports.jsx(Button, { size: "sm", onClick: () => draw(), loading: loadingQ, children: "Next question" })
         ] })
       ] }),
+      topics.length > 1 && /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-4", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex flex-wrap items-center gap-1.5", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "label mr-1 text-muted-warm", children: "Topic" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx(
+          "button",
+          {
+            onClick: () => {
+              setTopic("");
+              draw(subject, year, "");
+            },
+            className: cn(
+              "rounded-full border px-3 py-1 text-[12px] font-medium transition-all",
+              !topic ? "border-electric bg-electric text-white" : "border-line bg-surface text-muted hover:border-line-strong hover:text-text"
+            ),
+            children: "All"
+          }
+        ),
+        topics.map((t) => {
+          const on = topic === t.name;
+          return /* @__PURE__ */ jsxRuntimeExports.jsxs(
+            "button",
+            {
+              onClick: () => {
+                setTopic(t.name);
+                draw(subject, year, t.name);
+              },
+              className: cn(
+                "rounded-full border px-3 py-1 text-[12px] font-medium transition-all",
+                on ? "border-electric bg-electric text-white" : "border-line bg-surface text-muted hover:border-line-strong hover:text-text"
+              ),
+              children: [
+                t.name,
+                /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: cn("num ml-1.5 text-[10.5px]", on ? "text-white/70" : "text-muted-warm"), children: t.questions })
+              ]
+            },
+            t.name
+          );
+        })
+      ] }) }),
       chosen && /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-4 flex items-center gap-3", children: [
         /* @__PURE__ */ jsxRuntimeExports.jsx(
           Progress,
@@ -27465,7 +27551,19 @@ function BankInner({ offlineHint }) {
             }
           }
         )
-      ) : q ? /* @__PURE__ */ jsxRuntimeExports.jsx(QuestionCard, { q, index: 0, locked }, q.id) : /* @__PURE__ */ jsxRuntimeExports.jsx(
+      ) : q ? /* @__PURE__ */ jsxRuntimeExports.jsx(
+        QuestionCard,
+        {
+          q,
+          index: 0,
+          locked,
+          onGraded: (ok) => setSession((v) => ({
+            answered: v.answered + 1,
+            correct: v.correct + (ok ? 1 : 0)
+          }))
+        },
+        q.id
+      ) : /* @__PURE__ */ jsxRuntimeExports.jsx(
         EmptyState,
         {
           icon: /* @__PURE__ */ jsxRuntimeExports.jsx(BookOpenCheck, { className: "h-5 w-5" }),

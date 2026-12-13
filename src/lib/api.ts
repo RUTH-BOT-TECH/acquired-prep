@@ -210,9 +210,10 @@ export const auth = {
 export const bank = {
   subjects: () => request<SubjectsResponse>("/subjects"),
 
-  question: (params: { subject: string; year?: string; answer?: boolean; random?: boolean }) => {
+  question: (params: { subject: string; year?: string; topic?: string; answer?: boolean; random?: boolean }) => {
     const qs = new URLSearchParams({ subject: params.subject });
     if (params.year) qs.set("year", params.year);
+    if (params.topic) qs.set("topic", params.topic);
     if (params.answer) qs.set("answer", "true");
     if (params.random) qs.set("random", "true");
     return request<{
@@ -228,6 +229,15 @@ export const bank = {
 
   years: (subject: string) =>
     request<{ ok: boolean; years: string[] }>(`/years?subject=${encodeURIComponent(subject)}`),
+
+  /* Topics in a subject, with counts — the spine of "browse by topic". */
+  topics: (subject: string) =>
+    request<{
+      ok: boolean;
+      subject: string;
+      total: number;
+      topics: { name: string; questions: number }[];
+    }>(`/topics?subject=${encodeURIComponent(subject)}`),
 
   answer: (body: { question_id: string; choice: string; phone?: string }) =>
     request<{
