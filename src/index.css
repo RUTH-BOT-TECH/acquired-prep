@@ -276,3 +276,41 @@ i.em-target {
   text-align: center;
   vertical-align: baseline;
 }
+
+/* ------------------------------------------------------------------
+   CBT question body.
+
+   `.q-text` existed in the markup but was never styled, so question stems
+   and options inherited whatever the nearest div happened to say. On a
+   phone that read as cramped: long options packed tight, no clear gap
+   between the stem and the list of choices.
+
+   These rules give the stem a readable measure and the options a line
+   height that survives a 4-line answer.
+   ------------------------------------------------------------------ */
+.q-stem {
+  font-size: 16px;
+  line-height: 1.72;
+  letter-spacing: -0.003em;
+}
+
+@media (min-width: 640px) {
+  .q-stem {
+    font-size: 17px;
+    line-height: 1.75;
+  }
+}
+
+/* The question's own text can contain line breaks from the source (numbered
+   lists, quoted stanzas). <br> is emitted by the renderer; make sure a run of
+   them reads as a paragraph gap rather than a lopsided hole. */
+.q-text br + br {
+  display: block;
+  content: "";
+  margin-top: 0.45em;
+}
+
+/* Long alternatives should never touch the lettered circle. */
+.q-text {
+  overflow-wrap: anywhere;
+}

@@ -63,12 +63,12 @@ function QuestionCard({
 
       <div className="px-4 py-4">
         <div
-          className="text-[14.5px] leading-[1.75]"
+          className="q-stem text-text"
           dangerouslySetInnerHTML={{ __html: html }}
         />
         <Figure image={q.image} />
 
-        <ul className="mt-4 space-y-1.5">
+        <ul className="mt-5 space-y-2">
           {LETTERS.map((l) => {
             const text = q.options?.[l] || "";
             const isKey = revealed && q.answer === l;
@@ -78,7 +78,7 @@ function QuestionCard({
                 <button
                   onClick={() => setPicked(l)}
                   className={cn(
-                    "flex w-full items-start gap-2.5 rounded-[7px] border px-3 py-2 text-left text-[13.5px] transition-all",
+                    "flex w-full items-start gap-2.5 rounded-[8px] border px-3.5 py-2.5 text-left text-[14.5px] leading-[1.6] transition-all",
                     isKey
                       ? "border-correct/45 bg-correct/[0.08]"
                       : isWrongPick

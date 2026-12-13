@@ -600,7 +600,13 @@ function formatPlain(text) {
   s = s.replace(/,([A-Za-z])/g, ', $1');           // 'iron,aluminum' → 'iron, aluminum'
   s = s.replace(/\.([A-Z][a-z])/g, '. $1');        // 'nitrification.Nitrosomonas'
   s = s.replace(/\bthe the\b/g, 'the');            // doubled article
-  s = s.replace(/\s{2,}/g, ' ');                   // collapse runs of spaces
+  // Collapse runs of SPACES only. \s includes \n, so the old pattern ate the
+  // line breaks and then the <br> pass below had nothing left to convert —
+  // which is why options, worked steps and numbered lists arrived as one line.
+  s = s.replace(/[ \t]{2,}/g, ' ');
+  s = s.replace(/^[ \t]+|[ \t]+$/gm, '');
+  s = s.replace(/\n{3,}/g, '\n\n');
+  s = s.replace(/\r\n?/g, '\n');                 // belt and braces
   s = s.replace(/\n/g, '<br>');
   return s;
 }
@@ -642,6 +648,12 @@ function render(text) {
   // meet and the caret prints raw. Pull the body back into the script group
   // before splitting. Same for a subscript ('log$$_9$$x').
   let src = String(text)
+    // Windows line endings first. `\r` is not matched by the `\s{2,}` collapse
+    // (that runs per-part in formatPlain) but it IS left in place, so '\r\n'
+    // survived into the escape pass and every numbered list —
+    //   '1. Alpha\r\n2. Beta'  →  '1. Alpha 2. Beta'
+    // — printed as one run-on sentence. Normalise before anything else.
+    .replace(/\r\n?/g, '\n')
     .replace(/\^(\s*)\$\$([\s\S]*?)\$\$/g, (m, sp, body) => `^{${body}}`)
     .replace(/_\$\$([\s\S]*?)\$\$/g, (m, body) => `_{${body}}`)
     .replace(/\$\$_([\w.]+)\$\$/g, (m, body) => `_{${body}}`);

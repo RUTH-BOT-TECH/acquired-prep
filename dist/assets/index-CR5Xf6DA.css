@@ -3583,6 +3583,11 @@
     line-height: .85;
   }
 
+  .leading-\[1\.6\] {
+    --tw-leading: 1.6;
+    line-height: 1.6;
+  }
+
   .leading-\[1\.8\] {
     --tw-leading: 1.8;
     line-height: 1.8;
@@ -5331,6 +5336,29 @@ i.em-target {
   font-size: .86em;
   font-weight: 600;
   display: inline-block;
+}
+
+.q-stem {
+  letter-spacing: -.003em;
+  font-size: 16px;
+  line-height: 1.72;
+}
+
+@media (min-width: 640px) {
+  .q-stem {
+    font-size: 17px;
+    line-height: 1.75;
+  }
+}
+
+.q-text br + br {
+  content: "";
+  margin-top: .45em;
+  display: block;
+}
+
+.q-text {
+  overflow-wrap: anywhere;
 }
 
 @property --tw-translate-x {

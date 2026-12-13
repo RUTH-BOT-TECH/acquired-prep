@@ -119,8 +119,15 @@ function QuestionBody({
           onToggle={onTogglePassage ?? (() => {})}
         />
       )}
+      {/* No size here on purpose.
+       *
+       * This div used to hardcode text-[15.5px], and an inner class always beats
+       * an inherited one — so every caller that asked for something smaller
+       * (options at 14.5px, explanations at 13.5px, the review screen at 13px)
+       * was silently overridden. The stem reads at 15.5px because that is what
+       * QuestionBody passes for a stem, not because it is forced here. */}
       <div
-        className="q-text text-[15.5px] leading-[1.75] [&_.frac]:align-middle"
+        className="q-text [&_.frac]:align-middle"
         dangerouslySetInnerHTML={{ __html: html }}
       />
       {image && (
@@ -846,7 +853,10 @@ export default function CbtClassic({ subject: routeSubject }: { subject: string 
                   passage={(q as { passage?: string }).passage}
                   passageOpen={passageOpen}
                   onTogglePassage={() => setPassageOpen((v) => !v)}
-                  className="text-text"
+                  /* A long stem on a phone needs air between the lines and a
+                   * slightly relaxed size; 15.5px at 1.75 was cramped against
+                   * the rule above it. */
+                  className="q-stem text-text"
                 />
                 {isOrphanGap(q) && (
                   <div className="mt-4 rounded-[9px] border border-line bg-bg/60 p-4">
@@ -867,7 +877,7 @@ export default function CbtClassic({ subject: routeSubject }: { subject: string 
                     )}
                   </div>
                 )}
-                <ul className="mt-6 space-y-2.5">
+                <ul className="mt-7 space-y-3">
                   {lettersFor(q).map((l) => {
                     const chosen = answers[q.id] === l;
                     return (
@@ -893,7 +903,10 @@ export default function CbtClassic({ subject: routeSubject }: { subject: string 
                             {l}
                           </span>
                           <span className="min-w-0 flex-1">
-                            <QuestionBody text={q.options[l] || ""} className="text-[14.5px]" />
+                            <QuestionBody
+                              text={q.options[l] || ""}
+                              className="text-[15px] leading-[1.6]"
+                            />
                           </span>
                         </button>
                       </li>

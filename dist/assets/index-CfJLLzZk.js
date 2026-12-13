@@ -25803,7 +25803,10 @@ const MathRender = /* @__PURE__ */ (() => {
     s = s.replace(/,([A-Za-z])/g, ", $1");
     s = s.replace(/\.([A-Z][a-z])/g, ". $1");
     s = s.replace(/\bthe the\b/g, "the");
-    s = s.replace(/\s{2,}/g, " ");
+    s = s.replace(/[ \t]{2,}/g, " ");
+    s = s.replace(/^[ \t]+|[ \t]+$/gm, "");
+    s = s.replace(/\n{3,}/g, "\n\n");
+    s = s.replace(/\r\n?/g, "\n");
     s = s.replace(/\n/g, "<br>");
     return s;
   }
@@ -25816,7 +25819,7 @@ const MathRender = /* @__PURE__ */ (() => {
   };
   function render(text) {
     if (!text) return "";
-    let src = String(text).replace(/\^(\s*)\$\$([\s\S]*?)\$\$/g, (m, sp, body) => `^{${body}}`).replace(/_\$\$([\s\S]*?)\$\$/g, (m, body) => `_{${body}}`).replace(/\$\$_([\w.]+)\$\$/g, (m, body) => `_{${body}}`);
+    let src = String(text).replace(/\r\n?/g, "\n").replace(/\^(\s*)\$\$([\s\S]*?)\$\$/g, (m, sp, body) => `^{${body}}`).replace(/_\$\$([\s\S]*?)\$\$/g, (m, body) => `_{${body}}`).replace(/\$\$_([\w.]+)\$\$/g, (m, body) => `_{${body}}`);
     const parts = src.split(/(\$\$[\s\S]*?\$\$)/g);
     return parts.map((part) => {
       if (part.startsWith("$$") && part.endsWith("$$")) {
@@ -26219,7 +26222,7 @@ function QuestionBody({
     /* @__PURE__ */ jsxRuntimeExports.jsx(
       "div",
       {
-        className: "q-text text-[15.5px] leading-[1.75] [&_.frac]:align-middle",
+        className: "q-text [&_.frac]:align-middle",
         dangerouslySetInnerHTML: { __html: html }
       }
     ),
@@ -26800,7 +26803,7 @@ function CbtClassic({ subject: routeSubject }) {
                   passage: q.passage,
                   passageOpen,
                   onTogglePassage: () => setPassageOpen((v) => !v),
-                  className: "text-text"
+                  className: "q-stem text-text"
                 }
               ),
               isOrphanGap(q) && /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-4 rounded-[9px] border border-line bg-bg/60 p-4", children: [
@@ -26812,7 +26815,7 @@ function CbtClassic({ subject: routeSubject }) {
                   /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-[13px] leading-relaxed text-muted", children: "This item is not scored against you — leave it and move on, then read the answer and full explanation in the review screen after you submit." })
                 )
               ] }),
-              /* @__PURE__ */ jsxRuntimeExports.jsx("ul", { className: "mt-6 space-y-2.5", children: lettersFor(q).map((l) => {
+              /* @__PURE__ */ jsxRuntimeExports.jsx("ul", { className: "mt-7 space-y-3", children: lettersFor(q).map((l) => {
                 const chosen = answers[q.id] === l;
                 return /* @__PURE__ */ jsxRuntimeExports.jsx("li", { children: /* @__PURE__ */ jsxRuntimeExports.jsxs(
                   "button",
@@ -26834,7 +26837,13 @@ function CbtClassic({ subject: routeSubject }) {
                           children: l
                         }
                       ),
-                      /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "min-w-0 flex-1", children: /* @__PURE__ */ jsxRuntimeExports.jsx(QuestionBody, { text: q.options[l] || "", className: "text-[14.5px]" }) })
+                      /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "min-w-0 flex-1", children: /* @__PURE__ */ jsxRuntimeExports.jsx(
+                        QuestionBody,
+                        {
+                          text: q.options[l] || "",
+                          className: "text-[15px] leading-[1.6]"
+                        }
+                      ) })
                     ]
                   }
                 ) }, l);
@@ -27101,12 +27110,12 @@ function QuestionCard({
       /* @__PURE__ */ jsxRuntimeExports.jsx(
         "div",
         {
-          className: "text-[14.5px] leading-[1.75]",
+          className: "q-stem text-text",
           dangerouslySetInnerHTML: { __html: html }
         }
       ),
       /* @__PURE__ */ jsxRuntimeExports.jsx(Figure, { image: q.image }),
-      /* @__PURE__ */ jsxRuntimeExports.jsx("ul", { className: "mt-4 space-y-1.5", children: LETTERS.map((l) => {
+      /* @__PURE__ */ jsxRuntimeExports.jsx("ul", { className: "mt-5 space-y-2", children: LETTERS.map((l) => {
         const text = q.options?.[l] || "";
         const isKey = revealed && q.answer === l;
         const isWrongPick = revealed && picked === l && q.answer !== l;
@@ -27115,7 +27124,7 @@ function QuestionCard({
           {
             onClick: () => setPicked(l),
             className: cn(
-              "flex w-full items-start gap-2.5 rounded-[7px] border px-3 py-2 text-left text-[13.5px] transition-all",
+              "flex w-full items-start gap-2.5 rounded-[8px] border px-3.5 py-2.5 text-left text-[14.5px] leading-[1.6] transition-all",
               isKey ? "border-correct/45 bg-correct/[0.08]" : isWrongPick ? "border-wrong/40 bg-wrong/[0.06]" : picked === l ? "border-electric/50 bg-electric/[0.05]" : "border-line hover:border-line-strong hover:bg-surface-2"
             ),
             children: [
