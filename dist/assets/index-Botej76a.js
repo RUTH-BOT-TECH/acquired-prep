@@ -26995,11 +26995,11 @@ function PaywallCard({
   const { navigate } = useRouter();
   return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "rounded-[12px] border border-line bg-surface p-6 text-center sm:p-8", children: [
     /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mx-auto grid h-12 w-12 place-items-center rounded-full bg-brand/[0.09]", children: /* @__PURE__ */ jsxRuntimeExports.jsx(Lock, { className: "h-5 w-5 text-brand-deep" }) }),
-    /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "mt-4 text-[19px] font-semibold text-ink", children: "You’ve used today’s free questions" }),
+    /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "mt-4 text-[19px] font-semibold text-ink", children: "You’ve finished your 5 free questions" }),
     /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "mx-auto mt-2 max-w-[380px] text-[13.5px] leading-relaxed text-muted", children: [
-      dailyLimit ? `Free accounts get ${dailyLimit} questions a day. That resets tomorrow.` : "That resets tomorrow.",
+      dailyLimit ? `Free accounts get ${dailyLimit} questions a day, and yours are used.` : "Free accounts get 5 questions a day, and yours are used.",
       " ",
-      "Premium removes the limit completely — every question, every subject, all day."
+      "They come back tomorrow — or Premium removes the limit now, across all 25 subjects, for a full year."
     ] }),
     /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mx-auto mt-5 max-w-[320px] rounded-[9px] border border-line bg-surface-2 px-4 py-3.5", children: [
       /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-baseline justify-between", children: [
@@ -27012,14 +27012,17 @@ function PaywallCard({
       /* @__PURE__ */ jsxRuntimeExports.jsx(Sparkles, { className: "h-4 w-4" }),
       " Unlock unlimited practice"
     ] }),
-    onDismiss && /* @__PURE__ */ jsxRuntimeExports.jsx(
-      "button",
-      {
-        onClick: onDismiss,
-        className: "mt-3 block w-full text-center text-[12.5px] font-medium text-muted hover:text-ink",
-        children: "Come back tomorrow"
-      }
-    )
+    onDismiss && /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-3", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsx(
+        "button",
+        {
+          onClick: onDismiss,
+          className: "block w-full text-center text-[12.5px] font-medium text-muted hover:text-ink",
+          children: "I’ll come back tomorrow"
+        }
+      ),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-1.5 text-[11.5px] text-muted", children: "Your 5 free questions reset at midnight." })
+    ] })
   ] });
 }
 const LETTERS = ["A", "B", "C", "D"];
@@ -27035,7 +27038,11 @@ function Figure({ image }) {
     }
   ) });
 }
-function QuestionCard({ q, index }) {
+function QuestionCard({
+  q,
+  index,
+  locked
+}) {
   const [revealed, setRevealed] = reactExports.useState(false);
   const [picked, setPicked] = reactExports.useState(null);
   const capped = !q.answer;
@@ -27096,7 +27103,7 @@ function QuestionCard({ q, index }) {
         ) }, l);
       }) }),
       /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-3.5 flex items-center justify-between gap-3", children: [
-        capped ? /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-[12.5px] font-medium text-muted", children: "Answer locked — daily free questions used" }) : /* @__PURE__ */ jsxRuntimeExports.jsx(
+        capped ? /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-[12.5px] font-medium text-muted", children: locked === "anonymous" ? "Sign in to unlock the answer" : "Answer locked — your 5 free questions are used" }) : /* @__PURE__ */ jsxRuntimeExports.jsx(
           "button",
           {
             onClick: () => setRevealed((v) => !v),
@@ -27145,7 +27152,7 @@ function BankInner({ offlineHint }) {
   const [q, setQ] = reactExports.useState(null);
   const [loadingQ, setLoadingQ] = reactExports.useState(false);
   const [history, setHistory] = reactExports.useState([]);
-  const [capped, setCapped] = reactExports.useState(false);
+  const [locked, setLocked] = reactExports.useState(null);
   const [query, setQuery] = reactExports.useState("");
   reactExports.useEffect(() => {
     bank.subjects().then((r2) => {
@@ -27161,7 +27168,7 @@ function BankInner({ offlineHint }) {
     try {
       const res = await bank.question({ subject: subj, year: yr || void 0, answer: true, random: true });
       setQ(res.question);
-      setCapped(!res.question.answer);
+      setLocked(res.locked ?? (res.question.answer ? null : "capped"));
       setHistory((h) => [res.question, ...h].slice(0, 6));
     } catch (err) {
       toast(err instanceof Error ? err.message : "Could not fetch a question.", "error");
@@ -27279,12 +27286,21 @@ function BankInner({ offlineHint }) {
         /* @__PURE__ */ jsxRuntimeExports.jsx(Skeleton, { className: "h-10 w-full" }),
         /* @__PURE__ */ jsxRuntimeExports.jsx(Skeleton, { className: "h-10 w-full" }),
         /* @__PURE__ */ jsxRuntimeExports.jsx(Skeleton, { className: "h-10 w-full" })
-      ] }) : capped ? (
+      ] }) : locked === "capped" ? (
         /* The allowance is spent. Show the paywall instead of a question
            whose answer would be blank — a locked key with no explanation
            reads as a bug, not a price. */
-        /* @__PURE__ */ jsxRuntimeExports.jsx(PaywallCard, { dailyLimit: void 0 })
-      ) : q ? /* @__PURE__ */ jsxRuntimeExports.jsx(QuestionCard, { q, index: 0 }, q.id) : /* @__PURE__ */ jsxRuntimeExports.jsx(
+        /* @__PURE__ */ jsxRuntimeExports.jsx(
+          PaywallCard,
+          {
+            dailyLimit: void 0,
+            onDismiss: () => {
+              setLocked(null);
+              setQ(null);
+            }
+          }
+        )
+      ) : q ? /* @__PURE__ */ jsxRuntimeExports.jsx(QuestionCard, { q, index: 0, locked }, q.id) : /* @__PURE__ */ jsxRuntimeExports.jsx(
         EmptyState,
         {
           icon: /* @__PURE__ */ jsxRuntimeExports.jsx(BookOpenCheck, { className: "h-5 w-5" }),

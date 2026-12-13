@@ -34,7 +34,15 @@ function Figure({ image }: { image?: string | null }) {
   );
 }
 
-function QuestionCard({ q, index }: { q: ApiQuestion; index: number }) {
+function QuestionCard({
+  q,
+  index,
+  locked,
+}: {
+  q: ApiQuestion;
+  index: number;
+  locked: "capped" | "anonymous" | null;
+}) {
   const [revealed, setRevealed] = useState(false);
   const [picked, setPicked] = useState<string | null>(null);
   // The server withholds the key once the daily allowance is spent, so a
@@ -105,7 +113,9 @@ function QuestionCard({ q, index }: { q: ApiQuestion; index: number }) {
         <div className="mt-3.5 flex items-center justify-between gap-3">
           {capped ? (
             <span className="text-[12.5px] font-medium text-muted">
-              Answer locked — daily free questions used
+              {locked === "anonymous"
+                ? "Sign in to unlock the answer"
+                : "Answer locked — your 5 free questions are used"}
             </span>
           ) : (
             <button
@@ -155,9 +165,12 @@ function BankInner({ offlineHint }: { offlineHint?: boolean }) {
   const [q, setQ] = useState<ApiQuestion | null>(null);
   const [loadingQ, setLoadingQ] = useState(false);
   const [history, setHistory] = useState<ApiQuestion[]>([]);
-  // true once the daily free allowance is spent — the bank stays browsable
-  // but the key is withheld server-side.
-  const [capped, setCapped] = useState(false);
+  // Why the key was withheld, straight from the server:
+  //   "capped"    — signed in, five free questions spent: show the price.
+  //   "anonymous" — no account: show why an account is needed, never a bill,
+  //                 because they have not used up anything.
+  //   null        — the key came back; practice as normal.
+  const [locked, setLocked] = useState<"capped" | "anonymous" | null>(null);
   const [query, setQuery] = useState("");
 
   useEffect(() => {
@@ -180,7 +193,7 @@ function BankInner({ offlineHint }: { offlineHint?: boolean }) {
     try {
       const res = await bank.question({ subject: subj, year: yr || undefined, answer: true, random: true });
       setQ(res.question);
-      setCapped(!res.question.answer);
+      setLocked(res.locked ?? (res.question.answer ? null : "capped"));
       setHistory((h) => [res.question, ...h].slice(0, 6));
     } catch (err) {
       toast(err instanceof Error ? err.message : "Could not fetch a question.", "error");
@@ -317,13 +330,22 @@ function BankInner({ offlineHint }: { offlineHint?: boolean }) {
               <Skeleton className="h-10 w-full" />
               <Skeleton className="h-10 w-full" />
             </Card>
-          ) : capped ? (
+          ) : locked === "capped" ? (
             /* The allowance is spent. Show the paywall instead of a question
                whose answer would be blank — a locked key with no explanation
                reads as a bug, not a price. */
-            <PaywallCard dailyLimit={undefined} />
+            <PaywallCard
+              dailyLimit={undefined}
+              onDismiss={() => {
+                // "Come back tomorrow" means something only if today stops
+                // asking. Clearing the card leaves the bank browsable without
+                // nagging; the next draw brings it straight back.
+                setLocked(null);
+                setQ(null);
+              }}
+            />
           ) : q ? (
-            <QuestionCard key={q.id} q={q} index={0} />
+            <QuestionCard key={q.id} q={q} index={0} locked={locked} />
           ) : (
             <EmptyState
               icon={<BookOpenCheck className="h-5 w-5" />}

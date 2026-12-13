@@ -30,14 +30,15 @@ export function PaywallCard({
       </div>
 
       <h2 className="mt-4 text-[19px] font-semibold text-ink">
-        You&rsquo;ve used today&rsquo;s free questions
+        You&rsquo;ve finished your 5 free questions
       </h2>
 
       <p className="mx-auto mt-2 max-w-[380px] text-[13.5px] leading-relaxed text-muted">
         {dailyLimit
-          ? `Free accounts get ${dailyLimit} questions a day. That resets tomorrow.`
-          : "That resets tomorrow."}{" "}
-        Premium removes the limit completely — every question, every subject, all day.
+          ? `Free accounts get ${dailyLimit} questions a day, and yours are used.`
+          : "Free accounts get 5 questions a day, and yours are used."}{" "}
+        They come back tomorrow — or Premium removes the limit now, across all 25 subjects,
+        for a full year.
       </p>
 
       <div className="mx-auto mt-5 max-w-[320px] rounded-[9px] border border-line bg-surface-2 px-4 py-3.5">
@@ -53,12 +54,17 @@ export function PaywallCard({
       </Button>
 
       {onDismiss && (
-        <button
-          onClick={onDismiss}
-          className="mt-3 block w-full text-center text-[12.5px] font-medium text-muted hover:text-ink"
-        >
-          Come back tomorrow
-        </button>
+        <div className="mt-3">
+          <button
+            onClick={onDismiss}
+            className="block w-full text-center text-[12.5px] font-medium text-muted hover:text-ink"
+          >
+            I&rsquo;ll come back tomorrow
+          </button>
+          <p className="mt-1.5 text-[11.5px] text-muted">
+            Your 5 free questions reset at midnight.
+          </p>
+        </div>
       )}
     </div>
   );

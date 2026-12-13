@@ -134,6 +134,13 @@ const questionHandler = wrap(async (req, res) => {
 
   res.json({
     ok: true,
+    /* Why the key is absent has to be explicit. A client that only knows
+     * "there is no answer" cannot tell "you have used your five" apart from
+     * "this question has no key in the bank", and would show the paywall to a
+     * paid account the moment the database hiccups. Anonymous callers are a
+     * separate case again: they were never entitled to a key, so they are not
+     * "capped", they are "anonymous". */
+    locked: !wantsAnswer && !premiumNow ? (student ? 'capped' : 'anonymous') : null,
     question: questionPayload(q, wantsAnswer
       ? { answer: q.answer, explanation: q.explanation || '' }
       : {}),

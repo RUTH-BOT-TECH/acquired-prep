@@ -218,6 +218,10 @@ export const bank = {
     return request<{
       ok: boolean;
       question: ApiQuestion;
+      /* 'capped' = signed in with the daily allowance spent.
+       * 'anonymous' = no account, so no key was ever going to be issued.
+       * null = the key came back. */
+      locked?: "capped" | "anonymous" | null;
       meta: { fresh: boolean; remaining: number | null; seen: number };
     }>(`/question?${qs}`);
   },
