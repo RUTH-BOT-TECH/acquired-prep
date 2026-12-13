@@ -61,11 +61,11 @@ CREATE TABLE IF NOT EXISTS answers (
 CREATE INDEX IF NOT EXISTS answers_phone_idx ON answers (phone);
 CREATE INDEX IF NOT EXISTS answers_day_idx ON answers (phone, answered_on);
 
--- What a student consumed, kept separate from `answers` on purpose.
--- `answers` is the graded record — it feeds score, streaks and the accuracy
--- chart, and a row there with no choice made would read as a wrong answer and
--- quietly deflate those numbers. This table only answers one question: how
--- many questions has this account used today?
+-- What a student consumed, kept separate from the answers table on purpose.
+-- The answers table is the graded record - it feeds score, streaks and the
+-- accuracy chart, and a row there with no choice made would read as a wrong
+-- answer and quietly deflate those numbers. This table only answers one
+-- question: how many questions has this account used today?
 CREATE TABLE IF NOT EXISTS usage_events (
   id           BIGSERIAL PRIMARY KEY,
   phone        TEXT NOT NULL,
@@ -147,6 +147,75 @@ CREATE TABLE IF NOT EXISTS pin_orders (
 CREATE INDEX IF NOT EXISTS idx_pin_orders_phone ON pin_orders (phone);
 `;
 
+/**
+ * Errors that mean "the connection went away", not "your query was wrong".
+ *
+ * Supabase's pooler recycles idle clients aggressively and drops sessions on
+ * its own schedule; a cold Vercel lambda can also lose a socket between
+ * requests. None of these should ever reach a student as a failed signup —
+ * the identical query succeeds the moment a new connection opens.
+ */
+const TRANSIENT = [
+  'ECONNRESET',
+  'EPIPE',
+  'ETIMEDOUT',
+  'ECONNREFUSED',
+  'EHOSTUNREACH',
+  'ENOTFOUND',
+  'EAI_AGAIN',
+  'Connection terminated',
+  'connection timeout',
+  'Client has encountered a connection error',
+  'server closed the connection unexpectedly',
+  'terminating connection due to administrator command',
+  'sorry, too many clients already',
+  'not queryable',
+];
+
+function isTransient(err) {
+  if (!err) return false;
+  const code = String(err.code || '');
+  if (TRANSIENT.includes(code)) return true;
+  const msg = String(err.message || '');
+  return TRANSIENT.some((t) => msg.includes(t));
+}
+
+/**
+ * Wrap a pool so a transient failure is retried once or twice before it
+ * becomes the caller's problem.
+ *
+ * Retrying at the pool rather than in each of the ~200 query sites means
+ * every existing method gets the behaviour for free, and no future method can
+ * forget it. Backoff is short — a signup cannot wait seconds — and only
+ * *connection* errors retry: a constraint violation or a bad query must fail
+ * immediately, or a duplicate signup would be attempted three times.
+ */
+function withRetry(pool, attempts = 3) {
+  const original = pool.query.bind(pool);
+  let wrapped = false;
+
+  pool.query = async function queryWithRetry(...args) {
+    // A callback-style call cannot be retried safely; pass it straight through.
+    if (typeof args[args.length - 1] === 'function') return original(...args);
+
+    let lastErr;
+    for (let i = 0; i < attempts; i++) {
+      try {
+        return await original(...args);
+      } catch (err) {
+        lastErr = err;
+        if (!isTransient(err) || i === attempts - 1) throw err;
+        // 60ms, 150ms — enough for the pooler to hand out a fresh socket
+        await new Promise((r) => setTimeout(r, 60 + i * 90));
+      }
+    }
+    throw lastErr;
+  };
+  wrapped = true;
+  void wrapped;
+  return pool;
+}
+
 class PgStore {
   constructor(connectionString) {
     if (!PgPool) {
@@ -174,6 +243,9 @@ class PgStore {
     this.pool.on('error', (err) => {
       console.warn('[pg] idle client error (recovering):', err.message);
     });
+
+    // A dropped connection is retried before the caller ever sees it.
+    withRetry(this.pool);
   }
 
   async init() {
@@ -359,14 +431,37 @@ class PgStore {
     return rows[0].n;
   }
 
-  /** Record that a question was consumed, without grading it. */
+  /**
+   * Record that a question was consumed, without grading it.
+   *
+   * Degrades deliberately if the table is absent. The app's database role has
+   * no CREATE privilege on this project, so the table is provisioned once by
+   * the owner; until that happens a missing relation must not turn every
+   * question request into a 500. When it cannot record, it says so once and
+   * carries on — practice keeps working, and the paywall falls back to
+   * counting graded answers only.
+   */
   async addUsage(record) {
-    const { rows } = await this.pool.query(
-      `INSERT INTO usage_events (phone, kind, question_id, used_on)
-       VALUES ($1,$2,$3,$4) RETURNING *`,
-      [record.phone, record.kind || 'practice', record.question_id || null, record.used_on]
-    );
-    return rows[0];
+    try {
+      const { rows } = await this.pool.query(
+        `INSERT INTO usage_events (phone, kind, question_id, used_on)
+         VALUES ($1,$2,$3,$4) RETURNING *`,
+        [record.phone, record.kind || 'practice', record.question_id || null, record.used_on]
+      );
+      return rows[0];
+    } catch (err) {
+      if (/usage_events/.test(err.message || '') && /does not exist|undefined/.test(err.message || '')) {
+        if (!this._warnedUsage) {
+          this._warnedUsage = true;
+          console.error(
+            '[pg] usage_events is missing — the practice paywall is counting graded answers only. ' +
+              'Create the table as the database owner (see docs/usage_events.sql).'
+          );
+        }
+        return null;
+      }
+      throw err;
+    }
   }
 
   /**
@@ -378,12 +473,24 @@ class PgStore {
    * than counted in two separate places and drifting apart.
    */
   async countUsageToday(phone, date) {
-    const { rows } = await this.pool.query(
-      `SELECT (SELECT COUNT(*) FROM answers      WHERE phone = $1 AND answered_on = $2)
-            + (SELECT COUNT(*) FROM usage_events WHERE phone = $1 AND used_on    = $2) AS n`,
-      [phone, date]
-    );
-    return rows[0].n;
+    try {
+      const { rows } = await this.pool.query(
+        `SELECT (SELECT COUNT(*) FROM answers      WHERE phone = $1 AND answered_on = $2)
+              + (SELECT COUNT(*) FROM usage_events WHERE phone = $1 AND used_on    = $2) AS n`,
+        [phone, date]
+      );
+      return rows[0].n;
+    } catch (err) {
+      if (/usage_events/.test(err.message || '')) {
+        // Fall back to graded answers only rather than failing the request.
+        const { rows } = await this.pool.query(
+          'SELECT COUNT(*)::int AS n FROM answers WHERE phone = $1 AND answered_on = $2',
+          [phone, date]
+        );
+        return rows[0].n;
+      }
+      throw err;
+    }
   }
 
   async recentQuestionIds(phone, limit = 80) {

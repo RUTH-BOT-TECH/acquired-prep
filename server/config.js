@@ -153,7 +153,10 @@ const config = {
 
   // how many days of inactivity before a streak dies
   rateLimitWindowMs: Number(process.env.RATE_LIMIT_WINDOW_MS || 60_000),
-  rateLimitMax: Number(process.env.RATE_LIMIT_MAX || 120),
+  // per signed-in account
+  rateLimitMax: Number(process.env.RATE_LIMIT_MAX || 150),
+  // per anonymous IP — a whole classroom shares one address
+  rateLimitMaxAnon: Number(process.env.RATE_LIMIT_MAX_ANON || 1200),
 };
 
 config.isProduction = config.env === 'production';
