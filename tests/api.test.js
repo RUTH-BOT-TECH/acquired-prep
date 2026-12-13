@@ -471,7 +471,10 @@ test('the bank only carries questions on the current JAMB novel', async () => {
   }
 
   // no question may still reference an expired reading text
-  const EXPIRED = [/lekki headmaster/i, /stardom/i, /\bbepo\b/i, /life changer/i, /khadija/i, /jalli/i];
+  /* \`bepo\` and \`khadija\` matched innocent content: 'bepo' appears inside a
+   * Yoruba word and Khadijah is the Prophet's wife in Islamic Studies, not a
+   * character in the novel. Only titles count as evidence of an expired text. */
+  const EXPIRED = [/lekki headmaster/i, /\bstardom\b/i, /life changer/i, /\bjalli\b/i];
   for (const q of list) {
     const hay = `${q.question} ${JSON.stringify(q.options)} ${q.explanation || ''}`;
     // a distractor may name an old text, but the question itself may not be about one
@@ -577,3 +580,4 @@ test('a student who signed up with only a phone number can still get a receipt',
   assert.strictEqual(res.ok, false);
   assert.ok(res.skipped, 'unconfigured mail must skip rather than throw');
 });
+

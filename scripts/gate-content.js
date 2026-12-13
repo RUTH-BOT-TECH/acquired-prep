@@ -90,8 +90,8 @@ for (const file of files.sort()) {
     //     the question is unanswerable. 55 rows were in this state.
     const ASKS_ITALIC = /\bin italics?\b|\bin italic\b|\bitalicis?ed\b/i.test(q);
     const ASKS_UNDER = /\bunderlined?\b/i.test(q);
-    const HAS_UNDER = /__[^_]{1,60}__/.test(q);
-    const HAS_STAR = /(?<!\*)\*[^*\n]{1,60}\*(?!\*)/.test(q);
+    const HAS_UNDER = /__[^_\n]{1,400}__/.test(q);
+    const HAS_STAR = /(?<!\*)\*[^*\n]{1,400}\*(?!\*)/.test(q);
     if ((ASKS_ITALIC || ASKS_UNDER) && !HAS_UNDER && !HAS_STAR && !hasPassage) {
       problem('asks for a marked word, marks nothing', row, q.split('\n').pop().slice(0, 70));
       continue;

@@ -83,8 +83,15 @@ const checks = {
    * explanation reads "uncertain or undefined". A bare-word match reported both
    * as leaked placeholders. Only sentinel SHAPES count: a value standing alone,
    * or the classic [object Object]. */
+  /* A bare "undefined" in an OPTION is a legitimate distractor word — two
+   * antonym items offer it as the opposite of "concrete"/"far-fetched". A
+   * leaked value would have to be the whole QUESTION or EXPLANATION, because
+   * the harvester already rejects blank options. So the sentinel is only
+   * suspicious in those two fields, which the caller signals by `where`. */
   placeholder: {
-    hit: (out) => /\[object Object\]|^\s*(undefined|null|NaN)\s*$/.test(out),
+    hit: (out, where) =>
+      /\[object Object\]/.test(out) ||
+      (!where.startsWith('option') && /^\s*(undefined|null|NaN)\s*$/.test(out)),
     why: 'placeholder leaked into text',
     ex: (out) => (out.match(/\[object Object\]|^\s*(undefined|null|NaN)\s*$/) || [''])[0],
   },
@@ -139,7 +146,7 @@ for (const file of files.sort()) {
       // strip tags to look for leftovers that only exist as visible text
       for (const [name, c] of Object.entries(checks)) {
         if (name === 'doubleSpaceInMath') continue;
-        if (c.hit(visible(out))) {
+        if (c.hit(visible(out), where)) {
           findings.push({ subject, id: row.id, check: name, where, why: c.why, ex: c.ex(visible(out)) });
         }
       }

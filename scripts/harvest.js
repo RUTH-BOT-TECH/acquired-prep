@@ -412,8 +412,44 @@ async function harvest(spec, opts, signal) {
  * Kept separate from harvesting so a bad batch can be inspected before it
  * touches the bank that students actually sit papers from.
  */
+/** One definition of "a candidate can answer this", shared with the gate. */
+function unanswerableReason(row) {
+  const t = String(row.question || '');
+  if (!t || t.length < 8) return 'empty text';
+  const opts = row.options && typeof row.options === 'object' ? row.options : null;
+  if (!opts) return 'no options';
+  const n = Object.keys(opts).length;
+  if (n !== 4 && n !== 5) return `${n} options`;
+  if (!row.answer || !opts[row.answer]) return 'answer key missing';
+  const seenVals = new Map();
+  for (const [k, v] of Object.entries(opts)) {
+    const norm = String(v).trim();
+    if (!norm) return `option ${k} blank`;
+    if (seenVals.has(norm)) return `options ${seenVals.get(norm)}/${k} identical`;
+    seenVals.set(norm, k);
+  }
+  if (
+    /\bin italics?\b|\bitalicis?ed\b|\bunderlined?\b/i.test(t) &&
+    !/__[^_]{1,80}__/.test(t) &&
+    !/(?<!\*)\*[^*\n]{1,80}\*(?!\*)/.test(t)
+  ) {
+    return 'asks for a marked word, marks nothing';
+  }
+  const hasPassage = Boolean(String(row.passage || '').trim());
+  if (!hasPassage && /\bgap labelled\b/i.test(t)) return 'gap we do not have';
+  if (!hasPassage && /\bthe passage\b|\bpassage above\b/i.test(t)) return 'passage we do not have';
+  if (
+    /\bthe (diagram|figure|graph) (above|below)\b/i.test(t) &&
+    !row.image
+  ) {
+    return 'needs a diagram and has none';
+  }
+  return null;
+}
+
 function merge(onlySlug) {
   let added = 0;
+  const skipped = [];
   for (const spec of SUBJECTS) {
     if (onlySlug && spec.slug !== onlySlug) continue;
     const jsonl = path.join(WORK, `${spec.slug}.jsonl`);
@@ -435,6 +471,18 @@ function merge(onlySlug) {
       }
       const key = String(q.question || '').trim();
       if (!key || seen.has(key)) continue;
+
+      /* The merge step used to push whatever was in the JSONL straight into
+       * data/. That is how unanswerable rows would reach students even after
+       * every other gate passed — the last hop was unguarded. A row that cannot
+       * be answered from the screen alone is skipped here, and counted, so a
+       * merge can never quietly lower the quality of the live bank. */
+      const why = unanswerableReason(q);
+      if (why) {
+        skipped.push(`${spec.file}: ${q.id || '?'} — ${why}`);
+        continue;
+      }
+
       seen.add(key);
       list.push(q);
       n += 1;
@@ -446,6 +494,11 @@ function merge(onlySlug) {
     } else {
       console.log(`${spec.name.padEnd(30)} no new rows (${list.length} existing)`);
     }
+  }
+  if (skipped.length) {
+    console.log(`\n  skipped ${skipped.length} unanswerable rows:`);
+    for (const row of skipped.slice(0, 10)) console.log(`    ${row}`);
+    if (skipped.length > 10) console.log(`    … and ${skipped.length - 10} more`);
   }
   console.log(`\nmerged ${added} questions into data/`);
 }
