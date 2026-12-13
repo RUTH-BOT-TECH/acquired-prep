@@ -50,6 +50,16 @@ CREATE TABLE IF NOT EXISTS answers (
 CREATE INDEX IF NOT EXISTS idx_answers_phone ON answers (phone);
 CREATE INDEX IF NOT EXISTS idx_answers_day ON answers (phone, answered_on);
 
+CREATE TABLE IF NOT EXISTS usage_events (
+  id           INTEGER PRIMARY KEY AUTOINCREMENT,
+  phone        TEXT NOT NULL,
+  kind         TEXT NOT NULL,
+  question_id  TEXT,
+  used_on      TEXT NOT NULL,
+  created_at   TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX IF NOT EXISTS usage_events_day_idx ON usage_events (phone, used_on);
+
 CREATE TABLE IF NOT EXISTS daily_questions (
   subject     TEXT NOT NULL,
   day         TEXT NOT NULL,
@@ -324,6 +334,22 @@ class SqliteStore {
     return this.db
       .prepare('SELECT COUNT(*) AS n FROM answers WHERE phone = ? AND answered_on = ?')
       .get(phone, date).n;
+  }
+
+  async addUsage(record) {
+    return this.db
+      .prepare('INSERT INTO usage_events (phone, kind, question_id, used_on) VALUES (?,?,?,?)')
+      .run(record.phone, record.kind || 'practice', record.question_id || null, record.used_on);
+  }
+
+  async countUsageToday(phone, date) {
+    const graded = this.db
+      .prepare('SELECT COUNT(*) AS n FROM answers WHERE phone = ? AND answered_on = ?')
+      .get(phone, date).n;
+    const served = this.db
+      .prepare('SELECT COUNT(*) AS n FROM usage_events WHERE phone = ? AND used_on = ?')
+      .get(phone, date).n;
+    return graded + served;
   }
 
   async recentQuestionIds(phone, limit = 80) {

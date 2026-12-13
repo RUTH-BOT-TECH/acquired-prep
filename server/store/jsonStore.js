@@ -254,6 +254,32 @@ class JsonStore {
     ).length;
   }
 
+  /** Record that a question was consumed, without grading it. */
+  async addUsage(record) {
+    if (!this.data.usage) this.data.usage = [];
+    const row = {
+      id: this.data.usage.length + 1,
+      phone: record.phone,
+      kind: record.kind || 'practice',
+      question_id: record.question_id || null,
+      used_on: record.used_on,
+      created_at: new Date().toISOString(),
+    };
+    this.data.usage.push(row);
+    await this.persist();
+    return row;
+  }
+
+  countUsageToday(phone, date) {
+    const graded = this.data.answers.filter(
+      (a) => a.phone === phone && a.answered_on === date
+    ).length;
+    const served = (this.data.usage || []).filter(
+      (u) => u.phone === phone && u.used_on === date
+    ).length;
+    return graded + served;
+  }
+
   recentQuestionIds(phone, limit = 80) {
     const mine = this.data.answers.filter((a) => a.phone === phone);
     return mine.slice(-limit).map((a) => a.question_id);

@@ -206,7 +206,7 @@ async function gradeAnswer(user, letter) {
   const correct = letter === q.answer;
 
   const premium = scoring.isPremium(user, today);
-  const answeredToday = await store.countAnswersToday(user.phone, today);
+  const answeredToday = await store.countUsageToday(user.phone, today);
   if (!premium && answeredToday >= config.freeQuestionsPerDay) {
     return (
       `You've hit today's free limit of *${config.freeQuestionsPerDay} questions*. 🎯\n\n` +

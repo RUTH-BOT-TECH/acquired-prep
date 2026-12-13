@@ -15,6 +15,7 @@ import { useAuth } from "@/lib/auth";
 import { useRouter } from "@/lib/router";
 import { bank, type ApiQuestion, type SubjectInfo } from "@/lib/api";
 import { renderQuestionText } from "@/lib/mathrender";
+import { PaywallCard } from "@/components/PaywallCard";
 import { cn } from "@/utils/cn";
 
 const LETTERS = ["A", "B", "C", "D"] as const;
@@ -36,6 +37,9 @@ function Figure({ image }: { image?: string | null }) {
 function QuestionCard({ q, index }: { q: ApiQuestion; index: number }) {
   const [revealed, setRevealed] = useState(false);
   const [picked, setPicked] = useState<string | null>(null);
+  // The server withholds the key once the daily allowance is spent, so a
+  // question with no answer is the signal to show the paywall — not an error.
+  const capped = !q.answer;
   const html = useMemo(() => renderQuestionText(q.question), [q.question]);
 
   return (
@@ -99,12 +103,18 @@ function QuestionCard({ q, index }: { q: ApiQuestion; index: number }) {
         </ul>
 
         <div className="mt-3.5 flex items-center justify-between gap-3">
-          <button
-            onClick={() => setRevealed((v) => !v)}
-            className="text-[12.5px] font-medium text-electric hover:underline"
-          >
-            {revealed ? "Hide answer" : "Show answer & explanation"}
-          </button>
+          {capped ? (
+            <span className="text-[12.5px] font-medium text-muted">
+              Answer locked — daily free questions used
+            </span>
+          ) : (
+            <button
+              onClick={() => setRevealed((v) => !v)}
+              className="text-[12.5px] font-medium text-electric hover:underline"
+            >
+              {revealed ? "Hide answer" : "Show answer & explanation"}
+            </button>
+          )}
           {revealed && q.answer && (
             <Pill tone="green">Key: {q.answer}</Pill>
           )}
@@ -145,6 +155,9 @@ function BankInner({ offlineHint }: { offlineHint?: boolean }) {
   const [q, setQ] = useState<ApiQuestion | null>(null);
   const [loadingQ, setLoadingQ] = useState(false);
   const [history, setHistory] = useState<ApiQuestion[]>([]);
+  // true once the daily free allowance is spent — the bank stays browsable
+  // but the key is withheld server-side.
+  const [capped, setCapped] = useState(false);
   const [query, setQuery] = useState("");
 
   useEffect(() => {
@@ -167,6 +180,7 @@ function BankInner({ offlineHint }: { offlineHint?: boolean }) {
     try {
       const res = await bank.question({ subject: subj, year: yr || undefined, answer: true, random: true });
       setQ(res.question);
+      setCapped(!res.question.answer);
       setHistory((h) => [res.question, ...h].slice(0, 6));
     } catch (err) {
       toast(err instanceof Error ? err.message : "Could not fetch a question.", "error");
@@ -303,6 +317,11 @@ function BankInner({ offlineHint }: { offlineHint?: boolean }) {
               <Skeleton className="h-10 w-full" />
               <Skeleton className="h-10 w-full" />
             </Card>
+          ) : capped ? (
+            /* The allowance is spent. Show the paywall instead of a question
+               whose answer would be blank — a locked key with no explanation
+               reads as a bug, not a price. */
+            <PaywallCard dailyLimit={undefined} />
           ) : q ? (
             <QuestionCard key={q.id} q={q} index={0} />
           ) : (

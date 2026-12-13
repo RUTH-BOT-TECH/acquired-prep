@@ -61,6 +61,21 @@ CREATE TABLE IF NOT EXISTS answers (
 CREATE INDEX IF NOT EXISTS answers_phone_idx ON answers (phone);
 CREATE INDEX IF NOT EXISTS answers_day_idx ON answers (phone, answered_on);
 
+-- What a student consumed, kept separate from `answers` on purpose.
+-- `answers` is the graded record — it feeds score, streaks and the accuracy
+-- chart, and a row there with no choice made would read as a wrong answer and
+-- quietly deflate those numbers. This table only answers one question: how
+-- many questions has this account used today?
+CREATE TABLE IF NOT EXISTS usage_events (
+  id           BIGSERIAL PRIMARY KEY,
+  phone        TEXT NOT NULL,
+  kind         TEXT NOT NULL,
+  question_id  TEXT,
+  used_on      TEXT NOT NULL,
+  created_at   TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS usage_events_day_idx ON usage_events (phone, used_on);
+
 CREATE TABLE IF NOT EXISTS daily_questions (
   subject      TEXT NOT NULL,
   day          TEXT NOT NULL,
@@ -339,6 +354,33 @@ class PgStore {
   async countAnswersToday(phone, date) {
     const { rows } = await this.pool.query(
       'SELECT COUNT(*)::int AS n FROM answers WHERE phone = $1 AND answered_on = $2',
+      [phone, date]
+    );
+    return rows[0].n;
+  }
+
+  /** Record that a question was consumed, without grading it. */
+  async addUsage(record) {
+    const { rows } = await this.pool.query(
+      `INSERT INTO usage_events (phone, kind, question_id, used_on)
+       VALUES ($1,$2,$3,$4) RETURNING *`,
+      [record.phone, record.kind || 'practice', record.question_id || null, record.used_on]
+    );
+    return rows[0];
+  }
+
+  /**
+   * How many questions this account has consumed today.
+   *
+   * The paywall counts one thing: questions used. A graded answer and a
+   * practice question served with its key are both a question the student has
+   * spent, whether or not they typed a choice — so both are summed here rather
+   * than counted in two separate places and drifting apart.
+   */
+  async countUsageToday(phone, date) {
+    const { rows } = await this.pool.query(
+      `SELECT (SELECT COUNT(*) FROM answers      WHERE phone = $1 AND answered_on = $2)
+            + (SELECT COUNT(*) FROM usage_events WHERE phone = $1 AND used_on    = $2) AS n`,
       [phone, date]
     );
     return rows[0].n;

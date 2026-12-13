@@ -129,6 +129,37 @@ router.post(
     }
     if (user?.is_banned) throw new ApiError(403, 'this account has been suspended');
 
+    /* ---- the paywall -------------------------------------------------
+     * A free account gets config.freeQuestionsPerDay graded answers a day.
+     * When that runs out the request stops here, with 402 and the price, so
+     * the client can send the student straight to the payment page.
+     *
+     * Previously this was only a *scoring* gate: past the limit the request
+     * still returned `correct`, `correct_answer` and the explanation, and
+     * simply did not add points. That meant anyone could keep practising all
+     * day for free and only lose their leaderboard score — the limit was
+     * decoration. The question is now withheld, not just the points.
+     */
+    if (user && (await isOverDailyLimit(store, user, today))) {
+      const premium = scoring.isPremium(user, today);
+      if (!premium) {
+        return res.status(402).json({
+          ok: false,
+          paywall: true,
+          error: "You've used today's free questions.",
+          message: `Free accounts get ${config.freeQuestionsPerDay} questions a day. Upgrade to Premium for unlimited practice.`,
+          dailyLimit: config.freeQuestionsPerDay,
+          dailyRemaining: 0,
+          premium: false,
+          price: {
+            amount: config.premiumPriceKobo / 100,
+            label: `₦${Math.round(config.premiumPriceKobo / 100).toLocaleString()} / year`,
+            url: '/#/premium',
+          },
+        });
+      }
+    }
+
     let scoringResult = null;
 
     if (user && !(await isOverDailyLimit(store, user, today))) {
@@ -161,7 +192,7 @@ router.post(
     }
 
     const dailyLeft = user
-      ? config.freeQuestionsPerDay - (await store.countAnswersToday(user.phone, today))
+      ? config.freeQuestionsPerDay - (await store.countUsageToday(user.phone, today))
       : null;
 
     res.json({
@@ -201,7 +232,7 @@ router.post(
 
 async function isOverDailyLimit(store, user, today) {
   if (scoring.isPremium(user, today)) return false;
-  const answeredToday = await store.countAnswersToday(user.phone, today);
+  const answeredToday = await store.countUsageToday(user.phone, today);
   return answeredToday >= config.freeQuestionsPerDay;
 }
 

@@ -12,6 +12,8 @@ const questions = require('../lib/questions');
 const { getStore } = require('../store');
 const { questionPayload, formatQuestionText } = require('../lib/utils');
 const { resolveUser } = require('./auth');
+const scoring = require('../lib/scoring');
+const config = require('../config');
 
 /**
  * How much history we consult when avoiding repeats. 2,000 answers is more than
@@ -37,7 +39,38 @@ const questionHandler = wrap(async (req, res) => {
   // Exam-safe by default: the answer is withheld unless explicitly asked for.
   // The website's practice screen opts in (?answer=true) so it can mark the
   // student's choice instantly without a second round-trip.
-  const wantsAnswer = ['1', 'true', 'yes'].includes(String(req.query.answer || '').toLowerCase());
+  const askedForAnswer = ['1', 'true', 'yes'].includes(String(req.query.answer || '').toLowerCase());
+
+  /* ---- the paywall -------------------------------------------------
+   * `?answer=true` used to be unconditional, which meant the entire bank
+   * could be read for free by anyone who added it to the URL — no answer
+   * recorded, no limit, no paywall. The limit lived only on /answer, and the
+   * practice screen never called /answer at all.
+   *
+   * The key is now withheld unless the caller has an account that is within
+   * its daily free allowance or holds Premium. Each question served this way
+   * is recorded, so "5 free questions" is 5 questions, not 5 clicks.
+   */
+  let student = null;
+  try {
+    student = await resolveUser(req);
+  } catch (_err) {
+    student = null;
+  }
+
+  const premiumNow = Boolean(student && scoring.isPremium(student.user, scoring.lagosDate()));
+  let withinAllowance = false;
+  if (student && !premiumNow) {
+    try {
+      const store = await getStore();
+      const answeredToday = await store.countUsageToday(student.user.phone, scoring.lagosDate());
+      withinAllowance = answeredToday < config.freeQuestionsPerDay;
+    } catch (_err) {
+      withinAllowance = false;
+    }
+  }
+
+  const wantsAnswer = askedForAnswer && (premiumNow || withinAllowance);
 
   // ?random=true  → plain random pick (used by the hero preview on the home page,
   //                 and anything that wants a question independent of a student)
@@ -79,6 +112,25 @@ const questionHandler = wrap(async (req, res) => {
 
   const q = picked.question;
   if (!q) throw new ApiError(404, `no questions available for ${subject} yet`);
+
+  /* A question served *with its key* is a graded question from the student's
+   * point of view, so it counts against the daily allowance. Counting here —
+   * not on reveal — is what makes "5 a day" mean 5 and not 500: the browser
+   * never gets to decide whether it happened. */
+  if (wantsAnswer && student && !premiumNow) {
+    try {
+      const store = await getStore();
+      await store.addUsage({
+        phone: student.user.phone,
+        kind: 'practice',
+        question_id: q.id,
+        used_on: scoring.lagosDate(),
+      });
+    } catch (err) {
+      // never break practice because a counter would not write
+      console.warn('[practice] could not record served question:', err.message);
+    }
+  }
 
   res.json({
     ok: true,

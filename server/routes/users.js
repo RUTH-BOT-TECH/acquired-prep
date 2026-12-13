@@ -104,7 +104,7 @@ router.get(
     const today = scoring.lagosDate();
     const stats = await store.statsFor(phone);
     const { rank, totalPlayers } = await store.rankOf(phone);
-    const answeredToday = await store.countAnswersToday(phone, today);
+    const answeredToday = await store.countUsageToday(phone, today);
 
     res.json({
       ok: true,

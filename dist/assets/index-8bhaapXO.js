@@ -26988,6 +26988,40 @@ function CbtClassic({ subject: routeSubject }) {
     ] })
   ] });
 }
+function PaywallCard({
+  dailyLimit,
+  onDismiss
+}) {
+  const { navigate } = useRouter();
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "rounded-[12px] border border-line bg-surface p-6 text-center sm:p-8", children: [
+    /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mx-auto grid h-12 w-12 place-items-center rounded-full bg-brand/[0.09]", children: /* @__PURE__ */ jsxRuntimeExports.jsx(Lock, { className: "h-5 w-5 text-brand-deep" }) }),
+    /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "mt-4 text-[19px] font-semibold text-ink", children: "You’ve used today’s free questions" }),
+    /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "mx-auto mt-2 max-w-[380px] text-[13.5px] leading-relaxed text-muted", children: [
+      dailyLimit ? `Free accounts get ${dailyLimit} questions a day. That resets tomorrow.` : "That resets tomorrow.",
+      " ",
+      "Premium removes the limit completely — every question, every subject, all day."
+    ] }),
+    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mx-auto mt-5 max-w-[320px] rounded-[9px] border border-line bg-surface-2 px-4 py-3.5", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-baseline justify-between", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-[13px] text-muted", children: "ACQUIRED PREP Premium" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "num text-[17px] font-semibold text-ink", children: "₦2,000" })
+      ] }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-1 text-left text-[11.5px] text-muted", children: "One payment · a full year · all 25 subjects" })
+    ] }),
+    /* @__PURE__ */ jsxRuntimeExports.jsxs(Button, { className: "mx-auto mt-5 w-full max-w-[320px]", size: "lg", onClick: () => navigate("/premium"), children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsx(Sparkles, { className: "h-4 w-4" }),
+      " Unlock unlimited practice"
+    ] }),
+    onDismiss && /* @__PURE__ */ jsxRuntimeExports.jsx(
+      "button",
+      {
+        onClick: onDismiss,
+        className: "mt-3 block w-full text-center text-[12.5px] font-medium text-muted hover:text-ink",
+        children: "Come back tomorrow"
+      }
+    )
+  ] });
+}
 const LETTERS = ["A", "B", "C", "D"];
 function Figure({ image }) {
   if (!image) return null;
@@ -27004,6 +27038,7 @@ function Figure({ image }) {
 function QuestionCard({ q, index }) {
   const [revealed, setRevealed] = reactExports.useState(false);
   const [picked, setPicked] = reactExports.useState(null);
+  const capped = !q.answer;
   const html = reactExports.useMemo(() => renderQuestionText(q.question), [q.question]);
   return /* @__PURE__ */ jsxRuntimeExports.jsxs(Card, { className: "overflow-hidden", children: [
     /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center justify-between gap-3 border-b border-line bg-surface-2 px-4 py-2.5", children: [
@@ -27061,7 +27096,7 @@ function QuestionCard({ q, index }) {
         ) }, l);
       }) }),
       /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-3.5 flex items-center justify-between gap-3", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsx(
+        capped ? /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-[12.5px] font-medium text-muted", children: "Answer locked — daily free questions used" }) : /* @__PURE__ */ jsxRuntimeExports.jsx(
           "button",
           {
             onClick: () => setRevealed((v) => !v),
@@ -27110,6 +27145,7 @@ function BankInner({ offlineHint }) {
   const [q, setQ] = reactExports.useState(null);
   const [loadingQ, setLoadingQ] = reactExports.useState(false);
   const [history, setHistory] = reactExports.useState([]);
+  const [capped, setCapped] = reactExports.useState(false);
   const [query, setQuery] = reactExports.useState("");
   reactExports.useEffect(() => {
     bank.subjects().then((r2) => {
@@ -27125,6 +27161,7 @@ function BankInner({ offlineHint }) {
     try {
       const res = await bank.question({ subject: subj, year: yr || void 0, answer: true, random: true });
       setQ(res.question);
+      setCapped(!res.question.answer);
       setHistory((h) => [res.question, ...h].slice(0, 6));
     } catch (err) {
       toast(err instanceof Error ? err.message : "Could not fetch a question.", "error");
@@ -27242,7 +27279,12 @@ function BankInner({ offlineHint }) {
         /* @__PURE__ */ jsxRuntimeExports.jsx(Skeleton, { className: "h-10 w-full" }),
         /* @__PURE__ */ jsxRuntimeExports.jsx(Skeleton, { className: "h-10 w-full" }),
         /* @__PURE__ */ jsxRuntimeExports.jsx(Skeleton, { className: "h-10 w-full" })
-      ] }) : q ? /* @__PURE__ */ jsxRuntimeExports.jsx(QuestionCard, { q, index: 0 }, q.id) : /* @__PURE__ */ jsxRuntimeExports.jsx(
+      ] }) : capped ? (
+        /* The allowance is spent. Show the paywall instead of a question
+           whose answer would be blank — a locked key with no explanation
+           reads as a bug, not a price. */
+        /* @__PURE__ */ jsxRuntimeExports.jsx(PaywallCard, { dailyLimit: void 0 })
+      ) : q ? /* @__PURE__ */ jsxRuntimeExports.jsx(QuestionCard, { q, index: 0 }, q.id) : /* @__PURE__ */ jsxRuntimeExports.jsx(
         EmptyState,
         {
           icon: /* @__PURE__ */ jsxRuntimeExports.jsx(BookOpenCheck, { className: "h-5 w-5" }),

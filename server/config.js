@@ -30,7 +30,7 @@ const config = {
   dbDir: process.env.DB_DIR || path.resolve(__dirname, '..', 'db'),
 
   // quiz rules
-  freeQuestionsPerDay: Number(process.env.FREE_QUESTIONS_PER_DAY || 20),
+  freeQuestionsPerDay: Number(process.env.FREE_QUESTIONS_PER_DAY || 5),
   pointsPerCorrect: Number(process.env.POINTS_PER_CORRECT || 10),
   streakBonusPoints: Number(process.env.STREAK_BONUS_POINTS || 2),
   streakBonusCapDays: Number(process.env.STREAK_BONUS_CAP_DAYS || 10),

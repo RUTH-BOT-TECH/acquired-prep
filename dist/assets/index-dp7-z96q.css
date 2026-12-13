@@ -1371,6 +1371,14 @@
     max-width: 260px;
   }
 
+  .max-w-\[320px\] {
+    max-width: 320px;
+  }
+
+  .max-w-\[380px\] {
+    max-width: 380px;
+  }
+
   .max-w-\[420px\] {
     max-width: 420px;
   }
@@ -2488,6 +2496,16 @@
   @supports (color: color-mix(in lab, red, red)) {
     .bg-brand\/\[0\.08\] {
       background-color: color-mix(in oklab, var(--color-brand) 8%, transparent);
+    }
+  }
+
+  .bg-brand\/\[0\.09\] {
+    background-color: #0b5cab17;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .bg-brand\/\[0\.09\] {
+      background-color: color-mix(in oklab, var(--color-brand) 9%, transparent);
     }
   }
 
@@ -4700,6 +4718,10 @@
 
     .sm\:p-7 {
       padding: calc(var(--spacing) * 7);
+    }
+
+    .sm\:p-8 {
+      padding: calc(var(--spacing) * 8);
     }
 
     .sm\:px-0 {
