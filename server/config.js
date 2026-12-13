@@ -93,6 +93,20 @@ const config = {
     // -------------------------------------------------------------
     mode: process.env.FLW_CHECKOUT_MODE || 'link',
 
+    /* Which methods the hosted page may offer.
+     *
+     * Google Pay is deliberately left out. Its fee is 3.8% against the 2% our
+     * price already carries: on a ₦2,043.95 sale that is roughly ₦40 of our
+     * margin, taken silently, per student. Cards are kept because a parent
+     * paying for a child often has one; transfer stays first because it is
+     * what the class will use and what every Nigerian bank supports.
+     *
+     * IMPORTANT: this only decides anything once "Enable Dashboard Payment
+     * Options" is unchecked in the Flutterwave dashboard. While that global
+     * switch is on, the dashboard list overrides this entirely — which is how
+     * a checkout asking for banktransfer came back offering Google Pay. */
+    paymentOptions: process.env.FLW_PAYMENT_OPTIONS || 'banktransfer, card, ussd',
+
     feeRate: Number(process.env.FLW_FEE_RATE ?? 0.02),
     vatRate: Number(process.env.FLW_VAT_RATE ?? 0.075),
     passFees: (process.env.FLW_PASS_FEES ?? 'true') !== 'false',
