@@ -30,12 +30,53 @@ type AuthState = {
 
 const Ctx = createContext<AuthState | null>(null);
 
+/* A copy of the last account the server confirmed, kept on the device.
+ *
+ * Strictly a display aid for a bad network: it is written only after the
+ * server answers, read only when a request fails for a reason that is not a
+ * 401, and cleared the moment a 401 arrives or the student signs out. It never
+ * grants anything — every permission still comes from /auth/me on the server.
+ */
+const LAST_USER_KEY = "ap-last-user";
+
+function readLastUser(): ApiUser | null {
+  try {
+    const raw = window.localStorage.getItem(LAST_USER_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as ApiUser;
+    return parsed && parsed.phone ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+
+function writeLastUser(user: ApiUser | null) {
+  try {
+    if (user) window.localStorage.setItem(LAST_USER_KEY, JSON.stringify(user));
+    else window.localStorage.removeItem(LAST_USER_KEY);
+  } catch {
+    /* private mode — the cache is optional */
+  }
+}
+
 export function AuthProvider({ children }: { children: ReactNode }) {
   const { navigate } = useRouter();
   const [user, setUser] = useState<ApiUser | null>(null);
   const [exam, setExam] = useState<ExamCountdown | null>(null);
   const [ready, setReady] = useState(false);
 
+  /* Restore the session.
+   *
+   * Only an explicit 401 means "you are not signed in". Everything else — a
+   * dropped connection (status 0), a 429 from the rate limiter, a cold lambda
+   * answering 500 — is the server being unavailable, not the student being
+   * signed out.
+   *
+   * This used to clear the user on ANY error, so one WiFi hiccup on a school
+   * network logged a student out of a session that was perfectly valid. That
+   * is the "it logs me out for any small thing" they were seeing: the token
+   * was still good, the account was still good, only the last request failed.
+   */
   const refresh = useCallback(async () => {
     if (!getToken()) {
       setUser(null);
@@ -46,12 +87,25 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       const res = await apiAuth.me();
       setUser(res.user);
       setExam(res.exam || null);
+      // A confirmed account is the only thing worth caching.
+      writeLastUser(res.user);
     } catch (err) {
-      // 401 simply means "not signed in" — not an error worth surfacing
-      if (!(err instanceof ApiError) || err.status !== 401) {
-        /* keep whatever we have */
+      const status = err instanceof ApiError ? err.status : 0;
+      if (status === 401) {
+        // The session really is gone: the server no longer knows this token.
+        setUser(null);
+        try {
+          window.localStorage.removeItem(LAST_USER_KEY);
+        } catch {
+          /* private mode */
+        }
+      } else {
+        /* Offline or the server is unwell. Keep the student signed in and show
+         * the last account we knew about, so a refresh on a bad network still
+         * renders their dashboard instead of a login form. */
+        const cached = readLastUser();
+        if (cached) setUser(cached);
       }
-      setUser(null);
     } finally {
       setReady(true);
     }
@@ -66,6 +120,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setToken(res.token);
     setUser(res.user);
     setExam(res.exam || null);
+    writeLastUser(res.user);
     return res.user;
   }, []);
 
@@ -81,6 +136,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setToken(res.token);
       setUser(res.user);
       setExam(res.exam || null);
+      writeLastUser(res.user);
       return res.user;
     },
     []
@@ -94,12 +150,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
     setToken(null);
     setUser(null);
+    writeLastUser(null);
     navigate("/");
   }, [navigate]);
 
+  const setUserAndCache = useCallback((u: ApiUser | null) => {
+    setUser(u);
+    writeLastUser(u);
+  }, []);
+
   const value = useMemo(
-    () => ({ user, exam, ready, login, signup, logout, refresh, setUser }),
-    [user, exam, ready, login, signup, logout, refresh]
+    () => ({ user, exam, ready, login, signup, logout, refresh, setUser: setUserAndCache }),
+    [user, exam, ready, login, signup, logout, refresh, setUserAndCache]
   );
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

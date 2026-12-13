@@ -17,7 +17,18 @@ const RouterContext = createContext<RouterValue | null>(null);
 
 function readHash(): string {
   const raw = window.location.hash.replace(/^#/, "");
-  return raw.length > 0 ? raw : "/";
+  if (raw.length > 0) return raw;
+  /* No hash at all.
+   *
+   * This app routes on the hash, and there is no server-side router, so
+   * /premium with no hash used to resolve to "/" — a refresh on a page reached
+   * by a plain link dropped the student on the landing page, which reads as
+   * being signed out. The pathname is the best guess available, and renderRoute
+   * falls back to the landing page for anything it does not recognise, so
+   * guessing costs nothing.
+   */
+  const path = window.location.pathname.replace(/\/$/, "") || "/";
+  return path;
 }
 
 export function RouterProvider({ children }: { children: ReactNode }) {

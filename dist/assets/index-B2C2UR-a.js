@@ -7011,7 +7011,9 @@ var clientExports = requireClient();
 const RouterContext = reactExports.createContext(null);
 function readHash() {
   const raw = window.location.hash.replace(/^#/, "");
-  return raw.length > 0 ? raw : "/";
+  if (raw.length > 0) return raw;
+  const path = window.location.pathname.replace(/\/$/, "") || "/";
+  return path;
 }
 function RouterProvider({ children }) {
   const [path, setPath] = reactExports.useState(
@@ -21963,6 +21965,24 @@ const social = {
   progress: () => request("/user/progress")
 };
 const Ctx = reactExports.createContext(null);
+const LAST_USER_KEY = "ap-last-user";
+function readLastUser() {
+  try {
+    const raw = window.localStorage.getItem(LAST_USER_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    return parsed && parsed.phone ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+function writeLastUser(user) {
+  try {
+    if (user) window.localStorage.setItem(LAST_USER_KEY, JSON.stringify(user));
+    else window.localStorage.removeItem(LAST_USER_KEY);
+  } catch {
+  }
+}
 function AuthProvider({ children }) {
   const { navigate } = useRouter();
   const [user, setUser] = reactExports.useState(null);
@@ -21978,9 +21998,19 @@ function AuthProvider({ children }) {
       const res = await auth.me();
       setUser(res.user);
       setExam(res.exam || null);
+      writeLastUser(res.user);
     } catch (err) {
-      if (!(err instanceof ApiError) || err.status !== 401) ;
-      setUser(null);
+      const status = err instanceof ApiError ? err.status : 0;
+      if (status === 401) {
+        setUser(null);
+        try {
+          window.localStorage.removeItem(LAST_USER_KEY);
+        } catch {
+        }
+      } else {
+        const cached = readLastUser();
+        if (cached) setUser(cached);
+      }
     } finally {
       setReady(true);
     }
@@ -21993,6 +22023,7 @@ function AuthProvider({ children }) {
     setToken(res.token);
     setUser(res.user);
     setExam(res.exam || null);
+    writeLastUser(res.user);
     return res.user;
   }, []);
   const signup = reactExports.useCallback(
@@ -22001,6 +22032,7 @@ function AuthProvider({ children }) {
       setToken(res.token);
       setUser(res.user);
       setExam(res.exam || null);
+      writeLastUser(res.user);
       return res.user;
     },
     []
@@ -22012,11 +22044,16 @@ function AuthProvider({ children }) {
     }
     setToken(null);
     setUser(null);
+    writeLastUser(null);
     navigate("/");
   }, [navigate]);
+  const setUserAndCache = reactExports.useCallback((u) => {
+    setUser(u);
+    writeLastUser(u);
+  }, []);
   const value = reactExports.useMemo(
-    () => ({ user, exam, ready, login, signup, logout, refresh, setUser }),
-    [user, exam, ready, login, signup, logout, refresh]
+    () => ({ user, exam, ready, login, signup, logout, refresh, setUser: setUserAndCache }),
+    [user, exam, ready, login, signup, logout, refresh, setUserAndCache]
   );
   return /* @__PURE__ */ jsxRuntimeExports.jsx(Ctx.Provider, { value, children });
 }
