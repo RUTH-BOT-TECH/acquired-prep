@@ -178,6 +178,7 @@ router.post(
         id: q.id,
         subject: q.subject,
         year: q.year,
+        topic: q.topic || null,
         question: q.question,
         options: q.options,
         image: q.image || null,
@@ -284,6 +285,24 @@ router.post(
       score: scaled,
       jambScore: scaled,
       skipped: review.filter((r) => !r.your_answer).length,
+      /* Topic breakdown. A subject score of 7/10 tells a candidate nothing
+       * actionable; "Genetics 1/4" tells them what to revise tonight. Only
+       * topics with at least one marked question are reported, and "General"
+       * is excluded because it is the absence of a topic, not one. */
+      byTopic: (() => {
+        const t = {};
+        for (const r of review) {
+          if (r.counted === false) continue;
+          if (!r.topic || r.topic === 'General') continue;
+          const key = `${r.subject} · ${r.topic}`;
+          t[key] = t[key] || { subject: r.subject, topic: r.topic, total: 0, correct: 0 };
+          t[key].total++;
+          if (r.correct) t[key].correct++;
+        }
+        return Object.values(t)
+          .map((v) => ({ ...v, percent: Math.round((v.correct / v.total) * 100) }))
+          .sort((a, b) => a.percent - b.percent || b.total - a.total);
+      })(),
       breakdown: Object.entries(bySubject).map(([subject, v]) => ({
         subject,
         total: v.total,
@@ -300,6 +319,7 @@ router.post(
         explanation: r.explanation,
         subject: r.subject,
         year: r.year || null,
+        topic: r.topic || null,
         correct: r.correct,
         // false = the item could not be answered and did not affect the score
         counted: r.counted,

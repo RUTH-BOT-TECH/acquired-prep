@@ -26714,6 +26714,62 @@ function CbtClassic({ subject: routeSubject }) {
             /* @__PURE__ */ jsxRuntimeExports.jsx(Progress, { value: b.percent, tone: b.percent >= 50 ? "correct" : "wrong", className: "mt-2.5" })
           ] }, b.subject)) })
         ] }),
+        report.byTopic && report.byTopic.length > 0 && /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-6 rounded-[11px] border border-line bg-surface p-5", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-baseline justify-between gap-3", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "text-[15px] font-semibold", children: "What to revise next" }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "label text-muted-warm", children: "weakest first" })
+          ] }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-4 space-y-2.5", children: report.byTopic.slice(0, 6).map((t) => {
+            const weak = t.percent < 50;
+            return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-3", children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "min-w-0 flex-1", children: [
+                /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-baseline justify-between gap-2", children: [
+                  /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "truncate text-[13px] font-medium", children: t.topic }),
+                  /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "num shrink-0 text-[11.5px] text-muted", children: [
+                    t.correct,
+                    "/",
+                    t.total
+                  ] })
+                ] }),
+                /* @__PURE__ */ jsxRuntimeExports.jsx(
+                  Progress,
+                  {
+                    value: t.percent,
+                    tone: weak ? "wrong" : t.percent >= 75 ? "correct" : "electric",
+                    className: "mt-1.5"
+                  }
+                )
+              ] }),
+              /* @__PURE__ */ jsxRuntimeExports.jsxs(
+                "span",
+                {
+                  className: cn(
+                    "num w-10 shrink-0 text-right text-[12px] font-semibold",
+                    weak ? "text-wrong" : "text-muted"
+                  ),
+                  children: [
+                    t.percent,
+                    "%"
+                  ]
+                }
+              )
+            ] }, `${t.subject}-${t.topic}`);
+          }) }),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "mt-4 text-[12px] leading-relaxed text-muted", children: [
+            "Practise these in the",
+            " ",
+            /* @__PURE__ */ jsxRuntimeExports.jsx(
+              "button",
+              {
+                onClick: () => navigate("/bank"),
+                className: "font-medium text-electric underline-offset-2 hover:underline",
+                children: "Past questions"
+              }
+            ),
+            " ",
+            "tab — it now filters by topic."
+          ] })
+        ] }),
         /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-6 flex items-center justify-between gap-3", children: [
           /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "text-[15px] font-semibold", children: "Answer review" }),
           /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "flex gap-1.5", children: ["all", "missed"].map((f) => /* @__PURE__ */ jsxRuntimeExports.jsx(

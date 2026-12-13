@@ -609,6 +609,60 @@ export default function CbtClassic({ subject: routeSubject }: { subject: string 
             )}
           </div>
 
+          {/* What to revise next. myschool keeps an explanation behind every
+              question but never tells a candidate where they are weak; the
+              per-subject bar above only says "Physics 6/10". This says which
+              TOPIC inside Physics. Weakest first, and only topics that were
+              actually asked. */}
+          {report.byTopic && report.byTopic.length > 0 && (
+            <div className="mt-6 rounded-[11px] border border-line bg-surface p-5">
+              <div className="flex items-baseline justify-between gap-3">
+                <h2 className="text-[15px] font-semibold">What to revise next</h2>
+                <span className="label text-muted-warm">weakest first</span>
+              </div>
+              <div className="mt-4 space-y-2.5">
+                {report.byTopic!.slice(0, 6).map((t) => {
+                  const weak = t.percent < 50;
+                  return (
+                    <div key={`${t.subject}-${t.topic}`} className="flex items-center gap-3">
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-baseline justify-between gap-2">
+                          <span className="truncate text-[13px] font-medium">{t.topic}</span>
+                          <span className="num shrink-0 text-[11.5px] text-muted">
+                            {t.correct}/{t.total}
+                          </span>
+                        </div>
+                        <Progress
+                          value={t.percent}
+                          tone={weak ? "wrong" : t.percent >= 75 ? "correct" : "electric"}
+                          className="mt-1.5"
+                        />
+                      </div>
+                      <span
+                        className={cn(
+                          "num w-10 shrink-0 text-right text-[12px] font-semibold",
+                          weak ? "text-wrong" : "text-muted"
+                        )}
+                      >
+                        {t.percent}%
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
+              <p className="mt-4 text-[12px] leading-relaxed text-muted">
+                Practise these in the{" "}
+                <button
+                  onClick={() => navigate("/bank")}
+                  className="font-medium text-electric underline-offset-2 hover:underline"
+                >
+                  Past questions
+                </button>{" "}
+                tab — it now filters by topic.
+              </p>
+            </div>
+          )}
+
           <div className="mt-6 flex items-center justify-between gap-3">
             <h2 className="text-[15px] font-semibold">Answer review</h2>
             <div className="flex gap-1.5">

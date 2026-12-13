@@ -305,6 +305,15 @@ export const mock = {
         year?: string | null;
         /** false = no passage existed, so the item was never scored. */
         counted?: boolean;
+        topic?: string | null;
+      }>;
+      /** Per-topic score, weakest first — what to revise tonight. */
+      byTopic?: Array<{
+        subject: string;
+        topic: string;
+        total: number;
+        correct: number;
+        percent: number;
       }>;
     }>("/mock/submit", { method: "POST", body: JSON.stringify(body) }),
 

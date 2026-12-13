@@ -107,10 +107,28 @@ function writeJson(p, value) {
   fs.renameSync(tmp, p);
 }
 
-/** Their question text is HTML. Reduce it to the plain text we render. */
+/**
+ * Their question text is HTML. Reduce it to the plain text we render.
+ *
+ * THE EMPHASIS BUG THIS FIXES
+ *
+ * "Choose the word that is underlined" is only answerable if the word is still
+ * marked. Their source marks it — <ins>dark horse</ins> — and the old stripper
+ * deleted every tag, so the marking vanished. 2,031 of the 7,160 English rows
+ * already harvested are in that state: an unanswerable question that looks
+ * perfectly well-formed, which is worse than a missing one.
+ *
+ * <ins>/<u> become __text__ (underline) and <em>/<i> become *text* (italic),
+ * both of which the renderer already turns into <u class="em-target"> and
+ * <i class="em-target">.
+ */
 function cleanText(html) {
   if (!html) return '';
   let t = String(html);
+  // Emphasise BEFORE stripping tags, or the marking is lost.
+  t = t.replace(/<(?:ins|u)[^>]*>([\s\S]*?)<\/(?:ins|u)>/gi, '__$1__');
+  t = t.replace(/<(?:em|i)[^>]*>([\s\S]*?)<\/(?:em|i)>/gi, '*$1*');
+  t = t.replace(/<(?:strong|b)[^>]*>([\s\S]*?)<\/(?:strong|b)>/gi, '$1');
   // preserve mathematical intent: some items rely on <sup>/<sub>
   t = t.replace(/<sup[^>]*>(.*?)<\/sup>/gi, '^$1');
   t = t.replace(/<sub[^>]*>(.*?)<\/sub>/gi, '_$1');
@@ -126,7 +144,8 @@ function cleanText(html) {
     .replace(/&hellip;/gi, '…')
     .replace(/&ndash;/gi, '–')
     .replace(/&mdash;/gi, '—')
-    .replace(/&[a-z]+;/gi, ' ');
+    // Decode what we use; blank only the entities we cannot represent.
+    .replace(/&[a-z]+;/gi, (m) => (m === '&amp;' || m === '&lt;' || m === '&gt;' ? m : ' '));
   return t.replace(/\s+/g, ' ').trim();
 }
 
@@ -163,9 +182,57 @@ function toQuestion(raw, subject) {
   }
   if (!answer) return { reject: 'no correct answer' };
 
+  /* ---- answerability gate -------------------------------------------
+   * Structure alone is not enough. A question can be perfectly formed —
+   * four options, one key, readable text — and still be impossible to answer
+   * because it points at something we do not have. Those are worse than
+   * missing questions: they look fine, get scored, and teach nothing.
+   *
+   * This is the check the harvester was missing. It is the same condition the
+   * bank gate and the CBT scorer use, so all three agree.
+   */
+  const hasPassage = Boolean(raw.passage);
+  if (!hasPassage && /\bgap labelled\b/i.test(text)) return { reject: 'gap in a passage we do not have' };
+  if (!hasPassage && /\bthe passage\b|\bpassage above\b|\bpreceding (text|passage)\b/i.test(text)) {
+    return { reject: 'refers to a passage we do not have' };
+  }
+  if (
+    /\bin italics?\b|\bitalicis?ed\b|\bunderlined?\b/i.test(text) &&
+    !/__[^_]{1,80}__/.test(text) &&
+    !/(?<!\*)\*[^*\n]{1,80}\*(?!\*)/.test(text)
+  ) {
+    return { reject: 'asks for a marked word and marks nothing' };
+  }
+  if (
+    /\b(from|in) the (diagram|figure|graph) (above|below)\b|\bthe (diagram|figure|graph) (above|below)\b/i.test(text) &&
+    !raw.image
+  ) {
+    return { reject: 'needs a diagram and has none' };
+  }
+  // duplicate options make the key ambiguous
+  {
+    const seen = new Map();
+    for (const [k, v] of Object.entries(options)) {
+      const norm = String(v).trim();
+      if (seen.has(norm)) return { reject: `duplicate options ${seen.get(norm)}/${k}` };
+      seen.set(norm, k);
+    }
+  }
+
   const coll = raw.collection || {};
   const year = coll.exam_year ? String(coll.exam_year) : '';
   const examType = String(coll.exam_type || '').toLowerCase();
+  /* Their taxonomy is authoritative — it is JAMB's own topic list, not a
+   * keyword guess. Harvesting it now means our topic tagging is real for
+   * everything we pull, and the classifier only ever has to cover the older
+   * rows that came without one. */
+  const topicRaw = raw.topic || coll.topic || raw.subject_topic || null;
+  const topicName =
+    typeof topicRaw === 'string'
+      ? topicRaw
+      : topicRaw && typeof topicRaw === 'object'
+      ? topicRaw.title || topicRaw.name || topicRaw.slug || null
+      : null;
 
   return {
     question: {
@@ -178,6 +245,7 @@ function toQuestion(raw, subject) {
       explanation: '',
       source: 'myschool.ng',
       exam_type: examType === 'jamb' ? 'JAMB UTME' : examType === 'waec' ? 'WAEC' : examType === 'neco' ? 'NECO' : 'JAMB UTME',
+      ...(topicName ? { topic: topicName, topic_confidence: 'high' } : {}),
       image: raw.image || undefined,
     },
   };
