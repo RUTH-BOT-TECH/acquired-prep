@@ -301,20 +301,45 @@ function renderMatrix(tex) {
   // \begin{bmatrix} 1 & 2 \\ 3 & 5 \end{bmatrix}
   const m = String(tex).match(/\\begin\{(b|p|v)?matrix\}([\s\S]*?)\\end\{(b|p|v)?matrix\}/);
   if (!m) return null;
-  // Sources in this corpus sometimes lose one backslash from the row
-  // separator, so a valid '\\' pair and a broken lone '\' both occur. Walk the
-  // body left to right: a pair is a separator, and a lone backslash is
-  // repaired into one. A naive replace would corrupt the already-valid pairs.
+  /* Split rows on row separators — and ONLY on row separators.
+   *
+   * Sources in this corpus sometimes lose one backslash, so both '\\' and a
+   * lone '\' occur. But a backslash is also how every LaTeX command starts,
+   * and the previous version treated any single backslash as a row break. That
+   * tore every command in half:
+   *
+   *   2 & -\frac{3}{2}   →  row 1: '2 & -'    row 2: 'frac{3}{2}'
+   *
+   * so a 2x2 matrix came out as four garbled rows and every element with a
+   * fraction in it was unreadable.
+   *
+   * A backslash is a row separator only when it is doubled, or when the next
+   * character is not a letter. '\f' is \frac; '\ ' is a lost separator.
+   */
   const parts: string[] = [];
   let cell = '';
   for (let i = 0; i < m[2].length; i++) {
-    if (m[2][i] === '\\') {
-      if (m[2][i + 1] === '\\') i++;
+    const ch = m[2][i];
+    if (ch === '\\') {
+      const next = m[2][i + 1];
+      const isPair = next === '\\';
+      const isCommand = next !== undefined && /[a-zA-Z]/.test(next);
+      if (isPair) {
+        i += 1;                    // consume both of '\\'
+        parts.push(cell);
+        cell = '';
+        continue;
+      }
+      if (isCommand) {
+        cell += ch;                // part of \frac, \sqrt, \text, ...
+        continue;
+      }
+      // a lone backslash before '&', whitespace, '-' or end of body
       parts.push(cell);
       cell = '';
       continue;
     }
-    cell += m[2][i];
+    cell += ch;
   }
   parts.push(cell);
   const rows = parts.map((r) => r.trim()).filter(Boolean);

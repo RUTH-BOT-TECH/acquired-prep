@@ -25609,13 +25609,26 @@ const MathRender = /* @__PURE__ */ (() => {
     const parts = [];
     let cell = "";
     for (let i = 0; i < m[2].length; i++) {
-      if (m[2][i] === "\\") {
-        if (m[2][i + 1] === "\\") i++;
+      const ch = m[2][i];
+      if (ch === "\\") {
+        const next = m[2][i + 1];
+        const isPair = next === "\\";
+        const isCommand = next !== void 0 && /[a-zA-Z]/.test(next);
+        if (isPair) {
+          i += 1;
+          parts.push(cell);
+          cell = "";
+          continue;
+        }
+        if (isCommand) {
+          cell += ch;
+          continue;
+        }
         parts.push(cell);
         cell = "";
         continue;
       }
-      cell += m[2][i];
+      cell += ch;
     }
     parts.push(cell);
     const rows = parts.map((r2) => r2.trim()).filter(Boolean);
