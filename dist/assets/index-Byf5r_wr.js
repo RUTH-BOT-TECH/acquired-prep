@@ -27224,7 +27224,8 @@ function QuestionCard({
           String(index + 1).padStart(3, "0")
         ] }),
         /* @__PURE__ */ jsxRuntimeExports.jsx(Pill, { tone: "neutral", children: q.subject }),
-        q.year && /* @__PURE__ */ jsxRuntimeExports.jsx(Pill, { tone: "neutral", children: q.year })
+        q.year && /* @__PURE__ */ jsxRuntimeExports.jsx(Pill, { tone: "neutral", children: q.year }),
+        q.topic && q.topic !== "General" && /* @__PURE__ */ jsxRuntimeExports.jsx(Pill, { tone: "green", children: q.topic })
       ] }),
       /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "num text-[11px] text-muted", children: q.id })
     ] }),

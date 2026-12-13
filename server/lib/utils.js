@@ -91,6 +91,11 @@ function questionPayload(q, extra = {}) {
      * so even the single item in the bank that HAS a passage (engl-070487)
      * arrived on screen without its text. */
     ...(q.passage ? { passage: q.passage } : {}),
+    /* The topic travels with the question so a client can label what it is
+     * showing ("Genetics & Evolution") without a second request. The filter
+     * worked server-side while this was missing, which made the filter look
+     * broken from outside: every question came back with no topic. */
+    ...(q.topic ? { topic: q.topic } : {}),
     ...(q.image ? { image: q.image } : {}),
     ...(q.answer_image ? { answer_image: q.answer_image } : {}),
     ...(q.has_math ? { has_math: true } : {}),

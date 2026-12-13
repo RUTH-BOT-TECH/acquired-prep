@@ -60,6 +60,7 @@ function QuestionCard({
           <span className="num text-[11.5px] text-muted">Q{String(index + 1).padStart(3, "0")}</span>
           <Pill tone="neutral">{q.subject}</Pill>
           {q.year && <Pill tone="neutral">{q.year}</Pill>}
+          {q.topic && q.topic !== "General" && <Pill tone="green">{q.topic}</Pill>}
         </div>
         <span className="num text-[11px] text-muted">{q.id}</span>
       </div>
