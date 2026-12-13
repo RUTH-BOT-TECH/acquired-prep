@@ -87,6 +87,10 @@ function questionPayload(q, extra = {}) {
     question: q.question,
     options: q.options,
     // diagram URLs are part of the question, not the answer — always include
+    /* The reading passage travels with the question. It was never sent before,
+     * so even the single item in the bank that HAS a passage (engl-070487)
+     * arrived on screen without its text. */
+    ...(q.passage ? { passage: q.passage } : {}),
     ...(q.image ? { image: q.image } : {}),
     ...(q.answer_image ? { answer_image: q.answer_image } : {}),
     ...(q.has_math ? { has_math: true } : {}),

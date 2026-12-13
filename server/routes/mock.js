@@ -158,10 +158,22 @@ router.post(
     let correct = 0;
     const review = [];
 
+    /* An item whose passage never reached us cannot be answered, so it must not
+     * be marked. Both kinds below are excluded from the denominator AND from
+     * the review score — previously every one counted as a wrong answer while
+     * the CBT screen was telling the candidate "this item is not scored against
+     * you", which was simply untrue. */
+    const unanswerable = (q) =>
+      (!q.passage && questions.isPassageDependent(q.question)) ||
+      (!q.passage && !q.image && /\bgap labelled\b/i.test(String(q.question || '')));
+    let scoredTotal = 0;
+
     for (const q of exam.questions) {
       const given = cleanLetter(answers[q.id]);
       const isCorrect = given === q.answer;
-      if (isCorrect) correct++;
+      const counted = !unanswerable(q);
+      if (counted) scoredTotal++;
+      if (isCorrect && counted) correct++;
       review.push({
         id: q.id,
         subject: q.subject,
@@ -172,20 +184,24 @@ router.post(
         your_answer: given,
         correct_answer: q.answer,
         correct_option_text: q.options[q.answer],
-        correct: isCorrect,
+        correct: counted && isCorrect,
+        counted,
         explanation: q.explanation,
       });
     }
 
     const total = exam.questions.length;
-    const percent = Math.round((correct / total) * 100);
+    // `scoredTotal` excludes items with no passage to read. Guard against a
+    // paper where every item was excluded.
+    const marked = scoredTotal || total;
+    const percent = Math.round((correct / marked) * 100);
     const durationS = Math.min(
       Math.round((Date.now() - (exam.deadline - exam.durationSec * 1000)) / 1000),
       exam.durationSec
     );
 
     // JAMB-style scaled score out of 400 (4 subjects × 100)
-    const scaled = Math.round((correct / total) * 400);
+    const scaled = Math.round((correct / marked) * 400);
 
     const bySubject = {};
     for (const r of review) {
@@ -256,8 +272,11 @@ router.post(
       paperId: examRow ? examRow.id : null,
       finished: true,
       total,
+      // `excluded` never counted toward the score, so it is not wrong either.
+      excluded: total - (scoredTotal || total),
+      scoredTotal: scoredTotal || total,
       correct,
-      wrong: total - correct,
+      wrong: Math.max((scoredTotal || total) - correct, 0),
       percent,
       scaledScore: scaled,
       scaledOutOf: 400,
@@ -282,6 +301,8 @@ router.post(
         subject: r.subject,
         year: r.year || null,
         correct: r.correct,
+        // false = the item could not be answered and did not affect the score
+        counted: r.counted,
       })),
       durationSec: durationS,
       bySubject: Object.entries(bySubject).map(([subject, v]) => ({

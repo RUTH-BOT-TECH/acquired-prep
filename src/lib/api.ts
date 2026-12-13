@@ -293,6 +293,8 @@ export const mock = {
         explanation: string;
         subject: string;
         year?: string | null;
+        /** false = no passage existed, so the item was never scored. */
+        counted?: boolean;
       }>;
     }>("/mock/submit", { method: "POST", body: JSON.stringify(body) }),
 

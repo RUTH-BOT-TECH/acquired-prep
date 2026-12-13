@@ -26556,7 +26556,7 @@ function CbtClassic({ subject: routeSubject }) {
   }
   if (phase === "result" && report) {
     const review = report.review || [];
-    const shown = filter2 === "all" ? review : review.filter((r2) => r2.given !== r2.answer);
+    const shown = filter2 === "all" ? review : review.filter((r2) => r2.given !== r2.answer && r2.counted !== false);
     return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "min-h-screen bg-bg", children: [
       /* @__PURE__ */ jsxRuntimeExports.jsx("header", { className: "sticky top-0 z-30 border-b border-line bg-bg/90 backdrop-blur", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mx-auto flex h-16 max-w-[1080px] items-center justify-between gap-3 px-5 sm:px-8", children: [
         /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "min-w-0", children: [
@@ -26631,19 +26631,20 @@ function CbtClassic({ subject: routeSubject }) {
                 "rounded-[6px] border px-3 py-1.5 text-[12.5px] font-medium capitalize",
                 filter2 === f ? "border-electric bg-electric text-white" : "border-line bg-surface text-muted"
               ),
-              children: f === "all" ? `All ${review.length}` : `Missed ${review.filter((r2) => r2.given !== r2.answer).length}`
+              children: f === "all" ? `All ${review.length}` : `Missed ${review.filter((r2) => r2.given !== r2.answer && r2.counted !== false).length}`
             },
             f
           )) })
         ] }),
         /* @__PURE__ */ jsxRuntimeExports.jsx("ul", { className: "mt-3 space-y-4", children: shown.map((r2, i) => {
           const ok = r2.given === r2.answer;
+          const excluded = r2.counted === false;
           return /* @__PURE__ */ jsxRuntimeExports.jsxs(
             "li",
             {
               className: cn(
                 "overflow-hidden rounded-[10px] border bg-surface",
-                ok ? "border-correct/30" : "border-wrong/30"
+                excluded ? "border-line" : ok ? "border-correct/30" : "border-wrong/30"
               ),
               children: [
                 /* @__PURE__ */ jsxRuntimeExports.jsxs(
@@ -26651,7 +26652,7 @@ function CbtClassic({ subject: routeSubject }) {
                   {
                     className: cn(
                       "flex items-center justify-between gap-3 px-5 py-2.5",
-                      ok ? "bg-correct/[0.07]" : "bg-wrong/[0.06]"
+                      excluded ? "bg-surface-2" : ok ? "bg-correct/[0.07]" : "bg-wrong/[0.06]"
                     ),
                     children: [
                       /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "flex items-center gap-3", children: [
@@ -26664,7 +26665,7 @@ function CbtClassic({ subject: routeSubject }) {
                           r2.year ? ` · ${r2.year}` : ""
                         ] })
                       ] }),
-                      /* @__PURE__ */ jsxRuntimeExports.jsx(Pill, { tone: ok ? "green" : r2.given ? "red" : "amber", children: ok ? "Correct" : r2.given ? "Incorrect" : "Unanswered" })
+                      /* @__PURE__ */ jsxRuntimeExports.jsx(Pill, { tone: excluded ? "neutral" : ok ? "green" : r2.given ? "red" : "amber", children: excluded ? "Not marked" : ok ? "Correct" : r2.given ? "Incorrect" : "Unanswered" })
                     ]
                   }
                 ),
@@ -26818,7 +26819,9 @@ function CbtClassic({ subject: routeSubject }) {
             children: q ? /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
               isOrphanGap(q) && /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mb-4 rounded-[9px] border border-amber-300/70 bg-amber-50 p-3.5 text-[12.5px] leading-relaxed text-amber-900", children: [
                 /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mb-1 font-semibold", children: "Passage not available" }),
-                "The reading passage for this question never came through from the source, so there is nothing to read and nothing to eliminate. Do not spend time on it — submit your paper and read the answer and its explanation in the review screen."
+                "The reading passage for this question never came through from the source, so there is nothing to read and nothing to eliminate.",
+                /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "mt-1 block font-medium", children: "This item is not marked — it cannot cost you a mark." }),
+                "Move past it and read the answer and its explanation in the review screen after you submit."
               ] }),
               /* @__PURE__ */ jsxRuntimeExports.jsx(
                 QuestionBody,
@@ -26837,7 +26840,7 @@ function CbtClassic({ subject: routeSubject }) {
                   /* The exam API withholds explanations on purpose, so a
                      student cannot read answers mid-paper. Say what they
                      can actually do instead of showing an empty box. */
-                  /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-[13px] leading-relaxed text-muted", children: "This item is not scored against you — leave it and move on, then read the answer and full explanation in the review screen after you submit." })
+                  /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-[13px] leading-relaxed text-muted", children: "This item is excluded from your score on this paper — it cannot cost you a mark. Read the answer and full explanation in the review screen after you submit." })
                 )
               ] }),
               /* @__PURE__ */ jsxRuntimeExports.jsx("ul", { className: "mt-7 space-y-3", children: lettersFor(q).map((l) => {

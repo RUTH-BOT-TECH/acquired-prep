@@ -40,6 +40,14 @@ function isPassageDependent(text) {
   const t = String(text || '');
   // Explicit reference to a passage / preceding text.
   if (/\bthe passage\b|\bpassage above\b|\bpreceding (text|passage)\b|\bthe (above|preceding)\b/i.test(t)) return true;
+  /* "Fill the gap labelled 11" points at a numbered blank in a passage we do
+   * not carry. This phrasing was slipping through the rule above because it
+   * never says the word "passage" — 42 items were being served to candidates
+   * who had nothing to read, and every one of them was scored. Note the
+   * contrast with "choose the word that is nearest in meaning … and will fill
+   * the gap in the sentence", which carries its own sentence and is fine: the
+   * "labelled N" is what marks a reference to an absent text. */
+  if (/\bgap labelled\b/i.test(t)) return true;
   // "According to the writer/author…" — only answerable from the text itself.
   if (/\baccording to the (writer|author|passage)\b/i.test(t)) return true;
   // "The writer was puzzled because…" — the writer's feelings live in the text.
@@ -110,6 +118,11 @@ function load(force = false) {
           // dropped anything it did not name.
           ...(q.image ? { image: q.image } : {}),
           ...(q.answer_image ? { answer_image: q.answer_image } : {}),
+          // Same trap as the diagrams above: this whitelist rebuilds every
+          // record, so a field it does not name simply vanishes. `passage` was
+          // missing here, which meant the ONE comprehension item in the bank
+          // that does carry its text was still served as an orphan.
+          ...(q.passage ? { passage: q.passage } : {}),
           ...(q.exam_type ? { exam_type: q.exam_type } : {}),
         };
         list.push(clean);

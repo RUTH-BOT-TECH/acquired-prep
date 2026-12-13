@@ -536,7 +536,10 @@ export default function CbtClassic({ subject: routeSubject }: { subject: string 
   /* ========================================================== RESULT */
   if (phase === "result" && report) {
     const review = report.review || [];
-    const shown = filter === "all" ? review : review.filter((r) => r.given !== r.answer);
+    const shown =
+      filter === "all"
+        ? review
+        : review.filter((r) => r.given !== r.answer && r.counted !== false);
     return (
       <div className="min-h-screen bg-bg">
         <header className="sticky top-0 z-30 border-b border-line bg-bg/90 backdrop-blur">
@@ -620,7 +623,9 @@ export default function CbtClassic({ subject: routeSubject }: { subject: string 
                       : "border-line bg-surface text-muted"
                   )}
                 >
-                  {f === "all" ? `All ${review.length}` : `Missed ${review.filter((r) => r.given !== r.answer).length}`}
+                  {f === "all"
+                    ? `All ${review.length}`
+                    : `Missed ${review.filter((r) => r.given !== r.answer && r.counted !== false).length}`}
                 </button>
               ))}
             </div>
@@ -629,18 +634,23 @@ export default function CbtClassic({ subject: routeSubject }: { subject: string 
           <ul className="mt-3 space-y-4">
             {shown.map((r, i) => {
               const ok = r.given === r.answer;
+              /* An item that could not be answered was excluded from the score,
+               * so it must not be shown as a wrong answer. Painting it red is
+               * the review-screen half of the same lie the CBT banner used to
+               * tell. */
+              const excluded = r.counted === false;
               return (
                 <li
                   key={r.id}
                   className={cn(
                     "overflow-hidden rounded-[10px] border bg-surface",
-                    ok ? "border-correct/30" : "border-wrong/30"
+                    excluded ? "border-line" : ok ? "border-correct/30" : "border-wrong/30"
                   )}
                 >
                   <div
                     className={cn(
                       "flex items-center justify-between gap-3 px-5 py-2.5",
-                      ok ? "bg-correct/[0.07]" : "bg-wrong/[0.06]"
+                      excluded ? "bg-surface-2" : ok ? "bg-correct/[0.07]" : "bg-wrong/[0.06]"
                     )}
                   >
                     <span className="flex items-center gap-3">
@@ -650,8 +660,8 @@ export default function CbtClassic({ subject: routeSubject }: { subject: string 
                         {r.year ? ` · ${r.year}` : ""}
                       </span>
                     </span>
-                    <Pill tone={ok ? "green" : r.given ? "red" : "amber"}>
-                      {ok ? "Correct" : r.given ? "Incorrect" : "Unanswered"}
+                    <Pill tone={excluded ? "neutral" : ok ? "green" : r.given ? "red" : "amber"}>
+                      {excluded ? "Not marked" : ok ? "Correct" : r.given ? "Incorrect" : "Unanswered"}
                     </Pill>
                   </div>
                   <div className="px-5 py-4">
@@ -842,9 +852,12 @@ export default function CbtClassic({ subject: routeSubject }: { subject: string 
                   <div className="mb-4 rounded-[9px] border border-amber-300/70 bg-amber-50 p-3.5 text-[12.5px] leading-relaxed text-amber-900">
                     <p className="mb-1 font-semibold">Passage not available</p>
                     The reading passage for this question never came through from the
-                    source, so there is nothing to read and nothing to eliminate. Do not
-                    spend time on it — submit your paper and read the answer and its
-                    explanation in the review screen.
+                    source, so there is nothing to read and nothing to eliminate.
+                    <span className="mt-1 block font-medium">
+                      This item is not marked — it cannot cost you a mark.
+                    </span>
+                    Move past it and read the answer and its explanation in the review
+                    screen after you submit.
                   </div>
                 )}
                 <QuestionBody
@@ -870,9 +883,9 @@ export default function CbtClassic({ subject: routeSubject }: { subject: string 
                          student cannot read answers mid-paper. Say what they
                          can actually do instead of showing an empty box. */
                       <p className="text-[13px] leading-relaxed text-muted">
-                        This item is not scored against you — leave it and move on, then
-                        read the answer and full explanation in the review screen after
-                        you submit.
+                        This item is excluded from your score on this paper — it cannot
+                        cost you a mark. Read the answer and full explanation in the
+                        review screen after you submit.
                       </p>
                     )}
                   </div>
