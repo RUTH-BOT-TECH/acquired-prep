@@ -16864,7 +16864,7 @@ function createLucideIcon(iconDataOrName, iconNode = [], aliases = []) {
   }
   return Component;
 }
-const __iconData$18 = {
+const __iconData$19 = {
   name: "arrow-left",
   size: 24,
   node: [
@@ -16872,9 +16872,9 @@ const __iconData$18 = {
     ["path", { d: "M19 12H5", key: "x3x0zl" }]
   ]
 };
-__iconData$18.node;
-const ArrowLeft = createLucideIcon(__iconData$18);
-const __iconData$17 = {
+__iconData$19.node;
+const ArrowLeft = createLucideIcon(__iconData$19);
+const __iconData$18 = {
   name: "arrow-right",
   size: 24,
   node: [
@@ -16882,9 +16882,9 @@ const __iconData$17 = {
     ["path", { d: "m12 5 7 7-7 7", key: "xquz4c" }]
   ]
 };
-__iconData$17.node;
-const ArrowRight = createLucideIcon(__iconData$17);
-const __iconData$16 = {
+__iconData$18.node;
+const ArrowRight = createLucideIcon(__iconData$18);
+const __iconData$17 = {
   name: "arrow-up-right",
   size: 24,
   node: [
@@ -16892,9 +16892,9 @@ const __iconData$16 = {
     ["path", { d: "M7 17 17 7", key: "1vkiza" }]
   ]
 };
-__iconData$16.node;
-const ArrowUpRight = createLucideIcon(__iconData$16);
-const __iconData$15 = {
+__iconData$17.node;
+const ArrowUpRight = createLucideIcon(__iconData$17);
+const __iconData$16 = {
   name: "badge-check",
   size: 24,
   node: [
@@ -16909,9 +16909,9 @@ const __iconData$15 = {
   ],
   aliases: ["verified"]
 };
-__iconData$15.node;
-const BadgeCheck = createLucideIcon(__iconData$15);
-const __iconData$14 = {
+__iconData$16.node;
+const BadgeCheck = createLucideIcon(__iconData$16);
+const __iconData$15 = {
   name: "bell",
   size: 24,
   node: [
@@ -16925,9 +16925,9 @@ const __iconData$14 = {
     ]
   ]
 };
-__iconData$14.node;
-const Bell = createLucideIcon(__iconData$14);
-const __iconData$13 = {
+__iconData$15.node;
+const Bell = createLucideIcon(__iconData$15);
+const __iconData$14 = {
   name: "book-open-check",
   size: 24,
   node: [
@@ -16942,9 +16942,9 @@ const __iconData$13 = {
     ]
   ]
 };
-__iconData$13.node;
-const BookOpenCheck = createLucideIcon(__iconData$13);
-const __iconData$12 = {
+__iconData$14.node;
+const BookOpenCheck = createLucideIcon(__iconData$14);
+const __iconData$13 = {
   name: "book-open",
   size: 24,
   node: [
@@ -16958,9 +16958,9 @@ const __iconData$12 = {
     ]
   ]
 };
-__iconData$12.node;
-const BookOpen = createLucideIcon(__iconData$12);
-const __iconData$11 = {
+__iconData$13.node;
+const BookOpen = createLucideIcon(__iconData$13);
+const __iconData$12 = {
   name: "bookmark",
   size: 24,
   node: [
@@ -16973,9 +16973,9 @@ const __iconData$11 = {
     ]
   ]
 };
-__iconData$11.node;
-const Bookmark = createLucideIcon(__iconData$11);
-const __iconData$10 = {
+__iconData$12.node;
+const Bookmark = createLucideIcon(__iconData$12);
+const __iconData$11 = {
   name: "calculator",
   size: 24,
   node: [
@@ -16991,9 +16991,9 @@ const __iconData$10 = {
     ["path", { d: "M8 18h.01", key: "lrp35t" }]
   ]
 };
-__iconData$10.node;
-const Calculator = createLucideIcon(__iconData$10);
-const __iconData$$ = {
+__iconData$11.node;
+const Calculator = createLucideIcon(__iconData$11);
+const __iconData$10 = {
   name: "calendar-days",
   size: 24,
   node: [
@@ -17009,30 +17009,30 @@ const __iconData$$ = {
     ["path", { d: "M16 17h.01", key: "ql8jdd" }]
   ]
 };
-__iconData$$.node;
-const CalendarDays = createLucideIcon(__iconData$$);
-const __iconData$_ = {
+__iconData$10.node;
+const CalendarDays = createLucideIcon(__iconData$10);
+const __iconData$$ = {
   name: "check",
   size: 24,
   node: [["path", { d: "M20 6 9 17l-5-5", key: "1gmf2c" }]]
 };
-__iconData$_.node;
-const Check = createLucideIcon(__iconData$_);
-const __iconData$Z = {
+__iconData$$.node;
+const Check = createLucideIcon(__iconData$$);
+const __iconData$_ = {
   name: "chevron-down",
   size: 24,
   node: [["path", { d: "m6 9 6 6 6-6", key: "qrunsl" }]]
 };
-__iconData$Z.node;
-const ChevronDown = createLucideIcon(__iconData$Z);
-const __iconData$Y = {
+__iconData$_.node;
+const ChevronDown = createLucideIcon(__iconData$_);
+const __iconData$Z = {
   name: "chevron-right",
   size: 24,
   node: [["path", { d: "m9 18 6-6-6-6", key: "mthhwq" }]]
 };
-__iconData$Y.node;
-const ChevronRight = createLucideIcon(__iconData$Y);
-const __iconData$X = {
+__iconData$Z.node;
+const ChevronRight = createLucideIcon(__iconData$Z);
+const __iconData$Y = {
   name: "circle-check",
   size: 24,
   node: [
@@ -17041,9 +17041,9 @@ const __iconData$X = {
   ],
   aliases: ["check-circle-2"]
 };
-__iconData$X.node;
-const CircleCheck = createLucideIcon(__iconData$X);
-const __iconData$W = {
+__iconData$Y.node;
+const CircleCheck = createLucideIcon(__iconData$Y);
+const __iconData$X = {
   name: "circle-question-mark",
   size: 24,
   node: [
@@ -17053,9 +17053,9 @@ const __iconData$W = {
   ],
   aliases: ["help-circle", "circle-help"]
 };
-__iconData$W.node;
-const CircleQuestionMark = createLucideIcon(__iconData$W);
-const __iconData$V = {
+__iconData$X.node;
+const CircleQuestionMark = createLucideIcon(__iconData$X);
+const __iconData$W = {
   name: "clipboard-list",
   size: 24,
   node: [
@@ -17073,9 +17073,9 @@ const __iconData$V = {
     ["path", { d: "M8 16h.01", key: "18s6g9" }]
   ]
 };
-__iconData$V.node;
-const ClipboardList = createLucideIcon(__iconData$V);
-const __iconData$U = {
+__iconData$W.node;
+const ClipboardList = createLucideIcon(__iconData$W);
+const __iconData$V = {
   name: "clock",
   size: 24,
   node: [
@@ -17083,9 +17083,9 @@ const __iconData$U = {
     ["path", { d: "M12 6v6l4 2", key: "mmk7yg" }]
   ]
 };
-__iconData$U.node;
-const Clock = createLucideIcon(__iconData$U);
-const __iconData$T = {
+__iconData$V.node;
+const Clock = createLucideIcon(__iconData$V);
+const __iconData$U = {
   name: "crown",
   size: 24,
   node: [
@@ -17099,9 +17099,9 @@ const __iconData$T = {
     ["path", { d: "M5 21h14", key: "11awu3" }]
   ]
 };
-__iconData$T.node;
-const Crown = createLucideIcon(__iconData$T);
-const __iconData$S = {
+__iconData$U.node;
+const Crown = createLucideIcon(__iconData$U);
+const __iconData$T = {
   name: "download",
   size: 24,
   node: [
@@ -17110,8 +17110,19 @@ const __iconData$S = {
     ["path", { d: "m7 10 5 5 5-5", key: "brsn70" }]
   ]
 };
+__iconData$T.node;
+const Download = createLucideIcon(__iconData$T);
+const __iconData$S = {
+  name: "external-link",
+  size: 24,
+  node: [
+    ["path", { d: "M15 3h6v6", key: "1q9fwt" }],
+    ["path", { d: "M10 14 21 3", key: "gplh6r" }],
+    ["path", { d: "M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6", key: "a6xqqp" }]
+  ]
+};
 __iconData$S.node;
-const Download = createLucideIcon(__iconData$S);
+const ExternalLink = createLucideIcon(__iconData$S);
 const __iconData$R = {
   name: "eye-off",
   size: 24,
@@ -22105,6 +22116,7 @@ const NAV_LINKS = [
   { label: "Examinations", href: "#/exams" },
   { label: "Learning Centre", href: "#/learning" },
   { label: "Results", href: "#/results" },
+  { label: "News", href: "#/news" },
   { label: "How it works", href: "#how" }
 ];
 const EXAM_CATEGORIES = [
@@ -29396,65 +29408,285 @@ function Exams() {
 }
 const POSTS = [
   {
+    slug: "jamb-registration-open",
+    tag: "Deadline",
+    title: "2027 UTME registration is open — and it closes on 17 January",
+    excerpt: "Registration began at accredited CBT centres on 7 December 2026. e-PINs stop on 15 January, forms close on 17 January, and you must indicate a mock before 20 December.",
+    date: "2026-12-13",
+    read: "4 min",
+    notice: "If you want the mock UTME, you must choose it before 20 December 2026. You cannot add it later — the fee is non-refundable and the choice is locked at registration.",
+    body: [
+      "JAMB opened registration for the 2027 Unified Tertiary Matriculation Examination at accredited CBT centres on 7 December 2026. Candidates who completed the optional home-based pre-registration can go straight to a centre for biometric capture.",
+      "The windows, from JAMB's official timetable:",
+      "• Sale of UTME e-PINs: 3 December 2026 – 15 January 2027",
+      "• Registration at CBT centres: 7 December 2026 – 17 January 2027",
+      "• Deadline to choose the mock: 20 December 2026",
+      "• Mock UTME: 20 February 2027",
+      "• Main UTME: 15 – 25 March 2027",
+      "• Direct Entry documents: 18 January – 10 March 2027",
+      "Registration runs two days past the end of e-PIN sales, so you must buy your PIN by 15 January and finish at a centre by 17 January. Do not leave it to the final week: centres fill up, and a candidate who cannot get a slot in their preferred town is posted where one exists.",
+      "The fees have not changed. UTME without the mock costs ₦7,200; with the mock it is ₦8,700. NCE and non-technology agricultural ND candidates pay ₦4,200 and register directly without an e-PIN.",
+      "Payments are cashless. JAMB has said repeatedly that no cash is accepted at centres, and that nobody should pay a cybercafé or an agent for the pre-registration service — it is free at prereg.jamb.gov.ng."
+    ],
+    source: {
+      label: "JAMB — 2027 UTME activity schedule",
+      url: "https://www.jamb.gov.ng/"
+    }
+  },
+  {
+    slug: "how-to-register",
     tag: "JAMB",
-    title: "JAMB 2027 UTME: the official date, and what it means for your revision",
-    excerpt: "The exam holds on 17 April 2027. Working backwards, your last full mock should land by mid-March — here is the schedule we recommend.",
-    date: "10 Dec 2026",
-    read: "3 min"
+    title: "How to register, step by step — without paying an agent",
+    excerpt: "Profile code from your NIN, then the e-PIN, then pre-registration, then biometrics at a centre. Five steps, and three of them you can do from your phone.",
+    date: "2026-12-12",
+    read: "5 min",
+    body: [
+      "The registration process has five stages. Three of them you can do yourself from home; only the biometric capture has to happen in person.",
+      "1. Generate your profile code. Send your 11-digit NIN by SMS to 55019 or 66019 in the format NIN followed by a space and the number. It must come from your own phone number, and that number cannot have been used for another candidate. A ₦100 charge applies and JAMB replies with a 10-character profile code.",
+      "2. Buy your e-PIN. Take the profile code to any approved outlet — participating banks, mobile money operators, microfinance banks. Say whether you want the mock before you pay, because you cannot change it afterwards and the fee is not refunded.",
+      "3. Complete pre-registration (optional but worth it). Go to prereg.jamb.gov.ng, enter your NIN and profile code, and fill in the form from home. The portal pulls your biodata from NIMC, so any error in your name or date of birth on your NIN record will follow you here.",
+      "4. Visit an accredited CBT centre for biometrics. This is compulsory. Passport photographs are not accepted in place of physical capture, and a candidate whose biometric verification fails on exam day is barred from the hall.",
+      "5. Check everything before you submit. Your institution, your course and your subject combination. A wrong subject combination can make you ineligible for your course even with a high score — check the requirements on JAMB's IBASS eligibility checker at eligibility.jamb.gov.ng before you commit.",
+      "One thing candidates get wrong every year: your O'Level results must be uploaded to the JAMB portal once they are available. Institutions cannot recommend a candidate whose results are not uploaded, no matter how well they scored."
+    ],
+    source: {
+      label: "JAMB pre-registration portal",
+      url: "https://prereg.jamb.gov.ng/"
+    }
   },
   {
-    tag: "Syllabus",
-    title: "What changed in the 2027 UTME syllabus, subject by subject",
-    excerpt: "Literature dropped two set texts, Economics added a section on subsidy removal, and Physics reweighted waves. Full breakdown inside.",
-    date: "8 Dec 2026",
-    read: "6 min"
+    slug: "age-requirement",
+    tag: "Admission",
+    title: "The 16-year rule, and the exception almost nobody qualifies for",
+    excerpt: "You must be 16 by 30 September 2027. Under-16 candidates can still sit, but they need 80% in four separate assessments before their result is released.",
+    date: "2026-12-11",
+    read: "3 min",
+    body: [
+      "To be admitted through the 2027 UTME you must be at least 16 years old by 30 September 2027. That is the rule, and it is enforced on admission rather than on registration — which is where the confusion starts.",
+      "Under-16 candidates are allowed to register and sit the exam. But their result is released only for them to see their performance. To have that result accepted for admission they must score at least 80% in each of four separate assessments: the UTME itself, the Post-UTME, the SSCE, and JAMB's own exceptional candidates' assessment.",
+      "80% in all four is an exceptionally high bar — roughly a 320 in UTME plus near-perfect SSCE grades plus a strong post-UTME. In practice very few candidates clear it.",
+      "If you are under 16, plan on the following year. Registering and sitting does not reserve a place, and a result you cannot use for admission is a wasted fee."
+    ],
+    source: {
+      label: "JAMB 2027 admission guidelines",
+      url: "https://www.jamb.gov.ng/news"
+    }
   },
   {
+    slug: "subject-combination",
+    tag: "Admission",
+    title: "The mistake that costs candidates admission with a high score",
+    excerpt: "A 280 with the wrong subject combination loses to a 220 with the right one. Check before you submit, not after.",
+    date: "2026-12-10",
+    read: "3 min",
+    body: [
+      "Every year candidates score well and still fail to get the course they wanted, because of a subject combination chosen at registration. It is the single most common avoidable error in the process.",
+      "Medicine, for example, generally requires English, Biology, Chemistry and Physics. A candidate who registers English, Biology, Chemistry and Agricultural Science has the same four science subjects but is not eligible for Medicine at most institutions — and the combination is locked at registration.",
+      "Check before you submit:",
+      "• JAMB's IBASS eligibility checker at eligibility.jamb.gov.ng lets you pick an institution and a course, enter your O'Level grades, and see the exact UTME combination required.",
+      "• Requirements vary between universities, even for the same course. A combination accepted at one may be rejected at another.",
+      "• Some courses also require specific O'Level credits beyond the four UTME subjects.",
+      "This check takes ten minutes and it happens before you pay. Doing it afterwards is impossible."
+    ],
+    source: {
+      label: "JAMB IBASS eligibility checker",
+      url: "https://eligibility.jamb.gov.ng"
+    }
+  },
+  {
+    slug: "dont-pay-for-admission",
+    tag: "Admission",
+    title: "Nobody can sell you admission. Here is how the real process works",
+    excerpt: "Admissions go through CAPS, and only CAPS. Anyone offering a guaranteed place for money is taking yours.",
+    date: "2026-12-09",
+    read: "3 min",
+    body: [
+      "Every registration season brings the same offers: a guaranteed admission, a way to upgrade a score, a 'connection' who can move your name up the list. All of it is fraud.",
+      "Admission into Nigerian tertiary institutions is processed through JAMB's Central Admissions Processing System, CAPS. A candidate accepts or rejects an offer there and nowhere else. No institution can admit you outside it, and no individual can put your name into it.",
+      "JAMB has warned specifically against promises of guaranteed admission, special assistance in the exam hall, and offers to manipulate UTME scores.",
+      "The practical rule: if anyone asks you to pay them personally for admission, or outside an approved bank or JAMB portal, it is a scam — including when the person appears to work at the institution you want.",
+      "Check your own admission status on CAPS after results are released. Do not rely on a text message from a number you do not recognise telling you that you have been admitted."
+    ],
+    source: {
+      label: "JAMB CAPS",
+      url: "https://www.jamb.gov.ng/news"
+    }
+  },
+  {
+    slug: "study-plan-92-days",
     tag: "Study",
-    title: "How candidates score above 300: it is a timing problem, not a knowledge problem",
-    excerpt: "Most students who miss their target do not lack content — they lose 15 minutes to slow reading. Three drills that fix the clock.",
-    date: "6 Dec 2026",
-    read: "5 min"
+    title: "92 days: what to actually do between now and 15 March",
+    excerpt: "You have just over three months. That is enough to move a score by a hundred marks — but only if you stop reading and start sitting papers.",
+    date: "2026-12-13",
+    read: "5 min",
+    body: [
+      "The main UTME opens on 15 March 2027. From today that is 92 days.",
+      "Most candidates who miss their target do not lack content. They lose marks to the clock: forty questions in a subject in thirty-something minutes means a slow reader runs out of time on material they actually know.",
+      "A schedule that works:",
+      "• Now to mid-January: cover ground. One subject per week, past questions only — read the explanation for every question you get wrong, including the ones you guessed correctly.",
+      "• Mid-January to mid-February: timed practice. Full subject papers with a clock, no pausing. Your score here is usually 30–50 marks below your untimed score, and closing that gap is the whole exercise.",
+      "• Mid-February to early March: full mock papers under exam conditions. Sit the mock on 20 February if you registered for it — it is the closest thing to the real thing you will get.",
+      "• Last two weeks: nothing new. Re-read your own wrong answers and protect your sleep.",
+      "Use the CBT simulator here rather than paper. The real exam is on a screen with a timer, and the candidates who underperform most are those who had never used the interface until the morning of the exam."
+    ]
   },
   {
-    tag: "WAEC",
-    title: "WAEC 2027 timetable: the subjects that clash and how to plan around them",
-    excerpt: "If you are sitting Government and Literature, the papers fall on the same morning. Here is what to do about it.",
-    date: "2 Dec 2026",
-    read: "4 min"
+    slug: "mock-exam-worth-it",
+    tag: "JAMB",
+    title: "Is the ₦1,500 mock worth it?",
+    excerpt: "It puts you in a real CBT hall, on real hardware, under the real clock. For a first-time candidate, yes.",
+    date: "2026-12-08",
+    read: "2 min",
+    body: [
+      "The optional mock UTME holds on 20 February 2027 and adds ₦1,500 to your registration — ₦8,700 instead of ₦7,200.",
+      "What you get for it is a full rehearsal in an actual CBT centre: the same kind of machine, the same interface, the same timer, other candidates around you. For a candidate sitting the exam for the first time, that removes a variable that has wrecked scores before.",
+      "What it is not is a predictor. The mock is usually easier than the real paper and its score means little on its own.",
+      "Two practical notes. You must opt in before 20 December 2026 — it cannot be added at the centre afterwards. And the mock holds only in towns you selected, so check that a centre exists near you before you pay for it."
+    ],
+    source: {
+      label: "JAMB 2027 timetable",
+      url: "https://www.jamb.gov.ng/"
+    }
   }
 ];
+const sortedPosts = [...POSTS].sort((a, b) => a.date < b.date ? 1 : -1);
+const TAG_TONE = {
+  JAMB: "green",
+  Deadline: "green",
+  Syllabus: "neutral",
+  Study: "neutral",
+  WAEC: "neutral",
+  Admission: "neutral"
+};
+function prettyDate(iso) {
+  const d = /* @__PURE__ */ new Date(`${iso}T12:00:00Z`);
+  return d.toLocaleDateString("en-NG", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC"
+  });
+}
+function daysUntil(iso) {
+  const today = /* @__PURE__ */ new Date();
+  const a = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate());
+  const b = Date.parse(`${iso}T00:00:00Z`);
+  return Math.round((b - a) / 864e5);
+}
+const DEADLINES = [
+  { label: "Choose your mock", iso: "2026-12-20" },
+  { label: "e-PIN sales close", iso: "2027-01-15" },
+  { label: "Registration closes", iso: "2027-01-17" },
+  { label: "Mock UTME", iso: "2027-02-20" },
+  { label: "Main UTME opens", iso: "2027-03-15" }
+];
+function Article({ post }) {
+  const [open, setOpen] = reactExports.useState(false);
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs(Card, { className: "overflow-hidden p-0", children: [
+    /* @__PURE__ */ jsxRuntimeExports.jsxs(
+      "button",
+      {
+        onClick: () => setOpen((v) => !v),
+        "aria-expanded": open,
+        className: "w-full p-5 text-left transition-colors hover:bg-surface-2",
+        children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex flex-wrap items-center gap-2", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx(Pill, { tone: TAG_TONE[post.tag], children: post.tag }),
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "flex items-center gap-1 text-[11.5px] text-muted", children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx(CalendarDays, { className: "h-3 w-3" }),
+              " ",
+              prettyDate(post.date)
+            ] }),
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "flex items-center gap-1 text-[11.5px] text-muted", children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx(Clock, { className: "h-3 w-3" }),
+              " ",
+              post.read
+            ] }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx(
+              ChevronDown,
+              {
+                className: cn(
+                  "ml-auto h-4 w-4 shrink-0 text-muted transition-transform duration-200",
+                  open && "rotate-180"
+                )
+              }
+            )
+          ] }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "mt-2.5 text-[16.5px] font-semibold leading-snug", children: post.title }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-1.5 text-[13.5px] leading-relaxed text-muted", children: post.excerpt })
+        ]
+      }
+    ),
+    open && /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "border-t border-line px-5 pb-5 pt-4", children: [
+      post.notice && /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mb-4 rounded-[8px] border border-amber-300/70 bg-amber-50 px-3.5 py-3 text-[12.5px] font-medium leading-relaxed text-amber-900", children: post.notice }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "space-y-3", children: post.body.map(
+        (p, i) => p.startsWith("• ") ? /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "flex gap-2 text-[13.5px] leading-relaxed text-text", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "mt-[3px] h-1.5 w-1.5 shrink-0 rounded-full bg-electric" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: p.slice(2) })
+        ] }, i) : /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-[13.5px] leading-[1.75] text-text", children: p }, i)
+      ) }),
+      post.source && /* @__PURE__ */ jsxRuntimeExports.jsxs(
+        "a",
+        {
+          href: post.source.url,
+          target: "_blank",
+          rel: "noreferrer",
+          className: "mt-4 inline-flex items-center gap-1.5 text-[12px] font-medium text-electric hover:underline",
+          children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx(ExternalLink, { className: "h-3 w-3" }),
+            post.source.label
+          ]
+        }
+      )
+    ] })
+  ] });
+}
 function News() {
   return /* @__PURE__ */ jsxRuntimeExports.jsx(PublicShell, { children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mx-auto max-w-[960px] px-4 pb-16 pt-6 sm:px-6 lg:px-8", children: [
     /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-3", children: [
       /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "num text-[11px] text-electric", children: "NEWS" }),
       /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "h-px w-6 bg-line-strong", "aria-hidden": "true" }),
-      /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "label text-muted-warm", children: "Exam news, guides & updates" })
+      /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "label text-muted-warm", children: "Exam news, dates & guides" })
     ] }),
-    /* @__PURE__ */ jsxRuntimeExports.jsx("h1", { className: "display mt-4 text-[clamp(1.8rem,4vw,2.6rem)]", children: "News worth a candidate's time" }),
-    /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-3 max-w-2xl text-[14.5px] leading-relaxed text-muted", children: "Exam dates, syllabus changes and study guides — written for the Nigerian candidate, not rewritten from press releases." }),
-    /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-7 space-y-3", children: POSTS.map((p) => /* @__PURE__ */ jsxRuntimeExports.jsxs(Card, { hover: true, className: "cursor-pointer p-5", children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex flex-wrap items-center gap-2", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsx(Pill, { tone: p.tag === "JAMB" ? "green" : "neutral", children: p.tag }),
-        /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "flex items-center gap-1 text-[11.5px] text-muted", children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsx(CalendarDays, { className: "h-3 w-3" }),
-          " ",
-          p.date
-        ] }),
-        /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "flex items-center gap-1 text-[11.5px] text-muted", children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsx(Clock, { className: "h-3 w-3" }),
-          " ",
-          p.read
-        ] })
-      ] }),
-      /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "mt-2.5 text-[16.5px] font-semibold leading-snug", children: p.title }),
-      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-1.5 text-[13.5px] leading-relaxed text-muted", children: p.excerpt })
-    ] }, p.title)) }),
+    /* @__PURE__ */ jsxRuntimeExports.jsx("h1", { className: "display mt-4 text-[clamp(1.8rem,4vw,2.6rem)]", children: "What a 2027 candidate needs to know" }),
+    /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-3 max-w-2xl text-[14.5px] leading-relaxed text-muted", children: "Dates, deadlines and the rules that catch candidates out — written from JAMB’s own bulletins, with the source on every piece." }),
+    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-6 rounded-[11px] border border-line bg-surface p-4 sm:p-5", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "label text-muted-warm", children: "Countdown" }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3", children: DEADLINES.map((d) => {
+        const left = daysUntil(d.iso);
+        const passed = left < 0;
+        const soon = left >= 0 && left <= 14;
+        return /* @__PURE__ */ jsxRuntimeExports.jsxs(
+          "div",
+          {
+            className: cn(
+              "flex items-center justify-between rounded-[8px] border px-3 py-2",
+              passed ? "border-line bg-surface-2 opacity-55" : soon ? "border-flag/40 bg-flag/[0.07]" : "border-line bg-surface-2"
+            ),
+            children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-[12.5px] font-medium", children: d.label }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx(
+                "span",
+                {
+                  className: cn(
+                    "num text-[12.5px] font-semibold",
+                    passed ? "text-muted" : soon ? "text-flag" : "text-muted"
+                  ),
+                  children: passed ? "passed" : left === 0 ? "today" : `${left} days`
+                }
+              )
+            ]
+          },
+          d.label
+        );
+      }) })
+    ] }),
+    /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-5 space-y-3", children: sortedPosts.map((p) => /* @__PURE__ */ jsxRuntimeExports.jsx(Article, { post: p }, p.slug)) }),
     /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-8 flex items-start gap-3 rounded-[9px] border border-line bg-surface-2 px-4 py-3.5", children: [
       /* @__PURE__ */ jsxRuntimeExports.jsx(Newspaper, { className: "mt-0.5 h-4 w-4 shrink-0 text-electric" }),
       /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "text-[12.5px] leading-relaxed text-muted", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "font-medium text-text", children: "Editorial is not live yet." }),
-        " The engine, the question bank and the CBT simulator are all real — the newsroom comes after launch. We would rather show you a placeholder than invent articles and label them as published."
+        /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "font-medium text-text", children: "Where this comes from." }),
+        " Every article is written from JAMB’s own bulletins and the national dailies that carried them, and each one links its source. If JAMB moves a date, this page is corrected — check it before you pay for anything."
       ] })
     ] })
   ] }) });

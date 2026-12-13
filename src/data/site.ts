@@ -11,6 +11,7 @@ export const NAV_LINKS = [
   { label: "Examinations", href: "#/exams" },
   { label: "Learning Centre", href: "#/learning" },
   { label: "Results", href: "#/results" },
+  { label: "News", href: "#/news" },
   { label: "How it works", href: "#how" },
 ];
 

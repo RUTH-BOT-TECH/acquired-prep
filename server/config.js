@@ -40,7 +40,14 @@ const config = {
   includeRecentYears: bool(process.env.INCLUDE_RECENT_YEARS, true),
 
   // JAMB UTME 2027 (the exam this app is built for)
-  examDate: process.env.EXAM_DATE || '2027-04-17',
+  /* JAMB's published 2027 UTME window is 15–25 March 2027 (bulletin of
+   * 30 Nov 2026, confirmed by the registration circular). The countdown is
+   * pinned to the OPENING day, so students stop being told they have more
+   * time than they do — the old value said 17 April, three weeks late.
+   * Override with EXAM_DATE if JAMB moves it. */
+  examDate: process.env.EXAM_DATE || '2027-03-15',
+  // The last day of the window; the site shows the range.
+  examDateEnd: process.env.EXAM_DATE_END || '2027-03-25',
 
   // ---------------------------------------------------------------
   // Payments — Flutterwave Standard Checkout (v3).

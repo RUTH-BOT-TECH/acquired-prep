@@ -71,7 +71,14 @@ function pointsForAnswer({ correct, streak }) {
 /** JAMB 2027 countdown shown in score cards and reminders. */
 function examCountdown(today = lagosDate()) {
   const days = Math.ceil((Date.parse(`${config.examDate}T00:00:00Z`) - Date.parse(`${today}T00:00:00Z`)) / 86_400_000);
-  return { examDate: config.examDate, daysLeft: Math.max(days, 0) };
+  return {
+    examDate: config.examDate,
+    // JAMB sat the 2027 paper over a window, not on one day, and a student's
+    // own paper can fall anywhere inside it. The countdown is pinned to the
+    // opening day so nobody plans for the last one.
+    examDateEnd: config.examDateEnd || config.examDate,
+    daysLeft: Math.max(days, 0),
+  };
 }
 
 function isPremium(user, today = lagosDate()) {
