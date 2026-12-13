@@ -6,6 +6,7 @@ import { useRouter } from "@/lib/router";
 import { useAuth } from "@/lib/auth";
 import { bank, mock as mockApi, type MockQuestion } from "@/lib/api";
 import { renderQuestionText } from "@/lib/mathrender";
+import { CbtCalculator, CalculatorButton } from "@/components/CbtCalculator";
 import { cn } from "@/utils/cn";
 
 /**
@@ -165,6 +166,11 @@ export default function CbtClassic({ subject: routeSubject }: { subject: string 
   const [confirmSubmit, setConfirmSubmit] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [starting, setStarting] = useState(false);
+  // JAMB forbids personal calculators, so the software carries its own. It
+  // floats above the paper and can be dragged clear of the question stem.
+  const [calcOpen, setCalcOpen] = useState(false);
+  // The confirmation dialog parks here until the candidate presses Y.
+  const [submitArmed, setSubmitArmed] = useState(false);
 
   const [report, setReport] = useState<Report | null>(null);
   const [filter, setFilter] = useState<"all" | "missed">("all");
@@ -247,16 +253,77 @@ export default function CbtClassic({ subject: routeSubject }: { subject: string 
     const onKey = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement | null;
       if (t && ["INPUT", "TEXTAREA", "SELECT"].includes(t.tagName)) return;
-      if (e.key === "ArrowRight") setCurrent((c) => Math.min(questions.length - 1, c + 1));
-      if (e.key === "ArrowLeft") setCurrent((c) => Math.max(0, c - 1));
-      const idx = ALL_LETTERS.indexOf(e.key.toUpperCase() as Letter);
+      // The calculator owns the keyboard while it is focused on screen.
+      if (calcOpen) return;
+
+      /* ---- JAMB's nine keys: A B C D · P N · S Y R -------------------
+       * A candidate who has practised on the real UTME software will reach
+       * for these without looking. Anything else — arrows, mouse — still
+       * works, but these have to behave exactly as JAMB's do or the practice
+       * teaches the wrong muscle memory.
+       */
+      const k = e.key;
+      const upper = k.toUpperCase();
+
+      // Y — confirm the submission that S armed.
+      if (upper === "Y" && submitArmed) {
+        e.preventDefault();
+        setSubmitArmed(false);
+        setConfirmSubmit(true);
+        return;
+      }
+      // R — take back a submission the candidate started but has not confirmed.
+      if (upper === "R" && submitArmed) {
+        e.preventDefault();
+        setSubmitArmed(false);
+        toast("Submission cancelled. Back to the paper.", "success");
+        return;
+      }
+      // Once the confirmation dialog is up, Y submits and R returns — exactly
+      // as the real software does on its own confirm screen.
+      if (confirmSubmit) {
+        if (upper === "Y") {
+          e.preventDefault();
+          void submit();
+          return;
+        }
+        if (upper === "R") {
+          e.preventDefault();
+          setConfirmSubmit(false);
+          return;
+        }
+      }
+      // S — arm submission. Never submits immediately: JAMB always asks.
+      if (upper === "S") {
+        e.preventDefault();
+        setSubmitArmed(true);
+        return;
+      }
+      // N — next question, P — previous question.
+      if (upper === "N") {
+        e.preventDefault();
+        setCurrent((c) => Math.min(questions.length - 1, c + 1));
+        return;
+      }
+      if (upper === "P") {
+        e.preventDefault();
+        setCurrent((c) => Math.max(0, c - 1));
+        return;
+      }
+      // Arrows remain available for candidates on a laptop trackpad.
+      if (k === "ArrowRight") setCurrent((c) => Math.min(questions.length - 1, c + 1));
+      if (k === "ArrowLeft") setCurrent((c) => Math.max(0, c - 1));
+
+      // A–E select an option. A letter beyond what this question offers is
+      // ignored rather than silently answering with a non-existent choice.
+      const idx = ALL_LETTERS.indexOf(upper as Letter);
       const q = questions[current];
       const usable = lettersFor(q);
       if (idx >= 0 && q && idx < usable.length) setAnswers((a) => ({ ...a, [q.id]: usable[idx] }));
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [phase, questions, current]);
+  }, [phase, questions, current, calcOpen, submitArmed, toast]);
 
   const begin = async () => {
     if (!picked.length) {
@@ -673,6 +740,7 @@ export default function CbtClassic({ subject: routeSubject }: { subject: string 
                 {formatClock(remaining)}
               </span>
             </div>
+            <CalculatorButton open={calcOpen} onClick={() => setCalcOpen((v) => !v)} />
             <Button size="sm" variant="outline" onClick={() => setPalette((v) => !v)} className="lg:hidden">
               <Grid3X3 className="h-3.5 w-3.5" />
               <span className="num">{answeredCount}</span>
@@ -867,7 +935,7 @@ export default function CbtClassic({ subject: routeSubject }: { subject: string 
               onClick={() => setCurrent((c) => Math.max(0, c - 1))}
               disabled={current === 0}
             >
-              <ArrowLeft className="h-4 w-4" /> Previous
+              <ArrowLeft className="h-4 w-4" /> Previous <kbd className="ml-1.5 hidden sm:inline rounded border border-line-strong bg-surface-2 px-1.5 py-0.5 text-[10px] font-semibold text-muted">P</kbd>
             </Button>
 
             {current === questions.length - 1 ? (
@@ -876,9 +944,30 @@ export default function CbtClassic({ subject: routeSubject }: { subject: string 
               </Button>
             ) : (
               <Button onClick={() => setCurrent((c) => Math.min(questions.length - 1, c + 1))}>
-                Next <ArrowRight className="h-4 w-4" />
+                Next <kbd className="mr-1.5 hidden sm:inline rounded border border-white/25 bg-white/15 px-1.5 py-0.5 text-[10px] font-semibold">N</kbd> <ArrowRight className="h-4 w-4" />
               </Button>
             )}
+          </div>
+
+          {/* Shortcut legend — mirrors the on-screen strip in the real UTME
+              software, where the nine keys are always visible. */}
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 rounded-[7px] border border-line bg-surface px-3 py-2 text-[11px] text-muted">
+            <span className="font-semibold uppercase tracking-[0.06em] text-muted-warm">Keys</span>
+            {([
+              ["A–E", "Answer"],
+              ["P", "Previous"],
+              ["N", "Next"],
+              ["S", "Submit"],
+              ["Y", "Yes"],
+              ["R", "Return"],
+            ] as const).map(([key, what]) => (
+              <span key={key} className="inline-flex items-center gap-1">
+                <kbd className="num rounded border border-line-strong bg-surface-2 px-1.5 py-0.5 text-[10px] font-semibold text-ink">
+                  {key}
+                </kbd>
+                <span>{what}</span>
+              </span>
+            ))}
           </div>
         </main>
 
@@ -991,6 +1080,20 @@ export default function CbtClassic({ subject: routeSubject }: { subject: string 
           </Button>
         </div>
       </Modal>
+
+      {/* The calculator floats above the paper and survives question changes. */}
+      {phase === "paper" && <CbtCalculator open={calcOpen} onClose={() => setCalcOpen(false)} />}
+
+      {/* The S key arms submission; this banner tells the candidate Y or R. */}
+      {submitArmed && (
+        <div className="fixed inset-x-0 bottom-0 z-[96] border-t border-flag/40 bg-flag px-4 py-3 text-center text-[13px] font-medium text-white">
+          Ready to submit. Press{" "}
+          <kbd className="num mx-0.5 rounded border border-white/40 bg-white/20 px-1.5 py-0.5 text-[11px] font-bold">Y</kbd>{" "}
+          to confirm, or{" "}
+          <kbd className="num mx-0.5 rounded border border-white/40 bg-white/20 px-1.5 py-0.5 text-[11px] font-bold">R</kbd>{" "}
+          to return to the paper.
+        </div>
+      )}
     </div>
   );
 }
