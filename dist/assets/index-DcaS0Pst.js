@@ -16862,7 +16862,7 @@ function createLucideIcon(iconDataOrName, iconNode = [], aliases = []) {
   }
   return Component;
 }
-const __iconData$16 = {
+const __iconData$18 = {
   name: "arrow-left",
   size: 24,
   node: [
@@ -16870,9 +16870,9 @@ const __iconData$16 = {
     ["path", { d: "M19 12H5", key: "x3x0zl" }]
   ]
 };
-__iconData$16.node;
-const ArrowLeft = createLucideIcon(__iconData$16);
-const __iconData$15 = {
+__iconData$18.node;
+const ArrowLeft = createLucideIcon(__iconData$18);
+const __iconData$17 = {
   name: "arrow-right",
   size: 24,
   node: [
@@ -16880,9 +16880,9 @@ const __iconData$15 = {
     ["path", { d: "m12 5 7 7-7 7", key: "xquz4c" }]
   ]
 };
-__iconData$15.node;
-const ArrowRight = createLucideIcon(__iconData$15);
-const __iconData$14 = {
+__iconData$17.node;
+const ArrowRight = createLucideIcon(__iconData$17);
+const __iconData$16 = {
   name: "arrow-up-right",
   size: 24,
   node: [
@@ -16890,9 +16890,9 @@ const __iconData$14 = {
     ["path", { d: "M7 17 17 7", key: "1vkiza" }]
   ]
 };
-__iconData$14.node;
-const ArrowUpRight = createLucideIcon(__iconData$14);
-const __iconData$13 = {
+__iconData$16.node;
+const ArrowUpRight = createLucideIcon(__iconData$16);
+const __iconData$15 = {
   name: "badge-check",
   size: 24,
   node: [
@@ -16907,9 +16907,9 @@ const __iconData$13 = {
   ],
   aliases: ["verified"]
 };
-__iconData$13.node;
-const BadgeCheck = createLucideIcon(__iconData$13);
-const __iconData$12 = {
+__iconData$15.node;
+const BadgeCheck = createLucideIcon(__iconData$15);
+const __iconData$14 = {
   name: "bell",
   size: 24,
   node: [
@@ -16923,9 +16923,9 @@ const __iconData$12 = {
     ]
   ]
 };
-__iconData$12.node;
-const Bell = createLucideIcon(__iconData$12);
-const __iconData$11 = {
+__iconData$14.node;
+const Bell = createLucideIcon(__iconData$14);
+const __iconData$13 = {
   name: "book-open-check",
   size: 24,
   node: [
@@ -16940,9 +16940,9 @@ const __iconData$11 = {
     ]
   ]
 };
-__iconData$11.node;
-const BookOpenCheck = createLucideIcon(__iconData$11);
-const __iconData$10 = {
+__iconData$13.node;
+const BookOpenCheck = createLucideIcon(__iconData$13);
+const __iconData$12 = {
   name: "book-open",
   size: 24,
   node: [
@@ -16956,9 +16956,9 @@ const __iconData$10 = {
     ]
   ]
 };
-__iconData$10.node;
-const BookOpen = createLucideIcon(__iconData$10);
-const __iconData$$ = {
+__iconData$12.node;
+const BookOpen = createLucideIcon(__iconData$12);
+const __iconData$11 = {
   name: "bookmark",
   size: 24,
   node: [
@@ -16971,9 +16971,27 @@ const __iconData$$ = {
     ]
   ]
 };
-__iconData$$.node;
-const Bookmark = createLucideIcon(__iconData$$);
-const __iconData$_ = {
+__iconData$11.node;
+const Bookmark = createLucideIcon(__iconData$11);
+const __iconData$10 = {
+  name: "calculator",
+  size: 24,
+  node: [
+    ["rect", { width: "16", height: "20", x: "4", y: "2", rx: "2", key: "1nb95v" }],
+    ["line", { x1: "8", x2: "16", y1: "6", y2: "6", key: "x4nwl0" }],
+    ["line", { x1: "16", x2: "16", y1: "14", y2: "18", key: "wjye3r" }],
+    ["path", { d: "M16 10h.01", key: "1m94wz" }],
+    ["path", { d: "M12 10h.01", key: "1nrarc" }],
+    ["path", { d: "M8 10h.01", key: "19clt8" }],
+    ["path", { d: "M12 14h.01", key: "1etili" }],
+    ["path", { d: "M8 14h.01", key: "6423bh" }],
+    ["path", { d: "M12 18h.01", key: "mhygvu" }],
+    ["path", { d: "M8 18h.01", key: "lrp35t" }]
+  ]
+};
+__iconData$10.node;
+const Calculator = createLucideIcon(__iconData$10);
+const __iconData$$ = {
   name: "calendar-days",
   size: 24,
   node: [
@@ -16989,30 +17007,30 @@ const __iconData$_ = {
     ["path", { d: "M16 17h.01", key: "ql8jdd" }]
   ]
 };
-__iconData$_.node;
-const CalendarDays = createLucideIcon(__iconData$_);
-const __iconData$Z = {
+__iconData$$.node;
+const CalendarDays = createLucideIcon(__iconData$$);
+const __iconData$_ = {
   name: "check",
   size: 24,
   node: [["path", { d: "M20 6 9 17l-5-5", key: "1gmf2c" }]]
 };
-__iconData$Z.node;
-const Check = createLucideIcon(__iconData$Z);
-const __iconData$Y = {
+__iconData$_.node;
+const Check = createLucideIcon(__iconData$_);
+const __iconData$Z = {
   name: "chevron-down",
   size: 24,
   node: [["path", { d: "m6 9 6 6 6-6", key: "qrunsl" }]]
 };
-__iconData$Y.node;
-const ChevronDown = createLucideIcon(__iconData$Y);
-const __iconData$X = {
+__iconData$Z.node;
+const ChevronDown = createLucideIcon(__iconData$Z);
+const __iconData$Y = {
   name: "chevron-right",
   size: 24,
   node: [["path", { d: "m9 18 6-6-6-6", key: "mthhwq" }]]
 };
-__iconData$X.node;
-const ChevronRight = createLucideIcon(__iconData$X);
-const __iconData$W = {
+__iconData$Y.node;
+const ChevronRight = createLucideIcon(__iconData$Y);
+const __iconData$X = {
   name: "circle-check",
   size: 24,
   node: [
@@ -17021,9 +17039,9 @@ const __iconData$W = {
   ],
   aliases: ["check-circle-2"]
 };
-__iconData$W.node;
-const CircleCheck = createLucideIcon(__iconData$W);
-const __iconData$V = {
+__iconData$X.node;
+const CircleCheck = createLucideIcon(__iconData$X);
+const __iconData$W = {
   name: "circle-question-mark",
   size: 24,
   node: [
@@ -17033,9 +17051,9 @@ const __iconData$V = {
   ],
   aliases: ["help-circle", "circle-help"]
 };
-__iconData$V.node;
-const CircleQuestionMark = createLucideIcon(__iconData$V);
-const __iconData$U = {
+__iconData$W.node;
+const CircleQuestionMark = createLucideIcon(__iconData$W);
+const __iconData$V = {
   name: "clipboard-list",
   size: 24,
   node: [
@@ -17053,9 +17071,9 @@ const __iconData$U = {
     ["path", { d: "M8 16h.01", key: "18s6g9" }]
   ]
 };
-__iconData$U.node;
-const ClipboardList = createLucideIcon(__iconData$U);
-const __iconData$T = {
+__iconData$V.node;
+const ClipboardList = createLucideIcon(__iconData$V);
+const __iconData$U = {
   name: "clock",
   size: 24,
   node: [
@@ -17063,9 +17081,9 @@ const __iconData$T = {
     ["path", { d: "M12 6v6l4 2", key: "mmk7yg" }]
   ]
 };
-__iconData$T.node;
-const Clock = createLucideIcon(__iconData$T);
-const __iconData$S = {
+__iconData$U.node;
+const Clock = createLucideIcon(__iconData$U);
+const __iconData$T = {
   name: "crown",
   size: 24,
   node: [
@@ -17079,9 +17097,9 @@ const __iconData$S = {
     ["path", { d: "M5 21h14", key: "11awu3" }]
   ]
 };
-__iconData$S.node;
-const Crown = createLucideIcon(__iconData$S);
-const __iconData$R = {
+__iconData$T.node;
+const Crown = createLucideIcon(__iconData$T);
+const __iconData$S = {
   name: "download",
   size: 24,
   node: [
@@ -17090,9 +17108,9 @@ const __iconData$R = {
     ["path", { d: "m7 10 5 5 5-5", key: "brsn70" }]
   ]
 };
-__iconData$R.node;
-const Download = createLucideIcon(__iconData$R);
-const __iconData$Q = {
+__iconData$S.node;
+const Download = createLucideIcon(__iconData$S);
+const __iconData$R = {
   name: "eye-off",
   size: 24,
   node: [
@@ -17114,9 +17132,9 @@ const __iconData$Q = {
     ["path", { d: "m2 2 20 20", key: "1ooewy" }]
   ]
 };
-__iconData$Q.node;
-const EyeOff = createLucideIcon(__iconData$Q);
-const __iconData$P = {
+__iconData$R.node;
+const EyeOff = createLucideIcon(__iconData$R);
+const __iconData$Q = {
   name: "eye",
   size: 24,
   node: [
@@ -17130,9 +17148,9 @@ const __iconData$P = {
     ["circle", { cx: "12", cy: "12", r: "3", key: "1v7zrd" }]
   ]
 };
-__iconData$P.node;
-const Eye = createLucideIcon(__iconData$P);
-const __iconData$O = {
+__iconData$Q.node;
+const Eye = createLucideIcon(__iconData$Q);
+const __iconData$P = {
   name: "file-text",
   size: 24,
   node: [
@@ -17149,9 +17167,9 @@ const __iconData$O = {
     ["path", { d: "M16 17H8", key: "z1uh3a" }]
   ]
 };
-__iconData$O.node;
-const FileText = createLucideIcon(__iconData$O);
-const __iconData$N = {
+__iconData$P.node;
+const FileText = createLucideIcon(__iconData$P);
+const __iconData$O = {
   name: "flag",
   size: 24,
   node: [
@@ -17164,9 +17182,9 @@ const __iconData$N = {
     ]
   ]
 };
-__iconData$N.node;
-const Flag = createLucideIcon(__iconData$N);
-const __iconData$M = {
+__iconData$O.node;
+const Flag = createLucideIcon(__iconData$O);
+const __iconData$N = {
   name: "flame",
   size: 24,
   node: [
@@ -17179,9 +17197,9 @@ const __iconData$M = {
     ]
   ]
 };
-__iconData$M.node;
-const Flame = createLucideIcon(__iconData$M);
-const __iconData$L = {
+__iconData$N.node;
+const Flame = createLucideIcon(__iconData$N);
+const __iconData$M = {
   name: "gauge",
   size: 24,
   node: [
@@ -17189,9 +17207,9 @@ const __iconData$L = {
     ["path", { d: "M3.34 19a10 10 0 1 1 17.32 0", key: "19p75a" }]
   ]
 };
-__iconData$L.node;
-const Gauge = createLucideIcon(__iconData$L);
-const __iconData$K = {
+__iconData$M.node;
+const Gauge = createLucideIcon(__iconData$M);
+const __iconData$L = {
   name: "gift",
   size: 24,
   node: [
@@ -17204,9 +17222,9 @@ const __iconData$K = {
     ["rect", { x: "3", y: "7", width: "18", height: "4", rx: "1", key: "1hberx" }]
   ]
 };
-__iconData$K.node;
-const Gift = createLucideIcon(__iconData$K);
-const __iconData$J = {
+__iconData$L.node;
+const Gift = createLucideIcon(__iconData$L);
+const __iconData$K = {
   name: "graduation-cap",
   size: 24,
   node: [
@@ -17221,9 +17239,9 @@ const __iconData$J = {
     ["path", { d: "M6 12.5V16a6 3 0 0 0 12 0v-3.5", key: "1r8lef" }]
   ]
 };
-__iconData$J.node;
-const GraduationCap = createLucideIcon(__iconData$J);
-const __iconData$I = {
+__iconData$K.node;
+const GraduationCap = createLucideIcon(__iconData$K);
+const __iconData$J = {
   name: "grid-3x3",
   size: 24,
   node: [
@@ -17235,8 +17253,22 @@ const __iconData$I = {
   ],
   aliases: ["grid", "grid-3-x-3"]
 };
+__iconData$J.node;
+const Grid3x3 = createLucideIcon(__iconData$J);
+const __iconData$I = {
+  name: "grip-horizontal",
+  size: 24,
+  node: [
+    ["circle", { cx: "12", cy: "9", r: "1", key: "124mty" }],
+    ["circle", { cx: "19", cy: "9", r: "1", key: "1ruzo2" }],
+    ["circle", { cx: "5", cy: "9", r: "1", key: "1a8b28" }],
+    ["circle", { cx: "12", cy: "15", r: "1", key: "1e56xg" }],
+    ["circle", { cx: "19", cy: "15", r: "1", key: "1a92ep" }],
+    ["circle", { cx: "5", cy: "15", r: "1", key: "5r1jwy" }]
+  ]
+};
 __iconData$I.node;
-const Grid3x3 = createLucideIcon(__iconData$I);
+const GripHorizontal = createLucideIcon(__iconData$I);
 const __iconData$H = {
   name: "info",
   size: 24,
@@ -21776,6 +21808,49 @@ function InstallPrompt() {
     )
   ] }) }) });
 }
+class ErrorBoundary extends reactExports.Component {
+  state = { error: null };
+  static getDerivedStateFromError(error) {
+    return { error };
+  }
+  componentDidCatch(error, info) {
+    console.error("Render failed:", error, info.componentStack);
+  }
+  reset = () => {
+    this.setState({ error: null });
+    this.props.onReset?.();
+  };
+  render() {
+    const { error } = this.state;
+    if (!error) return this.props.children;
+    return /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "grid min-h-screen place-items-center bg-bg px-5", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "w-full max-w-[420px] rounded-[12px] border border-line bg-surface p-6 text-center", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mx-auto grid h-11 w-11 place-items-center rounded-full bg-flag/[0.12]", children: /* @__PURE__ */ jsxRuntimeExports.jsx(TriangleExclamationPoint, { className: "h-5 w-5 text-flag" }) }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("h1", { className: "mt-4 text-[17px] font-semibold", children: "Something broke on this screen" }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-2 text-[13.5px] leading-relaxed text-muted", children: "Your work is not lost — go back to your dashboard and the paper will be there. If it happens again, tell us what you were doing when it stopped." }),
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-5 flex flex-col gap-2", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx(
+          "button",
+          {
+            onClick: this.reset,
+            className: "h-10 rounded-[7px] bg-brand text-[13.5px] font-semibold text-white hover:bg-brand-deep",
+            children: "Try this screen again"
+          }
+        ),
+        /* @__PURE__ */ jsxRuntimeExports.jsx(
+          "button",
+          {
+            onClick: () => {
+              window.location.href = "/dashboard";
+            },
+            className: "h-10 rounded-[7px] border border-line text-[13.5px] font-medium hover:bg-surface-2",
+            children: "Back to dashboard"
+          }
+        )
+      ] }),
+      false
+    ] }) });
+  }
+}
 const TOKEN_KEY = "ap-token";
 function getToken() {
   try {
@@ -22649,25 +22724,6 @@ function Landing() {
     ] })
   ] }) });
 }
-const GIS_SRC = "https://accounts.google.com/gsi/client";
-function loadGis() {
-  return new Promise((resolve2, reject) => {
-    if (window.google?.accounts?.id) return resolve2();
-    const existing = document.querySelector(`script[src="${GIS_SRC}"]`);
-    if (existing) {
-      existing.addEventListener("load", () => resolve2());
-      existing.addEventListener("error", () => reject(new Error("Google script failed")));
-      return;
-    }
-    const s = document.createElement("script");
-    s.src = GIS_SRC;
-    s.async = true;
-    s.defer = true;
-    s.onload = () => resolve2();
-    s.onerror = () => reject(new Error("Google script failed"));
-    document.head.appendChild(s);
-  });
-}
 function GoogleMark({ muted = false }) {
   return /* @__PURE__ */ jsxRuntimeExports.jsxs("svg", { width: "17", height: "17", viewBox: "0 0 48 48", "aria-hidden": "true", children: [
     /* @__PURE__ */ jsxRuntimeExports.jsx(
@@ -22704,13 +22760,13 @@ function GoogleSignIn({ label = "Continue with Google" }) {
   const toast = useToast();
   const { navigate } = useRouter();
   const { refresh } = useAuth();
-  const buttonRef = reactExports.useRef(null);
+  reactExports.useRef(null);
   const [status, setStatus] = reactExports.useState("loading");
   const [busy, setBusy] = reactExports.useState(false);
   const [needsPhone, setNeedsPhone] = reactExports.useState(null);
   const [phone, setPhone] = reactExports.useState("");
   const [saving, setSaving] = reactExports.useState(false);
-  const clientId = "139694870891-x";
+  const clientId = "";
   const handleCredential = reactExports.useCallback(
     async (credential) => {
       setBusy(true);
@@ -22742,35 +22798,10 @@ function GoogleSignIn({ label = "Continue with Google" }) {
     [navigate, refresh, toast]
   );
   reactExports.useEffect(() => {
-    let cancelled = false;
-    (async () => {
-      try {
-        await loadGis();
-        if (cancelled || !window.google?.accounts?.id) return;
-        window.google.accounts.id.initialize({
-          client_id: clientId,
-          callback: (r2) => {
-            if (r2.credential) handleCredential(r2.credential);
-          },
-          cancel_on_tap_outside: true
-        });
-        if (!buttonRef.current) return;
-        buttonRef.current.innerHTML = "";
-        window.google.accounts.id.renderButton(buttonRef.current, {
-          theme: "outline",
-          size: "large",
-          width: 320,
-          text: "continue_with",
-          shape: "rectangular"
-        });
-        if (!cancelled) setStatus("ready");
-      } catch {
-        if (!cancelled) setStatus("failed");
-      }
-    })();
-    return () => {
-      cancelled = true;
-    };
+    {
+      setStatus("failed");
+      return;
+    }
   }, [clientId, handleCredential]);
   if (needsPhone) {
     const finish = async () => {
@@ -22828,26 +22859,19 @@ function GoogleSignIn({ label = "Continue with Google" }) {
       ] })
     ] });
   }
-  {
-    return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "w-full", children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "relative w-full min-h-[44px]", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsx("div", { ref: buttonRef, className: "flex justify-center" }),
-        status !== "ready" && /* @__PURE__ */ jsxRuntimeExports.jsxs(
-          "button",
-          {
-            type: "button",
-            disabled: true,
-            className: "absolute inset-0 inline-flex w-full cursor-wait items-center justify-center gap-2.5 rounded-[9px] border border-line bg-surface px-4 py-2.5 text-[13.5px] font-medium text-muted",
-            children: [
-              /* @__PURE__ */ jsxRuntimeExports.jsx(GoogleMark, { muted: true }),
-              status === "failed" ? "Google sign-in is unavailable right now" : label
-            ]
-          }
-        )
-      ] }),
-      busy && /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-2 text-center text-[11.5px] text-muted", children: "Signing you in…" })
-    ] });
-  }
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs(
+    "button",
+    {
+      type: "button",
+      disabled: true,
+      title: "Google sign-in is not set up yet — use your phone and password",
+      className: "inline-flex w-full cursor-not-allowed items-center justify-center gap-2.5 rounded-[9px] border border-line bg-surface px-4 py-2.5 text-[13.5px] font-medium text-muted",
+      children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx(GoogleMark, { muted: true }),
+        label
+      ]
+    }
+  );
 }
 const LABEL = "mb-2 inline-block text-[14px] font-medium text-text";
 const INPUT = "block h-[50px] w-full rounded-[16px] border border-[#C3C5C9] bg-white px-4 text-[16px] text-text placeholder:text-[#A1A1B2] outline-none transition-colors focus:border-electric focus:ring-[3px] focus:ring-electric/15 disabled:opacity-60";
@@ -25741,6 +25765,292 @@ const MathRender = /* @__PURE__ */ (() => {
   return { render, texToHtml: texToHtml2, imageTag: imageTag2, formatPlain: formatPlain2, installLightbox: installLightbox2, esc };
 })();
 const renderQuestionText = MathRender.render;
+const DECIMALS = 10;
+function tidy(n) {
+  if (!Number.isFinite(n)) return "Error";
+  if (Number.isInteger(n)) return String(n);
+  const s = n.toFixed(DECIMALS).replace(/0+$/, "").replace(/\.$/, "");
+  if (s.length > 14) return n.toExponential(6);
+  return s;
+}
+function compute(a, b, op) {
+  switch (op) {
+    case "+":
+      return a + b;
+    case "−":
+      return a - b;
+    case "×":
+      return a * b;
+    case "÷":
+      return b === 0 ? NaN : a / b;
+  }
+}
+const PANEL_W = 264;
+const PANEL_H = 384;
+function CbtCalculator({
+  open,
+  onClose
+}) {
+  const [pos, setPos] = reactExports.useState(null);
+  const dragRef = reactExports.useRef(null);
+  const panelRef = reactExports.useRef(null);
+  reactExports.useEffect(() => {
+    if (!open || pos) return;
+    const x = Math.max(12, window.innerWidth - PANEL_W - 24);
+    const y = Math.max(12, window.innerHeight - PANEL_H - 24);
+    setPos({ x, y });
+  }, [open, pos]);
+  const onPointerDown = (e) => {
+    if (!pos) return;
+    e.target.setPointerCapture(e.pointerId);
+    dragRef.current = { dx: e.clientX - pos.x, dy: e.clientY - pos.y };
+  };
+  const onPointerMove = (e) => {
+    const d = dragRef.current;
+    if (!d) return;
+    const x = Math.min(Math.max(0, e.clientX - d.dx), window.innerWidth - PANEL_W);
+    const y = Math.min(Math.max(0, e.clientY - d.dy), window.innerHeight - PANEL_H);
+    setPos({ x, y });
+  };
+  const onPointerUp = () => {
+    dragRef.current = null;
+  };
+  const [display, setDisplay] = reactExports.useState("0");
+  const [acc, setAcc] = reactExports.useState(null);
+  const [pending, setPending] = reactExports.useState(null);
+  const [fresh, setFresh] = reactExports.useState(true);
+  const [memory, setMemory] = reactExports.useState(0);
+  const [taped, setTaped] = reactExports.useState("");
+  const current = () => Number(display) || 0;
+  const digit = reactExports.useCallback((d) => {
+    setDisplay((cur) => {
+      if (fresh || cur === "0" || cur === "Error") return d === "." ? "0." : d;
+      if (d === "." && cur.includes(".")) return cur;
+      if (cur.replace(/[-.]/g, "").length >= 15) return cur;
+      return cur === "0" && d !== "." ? d : cur + d;
+    });
+    setFresh(false);
+  }, [fresh]);
+  const applyPending = reactExports.useCallback(
+    (rhs) => {
+      if (acc === null || pending === null) return rhs;
+      return compute(acc, rhs, pending);
+    },
+    [acc, pending]
+  );
+  const operator = reactExports.useCallback(
+    (op) => {
+      const value = current();
+      const result = applyPending(value);
+      setAcc(result);
+      setDisplay(tidy(result));
+      setPending(op);
+      setFresh(true);
+      setTaped(`${tidy(result)} ${op}`);
+    },
+    [applyPending, current]
+  );
+  const equals = reactExports.useCallback(() => {
+    const value = current();
+    const result = applyPending(value);
+    setDisplay(tidy(result));
+    setAcc(null);
+    setPending(null);
+    setFresh(true);
+    setTaped("");
+  }, [applyPending, current]);
+  const clearAll = reactExports.useCallback(() => {
+    setDisplay("0");
+    setAcc(null);
+    setPending(null);
+    setFresh(true);
+    setTaped("");
+  }, []);
+  const backspace = reactExports.useCallback(() => {
+    setDisplay((cur) => {
+      if (cur === "Error") return "0";
+      const next = cur.slice(0, -1);
+      return next === "" || next === "-" ? "0" : next;
+    });
+  }, []);
+  const negate = reactExports.useCallback(() => {
+    setDisplay((cur) => cur === "0" || cur === "Error" ? cur : cur.startsWith("-") ? cur.slice(1) : "-" + cur);
+  }, []);
+  const sqrt = reactExports.useCallback(() => {
+    const v = current();
+    setDisplay(v < 0 ? "Error" : tidy(Math.sqrt(v)));
+    setFresh(true);
+  }, [current]);
+  const percent2 = reactExports.useCallback(() => {
+    const v = current();
+    const base = acc ?? 0;
+    const out = pending === "+" || pending === "−" ? base * v / 100 : v / 100;
+    setDisplay(tidy(out));
+    setFresh(false);
+  }, [acc, current, pending]);
+  const decimalPoint = reactExports.useCallback(() => digit("."), [digit]);
+  reactExports.useEffect(() => {
+    if (!open) return;
+    const onKey = (e) => {
+      const t = e.target;
+      if (t && ["INPUT", "TEXTAREA"].includes(t.tagName)) return;
+      if (/^[0-9]$/.test(e.key)) {
+        e.preventDefault();
+        digit(e.key);
+      } else if (e.key === ".") {
+        e.preventDefault();
+        decimalPoint();
+      } else if (e.key === "+" || e.key === "-") {
+        e.preventDefault();
+        operator(e.key === "+" ? "+" : "−");
+      } else if (e.key === "*" || e.key === "x" || e.key === "X") {
+        e.preventDefault();
+        operator("×");
+      } else if (e.key === "/") {
+        e.preventDefault();
+        operator("÷");
+      } else if (e.key === "Enter" || e.key === "=") {
+        e.preventDefault();
+        equals();
+      } else if (e.key === "Backspace") {
+        e.preventDefault();
+        backspace();
+      } else if (e.key === "Escape") {
+        clearAll();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open, digit, decimalPoint, operator, equals, backspace, clearAll]);
+  if (!open || !pos) return null;
+  const Key = ({
+    children,
+    onClick,
+    tone = "default",
+    wide,
+    label
+  }) => /* @__PURE__ */ jsxRuntimeExports.jsx(
+    "button",
+    {
+      type: "button",
+      "aria-label": label,
+      onClick,
+      className: cn(
+        "num flex h-11 items-center justify-center rounded-[6px] border text-[15px] font-medium transition-colors select-none",
+        "active:scale-[0.97]",
+        wide && "col-span-2",
+        tone === "default" && "border-line bg-surface text-ink hover:bg-surface-2",
+        tone === "fn" && "border-line bg-surface-2 text-muted hover:bg-line/60",
+        tone === "op" && "border-line bg-surface-2 text-brand-deep hover:bg-line/60 font-semibold",
+        tone === "equals" && "border-brand bg-brand text-white hover:bg-brand-deep"
+      ),
+      children
+    }
+  );
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs(
+    "div",
+    {
+      ref: panelRef,
+      role: "dialog",
+      "aria-label": "Calculator",
+      style: { left: pos.x, top: pos.y, width: PANEL_W },
+      className: "fixed z-[95] overflow-hidden rounded-[10px] border border-line bg-surface shadow-[0_24px_60px_-18px_rgba(11,27,51,0.4)]",
+      children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsxs(
+          "div",
+          {
+            onPointerDown,
+            onPointerMove,
+            onPointerUp,
+            onPointerCancel: onPointerUp,
+            className: "flex cursor-grab touch-none items-center justify-between border-b border-line bg-surface-2 px-3 py-2 active:cursor-grabbing",
+            children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-muted", children: [
+                /* @__PURE__ */ jsxRuntimeExports.jsx(GripHorizontal, { className: "h-3.5 w-3.5" }),
+                "Calculator"
+              ] }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx(
+                "button",
+                {
+                  type: "button",
+                  onClick: onClose,
+                  "aria-label": "Close calculator",
+                  className: "rounded p-1 text-muted hover:bg-line/60 hover:text-ink",
+                  children: /* @__PURE__ */ jsxRuntimeExports.jsx(X, { className: "h-3.5 w-3.5" })
+                }
+              )
+            ]
+          }
+        ),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "border-b border-line px-3 pb-2 pt-3", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "num h-4 text-right text-[11px] text-muted-warm tabular-nums", children: [
+            memory !== 0 && /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "mr-2 text-brand-deep", children: "M" }),
+            taped || " "
+          ] }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(
+            "div",
+            {
+              className: "num overflow-hidden text-ellipsis whitespace-nowrap text-right text-[26px] font-semibold leading-tight tabular-nums text-ink",
+              "aria-live": "polite",
+              children: display
+            }
+          )
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "grid grid-cols-5 gap-1.5 p-2.5", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx(Key, { tone: "fn", onClick: () => setMemory(0), label: "Memory clear", children: "MC" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(Key, { tone: "fn", onClick: () => setDisplay(tidy(memory)), label: "Memory recall", children: "MR" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(Key, { tone: "fn", onClick: () => setMemory(memory + current()), label: "Memory add", children: "M+" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(Key, { tone: "fn", onClick: () => setMemory(memory - current()), label: "Memory subtract", children: "M−" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(Key, { tone: "fn", onClick: backspace, label: "Backspace", children: "⌫" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(Key, { tone: "fn", onClick: percent2, label: "Percent", children: "%" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(Key, { tone: "fn", onClick: sqrt, label: "Square root", children: "√" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(Key, { tone: "fn", onClick: negate, label: "Plus minus", children: "±" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(Key, { tone: "fn", onClick: clearAll, label: "Clear", children: "C" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(Key, { tone: "op", onClick: () => operator("÷"), label: "Divide", children: "÷" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(Key, { onClick: () => digit("7"), children: "7" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(Key, { onClick: () => digit("8"), children: "8" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(Key, { onClick: () => digit("9"), children: "9" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(Key, { tone: "op", onClick: () => operator("×"), label: "Multiply", children: "×" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(Key, { tone: "op", onClick: () => operator("−"), label: "Minus", children: "−" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(Key, { onClick: () => digit("4"), children: "4" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(Key, { onClick: () => digit("5"), children: "5" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(Key, { onClick: () => digit("6"), children: "6" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(Key, { tone: "op", onClick: () => operator("+"), label: "Plus", children: "+" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(Key, { tone: "equals", onClick: equals, label: "Equals", wide: false, children: "=" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(Key, { onClick: () => digit("1"), children: "1" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(Key, { onClick: () => digit("2"), children: "2" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(Key, { onClick: () => digit("3"), children: "3" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(Key, { onClick: () => digit("0"), wide: true, children: "0" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(Key, { onClick: decimalPoint, label: "Decimal point", children: "." })
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "border-t border-line px-3 py-1.5 text-[10px] leading-tight text-muted-warm", children: "Drag the bar to move · keys on your keyboard work too" })
+      ]
+    }
+  );
+}
+function CalculatorButton({
+  open,
+  onClick
+}) {
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs(
+    "button",
+    {
+      type: "button",
+      onClick,
+      "aria-pressed": open,
+      "aria-label": "Calculator",
+      title: "Calculator",
+      className: cn(
+        "inline-flex h-9 items-center gap-1.5 rounded-[7px] border px-3 text-[13px] font-medium transition-colors",
+        open ? "border-brand/40 bg-brand/[0.08] text-brand-deep" : "border-line bg-surface text-ink hover:bg-surface-2"
+      ),
+      children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx(Calculator, { className: "h-3.5 w-3.5" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "hidden sm:inline", children: "Calculator" })
+      ]
+    }
+  );
+}
 const ALL_LETTERS = ["A", "B", "C", "D", "E"];
 const lettersFor = (q) => {
   const opts = q && q.options;
@@ -25860,6 +26170,8 @@ function CbtClassic({ subject: routeSubject }) {
   const [confirmSubmit, setConfirmSubmit] = reactExports.useState(false);
   const [submitting, setSubmitting] = reactExports.useState(false);
   const [starting2, setStarting] = reactExports.useState(false);
+  const [calcOpen, setCalcOpen] = reactExports.useState(false);
+  const [submitArmed, setSubmitArmed] = reactExports.useState(false);
   const [report, setReport] = reactExports.useState(null);
   const [filter2, setFilter] = reactExports.useState("all");
   const submittedRef = reactExports.useRef(false);
@@ -25893,7 +26205,14 @@ function CbtClassic({ subject: routeSubject }) {
   }, [phase]);
   const submit = reactExports.useCallback(
     async (auto2 = false) => {
-      if (!examId || submittedRef.current) return;
+      if (!examId) {
+        toast("This paper was not registered with the server, so it cannot be marked. Start a new paper.", "error");
+        setConfirmSubmit(false);
+        setSubmitArmed(false);
+        setPhase("setup");
+        return;
+      }
+      if (submittedRef.current) return;
       submittedRef.current = true;
       setSubmitting(true);
       try {
@@ -25926,16 +26245,58 @@ function CbtClassic({ subject: routeSubject }) {
     const onKey = (e) => {
       const t = e.target;
       if (t && ["INPUT", "TEXTAREA", "SELECT"].includes(t.tagName)) return;
-      if (e.key === "ArrowRight") setCurrent((c) => Math.min(questions.length - 1, c + 1));
-      if (e.key === "ArrowLeft") setCurrent((c) => Math.max(0, c - 1));
-      const idx = ALL_LETTERS.indexOf(e.key.toUpperCase());
+      if (calcOpen && /^[0-9.+\-*/=]$/.test(e.key)) return;
+      const k = e.key;
+      const upper = k.toUpperCase();
+      if (upper === "Y" && submitArmed) {
+        e.preventDefault();
+        setSubmitArmed(false);
+        setConfirmSubmit(true);
+        return;
+      }
+      if (upper === "R" && submitArmed) {
+        e.preventDefault();
+        setSubmitArmed(false);
+        toast("Submission cancelled. Back to the paper.", "success");
+        return;
+      }
+      if (confirmSubmit) {
+        if (upper === "Y") {
+          e.preventDefault();
+          void submit();
+          return;
+        }
+        if (upper === "R") {
+          e.preventDefault();
+          setConfirmSubmit(false);
+          return;
+        }
+      }
+      if (upper === "S") {
+        e.preventDefault();
+        setSubmitArmed(true);
+        return;
+      }
+      if (upper === "N") {
+        e.preventDefault();
+        setCurrent((c) => Math.min(questions.length - 1, c + 1));
+        return;
+      }
+      if (upper === "P") {
+        e.preventDefault();
+        setCurrent((c) => Math.max(0, c - 1));
+        return;
+      }
+      if (k === "ArrowRight") setCurrent((c) => Math.min(questions.length - 1, c + 1));
+      if (k === "ArrowLeft") setCurrent((c) => Math.max(0, c - 1));
+      const idx = ALL_LETTERS.indexOf(upper);
       const q2 = questions[current];
       const usable = lettersFor(q2);
       if (idx >= 0 && q2 && idx < usable.length) setAnswers((a) => ({ ...a, [q2.id]: usable[idx] }));
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [phase, questions, current]);
+  }, [phase, questions, current, calcOpen, submitArmed, toast]);
   const begin = async () => {
     if (!picked.length) {
       toast("Pick at least one subject to sit.", "error");
@@ -26193,7 +26554,7 @@ function CbtClassic({ subject: routeSubject }) {
                 ),
                 /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "px-5 py-4", children: [
                   /* @__PURE__ */ jsxRuntimeExports.jsx(QuestionBody, { text: r2.question, passage: r2.passage }),
-                  /* @__PURE__ */ jsxRuntimeExports.jsx("ul", { className: "mt-4 space-y-2", children: lettersFor(q).map((l) => {
+                  /* @__PURE__ */ jsxRuntimeExports.jsx("ul", { className: "mt-4 space-y-2", children: lettersFor({ options: r2.options }).map((l) => {
                     const isAnswer = l === r2.answer;
                     const isGiven = l === r2.given;
                     return /* @__PURE__ */ jsxRuntimeExports.jsxs(
@@ -26270,6 +26631,7 @@ function CbtClassic({ subject: routeSubject }) {
               ]
             }
           ),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(CalculatorButton, { open: calcOpen, onClick: () => setCalcOpen((v) => !v) }),
           /* @__PURE__ */ jsxRuntimeExports.jsxs(Button, { size: "sm", variant: "outline", onClick: () => setPalette((v) => !v), className: "lg:hidden", children: [
             /* @__PURE__ */ jsxRuntimeExports.jsx(Grid3x3, { className: "h-3.5 w-3.5" }),
             /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "num", children: answeredCount })
@@ -26440,7 +26802,8 @@ function CbtClassic({ subject: routeSubject }) {
               disabled: current === 0,
               children: [
                 /* @__PURE__ */ jsxRuntimeExports.jsx(ArrowLeft, { className: "h-4 w-4" }),
-                " Previous"
+                " Previous ",
+                /* @__PURE__ */ jsxRuntimeExports.jsx("kbd", { className: "ml-1.5 hidden sm:inline rounded border border-line-strong bg-surface-2 px-1.5 py-0.5 text-[10px] font-semibold text-muted", children: "P" })
               ]
             }
           ),
@@ -26449,8 +26812,24 @@ function CbtClassic({ subject: routeSubject }) {
             /* @__PURE__ */ jsxRuntimeExports.jsx(Send, { className: "h-4 w-4" })
           ] }) : /* @__PURE__ */ jsxRuntimeExports.jsxs(Button, { onClick: () => setCurrent((c) => Math.min(questions.length - 1, c + 1)), children: [
             "Next ",
+            /* @__PURE__ */ jsxRuntimeExports.jsx("kbd", { className: "mr-1.5 hidden sm:inline rounded border border-white/25 bg-white/15 px-1.5 py-0.5 text-[10px] font-semibold", children: "N" }),
+            " ",
             /* @__PURE__ */ jsxRuntimeExports.jsx(ArrowRight, { className: "h-4 w-4" })
           ] })
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 rounded-[7px] border border-line bg-surface px-3 py-2 text-[11px] text-muted", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "font-semibold uppercase tracking-[0.06em] text-muted-warm", children: "Keys" }),
+          [
+            ["A–E", "Answer"],
+            ["P", "Previous"],
+            ["N", "Next"],
+            ["S", "Submit"],
+            ["Y", "Yes"],
+            ["R", "Return"]
+          ].map(([key, what]) => /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "inline-flex items-center gap-1", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx("kbd", { className: "num rounded border border-line-strong bg-surface-2 px-1.5 py-0.5 text-[10px] font-semibold text-ink", children: key }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: what })
+          ] }, key))
         ] })
       ] }),
       /* @__PURE__ */ jsxRuntimeExports.jsx(
@@ -26543,7 +26922,19 @@ function CbtClassic({ subject: routeSubject }) {
           ] })
         ]
       }
-    )
+    ),
+    phase === "paper" && /* @__PURE__ */ jsxRuntimeExports.jsx(CbtCalculator, { open: calcOpen, onClose: () => setCalcOpen(false) }),
+    submitArmed && /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "fixed inset-x-0 bottom-0 z-[96] border-t border-flag/40 bg-flag px-4 py-3 text-center text-[13px] font-medium text-white", children: [
+      "Ready to submit. Press",
+      " ",
+      /* @__PURE__ */ jsxRuntimeExports.jsx("kbd", { className: "num mx-0.5 rounded border border-white/40 bg-white/20 px-1.5 py-0.5 text-[11px] font-bold", children: "Y" }),
+      " ",
+      "to confirm, or",
+      " ",
+      /* @__PURE__ */ jsxRuntimeExports.jsx("kbd", { className: "num mx-0.5 rounded border border-white/40 bg-white/20 px-1.5 py-0.5 text-[11px] font-bold", children: "R" }),
+      " ",
+      "to return to the paper."
+    ] })
   ] });
 }
 const LETTERS = ["A", "B", "C", "D"];
@@ -29240,7 +29631,7 @@ function ThemeBoot() {
 function App() {
   return /* @__PURE__ */ jsxRuntimeExports.jsx(RouterProvider, { children: /* @__PURE__ */ jsxRuntimeExports.jsx(ToastProvider, { children: /* @__PURE__ */ jsxRuntimeExports.jsxs(AuthProvider, { children: [
     /* @__PURE__ */ jsxRuntimeExports.jsx(ThemeBoot, {}),
-    /* @__PURE__ */ jsxRuntimeExports.jsx(Routes, {}),
+    /* @__PURE__ */ jsxRuntimeExports.jsx(ErrorBoundary, { children: /* @__PURE__ */ jsxRuntimeExports.jsx(Routes, {}) }),
     /* @__PURE__ */ jsxRuntimeExports.jsx(InstallPrompt, {})
   ] }) }) });
 }
