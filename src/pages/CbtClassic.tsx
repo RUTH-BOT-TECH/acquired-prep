@@ -263,8 +263,11 @@ export default function CbtClassic({ subject: routeSubject }: { subject: string 
     const onKey = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement | null;
       if (t && ["INPUT", "TEXTAREA", "SELECT"].includes(t.tagName)) return;
-      // The calculator owns the keyboard while it is focused on screen.
-      if (calcOpen) return;
+      // The calculator needs the number and operator keys while it is open, but
+      // answering and navigating must keep working — a candidate works a sum
+      // and picks the answer without closing it. Its own handler ignores
+      // letters, so the two sets do not collide.
+      if (calcOpen && /^[0-9.+\-*/=]$/.test(e.key)) return;
 
       /* ---- JAMB's nine keys: A B C D · P N · S Y R -------------------
        * A candidate who has practised on the real UTME software will reach
