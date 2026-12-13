@@ -118,6 +118,14 @@ async function createCheckout({ amountKobo, txRef, email, phone, name, purpose, 
     // list can change without a build, and so the reason each method is in or
     // out lives next to the fee it costs us.
     payment_options: config.flutterwave.paymentOptions,
+    /* How long the transfer account on Flutterwave's page stays valid.
+     *
+     * Their default is 15 minutes. That is fine for a card and useless for a
+     * bank transfer: a parent on a different bank can easily take longer, and
+     * when the window closes the student is left with a dead page and money
+     * they may already have sent. An hour covers the realistic case without
+     * leaving accounts open all day. */
+    bank_transfer_options: { expires: config.flutterwave.transferExpirySeconds },
     customer: {
       email: email || `student-${phone}@acquiredprep.app`,
       phonenumber: phone || undefined,

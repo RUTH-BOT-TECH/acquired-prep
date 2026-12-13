@@ -105,7 +105,12 @@ const config = {
      * Options" is unchecked in the Flutterwave dashboard. While that global
      * switch is on, the dashboard list overrides this entirely — which is how
      * a checkout asking for banktransfer came back offering Google Pay. */
-    paymentOptions: process.env.FLW_PAYMENT_OPTIONS || 'banktransfer, card, ussd',
+    paymentOptions: process.env.FLW_PAYMENT_OPTIONS || 'banktransfer',
+
+    // How long a bank-transfer account stays valid. Flutterwave's own default
+    // is 900s (15 minutes), which expires mid-transfer for a parent on another
+    // bank. An hour is long enough to walk to an ATM.
+    transferExpirySeconds: Number(process.env.FLW_TRANSFER_EXPIRY_SECONDS || 3600),
 
     feeRate: Number(process.env.FLW_FEE_RATE ?? 0.02),
     vatRate: Number(process.env.FLW_VAT_RATE ?? 0.075),
