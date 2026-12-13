@@ -30,3 +30,7 @@ data/_harvest/
 # progress, and the merged result in data/ is the artifact that matters.
 harvest/*.jsonl
 harvest/*.state.json
+# repair working files (large, regenerable from the API)
+harvest/*.repair-map.json
+harvest/*.repair-state.json
+harvest/*.repaired.jsonl
