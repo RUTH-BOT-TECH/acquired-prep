@@ -25,6 +25,30 @@ const bank = {
   stats: { total: 0, bySubject: {}, skippedRecent: 0, missingFiles: [] },
 };
 
+/**
+ * Does this question only make sense next to a passage we do not have?
+ *
+ * The obvious rule — "mentions the passage" — misses the phrasing real
+ * comprehension items use ("A suitable title for the passage above is…") and
+ * over-reaches onto standalone questions ("Who is the author of Wounds to
+ * Wings?"), which are perfectly answerable. So the test is: it points at a
+ * *demonstrative* source — "the passage", "the above", "the preceding text" —
+ * or it asks about what the writer/author said, which only exists in a text.
+ * A bare "author of <title>" is left alone.
+ */
+function isPassageDependent(text) {
+  const t = String(text || '');
+  // Explicit reference to a passage / preceding text.
+  if (/\bthe passage\b|\bpassage above\b|\bpreceding (text|passage)\b|\bthe (above|preceding)\b/i.test(t)) return true;
+  // "According to the writer/author…" — only answerable from the text itself.
+  if (/\baccording to the (writer|author|passage)\b/i.test(t)) return true;
+  // "The writer was puzzled because…" — the writer's feelings live in the text.
+  if (/\bthe (writer|author)\b/i.test(t) && /\b(mean|meant|says|said|suggest|imply|attitude|tone|purpose|puzzled|surprised)\b/i.test(t)) {
+    return true;
+  }
+  return false;
+}
+
 function isQuestionUsable(q) {
   if (!q || typeof q.question !== 'string') return false;
   if (!q.options || !q.answer) return false;
@@ -35,10 +59,11 @@ function isQuestionUsable(q) {
   const n = Object.keys(q.options).length;
   if (n !== 4 && n !== 5) return false;
   if (q.question.length < 8 || q.question.length > 2000) return false;
-  // English comprehension items referring to a passage we do not carry
-  if (/the passage|according to the (passage|writer|author)|in the passage/i.test(q.question) && q.question.length < 220) {
-    return false;
-  }
+  // Comprehension items that point at a passage we do not carry. The source
+  // scraper stored the questions but never the text they refer to, so serving
+  // one of these gives a candidate a question with nothing to read. `q.passage`
+  // is checked first: if a future import does carry the text, the item is good.
+  if (!q.passage && isPassageDependent(q.question)) return false;
   return true;
 }
 
@@ -215,6 +240,8 @@ function getStats() {
 
 module.exports = {
   load,
+  isQuestionUsable,
+  isPassageDependent,
   normaliseSubject: normalise,
   subjectMeta,
   getSubjects,

@@ -489,3 +489,49 @@ test('the bank only carries questions on the current JAMB novel', async () => {
     `answer letters are unbalanced: ${JSON.stringify(spread)}`
   );
 });
+
+test('a comprehension item is never served without the passage it refers to', () => {
+  const { isQuestionUsable } = require('../server/lib/questions');
+
+  const base = { options: { A: 'a', B: 'b', C: 'c', D: 'd' }, answer: 'A' };
+
+  // These point at text we do not carry — serving them is the bug that made
+  // a candidate read a question with nothing to read.
+  const orphaned = [
+    'From the passage, it can be inferred that',
+    'A suitable title for the passage above is',
+    'According to the passage, astronauts',
+    'The writer was puzzled because',
+    'What does the writer mean by we knew what we were up against?',
+    'The word anguish as used in the passage means',
+    'From the words lettered A to D, choose the word nearest in meaning to the underlined word as it is used in the passage',
+  ];
+  for (const question of orphaned) {
+    assert.strictEqual(
+      isQuestionUsable({ ...base, question }),
+      false,
+      `served a passage-dependent question: ${question}`
+    );
+  }
+
+  // Standalone questions that merely mention an author are fine.
+  const standalone = [
+    'Who is the author of Wounds to Wings, the JAMB 2027 reading text?',
+    'Choose the word nearest in meaning to the underlined word',
+    'Simplify 3x + 2y - x',
+  ];
+  for (const question of standalone) {
+    assert.strictEqual(
+      isQuestionUsable({ ...base, question }),
+      true,
+      `wrongly dropped a standalone question: ${question}`
+    );
+  }
+
+  // If a future import does carry the passage, the item becomes usable again.
+  assert.strictEqual(
+    isQuestionUsable({ ...base, question: 'From the passage, it can be inferred that', passage: 'Once upon a time...' }),
+    true,
+    'a question with its passage attached should be usable'
+  );
+});

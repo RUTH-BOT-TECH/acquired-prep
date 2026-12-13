@@ -217,7 +217,17 @@ export default function CbtClassic({ subject: routeSubject }: { subject: string 
 
   const submit = useCallback(
     async (auto = false) => {
-      if (!examId || submittedRef.current) return;
+      // A paper started while the server was unreachable can arrive without an
+      // examId. Failing silently here would leave the candidate stuck on a
+      // paper they can never hand in, so say it out loud and unstick them.
+      if (!examId) {
+        toast("This paper was not registered with the server, so it cannot be marked. Start a new paper.", "error");
+        setConfirmSubmit(false);
+        setSubmitArmed(false);
+        setPhase("setup");
+        return;
+      }
+      if (submittedRef.current) return;
       submittedRef.current = true;
       setSubmitting(true);
       try {
@@ -637,7 +647,7 @@ export default function CbtClassic({ subject: routeSubject }: { subject: string 
                   <div className="px-5 py-4">
                     <QuestionBody text={r.question} passage={(r as { passage?: string }).passage} />
                     <ul className="mt-4 space-y-2">
-                      {lettersFor(q).map((l) => {
+                      {lettersFor({ options: r.options }).map((l) => {
                         const isAnswer = l === r.answer;
                         const isGiven = l === r.given;
                         return (

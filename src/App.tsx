@@ -1,6 +1,7 @@
 import { RouterProvider, matchPath, useRouter } from "@/lib/router";
 import { ToastProvider, Button, Logo } from "@/lib/ui";
 import InstallPrompt from "@/components/InstallPrompt";
+import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { AuthProvider } from "@/lib/auth";
 import { useTheme } from "@/hooks/useTheme";
 import { useEffect } from "react";
@@ -110,7 +111,9 @@ export default function App() {
       <ToastProvider>
         <AuthProvider>
           <ThemeBoot />
-          <Routes />
+          <ErrorBoundary>
+            <Routes />
+          </ErrorBoundary>
           <InstallPrompt />
         </AuthProvider>
       </ToastProvider>
