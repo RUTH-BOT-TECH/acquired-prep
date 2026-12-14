@@ -5,6 +5,12 @@
  * Same interface as JsonStore. Schema is created on boot (idempotent).
  */
 let PgPool = null;
+
+// Does users.avatar exist? Decided once, at startup, and read by saveUser().
+// Module scope on purpose: init() builds its own local pool, so anything put on
+// `this` inside it is written to an object that is not the store — which is
+// exactly how a working migration still left the photograph unstored.
+let avatarColumnReady = false;
 try {
   // optional dependency — only required when STORAGE_DRIVER=postgres
   PgPool = require('pg').Pool;
@@ -331,11 +337,11 @@ class PgStore {
         const col = await this.pool.query(
           "SELECT 1 FROM information_schema.columns WHERE table_name = 'users' AND column_name = 'avatar'"
         );
-        this._hasAvatarColumn = col.rowCount > 0;
+        avatarColumnReady = col.rowCount > 0;
       } catch {
-        this._hasAvatarColumn = false;
+        avatarColumnReady = false;
       }
-      if (!this._hasAvatarColumn) console.warn('[pg] users.avatar is absent — photographs will not be stored');
+      if (!avatarColumnReady) console.warn('[pg] users.avatar is absent — photographs will not be stored');
 
       await this.pool
         .query(
@@ -443,7 +449,7 @@ class PgStore {
       ]
     );
 
-    if (this._hasAvatarColumn !== false) {
+    if (avatarColumnReady) {
       try {
         await this.pool.query('UPDATE users SET avatar = $2 WHERE phone = $1', [
           user.phone,
@@ -452,7 +458,7 @@ class PgStore {
       } catch (err) {
         // Once the column is genuinely missing, stop trying every save.
         if (err && /column .*avatar.* does not exist/i.test(err.message || '')) {
-          this._hasAvatarColumn = false;
+          avatarColumnReady = false;
           console.warn('[pg] users.avatar is missing — photographs cannot be stored');
         } else {
           console.warn('[pg] avatar update skipped:', err.message);
