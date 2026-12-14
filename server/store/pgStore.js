@@ -325,9 +325,16 @@ class PgStore {
       // The JAMB-style passport photograph, added after launch for the same
       // reason as the columns above: SCHEMA only runs on an empty database.
       // TEXT, because a 240px JPEG travels as a data URL.
-      await this.pool
-        .query('ALTER TABLE users ADD COLUMN IF NOT EXISTS avatar TEXT')
-        .catch((err) => console.warn('[pg] avatar migration skipped:', err.message));
+      // The runtime role is NOT the table owner here (it is acquired_app and
+      // the table belongs to postgres), so this ALTER is expected to be
+      // refused on production — confirmed with "must be owner of table users".
+      // The column is applied once, as the owner, through the Supabase SQL
+      // editor; all this does is log loudly if that has not happened yet.
+      await this.pool.query('ALTER TABLE users ADD COLUMN IF NOT EXISTS avatar TEXT').catch((err) => {
+        if (!/must be owner/i.test(err.message || '')) {
+          console.warn('[pg] avatar migration skipped:', err.message);
+        }
+      });
 
       // An ADD COLUMN that was refused must not take the rest of the app with
       // it: saveUser below writes this column, and a missing one would fail
@@ -341,7 +348,12 @@ class PgStore {
       } catch {
         avatarColumnReady = false;
       }
-      if (!avatarColumnReady) console.warn('[pg] users.avatar is absent — photographs will not be stored');
+      if (!avatarColumnReady) {
+        console.error(
+          '[pg] users.avatar is missing — passport photographs cannot be stored. ' +
+            'Apply as the database owner: ALTER TABLE users ADD COLUMN IF NOT EXISTS avatar TEXT;'
+        );
+      }
 
       await this.pool
         .query(
