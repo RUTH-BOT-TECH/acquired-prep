@@ -409,48 +409,58 @@ class PgStore {
   }
 
   async saveUser(user) {
-    const withAvatar = this._hasAvatarColumn !== false;
-    const cols = withAvatar
-      ? 'phone, name, score, streak, longest_streak, last_answer_date, subjects, avatar, premium_until, is_banned, is_seed, created_at, updated_at'
-      : 'phone, name, score, streak, longest_streak, last_answer_date, subjects, premium_until, is_banned, is_seed, created_at, updated_at';
-    const values = withAvatar
-      ? '$1,$2,$3,$4,$5,$6,$7::jsonb,$8,$9,$10,$11,$12,COALESCE($13, now()),now()'
-      : '$1,$2,$3,$4,$5,$6,$7::jsonb,$8,$9,$10,$11,COALESCE($12, now()),now()';
-    const params = [
-      user.phone,
-      user.name || null,
-      user.score || 0,
-      user.streak || 0,
-      user.longest_streak || 0,
-      user.last_answer_date || null,
-      JSON.stringify(user.subjects || []),
-    ];
-    if (withAvatar) params.push(user.avatar || null);
-    params.push(
-      user.premium_until || null,
-      Boolean(user.is_banned),
-      Boolean(user.is_seed),
-      user.created_at || null
-    );
-
-    const { rows } = await this.pool.query(
-      `INSERT INTO users (${cols})
-       VALUES (${values})
+    // The base row is what every feature depends on; the photograph is a
+    // luxury. They are written separately so a problem with `avatar` can
+    // never fail a signup — losing a profile picture is recoverable, losing
+    // registration is not.
+    const base = await this.pool.query(
+      `INSERT INTO users (phone, name, score, streak, longest_streak, last_answer_date, subjects, premium_until, is_banned, is_seed, created_at, updated_at)
+       VALUES ($1,$2,$3,$4,$5,$6,$7::jsonb,$8,$9,$10,COALESCE($11, now()),now())
        ON CONFLICT (phone) DO UPDATE SET
          name = EXCLUDED.name,
          score = EXCLUDED.score,
          streak = EXCLUDED.streak,
          longest_streak = EXCLUDED.longest_streak,
          last_answer_date = EXCLUDED.last_answer_date,
-         subjects = EXCLUDED.subjects,${withAvatar ? '\n         avatar = EXCLUDED.avatar,' : ''}
+         subjects = EXCLUDED.subjects,
          premium_until = EXCLUDED.premium_until,
          is_banned = EXCLUDED.is_banned,
          is_seed = EXCLUDED.is_seed,
          updated_at = now()
        RETURNING *`,
-      params
+      [
+        user.phone,
+        user.name || null,
+        user.score || 0,
+        user.streak || 0,
+        user.longest_streak || 0,
+        user.last_answer_date || null,
+        JSON.stringify(user.subjects || []),
+        user.premium_until || null,
+        Boolean(user.is_banned),
+        Boolean(user.is_seed),
+        user.created_at || null,
+      ]
     );
-    return this._mapUser(rows[0]);
+
+    if (this._hasAvatarColumn !== false) {
+      try {
+        await this.pool.query('UPDATE users SET avatar = $2 WHERE phone = $1', [
+          user.phone,
+          user.avatar || null,
+        ]);
+      } catch (err) {
+        // Once the column is genuinely missing, stop trying every save.
+        if (err && /column .*avatar.* does not exist/i.test(err.message || '')) {
+          this._hasAvatarColumn = false;
+          console.warn('[pg] users.avatar is missing — photographs cannot be stored');
+        } else {
+          console.warn('[pg] avatar update skipped:', err.message);
+        }
+      }
+    }
+
+    return this._mapUser(base.rows[0]);
   }
 
   async findUserByName(name) {

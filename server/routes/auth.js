@@ -282,11 +282,12 @@ router.post(
     const store = await getStore();
     const phone = req.user.phone;
 
+    // Keep the original timestamp. saveUser passes created_at straight to a
+    // COALESCE and to the JSON store, and a value that is re-derived from an
+    // already-formatted string can come back as "Invalid Date" — which then
+    // reads as a bad account age. The stored value is correct; do not touch it.
     const next = { ...req.user, name };
-    if (hasAvatar) {
-      if (avatar === null) delete next.avatar;
-      else next.avatar = avatar;
-    }
+    if (hasAvatar) next.avatar = avatar;
     const updated = await store.saveUser(next);
 
     const cred = await store.getCredential(phone);
