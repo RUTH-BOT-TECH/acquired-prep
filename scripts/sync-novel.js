@@ -55,9 +55,19 @@ function main() {
   const before = list.length;
 
   // 1) split out questions belonging to expired texts
+  //
+  // An item already tagged with the CURRENT text is never expired, even if it
+  // mentions an older book. Three of our Wounds to Wings questions discuss
+  // The Lekki Headmaster and The Life Changer precisely because they ask what
+  // the 2027 text replaced — matching on the haystack alone archived them.
   const expired = [];
   const kept = [];
+  const currentTitle = NOVEL.title;
   for (const item of list) {
+    if (item.novel === currentTitle) {
+      kept.push(item);
+      continue;
+    }
     const hay = JSON.stringify(item);
     const hit = EXPIRED.find((e) => e.match.test(hay));
     if (hit) expired.push({ ...item, _expiredText: hit.title, _setFor: hit.setFor });
