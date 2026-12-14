@@ -36,6 +36,13 @@ const questionHandler = wrap(async (req, res) => {
   const subject = resolveSubject(req.query.subject || 'Biology');
   const year = req.query.year ? String(req.query.year) : null;
   const topic = req.query.topic ? String(req.query.topic) : null;
+  /* ?exam=WAEC and ?novel=Wounds to Wings. Both were already sitting on every
+   * row in the bank (exam_type, novel) and neither could be reached: the whole
+   * 2,882-row WAEC English set and all 126 set-text questions were served
+   * randomly among the JAMB ones, so a candidate revising for WAEC could not
+   * ask for WAEC. Empty string means "no filter", not "filter on blank". */
+  const exam = req.query.exam ? String(req.query.exam).trim() : null;
+  const novel = req.query.novel ? String(req.query.novel).trim() : null;
 
   // Exam-safe by default: the answer is withheld unless explicitly asked for.
   // The website's practice screen opts in (?answer=true) so it can mark the
@@ -81,7 +88,7 @@ const questionHandler = wrap(async (req, res) => {
   let seenCount = 0;
 
   if (wantRandom) {
-    picked.question = questions.randomQuestion(subject, { year, topic });
+    picked.question = questions.randomQuestion(subject, { year, topic, exam, novel });
   } else {
     // A signed-in student never sees the same question twice until they have
     // worked through the whole subject — the same behaviour as a paper past-
@@ -107,8 +114,8 @@ const questionHandler = wrap(async (req, res) => {
       // Never let history lookup break practice — fall through to a plain pick.
       seenIds = [];
     }
-    picked = questions.pickForStudent(subject, seenIds, { year, topic });
-    if (!picked.question) picked.question = questions.randomQuestion(subject, { year, topic });
+    picked = questions.pickForStudent(subject, seenIds, { year, topic, exam, novel });
+    if (!picked.question) picked.question = questions.randomQuestion(subject, { year, topic, exam, novel });
   }
 
   const q = picked.question;
@@ -194,6 +201,110 @@ router.get(
       })),
       byGroup: groups,
     });
+  })
+);
+
+/**
+ * GET /exams?subject=English → which exam bodies actually exist, with counts.
+ *
+ * The bank has carried `exam_type` on every row since the first harvest, but
+ * nothing ever read it, so 2,882 WAEC English questions and 270 NECO ones were
+ * indistinguishable from JAMB in the UI. This endpoint is what lets the client
+ * offer "WAEC" as a choice only where WAEC questions exist, instead of showing
+ * an empty tab on the 23 subjects that are pure JAMB.
+ */
+router.get(
+  '/exams',
+  wrap(async (req, res) => {
+    const subject = req.query.subject ? resolveSubject(req.query.subject) : null;
+    const rows = questions.allServed(subject);
+
+    const tally = {};
+    for (const q of rows) {
+      const key = q.exam_type || 'JAMB UTME';
+      tally[key] = tally[key] || { exam: key, questions: 0, years: {} };
+      tally[key].questions += 1;
+      if (q.year) tally[key].years[q.year] = (tally[key].years[q.year] || 0) + 1;
+    }
+
+    const exams = Object.values(tally)
+      .map((e) => ({
+        exam: e.exam,
+        questions: e.questions,
+        years: Object.keys(e.years).map(Number).sort((a, b) => a - b),
+      }))
+      .sort((a, b) => b.questions - a.questions);
+
+    res.json({ ok: true, subject, exams });
+  })
+);
+
+/**
+ * GET /novels?subject=English → the set texts carried in the bank.
+ *
+ * Same reasoning as /exams. One text is one study surface; the client lists the
+ * ones we can actually serve rather than a hard-coded list that drifts.
+ */
+router.get(
+  '/novels',
+  wrap(async (req, res) => {
+    const subject = req.query.subject ? resolveSubject(req.query.subject) : null;
+    const rows = questions.allServed(subject);
+
+    const tally = {};
+    for (const q of rows) {
+      if (!q.novel) continue;
+      tally[q.novel] = tally[q.novel] || { title: q.novel, subject: q.subject, questions: 0, chapters: new Set() };
+      tally[q.novel].questions += 1;
+      const ch = /\[Ch\.\s*(\d+)/.exec(q.explanation || '');
+      if (ch) tally[q.novel].chapters.add(Number(ch[1]));
+    }
+
+    const novels = Object.values(tally).map((n) => ({
+      title: n.title,
+      subject: n.subject,
+      questions: n.questions,
+      chapters: [...n.chapters].sort((a, b) => a - b),
+    }));
+
+    res.json({ ok: true, subject, novels });
+  })
+);
+
+/**
+ * GET /novels/:title/chapters → questions per chapter for one text.
+ *
+ * The chapter number lives in the explanation ("[Ch. 4, Reasons and Reality,
+ * pp. 23–30]") because that is where a student needs to see it. This reads the
+ * same string back out so the study guide can show a real count next to each
+ * chapter instead of a hopeful one.
+ */
+router.get(
+  '/novels/:title/chapters',
+  wrap(async (req, res) => {
+    const title = decodeURIComponent(req.params.title);
+    const rows = questions.allServed().filter(
+      (q) => String(q.novel || '').toLowerCase() === title.toLowerCase()
+    );
+
+    const tally = {};
+    let unplaced = 0;
+    for (const q of rows) {
+      const m = /\[Ch\.\s*(\d+)/.exec(q.explanation || '');
+      if (m) {
+        const n = Number(m[1]);
+        tally[n] = (tally[n] || 0) + 1;
+      } else {
+        unplaced += 1;
+      }
+    }
+
+    const chapters = Object.keys(tally)
+      .map(Number)
+      .sort((a, b) => a - b)
+      .map((n) => ({ chapter: n, questions: tally[n] }));
+
+    res.json({ ok: true, title, total: rows.length, chapters, general: unplaced });
   })
 );
 

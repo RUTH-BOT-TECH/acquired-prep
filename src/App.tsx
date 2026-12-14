@@ -20,6 +20,7 @@ import { PinHistory } from "@/pages/PinHistory";
 import Learning, { LessonDetail } from "@/pages/Learning";
 import Exams from "@/pages/Exams";
 import News from "@/pages/News";
+import NovelPage, { NovelsIndex } from "@/pages/Novel";
 import { PrivacyPolicy, TermsOfService } from "@/pages/Legal";
 import Checkout from "@/pages/Checkout";
 
@@ -76,6 +77,12 @@ function Routes() {
   if (route === "/privacy") return <PrivacyPolicy />;
   if (route === "/terms") return <TermsOfService />;
   if (route === "/learn") return <Learning />;
+
+  // /novels — every set text; /novels/<slug> — one text, chapter by chapter.
+  if (route === "/novels") return <NovelsIndex />;
+  const novel = matchPath("/novels/:slug", route);
+  if (novel) return <NovelPage slug={decodeURIComponent(novel.slug)} />;
+
 
   // /checkout/<reference> — the payment page (review, then transfer).
   const checkout = matchPath("/checkout/:reference", route);

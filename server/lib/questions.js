@@ -141,6 +141,11 @@ function load(force = false) {
           ...(q.topic ? { topic: q.topic } : {}),
           ...(q.topic_confidence ? { topic_confidence: q.topic_confidence } : {}),
           ...(q.exam_type ? { exam_type: q.exam_type } : {}),
+          /* Fourth time this whitelist has bitten. `novel` was on the row in
+           * JSON but not named here, so every set-text question reached the
+           * API without the one field that says which text it is about — a
+           * novel filter could not exist no matter what the UI offered. */
+          ...(q.novel ? { novel: q.novel } : {}),
         };
         list.push(clean);
         bank.byId[clean.id] = clean;
@@ -201,25 +206,64 @@ function getYears(subject) {
   return bank.years[subject] || [];
 }
 
-function randomQuestion(subject, { year = null, topic = null } = {}) {
+/**
+ * Narrow a pool by the optional filters, falling back rather than failing.
+ *
+ * Every filter is best-effort on purpose: a student revising one topic in one
+ * year of one exam should not hit a dead end because that exact intersection is
+ * thin. Each filter narrows only if it leaves something behind — except
+ * `novel`, which is a *hard* filter. Asking for a named text and silently
+ * getting Hamlet is worse than getting nothing, so `novel` always applies.
+ */
+function narrow(pool, { year = null, topic = null, exam = null, novel = null } = {}) {
+  let out = pool;
+  const failClosed = Boolean(novel);
+  if (exam) {
+    const hit = out.filter((q) => String(q.exam_type || '').toUpperCase() === String(exam).toUpperCase());
+    if (hit.length || failClosed) out = hit;
+  }
+  if (topic) {
+    const hit = out.filter((q) => (q.topic || 'General') === topic);
+    if (hit.length || failClosed) out = hit;
+  }
+  if (novel) {
+    out = out.filter((q) => String(q.novel || '').toLowerCase() === String(novel).toLowerCase());
+  }
+  if (year) {
+    const hit = out.filter((q) => String(q.year) === String(year));
+    if (hit.length || failClosed) out = hit;
+  }
+  return out;
+}
+
+function randomQuestion(subject, { year = null, topic = null, exam = null, novel = null } = {}) {
   load();
   const pool = bank.bySubject[subject];
   if (!pool || pool.length === 0) return null;
-  let candidates = pool;
-  if (topic) {
-    const inTopic = pool.filter((q) => (q.topic || 'General') === topic);
-    if (inTopic.length) candidates = inTopic;
-  }
-  if (year) {
-    const inYear = candidates.filter((q) => String(q.year) === String(year));
-    if (inYear.length) candidates = inYear;
-  }
+  const candidates = narrow(pool, { year, topic, exam, novel });
+  if (!candidates.length) return null;
   return candidates[crypto.randomInt(candidates.length)];
 }
 
 function getById(id) {
   load();
   return bank.byId[id] || null;
+}
+
+/**
+ * Every servable row, optionally for one subject.
+ *
+ * Discovery endpoints (/exams, /novels) need to answer "what is actually in the
+ * bank" without guessing; walking bySubject keeps them honest, since byId and
+ * bySubject are built from the same pass that applies the usable gate.
+ */
+function allServed(subject) {
+  load();
+  if (subject) {
+    const name = bank.bySubject[subject] ? subject : normaliseSubject(subject);
+    return bank.bySubject[name] ? bank.bySubject[name].slice() : [];
+  }
+  return Object.values(bank.bySubject).flat();
 }
 
 function dailyQuestion(subject, dateStr) {
@@ -248,23 +292,14 @@ function randomUnseen(subject, seenIds = []) {
  *   fresh     — true when this question has never been answered by them
  *   remaining — how many questions in this pool they have not yet seen
  */
-function pickForStudent(subject, seenIds = [], { year = null, topic = null } = {}) {
+function pickForStudent(subject, seenIds = [], { year = null, topic = null, exam = null, novel = null } = {}) {
   load();
   const pool = bank.bySubject[subject];
   if (!pool || pool.length === 0) return { question: null, fresh: false, remaining: 0 };
 
-  let base = pool;
-  /* Topic narrows first, then year narrows inside it. Both fall back to the
-   * wider pool rather than returning nothing: a student revising one topic
-   * should not hit a dead end because that topic is thin in a given year. */
-  if (topic) {
-    const inTopic = pool.filter((q) => (q.topic || 'General') === topic);
-    if (inTopic.length) base = inTopic;
-  }
-  if (year) {
-    const ofYear = base.filter((q) => String(q.year) === String(year));
-    if (ofYear.length) base = ofYear;
-  }
+  // Same narrowing rules as randomQuestion — see narrow().
+  const base = narrow(pool, { year, topic, exam, novel });
+  if (!base.length) return { question: null, fresh: false, remaining: 0 };
 
   const seen = new Set(seenIds);
   const fresh = base.filter((q) => !seen.has(q.id));
@@ -314,6 +349,7 @@ module.exports = {
   pickForStudent,
   dailyQuestion,
   getById,
+  allServed,
   getStats,
   FILE_BY_SUBJECT,
 };

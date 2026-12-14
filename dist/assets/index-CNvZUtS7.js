@@ -16864,7 +16864,7 @@ function createLucideIcon(iconDataOrName, iconNode = [], aliases = []) {
   }
   return Component;
 }
-const __iconData$19 = {
+const __iconData$1b = {
   name: "arrow-left",
   size: 24,
   node: [
@@ -16872,9 +16872,9 @@ const __iconData$19 = {
     ["path", { d: "M19 12H5", key: "x3x0zl" }]
   ]
 };
-__iconData$19.node;
-const ArrowLeft = createLucideIcon(__iconData$19);
-const __iconData$18 = {
+__iconData$1b.node;
+const ArrowLeft = createLucideIcon(__iconData$1b);
+const __iconData$1a = {
   name: "arrow-right",
   size: 24,
   node: [
@@ -16882,9 +16882,9 @@ const __iconData$18 = {
     ["path", { d: "m12 5 7 7-7 7", key: "xquz4c" }]
   ]
 };
-__iconData$18.node;
-const ArrowRight = createLucideIcon(__iconData$18);
-const __iconData$17 = {
+__iconData$1a.node;
+const ArrowRight = createLucideIcon(__iconData$1a);
+const __iconData$19 = {
   name: "arrow-up-right",
   size: 24,
   node: [
@@ -16892,9 +16892,9 @@ const __iconData$17 = {
     ["path", { d: "M7 17 17 7", key: "1vkiza" }]
   ]
 };
-__iconData$17.node;
-const ArrowUpRight = createLucideIcon(__iconData$17);
-const __iconData$16 = {
+__iconData$19.node;
+const ArrowUpRight = createLucideIcon(__iconData$19);
+const __iconData$18 = {
   name: "badge-check",
   size: 24,
   node: [
@@ -16909,9 +16909,9 @@ const __iconData$16 = {
   ],
   aliases: ["verified"]
 };
-__iconData$16.node;
-const BadgeCheck = createLucideIcon(__iconData$16);
-const __iconData$15 = {
+__iconData$18.node;
+const BadgeCheck = createLucideIcon(__iconData$18);
+const __iconData$17 = {
   name: "bell",
   size: 24,
   node: [
@@ -16925,9 +16925,9 @@ const __iconData$15 = {
     ]
   ]
 };
-__iconData$15.node;
-const Bell = createLucideIcon(__iconData$15);
-const __iconData$14 = {
+__iconData$17.node;
+const Bell = createLucideIcon(__iconData$17);
+const __iconData$16 = {
   name: "book-open-check",
   size: 24,
   node: [
@@ -16942,9 +16942,9 @@ const __iconData$14 = {
     ]
   ]
 };
-__iconData$14.node;
-const BookOpenCheck = createLucideIcon(__iconData$14);
-const __iconData$13 = {
+__iconData$16.node;
+const BookOpenCheck = createLucideIcon(__iconData$16);
+const __iconData$15 = {
   name: "book-open",
   size: 24,
   node: [
@@ -16958,9 +16958,9 @@ const __iconData$13 = {
     ]
   ]
 };
-__iconData$13.node;
-const BookOpen = createLucideIcon(__iconData$13);
-const __iconData$12 = {
+__iconData$15.node;
+const BookOpen = createLucideIcon(__iconData$15);
+const __iconData$14 = {
   name: "bookmark",
   size: 24,
   node: [
@@ -16973,9 +16973,9 @@ const __iconData$12 = {
     ]
   ]
 };
-__iconData$12.node;
-const Bookmark = createLucideIcon(__iconData$12);
-const __iconData$11 = {
+__iconData$14.node;
+const Bookmark = createLucideIcon(__iconData$14);
+const __iconData$13 = {
   name: "calculator",
   size: 24,
   node: [
@@ -16991,9 +16991,9 @@ const __iconData$11 = {
     ["path", { d: "M8 18h.01", key: "lrp35t" }]
   ]
 };
-__iconData$11.node;
-const Calculator = createLucideIcon(__iconData$11);
-const __iconData$10 = {
+__iconData$13.node;
+const Calculator = createLucideIcon(__iconData$13);
+const __iconData$12 = {
   name: "calendar-days",
   size: 24,
   node: [
@@ -17009,30 +17009,30 @@ const __iconData$10 = {
     ["path", { d: "M16 17h.01", key: "ql8jdd" }]
   ]
 };
-__iconData$10.node;
-const CalendarDays = createLucideIcon(__iconData$10);
-const __iconData$$ = {
+__iconData$12.node;
+const CalendarDays = createLucideIcon(__iconData$12);
+const __iconData$11 = {
   name: "check",
   size: 24,
   node: [["path", { d: "M20 6 9 17l-5-5", key: "1gmf2c" }]]
 };
-__iconData$$.node;
-const Check = createLucideIcon(__iconData$$);
-const __iconData$_ = {
+__iconData$11.node;
+const Check = createLucideIcon(__iconData$11);
+const __iconData$10 = {
   name: "chevron-down",
   size: 24,
   node: [["path", { d: "m6 9 6 6 6-6", key: "qrunsl" }]]
 };
-__iconData$_.node;
-const ChevronDown = createLucideIcon(__iconData$_);
-const __iconData$Z = {
+__iconData$10.node;
+const ChevronDown = createLucideIcon(__iconData$10);
+const __iconData$$ = {
   name: "chevron-right",
   size: 24,
   node: [["path", { d: "m9 18 6-6-6-6", key: "mthhwq" }]]
 };
-__iconData$Z.node;
-const ChevronRight = createLucideIcon(__iconData$Z);
-const __iconData$Y = {
+__iconData$$.node;
+const ChevronRight = createLucideIcon(__iconData$$);
+const __iconData$_ = {
   name: "circle-check",
   size: 24,
   node: [
@@ -17041,9 +17041,9 @@ const __iconData$Y = {
   ],
   aliases: ["check-circle-2"]
 };
-__iconData$Y.node;
-const CircleCheck = createLucideIcon(__iconData$Y);
-const __iconData$X = {
+__iconData$_.node;
+const CircleCheck = createLucideIcon(__iconData$_);
+const __iconData$Z = {
   name: "circle-question-mark",
   size: 24,
   node: [
@@ -17053,9 +17053,9 @@ const __iconData$X = {
   ],
   aliases: ["help-circle", "circle-help"]
 };
-__iconData$X.node;
-const CircleQuestionMark = createLucideIcon(__iconData$X);
-const __iconData$W = {
+__iconData$Z.node;
+const CircleQuestionMark = createLucideIcon(__iconData$Z);
+const __iconData$Y = {
   name: "clipboard-list",
   size: 24,
   node: [
@@ -17073,9 +17073,9 @@ const __iconData$W = {
     ["path", { d: "M8 16h.01", key: "18s6g9" }]
   ]
 };
-__iconData$W.node;
-const ClipboardList = createLucideIcon(__iconData$W);
-const __iconData$V = {
+__iconData$Y.node;
+const ClipboardList = createLucideIcon(__iconData$Y);
+const __iconData$X = {
   name: "clock",
   size: 24,
   node: [
@@ -17083,9 +17083,9 @@ const __iconData$V = {
     ["path", { d: "M12 6v6l4 2", key: "mmk7yg" }]
   ]
 };
-__iconData$V.node;
-const Clock = createLucideIcon(__iconData$V);
-const __iconData$U = {
+__iconData$X.node;
+const Clock = createLucideIcon(__iconData$X);
+const __iconData$W = {
   name: "crown",
   size: 24,
   node: [
@@ -17099,9 +17099,9 @@ const __iconData$U = {
     ["path", { d: "M5 21h14", key: "11awu3" }]
   ]
 };
-__iconData$U.node;
-const Crown = createLucideIcon(__iconData$U);
-const __iconData$T = {
+__iconData$W.node;
+const Crown = createLucideIcon(__iconData$W);
+const __iconData$V = {
   name: "download",
   size: 24,
   node: [
@@ -17110,9 +17110,9 @@ const __iconData$T = {
     ["path", { d: "m7 10 5 5 5-5", key: "brsn70" }]
   ]
 };
-__iconData$T.node;
-const Download = createLucideIcon(__iconData$T);
-const __iconData$S = {
+__iconData$V.node;
+const Download = createLucideIcon(__iconData$V);
+const __iconData$U = {
   name: "external-link",
   size: 24,
   node: [
@@ -17121,9 +17121,9 @@ const __iconData$S = {
     ["path", { d: "M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6", key: "a6xqqp" }]
   ]
 };
-__iconData$S.node;
-const ExternalLink = createLucideIcon(__iconData$S);
-const __iconData$R = {
+__iconData$U.node;
+const ExternalLink = createLucideIcon(__iconData$U);
+const __iconData$T = {
   name: "eye-off",
   size: 24,
   node: [
@@ -17145,9 +17145,9 @@ const __iconData$R = {
     ["path", { d: "m2 2 20 20", key: "1ooewy" }]
   ]
 };
-__iconData$R.node;
-const EyeOff = createLucideIcon(__iconData$R);
-const __iconData$Q = {
+__iconData$T.node;
+const EyeOff = createLucideIcon(__iconData$T);
+const __iconData$S = {
   name: "eye",
   size: 24,
   node: [
@@ -17161,9 +17161,26 @@ const __iconData$Q = {
     ["circle", { cx: "12", cy: "12", r: "3", key: "1v7zrd" }]
   ]
 };
-__iconData$Q.node;
-const Eye = createLucideIcon(__iconData$Q);
-const __iconData$P = {
+__iconData$S.node;
+const Eye = createLucideIcon(__iconData$S);
+const __iconData$R = {
+  name: "feather",
+  size: 24,
+  node: [
+    [
+      "path",
+      {
+        d: "M14.086 18.412A2 2 0 0 1 12.67 19H5v-7.672a2 2 0 0 1 .586-1.414L11.75 3.75a6 6 0 1 1 8.49 8.49z",
+        key: "15s9da"
+      }
+    ],
+    ["path", { d: "M16 8 2 22", key: "vp34q" }],
+    ["path", { d: "M17.488 15H9", key: "16yirz" }]
+  ]
+};
+__iconData$R.node;
+const Feather = createLucideIcon(__iconData$R);
+const __iconData$Q = {
   name: "file-text",
   size: 24,
   node: [
@@ -17180,9 +17197,9 @@ const __iconData$P = {
     ["path", { d: "M16 17H8", key: "z1uh3a" }]
   ]
 };
-__iconData$P.node;
-const FileText = createLucideIcon(__iconData$P);
-const __iconData$O = {
+__iconData$Q.node;
+const FileText = createLucideIcon(__iconData$Q);
+const __iconData$P = {
   name: "flag",
   size: 24,
   node: [
@@ -17195,9 +17212,9 @@ const __iconData$O = {
     ]
   ]
 };
-__iconData$O.node;
-const Flag = createLucideIcon(__iconData$O);
-const __iconData$N = {
+__iconData$P.node;
+const Flag = createLucideIcon(__iconData$P);
+const __iconData$O = {
   name: "flame",
   size: 24,
   node: [
@@ -17210,9 +17227,9 @@ const __iconData$N = {
     ]
   ]
 };
-__iconData$N.node;
-const Flame = createLucideIcon(__iconData$N);
-const __iconData$M = {
+__iconData$O.node;
+const Flame = createLucideIcon(__iconData$O);
+const __iconData$N = {
   name: "gauge",
   size: 24,
   node: [
@@ -17220,9 +17237,9 @@ const __iconData$M = {
     ["path", { d: "M3.34 19a10 10 0 1 1 17.32 0", key: "19p75a" }]
   ]
 };
-__iconData$M.node;
-const Gauge = createLucideIcon(__iconData$M);
-const __iconData$L = {
+__iconData$N.node;
+const Gauge = createLucideIcon(__iconData$N);
+const __iconData$M = {
   name: "gift",
   size: 24,
   node: [
@@ -17235,9 +17252,9 @@ const __iconData$L = {
     ["rect", { x: "3", y: "7", width: "18", height: "4", rx: "1", key: "1hberx" }]
   ]
 };
-__iconData$L.node;
-const Gift = createLucideIcon(__iconData$L);
-const __iconData$K = {
+__iconData$M.node;
+const Gift = createLucideIcon(__iconData$M);
+const __iconData$L = {
   name: "graduation-cap",
   size: 24,
   node: [
@@ -17252,9 +17269,9 @@ const __iconData$K = {
     ["path", { d: "M6 12.5V16a6 3 0 0 0 12 0v-3.5", key: "1r8lef" }]
   ]
 };
-__iconData$K.node;
-const GraduationCap = createLucideIcon(__iconData$K);
-const __iconData$J = {
+__iconData$L.node;
+const GraduationCap = createLucideIcon(__iconData$L);
+const __iconData$K = {
   name: "grid-3x3",
   size: 24,
   node: [
@@ -17266,9 +17283,9 @@ const __iconData$J = {
   ],
   aliases: ["grid", "grid-3-x-3"]
 };
-__iconData$J.node;
-const Grid3x3 = createLucideIcon(__iconData$J);
-const __iconData$I = {
+__iconData$K.node;
+const Grid3x3 = createLucideIcon(__iconData$K);
+const __iconData$J = {
   name: "grip-horizontal",
   size: 24,
   node: [
@@ -17280,8 +17297,20 @@ const __iconData$I = {
     ["circle", { cx: "5", cy: "15", r: "1", key: "5r1jwy" }]
   ]
 };
+__iconData$J.node;
+const GripHorizontal = createLucideIcon(__iconData$J);
+const __iconData$I = {
+  name: "hash",
+  size: 24,
+  node: [
+    ["line", { x1: "4", x2: "20", y1: "9", y2: "9", key: "4lhtct" }],
+    ["line", { x1: "4", x2: "20", y1: "15", y2: "15", key: "vyu0kd" }],
+    ["line", { x1: "10", x2: "8", y1: "3", y2: "21", key: "1ggp8o" }],
+    ["line", { x1: "16", x2: "14", y1: "3", y2: "21", key: "weycgp" }]
+  ]
+};
 __iconData$I.node;
-const GripHorizontal = createLucideIcon(__iconData$I);
+const Hash = createLucideIcon(__iconData$I);
 const __iconData$H = {
   name: "info",
   size: 24,
@@ -21957,10 +21986,19 @@ const bank = {
     const qs = new URLSearchParams({ subject: params.subject });
     if (params.year) qs.set("year", params.year);
     if (params.topic) qs.set("topic", params.topic);
+    if (params.exam) qs.set("exam", params.exam);
+    if (params.novel) qs.set("novel", params.novel);
     if (params.answer) qs.set("answer", "true");
     if (params.random) qs.set("random", "true");
     return request(`/question?${qs}`);
   },
+  /* Which exam bodies exist for a subject, with live counts. */
+  exams: (subject) => request(`/exams${subject ? `?subject=${encodeURIComponent(subject)}` : ""}`),
+  /* The set texts carried in the bank, with counts and chapter numbers. */
+  novels: (subject) => request(`/novels${subject ? `?subject=${encodeURIComponent(subject)}` : ""}`),
+  /* How many questions each chapter of a text has, so the study guide never
+   * promises a quiz that does not exist. */
+  novelChapters: (title) => request(`/novels/${encodeURIComponent(title)}/chapters`),
   years: (subject) => request(`/years?subject=${encodeURIComponent(subject)}`),
   /* Topics in a subject, with counts — the spine of "browse by topic". */
   topics: (subject) => request(`/topics?subject=${encodeURIComponent(subject)}`),
@@ -22776,25 +22814,6 @@ function Landing() {
     ] })
   ] }) });
 }
-const GIS_SRC = "https://accounts.google.com/gsi/client";
-function loadGis() {
-  return new Promise((resolve2, reject) => {
-    if (window.google?.accounts?.id) return resolve2();
-    const existing = document.querySelector(`script[src="${GIS_SRC}"]`);
-    if (existing) {
-      existing.addEventListener("load", () => resolve2());
-      existing.addEventListener("error", () => reject(new Error("Google script failed")));
-      return;
-    }
-    const s = document.createElement("script");
-    s.src = GIS_SRC;
-    s.async = true;
-    s.defer = true;
-    s.onload = () => resolve2();
-    s.onerror = () => reject(new Error("Google script failed"));
-    document.head.appendChild(s);
-  });
-}
 function GoogleMark({ muted = false }) {
   return /* @__PURE__ */ jsxRuntimeExports.jsxs("svg", { width: "17", height: "17", viewBox: "0 0 48 48", "aria-hidden": "true", children: [
     /* @__PURE__ */ jsxRuntimeExports.jsx(
@@ -22831,13 +22850,13 @@ function GoogleSignIn({ label = "Continue with Google" }) {
   const toast = useToast();
   const { navigate } = useRouter();
   const { refresh } = useAuth();
-  const buttonRef = reactExports.useRef(null);
+  reactExports.useRef(null);
   const [status, setStatus] = reactExports.useState("loading");
   const [busy, setBusy] = reactExports.useState(false);
   const [needsPhone, setNeedsPhone] = reactExports.useState(null);
   const [phone, setPhone] = reactExports.useState("");
   const [saving, setSaving] = reactExports.useState(false);
-  const clientId = "139694970891-rfc8ttjjgid6vakvbkdk8jefkmcdedu0.apps.googleusercontent.com";
+  const clientId = "";
   const handleCredential = reactExports.useCallback(
     async (credential) => {
       setBusy(true);
@@ -22869,35 +22888,10 @@ function GoogleSignIn({ label = "Continue with Google" }) {
     [navigate, refresh, toast]
   );
   reactExports.useEffect(() => {
-    let cancelled = false;
-    (async () => {
-      try {
-        await loadGis();
-        if (cancelled || !window.google?.accounts?.id) return;
-        window.google.accounts.id.initialize({
-          client_id: clientId,
-          callback: (r2) => {
-            if (r2.credential) handleCredential(r2.credential);
-          },
-          cancel_on_tap_outside: true
-        });
-        if (!buttonRef.current) return;
-        buttonRef.current.innerHTML = "";
-        window.google.accounts.id.renderButton(buttonRef.current, {
-          theme: "outline",
-          size: "large",
-          width: 320,
-          text: "continue_with",
-          shape: "rectangular"
-        });
-        if (!cancelled) setStatus("ready");
-      } catch {
-        if (!cancelled) setStatus("failed");
-      }
-    })();
-    return () => {
-      cancelled = true;
-    };
+    {
+      setStatus("failed");
+      return;
+    }
   }, [clientId, handleCredential]);
   if (needsPhone) {
     const finish = async () => {
@@ -22955,26 +22949,19 @@ function GoogleSignIn({ label = "Continue with Google" }) {
       ] })
     ] });
   }
-  {
-    return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "w-full", children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "relative w-full min-h-[44px]", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsx("div", { ref: buttonRef, className: "flex justify-center" }),
-        status !== "ready" && /* @__PURE__ */ jsxRuntimeExports.jsxs(
-          "button",
-          {
-            type: "button",
-            disabled: true,
-            className: "absolute inset-0 inline-flex w-full cursor-wait items-center justify-center gap-2.5 rounded-[9px] border border-line bg-surface px-4 py-2.5 text-[13.5px] font-medium text-muted",
-            children: [
-              /* @__PURE__ */ jsxRuntimeExports.jsx(GoogleMark, { muted: true }),
-              status === "failed" ? "Google sign-in is unavailable right now" : label
-            ]
-          }
-        )
-      ] }),
-      busy && /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-2 text-center text-[11.5px] text-muted", children: "Signing you in…" })
-    ] });
-  }
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs(
+    "button",
+    {
+      type: "button",
+      disabled: true,
+      title: "Google sign-in is not set up yet — use your phone and password",
+      className: "inline-flex w-full cursor-not-allowed items-center justify-center gap-2.5 rounded-[9px] border border-line bg-surface px-4 py-2.5 text-[13.5px] font-medium text-muted",
+      children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx(GoogleMark, { muted: true }),
+        label
+      ]
+    }
+  );
 }
 const LABEL = "mb-2 inline-block text-[14px] font-medium text-text";
 const INPUT = "block h-[50px] w-full rounded-[16px] border border-[#C3C5C9] bg-white px-4 text-[16px] text-text placeholder:text-[#A1A1B2] outline-none transition-colors focus:border-electric focus:ring-[3px] focus:ring-electric/15 disabled:opacity-60";
@@ -23738,6 +23725,7 @@ const NAV_ITEMS = [
   },
   { id: "exams", label: "Exam forms", href: "/exams", icon: /* @__PURE__ */ jsxRuntimeExports.jsx(GraduationCap, { className: "h-4 w-4" }) },
   { id: "learn", label: "Lessons", href: "/learn", icon: /* @__PURE__ */ jsxRuntimeExports.jsx(BookOpen, { className: "h-4 w-4" }) },
+  { id: "novels", label: "Set texts", href: "/novels", icon: /* @__PURE__ */ jsxRuntimeExports.jsx(LibraryBig, { className: "h-4 w-4" }) },
   { id: "pins", label: "Exam PINs", href: "/pins", icon: /* @__PURE__ */ jsxRuntimeExports.jsx(Ticket, { className: "h-4 w-4" }) },
   { id: "premium", label: "Premium", href: "/premium", icon: /* @__PURE__ */ jsxRuntimeExports.jsx(BadgeCheck, { className: "h-4 w-4" }) },
   { id: "profile", label: "Profile & settings", href: "/profile", icon: /* @__PURE__ */ jsxRuntimeExports.jsx(User, { className: "h-4 w-4" }) }
@@ -27389,22 +27377,40 @@ function BankInner({ offlineHint }) {
     correct: 0
   });
   const [topic, setTopic] = reactExports.useState("");
+  const [exam, setExam] = reactExports.useState("");
+  const [exams, setExams] = reactExports.useState([]);
+  const initial = reactExports.useMemo(() => {
+    const qs = new URLSearchParams(window.location.search);
+    return {
+      subject: qs.get("subject") || "",
+      exam: qs.get("exam") || "",
+      novel: qs.get("novel") || "",
+      chapter: qs.get("chapter") ? Number(qs.get("chapter")) : null
+    };
+  }, []);
+  const [novel, setNovel] = reactExports.useState(initial.novel);
+  const [novels, setNovels] = reactExports.useState([]);
   reactExports.useEffect(() => {
     bank.subjects().then((r2) => {
       setCatalogue(r2.subjects);
       setTotal(r2.totalQuestions);
-      if (r2.subjects.length && !r2.subjects.some((s) => s.name === subject)) {
+      const wanted = initial.subject;
+      if (wanted && r2.subjects.some((s) => s.name === wanted)) {
+        setSubject(wanted);
+      } else if (r2.subjects.length && !r2.subjects.some((s) => s.name === subject)) {
         setSubject(r2.subjects[0].name);
       }
     }).catch(() => toast("Could not load the question bank.", "error")).finally(() => setLoadingCatalogue(false));
   }, []);
-  const draw = async (subj = subject, yr = year, tp = topic) => {
+  const draw = async (subj = subject, yr = year, tp = topic, ex = exam, nv = novel) => {
     setLoadingQ(true);
     try {
       const res = await bank.question({
         subject: subj,
         year: yr || void 0,
         topic: tp || void 0,
+        exam: ex || void 0,
+        novel: nv || void 0,
         answer: true,
         random: true
       });
@@ -27420,8 +27426,12 @@ function BankInner({ offlineHint }) {
   reactExports.useEffect(() => {
     bank.years(subject).then((r2) => setYears(r2.years || [])).catch(() => setYears([]));
     bank.topics(subject).then((r2) => setTopics(r2.topics || [])).catch(() => setTopics([]));
+    bank.exams(subject).then((r2) => setExams((r2.exams || []).map((e) => ({ exam: e.exam, questions: e.questions })))).catch(() => setExams([]));
+    bank.novels(subject).then((r2) => setNovels((r2.novels || []).map((n) => ({ title: n.title, questions: n.questions })))).catch(() => setNovels([]));
     setYear("");
     setTopic("");
+    setExam(initial.exam || "");
+    setNovel((current) => current || initial.novel);
     setSession({ answered: 0, correct: 0 });
   }, [subject]);
   reactExports.useEffect(() => {
@@ -27539,6 +27549,78 @@ function BankInner({ offlineHint }) {
           ] }),
           /* @__PURE__ */ jsxRuntimeExports.jsx(Button, { size: "sm", onClick: () => draw(), loading: loadingQ, children: "Next question" })
         ] })
+      ] }),
+      exams.length > 1 && /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-4 flex flex-wrap items-center gap-1.5", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "label mr-1 text-muted-warm", children: "Exam" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx(
+          "button",
+          {
+            onClick: () => {
+              setExam("");
+              draw(subject, year, topic, "", novel);
+            },
+            className: cn(
+              "rounded-full border px-3 py-1 text-[12px] font-medium transition-all",
+              !exam ? "border-electric bg-electric text-white" : "border-line bg-surface text-muted hover:border-line-strong hover:text-text"
+            ),
+            children: "Any"
+          }
+        ),
+        exams.map((e) => {
+          const on = exam === e.exam;
+          return /* @__PURE__ */ jsxRuntimeExports.jsxs(
+            "button",
+            {
+              onClick: () => {
+                setExam(e.exam);
+                draw(subject, year, topic, e.exam, novel);
+              },
+              className: cn(
+                "rounded-full border px-3 py-1 text-[12px] font-medium transition-all",
+                on ? "border-electric bg-electric text-white" : "border-line bg-surface text-muted hover:border-line-strong hover:text-text"
+              ),
+              children: [
+                e.exam,
+                /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: cn("num ml-1.5 text-[10.5px]", on ? "text-white/70" : "text-muted"), children: e.questions.toLocaleString() })
+              ]
+            },
+            e.exam
+          );
+        })
+      ] }),
+      novels.length > 0 && /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-3 flex flex-wrap items-center gap-1.5", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "label mr-1 text-muted-warm", children: "Set text" }),
+        novels.map((n) => {
+          const on = novel === n.title;
+          return /* @__PURE__ */ jsxRuntimeExports.jsxs(
+            "button",
+            {
+              onClick: () => {
+                const next = on ? "" : n.title;
+                setNovel(next);
+                draw(subject, year, topic, exam, next);
+              },
+              className: cn(
+                "inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[12px] font-medium transition-all",
+                on ? "border-flag bg-flag text-white" : "border-line bg-surface text-muted hover:border-line-strong hover:text-text"
+              ),
+              children: [
+                /* @__PURE__ */ jsxRuntimeExports.jsx(BookOpen, { className: "h-3 w-3" }),
+                n.title,
+                /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: cn("num text-[10.5px]", on ? "text-white/70" : "text-muted"), children: n.questions })
+              ]
+            },
+            n.title
+          );
+        }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx(
+          "button",
+          {
+            onClick: () => navigate("/novels"),
+            className: "text-[11.5px] text-electric underline-offset-2 hover:underline",
+            children: "chapter summaries →"
+          }
+        )
       ] }),
       topics.length > 1 && /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-4", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex flex-wrap items-center gap-1.5", children: [
         /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "label mr-1 text-muted-warm", children: "Topic" }),
@@ -29939,6 +30021,630 @@ function News() {
     ] })
   ] }) });
 }
+const NOVELS = [
+  {
+    title: "Wounds to Wings",
+    subtitle: "A Journey of Reclamation and Rise",
+    author: "Samuel Adekoya",
+    year: "2027",
+    exams: ["JAMB"],
+    cover: { from: "#1b3a5c", to: "#0d1b2a", ink: "#e8dcc6" },
+    blurb: "Ade Deji scores eight As and one B in his WAEC — the result of a boy who intends to become an ophthalmologist. On the trip his father takes him on to celebrate, his father dies in the car. What follows is not a story about grief so much as a story about paperwork, wages, receipts and other people's decisions: who feeds him, who suspects him, who believes him.",
+    setting: "Contemporary urban South-Western Nigeria. Yoruba proverbs and adages run through the narration.",
+    narrator: "Ade, in the first person",
+    characters: [
+      { name: "Ade Deji", role: "The narrator. Brilliant, poor, and stubbornly honest. Ends as an ophthalmologist." },
+      { name: "Mr Mike", role: `Ade's father. Calls him "Doctor". Dies of asphyxia after a laryngospasm following a seizure at the wheel.` },
+      { name: "Uncle Deji", role: "Takes Ade in, then turns on him. Struggles with addiction by the final chapter." },
+      { name: "Mrs Deji", role: "Rules the household on legal earnings and a drinks business. Accuses Ade, and is later operated on by him." },
+      { name: "Simi", role: "Cousin. Brings Ade medical books every Friday and connects him to Mr Fredrick." },
+      { name: "David", role: 'Cousin. Names the powder "cocaine". Later abroad on a scholarship and out of contact.' },
+      { name: "Mr Fredrick", role: "Simi's school counsellor. Teaches Ade SMART goals, gives him books and a Nokia with a memory card." },
+      { name: "Jerry", role: "Friend from a bitten doughnut. Chooses armed robbery; by the end he is injured and awaiting trial." },
+      { name: "Nagoma Maikasua", role: "Mrs Bunmi's driver, mistaken for a gateman. Owns a poultry business and a water factory." },
+      { name: "Mrs Bunmi", role: "Chairperson and largest shareholder of De-Classic Group. Tried for poisoning Clara and acquitted. Adopts Ade." },
+      { name: "Dominic Otche", role: "Complainant. The man at the hotel gate whose confession Ade records." },
+      { name: "Barrister Tony Otche", role: "Dominic's brother; prosecutes Mrs Bunmi." },
+      { name: "Barrister Jide Bode", role: "Defence counsel. Draws the lesson about silence and corruption." },
+      { name: "Clara", role: "Mrs Bunmi's friend and business partner; the alleged victim." }
+    ],
+    themes: [
+      { name: "Resilience", note: "Ade's progress is never a single leap — it is wages, receipts and books bought one at a time." },
+      { name: "Integrity vs. shortcuts", note: "Ade and Jerry are the same boy with different answers to the same offer." },
+      { name: "Mentorship", note: "Mr Fredrick, Nagoma, Mrs Bunmi — each one hands Ade a specific tool, not encouragement." },
+      { name: "Injustice and silence", note: "Ade is disbelieved at home and believed in court; the novel argues that staying silent costs someone else." },
+      { name: "Forgiveness", note: "The final operation is a forgiveness the plot earns, not one it announces." }
+    ],
+    expectedInExam: 15,
+    chapters: [
+      {
+        n: 1,
+        title: "Reality Check",
+        pages: "pp. 4–11",
+        gist: "Ade's results earn a zoo trip; the trip kills his father.",
+        beats: [
+          "Ade records eight As and one B in WAEC. The zoo outing is his reward.",
+          "Mr Mike, Uncle Deji and Ade set out. Mr Mike has a seizure at the wheel and Uncle Deji takes control of the car.",
+          "A flashback: Ade meets Jerry by paying for a doughnut Jerry has already bitten into but cannot pay for.",
+          "Mr Mike's parable of Ara and Agbara — ten blocks in ten days.",
+          "Mr Mike argues that a score means little without knowing the opportunity behind it."
+        ],
+        details: ["8 As, 1 B", "Ten blocks in ten days", "Uncle Deji drives", "The doughnut is already bitten"],
+        soWhat: "The chapter plants two ideas the whole novel pays off: steady effort beats the rush (Ara), and achievement is judged against opportunity (the 60/60 example)."
+      },
+      {
+        n: 2,
+        title: "Fragility",
+        pages: "pp. 12–15",
+        gist: "The autopsy names the cause; Ade loses the last parent he had.",
+        beats: [
+          "Ade tries to stop Uncle Deji telephoning home, as if not saying it would keep it untrue.",
+          "The autopsy gives the cause: asphyxia following a laryngospasm that obstructed his airway.",
+          "Ade privately asks whether his own request for the outing caused the tragedy.",
+          'Mr Mike used to call him "Doctor" and ask to see his licence.',
+          "Ade's vocation is traced to a blind drummer whose eye condition was diagnosed too late.",
+          "Ade's mother is already dead; he moves into Uncle Deji's household with Mrs Deji, David and Simi."
+        ],
+        details: ["Asphyxia after a laryngospasm", '"Doctor"', "The blind drummer", "Mother already dead", "Lives with David and Simi"],
+        soWhat: `"Fragility" works twice: a death can be sudden, and the security behind a child's life can vanish just as fast.`
+      },
+      {
+        n: 3,
+        title: "The Tides",
+        pages: "pp. 16–22",
+        gist: "Ade trains in graphic design, hawks drinks, and has his wages spent for him.",
+        beats: [
+          "Ade chooses graphic design training rather than plain paid work.",
+          "Mrs Deji's authority rests on her legal earnings and a drinks business.",
+          "Ade works toward a ₦50,000 used laptop: ₦30,000 expected wages, ₦9,000 from drinks.",
+          "Amaka, a fellow trainee, lends him nursing textbooks.",
+          "Mr Fredrick gives ₦5,000; Mr Gideon pledges ₦6,000.",
+          "Mrs Deji produces a ₦46,000 food receipt and says she topped up his wages and spent the total on food.",
+          "Simi brings medical books every Friday and introduces him to Mr Fredrick."
+        ],
+        details: ["Laptop ₦50,000", "Wages ₦30,000", "Drinks ₦9,000", "Fredrick ₦5,000", "Gideon ₦6,000", "Receipt ₦46,000"],
+        soWhat: "The numbers are the chapter. Ade's escape is costed line by line, and the one large sum is taken by someone else's arithmetic."
+      },
+      {
+        n: 4,
+        title: "Reasons and Reality",
+        pages: "pp. 23–30",
+        gist: "A mentor hands Ade a method, a phone — and then a bag is searched.",
+        beats: [
+          "Mr Fredrick writes a schedule on a sticky note and teaches SMART goals.",
+          "He gives Ade books and buys his drinks so hawking does not eat the reading time.",
+          "The gift of a Nokia phone with a memory card — the device that later decides a trial.",
+          "The parable of the hunter and the wolf: endurance first, then the villagers' hunger, and scars as what the ordeal taught him.",
+          "Searching for missing jewellery, Mrs Deji claims white powder is in Ade's bag; David calls it cocaine.",
+          "Uncle Deji threatens to call the NDLEA and Ade is ordered out."
+        ],
+        details: ["S.M.A.R.T.", "Nokia + memory card", "Hunter, wolf, scars", "White powder", "NDLEA threat"],
+        soWhat: "The novel's central irony sits here: the boy is given the tools to rise in the same chapter he is thrown out."
+      },
+      {
+        n: 5,
+        title: "Through the Milestone",
+        pages: "pp. 31–36",
+        gist: "Homeless, Ade refuses a gang and records a killer by accident.",
+        beats: [
+          "Ade returns to find Mr Fredrick has moved.",
+          "He rests outside the Pathfinder Orphanage — where his mother grew up and met his father.",
+          "Jerry admits his money comes from armed robbery and invites Ade in, appealing to his javelin arm.",
+          "Ade refuses and is threatened at gunpoint; he leaves.",
+          "Sheltering by a hotel gate, he switches on the recorder to sing to himself — and captures Dominic Otche admitting to a killing.",
+          "Ade has no idea yet what the recording will be worth."
+        ],
+        details: ["Mr Fredrick has moved", "Pathfinder Orphanage", "Jerry: armed robbery", "Javelin", "Recording of Dominic Otche"],
+        soWhat: "The recording is not luck in the plot's terms: refusing Jerry is what puts Ade at that gate."
+      },
+      {
+        n: 6,
+        title: "Gratitude",
+        pages: "pp. 37–40",
+        gist: "A stranger feeds him — and turns out to be somebody.",
+        beats: [
+          "Nagoma Maikasua finds Ade asleep outside the hotel and offers food, water and work.",
+          "Ade had taken him for the gateman; he is Mrs Bunmi's driver, covering the gate that day.",
+          "Nagoma owns a poultry business and a water factory and offers Ade work.",
+          "Mrs Bunmi encouraged him to build something his children could inherit; he still drives for her out of loyalty.",
+          "Nagoma explains that Mrs Bunmi is in detention pending a case, and plans to attend court.",
+          "Ade asks to go with him."
+        ],
+        details: ["Nagoma Maikasua", "Driver, not gateman", "Poultry + water factory", "Mrs Bunmi in detention"],
+        soWhat: "The chapter's title is exact. After chapters of receiving, Ade takes the first step toward giving."
+      },
+      {
+        n: 7,
+        title: "The Verdict",
+        pages: "pp. 41–44",
+        gist: "Ade testifies, and the boy nobody believed becomes the one who is believed.",
+        beats: [
+          "Mrs Bunmi is accused of poisoning Clara, her friend and business partner; Dominic Otche is the complainant.",
+          "Barrister Tony Otche prosecutes; Barrister Jide Bode defends.",
+          "The prosecution's points: she served the drinks, refused help, replaced them, and did not drink.",
+          "The defence: she does not drink alcohol and replaced the bottles to keep the hotel's stock accounts accurate.",
+          "When Zani, a room-service employee, testifies, Ade recognises Dominic as the man at the hotel gate.",
+          "The recording is muffled; the bailiff's audio equipment makes it clear. Mrs Bunmi is acquitted.",
+          "Ade testifies because silence would weigh on his conscience."
+        ],
+        details: ["Clara poisoned", "Dominic complainant", "Tony Otche prosecutes", "Jide Bode defends", "Zani", "Muffled audio, bailiff's equipment"],
+        soWhat: "The trial mirrors Ade's eviction: at home an allegation was enough, in court the evidence is heard."
+      },
+      {
+        n: 8,
+        title: "The Written Words",
+        pages: "pp. 45–48",
+        gist: "The bottle swap is explained; Ade gains a family and a course.",
+        beats: [
+          "Mrs Bunmi was chairperson and largest shareholder of De-Classic Group; the partners met over a private contract worth millions of dollars.",
+          "She served the hotel's chilled wine, then replaced it with wine she had brought.",
+          "Dominic claimed she poisoned Clara to increase her share of the business and the contract.",
+          "Mrs Bunmi says losing her freedom showed her who cared for her regardless of her position.",
+          "Barrister Jide Bode draws the lesson: silence in the face of corruption can cost someone else their future.",
+          "Mrs Bunmi offers to adopt Ade; the papers are signed and she provides books and preparatory classes.",
+          "Ade gains admission to Medicine and Surgery, becomes an ophthalmologist, and later establishes a private hospital."
+        ],
+        details: ["De-Classic Group", "Chairperson + largest shareholder", "Bottle swap explained", "Adoption", "Medicine and Surgery"],
+        soWhat: '"The Written Words" covers both the contract and the adoption — the documents that change a life are legal ones.'
+      },
+      {
+        n: 9,
+        title: "The Four Letters of 'Love'",
+        pages: "pp. 49–54",
+        gist: "Mrs Bunmi's analogy, and a traffic-light reunion.",
+        beats: [
+          "Celebrating the completion of Ade's hospital, Mrs Bunmi suggests visiting prisoners — she knows what recognition means to someone held.",
+          "Her analogy: water is love; it lets the seed grow, but what grows depends on the seed — a person's other qualities.",
+          "Ade remembers a brief school relationship he began after friends taunted him; she uses it to show how surroundings shape early choices.",
+          "At a traffic light Ade buys an orange from a young hawker, then recognises Simi selling cold drinks between cars."
+        ],
+        details: ["Water = love", "Fruit = other qualities", "Hospital completed", "Simi at the traffic light"],
+        soWhat: "The analogy is the most quotable thing in the book, and the traffic light puts Ade back where he started — now buying rather than selling."
+      },
+      {
+        n: 10,
+        title: "The Cost of Freedom",
+        pages: "pp. 55–60",
+        gist: "Jerry, in prison, sees what the shortcut cost.",
+        beats: [
+          "Officer Duke guides the visit; the prisoners are Tope, Jimmy, Emeka and Bayo.",
+          `Jimmy's artwork "Home Away from Home" shows a padlock and key — his hope of release.`,
+          "Jimmy is serving 15 years for a cocaine-related trafficking offence and admits he still struggles with addiction.",
+          "Ade suggests a constructive habit such as regular exercise.",
+          "Jimmy's offence recalls the cocaine allegation that drove Ade out of Uncle Deji's house.",
+          "Jerry, injured and awaiting trial, says he wasted his potential and wishes he had listened.",
+          "When Jerry falls, Ade reaches for him through the bars."
+        ],
+        details: ["Officer Duke", "Tope, Jimmy, Emeka, Bayo", '"Home Away from Home"', "Padlock and key", "15 years", "Hand through the bars"],
+        soWhat: "Freedom here means two things: release from a cell, and the ability to act on your intentions when a habit has taken hold."
+      },
+      {
+        n: 11,
+        title: "Collision",
+        pages: "pp. 61–64",
+        gist: "Ade operates on the woman who threw him out.",
+        beats: [
+          "Simi comes to Ade because Mrs Deji has lost her sight.",
+          "The cause: complications after surgery for endophthalmitis; a B-scan confirms complete retinal detachment in both eyes.",
+          "The household is strained: the drinks business has lost money, Uncle Deji struggles with addiction, David is abroad and out of contact.",
+          "Ade estimates a 30 per cent chance and leads a five-hour operation.",
+          "At first there is no evidence she can perceive light; she later reports blurry vision and improves over the following month.",
+          "Mrs Deji apologises when she learns who operated; Ade forgives her, and Uncle Deji expresses regret.",
+          "Simi's distress returns him to the hospital where his father died — where he could once only wait, and can now help."
+        ],
+        details: ["Endophthalmitis", "Bilateral retinal detachment", "30 per cent", "Five-hour operation", "Apology and forgiveness"],
+        soWhat: "The ending is structural, not sentimental: the same hospital, the same waiting, a different Ade."
+      }
+    ]
+  }
+];
+function getNovel(slug) {
+  return NOVELS.find((n) => novelSlug(n.title) === novelSlug(decodeURIComponent(slug)));
+}
+function novelSlug(title) {
+  return title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
+function Cover({ novel, className }) {
+  const initials = novel.title.split(" ").slice(0, 2).map((w) => w[0]).join("");
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs(
+    "div",
+    {
+      className: cn("relative grid place-items-center overflow-hidden rounded-[6px]", className),
+      style: { background: `linear-gradient(145deg, ${novel.cover.from}, ${novel.cover.to})` },
+      children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx(
+          "span",
+          {
+            "aria-hidden": true,
+            className: "absolute inset-y-0 left-0 w-[6px]",
+            style: { background: "linear-gradient(90deg, rgba(0,0,0,.45), transparent)" }
+          }
+        ),
+        /* @__PURE__ */ jsxRuntimeExports.jsx(
+          "span",
+          {
+            "aria-hidden": true,
+            className: "display absolute inset-x-0 top-0 h-px",
+            style: { background: "linear-gradient(90deg, transparent, rgba(232,220,198,.5), transparent)" }
+          }
+        ),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "px-3 text-center", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx(
+            "p",
+            {
+              className: "display text-[clamp(1.4rem,6vw,2.1rem)] font-semibold leading-none tracking-tight",
+              style: { color: novel.cover.ink },
+              children: initials
+            }
+          ),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(
+            "p",
+            {
+              className: "mt-2 text-[7.5px] font-medium uppercase leading-tight tracking-[0.18em]",
+              style: { color: novel.cover.ink, opacity: 0.72 },
+              children: novel.author
+            }
+          )
+        ] })
+      ]
+    }
+  );
+}
+function ChapterCard({
+  chapter,
+  questionCount,
+  onPractice,
+  defaultOpen
+}) {
+  const [open, setOpen] = reactExports.useState(Boolean(defaultOpen));
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs(Card, { className: "overflow-hidden p-0", children: [
+    /* @__PURE__ */ jsxRuntimeExports.jsxs(
+      "button",
+      {
+        onClick: () => setOpen((v) => !v),
+        "aria-expanded": open,
+        className: "group flex w-full items-start gap-4 p-4 text-left transition-colors hover:bg-surface-2 sm:p-5",
+        children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "num mt-0.5 shrink-0 text-[13px] font-medium tabular-nums text-electric", children: String(chapter.n).padStart(2, "0") }),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "min-w-0 flex-1", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "flex flex-wrap items-baseline gap-x-2.5 gap-y-1", children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "display text-[15.5px] font-semibold leading-snug", children: chapter.title }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "num text-[11px] text-muted", children: chapter.pages })
+            ] }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "mt-1.5 block text-[13px] leading-relaxed text-muted", children: chapter.gist })
+          ] }),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "flex shrink-0 items-center gap-2", children: [
+            questionCount !== null && questionCount > 0 && /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "hidden items-center gap-1 rounded-full bg-electric/10 px-2 py-0.5 text-[10.5px] font-medium text-electric sm:flex", children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx(ListChecks, { className: "h-3 w-3" }),
+              questionCount
+            ] }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx(
+              ChevronDown,
+              {
+                className: cn(
+                  "h-4 w-4 text-muted transition-transform duration-200",
+                  open && "rotate-180"
+                )
+              }
+            )
+          ] })
+        ]
+      }
+    ),
+    open && /* @__PURE__ */ jsxRuntimeExports.jsx(
+      motion.div,
+      {
+        initial: { height: 0, opacity: 0 },
+        animate: { height: "auto", opacity: 1 },
+        transition: { duration: 0.22, ease: [0.2, 0.7, 0.3, 1] },
+        className: "overflow-hidden border-t border-line",
+        children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "grid gap-6 p-4 sm:p-5 lg:grid-cols-[1.55fr_1fr]", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("h4", { className: "flex items-center gap-1.5 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-muted", children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx(BookOpen, { className: "h-3 w-3" }),
+              " What happens"
+            ] }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("ol", { className: "mt-3 space-y-2.5", children: chapter.beats.map((b, i) => /* @__PURE__ */ jsxRuntimeExports.jsxs("li", { className: "flex gap-3 text-[13.5px] leading-[1.62]", children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "num mt-[3px] shrink-0 text-[10.5px] tabular-nums text-electric", children: i + 1 }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: b })
+            ] }, i)) }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-5 border-l-2 border-electric/40 pl-3 text-[13px] italic leading-relaxed text-muted", children: chapter.soWhat })
+          ] }),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "space-y-5", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsxs("h4", { className: "flex items-center gap-1.5 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-muted", children: [
+                /* @__PURE__ */ jsxRuntimeExports.jsx(Hash, { className: "h-3 w-3" }),
+                " Worth memorising"
+              ] }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("ul", { className: "mt-3 flex flex-wrap gap-1.5", children: chapter.details.map((d, i) => /* @__PURE__ */ jsxRuntimeExports.jsx("li", { children: /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "inline-block rounded-full border border-line bg-bg-deep px-2.5 py-1 text-[11.5px] leading-none text-strong", children: d }) }, i)) })
+            ] }),
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "rounded-[6px] border border-line bg-bg-deep p-3.5", children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-[12px] leading-relaxed text-muted", children: questionCount === null ? "Checking how many questions we carry on this chapter…" : questionCount > 0 ? `${questionCount} question${questionCount === 1 ? "" : "s"} in the bank come from this chapter.` : "Questions for this chapter are still being written." }),
+              /* @__PURE__ */ jsxRuntimeExports.jsxs(
+                Button,
+                {
+                  size: "sm",
+                  variant: questionCount ? "primary" : "outline",
+                  disabled: !questionCount,
+                  onClick: onPractice,
+                  className: "mt-3 w-full justify-center",
+                  children: [
+                    "Practise this text",
+                    /* @__PURE__ */ jsxRuntimeExports.jsx(ArrowRight, { className: "ml-1 h-3.5 w-3.5" })
+                  ]
+                }
+              ),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-2 text-[11px] leading-snug text-muted", children: "Opens all questions on the book. Each one names its chapter in the explanation." })
+            ] })
+          ] })
+        ] })
+      }
+    )
+  ] });
+}
+function NovelPage({ slug }) {
+  const { navigate } = useRouter();
+  const { user, ready } = useAuth();
+  const novel = getNovel(slug);
+  const [perChapter, setPerChapter] = reactExports.useState(null);
+  const [total, setTotal] = reactExports.useState(null);
+  reactExports.useEffect(() => {
+    if (!novel) return;
+    let alive = true;
+    bank.novels().then((r2) => {
+      const hit = r2.novels?.find((n) => n.title === novel.title);
+      if (alive && hit) setTotal(hit.questions);
+    }).catch(() => {
+    });
+    bank.question({ subject: "English", novel: novel.title, answer: true, random: true }).catch(() => {
+    }).finally(() => {
+    });
+    return () => {
+      alive = false;
+    };
+  }, [novel]);
+  reactExports.useEffect(() => {
+    if (!novel) return;
+    let alive = true;
+    (async () => {
+      const counts = {};
+      try {
+        const res = await bank.novelChapters(novel.title);
+        if (!alive) return;
+        for (const row of res.chapters || []) counts[row.chapter] = row.questions;
+        setPerChapter(counts);
+      } catch {
+        if (alive) setPerChapter({});
+      }
+    })();
+    return () => {
+      alive = false;
+    };
+  }, [novel]);
+  const practice = () => navigate(`/bank?subject=English&novel=${encodeURIComponent(novel?.title || "")}`);
+  if (!novel) {
+    return /* @__PURE__ */ jsxRuntimeExports.jsx(PublicShell, { children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mx-auto max-w-2xl px-5 py-24 text-center", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsx("h1", { className: "display text-2xl font-semibold", children: "That text is not on the list." }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-2 text-[14px] text-muted", children: "We only carry the reading texts JAMB and WAEC have set." }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx(Button, { className: "mt-6", onClick: () => navigate("/novels"), children: "See the set texts" })
+    ] }) });
+  }
+  const body = /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mx-auto max-w-[1180px] px-4 pb-20 pt-4 sm:px-6 lg:px-8", children: [
+    /* @__PURE__ */ jsxRuntimeExports.jsxs(
+      "button",
+      {
+        onClick: () => navigate("/novels"),
+        className: "mb-5 inline-flex items-center gap-1.5 text-[12.5px] text-muted transition-colors hover:text-strong",
+        children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx(ArrowLeft, { className: "h-3.5 w-3.5" }),
+          " All set texts"
+        ]
+      }
+    ),
+    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "relative overflow-hidden rounded-[10px] border border-line", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsx(
+        "div",
+        {
+          "aria-hidden": true,
+          className: "absolute inset-0",
+          style: { background: `linear-gradient(135deg, ${novel.cover.from} 0%, ${novel.cover.to} 62%)` }
+        }
+      ),
+      /* @__PURE__ */ jsxRuntimeExports.jsx(
+        "div",
+        {
+          "aria-hidden": true,
+          className: "absolute inset-0 opacity-[0.18]",
+          style: {
+            backgroundImage: "radial-gradient(circle at 82% 18%, rgba(232,220,198,.55), transparent 42%)"
+          }
+        }
+      ),
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "relative grid gap-6 p-5 sm:p-8 lg:grid-cols-[176px_1fr] lg:gap-9", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx(Cover, { novel, className: "hidden h-[236px] w-[176px] lg:block" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "min-w-0", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex flex-wrap items-center gap-1.5", children: [
+            novel.exams.map((e) => /* @__PURE__ */ jsxRuntimeExports.jsxs(
+              "span",
+              {
+                className: "rounded-full bg-white/15 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.1em] text-white/90 backdrop-blur",
+                children: [
+                  e,
+                  " ",
+                  novel.year
+                ]
+              },
+              e
+            )),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-medium uppercase tracking-[0.1em] text-white/70", children: "Set text" })
+          ] }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(
+            "h1",
+            {
+              className: "display mt-3 text-[clamp(1.7rem,4.4vw,2.6rem)] font-semibold leading-[1.08] tracking-[-0.02em]",
+              style: { color: novel.cover.ink },
+              children: novel.title
+            }
+          ),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-1.5 text-[13px] leading-snug", style: { color: novel.cover.ink, opacity: 0.66 }, children: novel.subtitle }),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "mt-3 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[12px]", style: { color: novel.cover.ink, opacity: 0.8 }, children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "inline-flex items-center gap-1.5", children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx(Feather, { className: "h-3.5 w-3.5" }),
+              " ",
+              novel.author
+            ] }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { "aria-hidden": true, className: "opacity-40", children: "·" }),
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "inline-flex items-center gap-1.5", children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx(BookOpen, { className: "h-3.5 w-3.5" }),
+              " ",
+              novel.narrator
+            ] }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { "aria-hidden": true, className: "opacity-40", children: "·" }),
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "inline-flex items-center gap-1.5", children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx(CalendarDays, { className: "h-3.5 w-3.5" }),
+              " ",
+              novel.chapters.length,
+              " chapters"
+            ] })
+          ] }),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-5 flex flex-wrap gap-2", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsxs(Button, { onClick: practice, className: "shadow-none", children: [
+              "Practise all ",
+              total ?? "…",
+              " questions",
+              /* @__PURE__ */ jsxRuntimeExports.jsx(ArrowRight, { className: "ml-1 h-3.5 w-3.5" })
+            ] }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx(
+              Button,
+              {
+                variant: "outline",
+                onClick: practice,
+                className: "border-white/25 bg-white/10 text-white hover:bg-white/20",
+                children: "Start from Chapter 1"
+              }
+            )
+          ] })
+        ] })
+      ] })
+    ] }),
+    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-9 grid gap-8 lg:grid-cols-[1fr_300px]", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "min-w-0", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "reading-body reading-drop text-strong", children: novel.blurb }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-6 rounded-[8px] border border-line bg-bg-deep p-4", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "flex items-start gap-2 text-[13px] leading-relaxed text-muted", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx(Sparkles, { className: "mt-[3px] h-3.5 w-3.5 shrink-0 text-flag" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "font-medium text-strong", children: [
+              "JAMB sets about ",
+              novel.expectedInExam,
+              " questions"
+            ] }),
+            " ",
+            "on this text in the UTME. They sit inside Use of English, unlabelled — no question announces itself as a novel question. You recognise the book by recognising the book."
+          ] })
+        ] }) }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-9", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mb-4 flex items-end justify-between gap-4", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "display text-[19px] font-semibold tracking-tight", children: "Chapter by chapter" }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-0.5 text-[12.5px] text-muted", children: "The events, the names and the numbers that get asked about." })
+            ] }),
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "hidden text-[11.5px] text-muted sm:block", children: [
+              perChapter ? Object.keys(perChapter).length : "—",
+              " of ",
+              novel.chapters.length,
+              " with questions"
+            ] })
+          ] }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "space-y-2.5", children: novel.chapters.map((c, i) => /* @__PURE__ */ jsxRuntimeExports.jsx(
+            ChapterCard,
+            {
+              chapter: c,
+              questionCount: perChapter ? perChapter[c.n] ?? 0 : null,
+              onPractice: practice,
+              defaultOpen: i === 0
+            },
+            c.n
+          )) })
+        ] })
+      ] }),
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("aside", { className: "space-y-4 lg:sticky lg:top-20 lg:self-start", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsxs(Card, { className: "p-4", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("h3", { className: "flex items-center gap-1.5 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-muted", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx(Users, { className: "h-3 w-3" }),
+            " Who's who"
+          ] }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("ul", { className: "mt-3 space-y-2.5", children: novel.characters.map((c) => /* @__PURE__ */ jsxRuntimeExports.jsxs("li", { className: "text-[12px] leading-[1.55]", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "font-medium text-strong", children: c.name }),
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "text-muted", children: [
+              " — ",
+              c.role
+            ] })
+          ] }, c.name)) })
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs(Card, { className: "p-4", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("h3", { className: "flex items-center gap-1.5 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-muted", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx(CircleCheck, { className: "h-3 w-3" }),
+            " Themes"
+          ] }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("ul", { className: "mt-3 space-y-2.5", children: novel.themes.map((t) => /* @__PURE__ */ jsxRuntimeExports.jsxs("li", { className: "text-[12px] leading-[1.55]", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "font-medium text-strong", children: [
+              t.name,
+              "."
+            ] }),
+            " ",
+            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-muted", children: t.note })
+          ] }, t.name)) })
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs(Card, { className: "p-4", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx("h3", { className: "text-[10.5px] font-semibold uppercase tracking-[0.14em] text-muted", children: "Setting" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-2 text-[12px] leading-[1.6] text-muted", children: novel.setting })
+        ] })
+      ] })
+    ] })
+  ] });
+  if (ready && user) {
+    return /* @__PURE__ */ jsxRuntimeExports.jsx(AppShell, { title: novel.title, subtitle: `${novel.author} · ${novel.year} set text`, chromeless: true, children: body });
+  }
+  return /* @__PURE__ */ jsxRuntimeExports.jsx(PublicShell, { children: body });
+}
+function NovelsIndex() {
+  const { navigate } = useRouter();
+  const [counts, setCounts] = reactExports.useState({});
+  reactExports.useEffect(() => {
+    bank.novels().then((r2) => {
+      const m = {};
+      for (const n of r2.novels || []) m[n.title] = n.questions;
+      setCounts(m);
+    }).catch(() => {
+    });
+  }, []);
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mx-auto max-w-[1180px] px-4 pb-20 pt-4 sm:px-6 lg:px-8", children: [
+    /* @__PURE__ */ jsxRuntimeExports.jsx("h1", { className: "display text-[clamp(1.5rem,3vw,2rem)]", children: "Set texts" }),
+    /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-1 max-w-xl text-[13px] leading-relaxed text-muted", children: "The novels and plays JAMB, WAEC and NECO have set. Read the chapter summary, then test yourself on the questions we carry from that chapter." }),
+    /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3", children: NOVELS.map((n) => /* @__PURE__ */ jsxRuntimeExports.jsx(Card, { hover: true, className: "overflow-hidden p-0", children: /* @__PURE__ */ jsxRuntimeExports.jsxs(
+      "button",
+      {
+        onClick: () => navigate(`/novels/${novelSlug(n.title)}`),
+        className: "flex w-full gap-4 p-4 text-left",
+        children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx(Cover, { novel: n, className: "h-[104px] w-[74px] shrink-0" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "min-w-0 flex-1", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "flex flex-wrap gap-1", children: n.exams.map((e) => /* @__PURE__ */ jsxRuntimeExports.jsx(Pill, { tone: "neutral", className: "!px-1.5 !py-0.5 !text-[9.5px]", children: e }, e)) }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("h3", { className: "display mt-1.5 text-[14px] font-semibold leading-snug", children: n.title }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-0.5 text-[11.5px] text-muted", children: n.author }),
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "mt-2 flex items-center gap-1.5 text-[11px] text-electric", children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx(ListChecks, { className: "h-3 w-3" }),
+              counts[n.title] ?? "—",
+              " questions · ",
+              n.chapters.length,
+              " chapters"
+            ] })
+          ] })
+        ]
+      }
+    ) }, n.title)) })
+  ] });
+}
 const UPDATED = "12 December 2026";
 function Page({ title, intro, children }) {
   return /* @__PURE__ */ jsxRuntimeExports.jsx(PublicShell, { children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mx-auto max-w-[820px] px-5 pb-20 pt-4 sm:px-8", children: [
@@ -30421,6 +31127,9 @@ function Routes() {
   if (route === "/privacy") return /* @__PURE__ */ jsxRuntimeExports.jsx(PrivacyPolicy, {});
   if (route === "/terms") return /* @__PURE__ */ jsxRuntimeExports.jsx(TermsOfService, {});
   if (route === "/learn") return /* @__PURE__ */ jsxRuntimeExports.jsx(Learning, {});
+  if (route === "/novels") return /* @__PURE__ */ jsxRuntimeExports.jsx(NovelsIndex, {});
+  const novel = matchPath("/novels/:slug", route);
+  if (novel) return /* @__PURE__ */ jsxRuntimeExports.jsx(NovelPage, { slug: decodeURIComponent(novel.slug) });
   const checkout = matchPath("/checkout/:reference", route);
   if (checkout) return /* @__PURE__ */ jsxRuntimeExports.jsx(Checkout, { reference: decodeURIComponent(checkout.reference) });
   const payLink = matchPath("/pay/:reference", route);

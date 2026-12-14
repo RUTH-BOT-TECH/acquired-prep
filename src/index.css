@@ -314,3 +314,47 @@ i.em-target {
 .q-text {
   overflow-wrap: anywhere;
 }
+
+/* ---------------------------------------------------------------------------
+   Set-text reading paragraph.
+
+   A drop cap has to be a real ::first-letter, not a floated first character:
+   floating a single letter and then continuing with the rest of the word
+   renders as "A de Deji", because the float takes the glyph out of the word
+   and the browser breaks the line between them. ::first-letter keeps the word
+   together and lets the size apply to the glyph in place.
+
+   The line-height/vertical-align pair drops the cap so its baseline sits on
+   the second line of text, which is how a printed book does it.
+   --------------------------------------------------------------------------- */
+.reading-drop::first-letter {
+  float: left;
+  font-family: var(--font-display, inherit);
+  font-size: 3.15rem;
+  line-height: 0.82;
+  font-weight: 600;
+  padding-right: 0.09em;
+  padding-top: 0.06em;
+  color: var(--color-electric, #0b5cab);
+}
+
+@media (min-width: 640px) {
+  .reading-drop::first-letter {
+    font-size: 3.75rem;
+    line-height: 0.8;
+  }
+}
+
+/* Comfortable measure: 68-72 characters is where long prose stops tiring. */
+.reading-body {
+  font-size: 15.5px;
+  line-height: 1.78;
+  max-width: 62ch;
+}
+
+@media (min-width: 640px) {
+  .reading-body {
+    font-size: 16.5px;
+    line-height: 1.8;
+  }
+}

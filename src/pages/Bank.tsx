@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import {
   ArrowRight,
+  BookOpen,
   BookOpenCheck,
   ChevronRight,
   Download,
@@ -191,6 +192,29 @@ function BankInner({ offlineHint }: { offlineHint?: boolean }) {
     correct: 0,
   });
   const [topic, setTopic] = useState<string>("");
+  /* Exam body and set text. Both have been on every row since the first
+   * harvest and neither was reachable from here: a WAEC candidate could not
+   * ask for WAEC, and the 126 Questions on Wounds to Wings were mixed in with
+   * 7,338 other English rows. The lists are built from live counts, so a
+   * subject with no WAEC questions simply does not offer the chip. */
+  const [exam, setExam] = useState<string>("");
+  const [exams, setExams] = useState<{ exam: string; questions: number }[]>([]);
+  /* Seeded from the URL. The set-text page links here with
+   * ?subject=English&novel=Wounds%20to%20Wings — without reading it, "Practise
+   * all 126 questions" opened Physics and said nothing. */
+  const initial = useMemo(() => {
+    const qs = new URLSearchParams(window.location.search);
+    return {
+      subject: qs.get("subject") || "",
+      exam: qs.get("exam") || "",
+      novel: qs.get("novel") || "",
+      chapter: qs.get("chapter") ? Number(qs.get("chapter")) : null,
+    };
+    // read once, on mount — the bank is then driven by its own controls
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  const [novel, setNovel] = useState<string>(initial.novel);
+  const [novels, setNovels] = useState<{ title: string; questions: number }[]>([]);
 
   useEffect(() => {
     bank
@@ -198,7 +222,10 @@ function BankInner({ offlineHint }: { offlineHint?: boolean }) {
       .then((r) => {
         setCatalogue(r.subjects);
         setTotal(r.totalQuestions);
-        if (r.subjects.length && !r.subjects.some((s) => s.name === subject)) {
+        const wanted = initial.subject;
+        if (wanted && r.subjects.some((s) => s.name === wanted)) {
+          setSubject(wanted);
+        } else if (r.subjects.length && !r.subjects.some((s) => s.name === subject)) {
           setSubject(r.subjects[0].name);
         }
       })
@@ -207,13 +234,21 @@ function BankInner({ offlineHint }: { offlineHint?: boolean }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const draw = async (subj = subject, yr = year, tp = topic) => {
+  const draw = async (
+    subj = subject,
+    yr = year,
+    tp = topic,
+    ex = exam,
+    nv = novel
+  ) => {
     setLoadingQ(true);
     try {
       const res = await bank.question({
         subject: subj,
         year: yr || undefined,
         topic: tp || undefined,
+        exam: ex || undefined,
+        novel: nv || undefined,
         answer: true,
         random: true,
       });
@@ -233,9 +268,22 @@ function BankInner({ offlineHint }: { offlineHint?: boolean }) {
       .topics(subject)
       .then((r) => setTopics(r.topics || []))
       .catch(() => setTopics([]));
+    bank
+      .exams(subject)
+      .then((r) => setExams((r.exams || []).map((e) => ({ exam: e.exam, questions: e.questions }))))
+      .catch(() => setExams([]));
+    bank
+      .novels(subject)
+      .then((r) => setNovels((r.novels || []).map((n) => ({ title: n.title, questions: n.questions }))))
+      .catch(() => setNovels([]));
     setYear("");
     setTopic("");
+    setExam(initial.exam || "");
+    /* Keep the text from the URL through the first catalogue load; a student
+     * who lands on ?novel=... should not see the chip flash off. */
+    setNovel((current) => current || initial.novel);
     setSession({ answered: 0, correct: 0 });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [subject]);
 
   useEffect(() => {
@@ -357,6 +405,88 @@ function BankInner({ offlineHint }: { offlineHint?: boolean }) {
             </Button>
           </div>
         </div>
+
+        {/* ---- exam body: only rendered where more than one exists ---- */}
+        {exams.length > 1 && (
+          <div className="mt-4 flex flex-wrap items-center gap-1.5">
+            <span className="label mr-1 text-muted-warm">Exam</span>
+            <button
+              onClick={() => {
+                setExam("");
+                draw(subject, year, topic, "", novel);
+              }}
+              className={cn(
+                "rounded-full border px-3 py-1 text-[12px] font-medium transition-all",
+                !exam
+                  ? "border-electric bg-electric text-white"
+                  : "border-line bg-surface text-muted hover:border-line-strong hover:text-text"
+              )}
+            >
+              Any
+            </button>
+            {exams.map((e) => {
+              const on = exam === e.exam;
+              return (
+                <button
+                  key={e.exam}
+                  onClick={() => {
+                    setExam(e.exam);
+                    draw(subject, year, topic, e.exam, novel);
+                  }}
+                  className={cn(
+                    "rounded-full border px-3 py-1 text-[12px] font-medium transition-all",
+                    on
+                      ? "border-electric bg-electric text-white"
+                      : "border-line bg-surface text-muted hover:border-line-strong hover:text-text"
+                  )}
+                >
+                  {e.exam}
+                  <span className={cn("num ml-1.5 text-[10.5px]", on ? "text-white/70" : "text-muted")}>
+                    {e.questions.toLocaleString()}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        )}
+
+        {/* ---- set text: the novel as a door into the same bank ---- */}
+        {novels.length > 0 && (
+          <div className="mt-3 flex flex-wrap items-center gap-1.5">
+            <span className="label mr-1 text-muted-warm">Set text</span>
+            {novels.map((n) => {
+              const on = novel === n.title;
+              return (
+                <button
+                  key={n.title}
+                  onClick={() => {
+                    const next = on ? "" : n.title;
+                    setNovel(next);
+                    draw(subject, year, topic, exam, next);
+                  }}
+                  className={cn(
+                    "inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[12px] font-medium transition-all",
+                    on
+                      ? "border-flag bg-flag text-white"
+                      : "border-line bg-surface text-muted hover:border-line-strong hover:text-text"
+                  )}
+                >
+                  <BookOpen className="h-3 w-3" />
+                  {n.title}
+                  <span className={cn("num text-[10.5px]", on ? "text-white/70" : "text-muted")}>
+                    {n.questions}
+                  </span>
+                </button>
+              );
+            })}
+            <button
+              onClick={() => navigate("/novels")}
+              className="text-[11.5px] text-electric underline-offset-2 hover:underline"
+            >
+              chapter summaries →
+            </button>
+          </div>
+        )}
 
         {topics.length > 1 && (
           <div className="mt-4">

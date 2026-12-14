@@ -210,10 +210,23 @@ export const auth = {
 export const bank = {
   subjects: () => request<SubjectsResponse>("/subjects"),
 
-  question: (params: { subject: string; year?: string; topic?: string; answer?: boolean; random?: boolean }) => {
+  question: (params: {
+    subject: string;
+    year?: string;
+    topic?: string;
+    /* WAEC / NECO / JAMB UTME. The bank has always carried exam_type; until now
+     * nothing could ask for it, so 2,882 WAEC rows sat indistinguishable. */
+    exam?: string;
+    /* A set text, e.g. "Wounds to Wings". Hard filter — never falls back. */
+    novel?: string;
+    answer?: boolean;
+    random?: boolean;
+  }) => {
     const qs = new URLSearchParams({ subject: params.subject });
     if (params.year) qs.set("year", params.year);
     if (params.topic) qs.set("topic", params.topic);
+    if (params.exam) qs.set("exam", params.exam);
+    if (params.novel) qs.set("novel", params.novel);
     if (params.answer) qs.set("answer", "true");
     if (params.random) qs.set("random", "true");
     return request<{
@@ -226,6 +239,31 @@ export const bank = {
       meta: { fresh: boolean; remaining: number | null; seen: number };
     }>(`/question?${qs}`);
   },
+
+  /* Which exam bodies exist for a subject, with live counts. */
+  exams: (subject?: string) =>
+    request<{
+      ok: boolean;
+      subject: string | null;
+      exams: { exam: string; questions: number; years: number[] }[];
+    }>(`/exams${subject ? `?subject=${encodeURIComponent(subject)}` : ""}`),
+
+  /* The set texts carried in the bank, with counts and chapter numbers. */
+  novels: (subject?: string) =>
+    request<{
+      ok: boolean;
+      subject: string | null;
+      novels: { title: string; subject: string; questions: number; chapters: number[] }[];
+    }>(`/novels${subject ? `?subject=${encodeURIComponent(subject)}` : ""}`),
+
+  /* How many questions each chapter of a text has, so the study guide never
+   * promises a quiz that does not exist. */
+  novelChapters: (title: string) =>
+    request<{
+      ok: boolean;
+      title: string;
+      chapters: { chapter: number; questions: number }[];
+    }>(`/novels/${encodeURIComponent(title)}/chapters`),
 
   years: (subject: string) =>
     request<{ ok: boolean; years: string[] }>(`/years?subject=${encodeURIComponent(subject)}`),

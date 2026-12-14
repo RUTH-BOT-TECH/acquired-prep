@@ -46,6 +46,7 @@ export const NAV_ITEMS: NavItem[] = [
   },
   { id: "exams", label: "Exam forms", href: "/exams", icon: <GraduationCap className="h-4 w-4" /> },
   { id: "learn", label: "Lessons", href: "/learn", icon: <BookOpen className="h-4 w-4" /> },
+  { id: "novels", label: "Set texts", href: "/novels", icon: <LibraryBig className="h-4 w-4" /> },
   { id: "pins", label: "Exam PINs", href: "/pins", icon: <Ticket className="h-4 w-4" /> },
   { id: "premium", label: "Premium", href: "/premium", icon: <BadgeCheck className="h-4 w-4" /> },
   { id: "profile", label: "Profile & settings", href: "/profile", icon: <User className="h-4 w-4" /> },
