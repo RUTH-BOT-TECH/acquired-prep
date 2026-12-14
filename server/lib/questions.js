@@ -66,7 +66,13 @@ function isQuestionUsable(q) {
   // is the one subject every candidate sits.
   const n = Object.keys(q.options).length;
   if (n !== 4 && n !== 5) return false;
-  if (q.question.length < 8 || q.question.length > 2000) return false;
+  /* Upper bound is a guard against a malformed scrape — an HTML dump or a
+   * whole page pasted into the stem — not against long questions. Yoruba and
+   * Hausa comprehension items carry the passage INSIDE the question field and
+   * end in a single question mark; at 2,000 characters the rule was silently
+   * hiding 32 legitimate questions (one Yoruba passage runs 5,486 characters).
+   * 20,000 accepts any real comprehension text and still rejects a broken row. */
+  if (q.question.length < 8 || q.question.length > 20000) return false;
   // Comprehension items that point at a passage we do not carry. The source
   // scraper stored the questions but never the text they refer to, so serving
   // one of these gives a candidate a question with nothing to read. `q.passage`
