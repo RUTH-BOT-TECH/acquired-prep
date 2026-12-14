@@ -273,6 +273,53 @@ test('GET /payment/status returns a premium flag', async () => {
   assert.strictEqual(body.price, 2000);
 });
 
+test('admin overview counts a settlement stored as "success" as money', async () => {
+  // Regression: activatePremium() writes payment status 'success', but the
+  // admin overview only counted rows whose status was literally 'paid'. Every
+  // real payment was therefore invisible: Earned/Collected stayed ₦0 and the
+  // funnel said nobody had ever paid.
+  const phone = '2348095550001';
+  const reg = await api('POST', '/user/register', { phone, name: 'Admin Check' });
+  assert.strictEqual(reg.status, 201);
+
+  const { getStore } = require('../server/store');
+  const store = await getStore();
+  const reference = 'test_admin_settled_1';
+  await store.savePayment({
+    reference,
+    phone,
+    amount: 204395, // ₦2,043.95: price 2000 + passed-on fee
+    status: 'success',
+    channel: 'flutterwave',
+    paid_at: new Date().toISOString(),
+  });
+
+  process.env.ADMIN_PASSWORD = 'test-admin-pass';
+  try {
+    const login = await fetch(base + '/admin/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ password: 'test-admin-pass' }),
+    }).then((r) => r.json());
+    assert.ok(login.token, 'admin login did not return a token');
+
+    const res = await fetch(base + '/admin/overview', { headers: { 'x-admin-token': login.token } });
+    assert.strictEqual(res.status, 200);
+    const body = await res.json();
+
+    assert.strictEqual(body.money.paidCount, 1, 'settled payment was not counted');
+    assert.strictEqual(body.money.gross, 2043.95);
+    assert.strictEqual(body.money.net, 2000);
+    assert.strictEqual(body.funnel.paid, 1, 'funnel paid count missed the payer');
+
+    const tx = body.transactions.find((t) => t.reference === reference);
+    assert.ok(tx, 'settled transaction missing from the list');
+    assert.match(tx.status, /success/i);
+  } finally {
+    delete process.env.ADMIN_PASSWORD;
+  }
+});
+
 /* --------------------------- unit behaviour -------------------------- */
 
 test('phone normalisation handles every Nigerian format', () => {

@@ -36,6 +36,20 @@ const router = express.Router();
 
 const TOKEN_TTL_MS = 12 * 60 * 60 * 1000; // one working day
 
+/*
+ * Statuses that mean "the money arrived".
+ *
+ * The payments table is written by two different paths: a checkout row starts
+ * 'pending', and activatePremium() marks a verified payment 'success'. (The
+ * /payment/confirm response says 'paid' to the browser, which is where the
+ * wrong assumption came from.) Counting only the literal string 'paid' meant
+ * every settled payment was invisible: "Earned", "Collected", "Paid at least
+ * once" and the revenue chart stayed at ₦0 no matter how many students paid.
+ * Accept all the settled spellings so a future writer cannot reintroduce it.
+ */
+const PAID_STATUSES = new Set(['paid', 'success', 'successful', 'completed']);
+const isPaidStatus = (status) => PAID_STATUSES.has(String(status || '').toLowerCase());
+
 /* --------------------------- credentials --------------------------- */
 
 /**
@@ -258,8 +272,8 @@ router.get(
      * government's, and calling the whole charge "earned" would overstate every
      * figure on the page.
      */
-    const paid = snap.payments.filter((p) => String(p.status).toLowerCase() === 'paid');
-    const pending = snap.payments.filter((p) => String(p.status).toLowerCase() === 'pending');
+    const paid = snap.payments.filter((p) => isPaidStatus(p.status));
+    const pending = snap.payments.filter((p) => String(p.status || '').toLowerCase() === 'pending');
 
     const split = gateway.feeSplit(config.premiumPriceKobo);
 

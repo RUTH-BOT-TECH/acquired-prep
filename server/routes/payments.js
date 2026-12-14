@@ -28,6 +28,14 @@ const router = express.Router();
 
 const naira = config.premiumPriceKobo / 100;
 
+/* Payment statuses that mean the money arrived.
+ *
+ * Rows are written as 'success' by activatePremium(). Older code compared
+ * against the literal 'success' in some places and 'paid' in others; treating
+ * the settled spellings as one set keeps entitlement checks, the ledger and
+ * the admin dashboard agreeing with each other. */
+const SETTLED_STATUSES = new Set(['paid', 'success', 'successful', 'completed']);
+
 async function activatePremium(phone, reference, paidKobo) {
   const store = await getStore();
   const today = scoring.lagosDate();
@@ -204,7 +212,7 @@ router.get(
 
     const priceKobo = config.premiumPriceKobo;
     const split = gateway.feeSplit(priceKobo);
-    const paid = payment.status === 'success';
+    const paid = SETTLED_STATUSES.has(String(payment.status || '').toLowerCase());
 
     /* Reuse the account already issued for this reference.
      *
@@ -446,11 +454,10 @@ async function verifyPayment({ txRef, transactionId }) {
   if (!txRef && !transactionId) throw new ApiError(400, 'tx_ref or transaction_id is required');
 
   const store = await getStore();
-  const stored = txRef ? await store.getPayment(txRef) : null;
-  const reference = txRef || stored?.reference;
+  let stored = txRef ? await store.getPayment(txRef) : null;
 
   const result = await gateway.confirm({
-    txRef: reference,
+    txRef: txRef || stored?.reference,
     transactionId,
     expectedKobo: stored?.amount ?? config.premiumPriceKobo,
   });
@@ -461,11 +468,29 @@ async function verifyPayment({ txRef, transactionId }) {
     throw err;
   }
 
+  /* The reference has to come from somewhere even when the caller only had
+   * the transaction id.
+   *
+   * Hosted checkout sometimes returns without tx_ref. verifyPayment used to
+   * build the reference from tx_ref alone, so it activated premium against
+   * `undefined`: the student got their year, then savePayment() threw on the
+   * null primary key and the pending row never became 'success'. The ledger
+   * and the dashboard disagreed with the entitlement. Flutterwave knows the
+   * tx_ref that belongs to the transaction, so adopt it before activating.
+   */
+  const reference =
+    txRef ||
+    stored?.reference ||
+    String(result.tx?.tx_ref || '') ||
+    (result.tx?.id ? `flutterwave-${result.tx.id}` : '');
+  if (!reference) throw new ApiError(400, 'unknown payment reference');
+  if (!stored) stored = await store.getPayment(reference);
+
   // The student's phone: our own record first, Flutterwave's meta second.
   const phone = stored?.phone || result.tx?.meta?.phone || normalisePhone(result.tx?.customer?.phonenumber);
   if (!phone) throw new ApiError(400, 'unknown payment reference');
 
-  const already = stored?.status === 'success';
+  const already = SETTLED_STATUSES.has(String(stored?.status || '').toLowerCase());
   if (!already) await activatePremium(phone, reference, result.paidKobo);
 
   const user = await (await getStore()).getUser(phone);
@@ -500,7 +525,7 @@ router.get(
     if (!payment) {
       return res.json({ ok: true, paid: false, status: 'unknown' });
     }
-    if (payment.status === 'success') {
+    if (SETTLED_STATUSES.has(String(payment.status || '').toLowerCase())) {
       const user = await store.getUser(payment.phone);
       return res.json({
         ok: true,
@@ -610,7 +635,7 @@ router.post(
     }
 
     const phone = (paid && paid.phone) || result.tx?.meta?.phone;
-    if (phone && txRef && paid?.status !== 'success') {
+    if (phone && txRef && !SETTLED_STATUSES.has(String(paid?.status || '').toLowerCase())) {
       try {
         await activatePremium(phone, txRef, result.paidKobo);
       } catch (err) {

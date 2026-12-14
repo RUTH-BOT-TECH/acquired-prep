@@ -443,7 +443,11 @@
     } else {
       tx.innerHTML = d.transactions.map(function (t) {
         var st = String(t.status || "").toLowerCase();
-        var cls = st === "paid" ? "good" : st === "pending" ? "warn" : "bad";
+        var cls = st === "paid" || st === "success" || st === "successful" || st === "completed"
+          ? "good"
+          : st === "pending"
+          ? "warn"
+          : "bad";
         return (
           "<tr>" +
             '<td class="num dim" style="font-size:11.5px">' + esc(t.reference) + "</td>" +
