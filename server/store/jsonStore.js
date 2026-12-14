@@ -82,6 +82,112 @@ class JsonStore {
     return this.data.resetTokens;
   }
 
+  /* --------------------------- mock exams -------------------------- */
+  /* (finished papers — the SQL stores have had these all along; the JSON
+   * fallback was missing them, so a signed-in submit 500'd locally.) */
+
+  _mockExams() {
+    if (!this.data.mockExams) this.data.mockExams = [];
+    return this.data.mockExams;
+  }
+
+  async createMockExam({ phone, subject, total }) {
+    const list = this._mockExams();
+    const row = {
+      id: list.length ? Math.max(...list.map((r) => Number(r.id) || 0)) + 1 : 1,
+      phone,
+      subject,
+      total,
+      correct: 0,
+      score: 0,
+      duration_s: null,
+      started_at: new Date().toISOString(),
+      finished_at: null,
+      review_json: null,
+    };
+    list.push(row);
+    await this.persist();
+    return { id: row.id };
+  }
+
+  async getMockExam(id) {
+    return this._mockExams().find((r) => Number(r.id) === Number(id)) || null;
+  }
+
+  async finishMockExam(id, { correct, score, durationS, review }) {
+    const row = await this.getMockExam(id);
+    if (!row) return null;
+    row.correct = correct;
+    row.score = score;
+    row.duration_s = durationS || null;
+    row.finished_at = new Date().toISOString();
+    row.review_json = review ? JSON.stringify(review) : null;
+    await this.persist();
+    return row;
+  }
+
+  async mockExamsFor(phone, limit = 10) {
+    return this._mockExams()
+      .filter((r) => r.phone === phone)
+      .sort((a, b) => Number(b.id) - Number(a.id))
+      .slice(0, limit);
+  }
+
+  /* In-flight mock exams. Same contract as the SQL stores: a paper must
+   * outlive the request that created it, because the submit may be served
+   * by a different process/instance. */
+  _liveExams() {
+    if (!this.data.liveExams) this.data.liveExams = {};
+    return this.data.liveExams;
+  }
+
+  async saveLiveExam(exam) {
+    this._liveExams()[exam.id] = {
+      id: exam.id,
+      phone: exam.phone || null,
+      subjects: exam.subjects || [],
+      questions: exam.questions || [],
+      duration_sec: exam.durationSec,
+      deadline_ms: exam.deadline,
+      created_at_ms: exam.createdAt,
+    };
+    await this.persist();
+  }
+
+  async getLiveExam(id) {
+    const row = this._liveExams()[id];
+    if (!row) return null;
+    return {
+      id: row.id,
+      phone: row.phone,
+      subjects: row.subjects,
+      questions: row.questions,
+      duration_sec: row.duration_sec,
+      deadline_ms: row.deadline_ms,
+      created_at_ms: row.created_at_ms,
+    };
+  }
+
+  async deleteLiveExam(id) {
+    const bank = this._liveExams();
+    if (bank[id]) {
+      delete bank[id];
+      await this.persist();
+    }
+  }
+
+  async purgeLiveExams(olderThanMs) {
+    const bank = this._liveExams();
+    let changed = false;
+    for (const [id, row] of Object.entries(bank)) {
+      if (Number(row.created_at_ms) < olderThanMs) {
+        delete bank[id];
+        changed = true;
+      }
+    }
+    if (changed) await this.persist();
+  }
+
   async saveResetToken({ tokenHash, phone, expiresAt }) {
     this._resetTokens()[tokenHash] = { phone, expiresAt, usedAt: null, createdAt: new Date().toISOString() };
     await this.persist();

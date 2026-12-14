@@ -109,6 +109,16 @@ CREATE TABLE IF NOT EXISTS mock_exams (
   review_json TEXT
 );
 
+CREATE TABLE IF NOT EXISTS live_exams (
+  id            TEXT PRIMARY KEY,
+  phone         TEXT,
+  subjects      TEXT NOT NULL DEFAULT '[]',
+  questions     TEXT NOT NULL DEFAULT '[]',
+  duration_sec  INTEGER NOT NULL,
+  deadline_ms   INTEGER NOT NULL,
+  created_at_ms INTEGER NOT NULL
+);
+
 CREATE TABLE IF NOT EXISTS payments (
   reference   TEXT PRIMARY KEY,
   phone       TEXT NOT NULL,
@@ -683,6 +693,35 @@ class SqliteStore {
     return this.db.prepare(
       'SELECT * FROM mock_exams WHERE phone = ? ORDER BY id DESC LIMIT ?'
     ).all(phone, limit);
+  }
+
+  /* --------------------------- live exams --------------------------- */
+
+  async saveLiveExam(exam) {
+    this.db.prepare(
+      `INSERT OR IGNORE INTO live_exams (id, phone, subjects, questions, duration_sec, deadline_ms, created_at_ms)
+       VALUES (?, ?, ?, ?, ?, ?, ?)`
+    ).run(
+      exam.id,
+      exam.phone || null,
+      JSON.stringify(exam.subjects || []),
+      JSON.stringify(exam.questions || []),
+      exam.durationSec,
+      exam.deadline,
+      exam.createdAt
+    );
+  }
+
+  async getLiveExam(id) {
+    return this.db.prepare('SELECT * FROM live_exams WHERE id = ?').get(id) || null;
+  }
+
+  async deleteLiveExam(id) {
+    this.db.prepare('DELETE FROM live_exams WHERE id = ?').run(id);
+  }
+
+  async purgeLiveExams(olderThanMs) {
+    this.db.prepare('DELETE FROM live_exams WHERE created_at_ms < ?').run(olderThanMs);
   }
 
   /* -------------------------- leaderboard -------------------------- */

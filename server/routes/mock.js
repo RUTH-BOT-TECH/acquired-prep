@@ -21,9 +21,33 @@ const { resolveUser } = require('./auth');
 
 const router = express.Router();
 
-// in-flight exams live in memory (fast) but the result is persisted at submit
+/* In-flight exams.
+ *
+ * The Map is only a cache. The authoritative copy lives in the database
+ * (live_exams), because on Vercel the submit is regularly served by a
+ * different function instance than the start: the Map is empty there and a
+ * candidate who just finished the paper was told "that exam has expired" the
+ * moment they pressed submit. See store.saveLiveExam()/getLiveExam(). */
 const liveExams = new Map();
 const EXAM_TTL_MS = 3 * 60 * 60 * 1000;
+
+/** Normalise a live_exams row from any store driver back to the exam shape. */
+function examFromRow(row) {
+  if (!row) return null;
+  const parse = (v) => {
+    if (typeof v !== 'string') return v || [];
+    try { return JSON.parse(v); } catch { return []; }
+  };
+  return {
+    id: row.id,
+    questions: parse(row.questions),
+    createdAt: Number(row.created_at_ms),
+    deadline: Number(row.deadline_ms),
+    durationSec: Number(row.duration_sec),
+    phone: row.phone || null,
+    subjects: parse(row.subjects),
+  };
+}
 
 /**
  * Draw `n` distinct questions spread across exam years.
@@ -111,7 +135,7 @@ router.post(
     const durationSec = chosen.length * secondsPerQuestion;
     const deadline = Date.now() + durationSec * 1000;
 
-    liveExams.set(examId, {
+    const examRecord = {
       id: examId,
       questions: chosen,
       createdAt: Date.now(),
@@ -119,7 +143,21 @@ router.post(
       durationSec,
       phone: body.phone ? safePhone(body.phone) : sessionPhone,
       subjects,
-    });
+    };
+    liveExams.set(examId, examRecord);
+
+    // Keep the authoritative copy in the database so a submit served by a
+    // different instance can still find the paper. Failure here must not
+    // block the exam: the Map still works for same-instance submits.
+    try {
+      const store = await getStore();
+      if (typeof store.saveLiveExam === 'function') await store.saveLiveExam(examRecord);
+      if (typeof store.purgeLiveExams === 'function') {
+        await store.purgeLiveExams(Date.now() - EXAM_TTL_MS).catch(() => {});
+      }
+    } catch (err) {
+      console.warn('[mock] could not persist live exam:', err.message);
+    }
 
     // keep the map from leaking memory
     for (const [k, v] of liveExams) if (Date.now() - v.createdAt > EXAM_TTL_MS) liveExams.delete(k);
@@ -151,8 +189,24 @@ router.post(
   wrap(async (req, res) => {
     const body = req.body || {};
     const examId = String(body.examId || '');
-    const exam = liveExams.get(examId);
+    let exam = liveExams.get(examId);
+    if (!exam) {
+      // The submit landed on another instance (or after a cold start): the
+      // paper is in the database, not in this process's Map.
+      try {
+        const store = await getStore();
+        if (typeof store.getLiveExam === 'function') {
+          exam = examFromRow(await store.getLiveExam(examId));
+        }
+      } catch (err) {
+        console.warn('[mock] live exam lookup failed:', err.message);
+      }
+    }
     if (!exam) throw new ApiError(404, 'that exam has expired — start a new mock');
+    // Beyond the hard TTL the paper is gone, not just missing from this process.
+    if (exam.createdAt && Date.now() - exam.createdAt > EXAM_TTL_MS) {
+      throw new ApiError(404, 'that exam has expired — start a new mock');
+    }
 
     const answers = body.answers && typeof body.answers === 'object' ? body.answers : {};
     let correct = 0;
@@ -265,6 +319,10 @@ router.post(
     }
 
     liveExams.delete(examId);
+    try {
+      const store = await getStore();
+      if (typeof store.deleteLiveExam === 'function') await store.deleteLiveExam(examId);
+    } catch { /* housekeeping only — the result is already graded */ }
 
     res.json({
       ok: true,

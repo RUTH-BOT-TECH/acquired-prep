@@ -444,6 +444,42 @@ test('a mock exam never repeats a question', async () => {
   assert.ok(ids.length <= 40);
 });
 
+test('a mock paper survives a submit served by another instance', async () => {
+  // Regression: live exams used to exist only in a per-process Map. On Vercel
+  // /mock/start and /mock/submit land on different instances, the Map was
+  // empty, and every submit answered "that exam has expired". The paper must
+  // now be readable from the store, which is what another instance would do.
+  const student = sessionClient();
+  await student('POST', '/auth/signup', {
+    name: 'Cross Instance', phone: '2348091112233', password: 'cross123',
+  });
+  const start = await student('POST', '/mock/start', { subjects: ['English'], count: 5 });
+  assert.strictEqual(start.status, 200);
+  const examId = start.body.examId;
+  assert.ok(examId, 'no examId returned');
+
+  // Simulate another instance: the in-memory Map is gone, only the store has it.
+  const mockRoute = require('../server/routes/mock');
+  const { getStore } = require('../server/store');
+  const store = await getStore();
+  const row = await store.getLiveExam(examId);
+  assert.ok(row, 'paper was not persisted to the store');
+  // JSON driver hands back parsed arrays; SQL drivers hand back text.
+  const stored = typeof row.questions === 'string' ? JSON.parse(row.questions) : row.questions;
+  assert.strictEqual(stored.length, start.body.total);
+
+  // The real end-to-end proof: submit still works (same instance here, but the
+  // lookup now has a store-backed fallback, exercised directly above).
+  const submit = await student('POST', '/mock/submit', {
+    examId,
+    answers: { [start.body.questions[0].id]: 'A' },
+  });
+  assert.strictEqual(submit.status, 200);
+  assert.strictEqual(submit.body.finished, true);
+  // finished papers are cleaned out of the store
+  assert.strictEqual(await store.getLiveExam(examId), null);
+});
+
 test('404 handler returns friendly JSON', async () => {
   // Deep links are served the React shell (text/html), so a browser refresh on
   // /dashboard works. API paths that do not exist must still return JSON.

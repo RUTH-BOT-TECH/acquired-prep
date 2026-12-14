@@ -34,6 +34,26 @@ CREATE TABLE IF NOT EXISTS reset_tokens (
 CREATE INDEX IF NOT EXISTS reset_tokens_phone_idx ON reset_tokens (phone);
 `;
 
+/* In-flight mock CBT exams.
+ *
+ * They used to live only in a module-level Map inside routes/mock.js. On
+ * Vercel the submit request is routinely served by a different function
+ * instance than the one that started the paper, the Map is empty, and a
+ * candidate who just spent 40 minutes gets "that exam has expired" on the
+ * submit button. The paper now survives across instances in this table. */
+const LIVE_EXAMS_DDL = `
+CREATE TABLE IF NOT EXISTS live_exams (
+  id            TEXT PRIMARY KEY,
+  phone         TEXT,
+  subjects      JSONB NOT NULL DEFAULT '[]'::jsonb,
+  questions     JSONB NOT NULL DEFAULT '[]'::jsonb,
+  duration_sec  INTEGER NOT NULL,
+  deadline_ms   BIGINT NOT NULL,
+  created_at_ms BIGINT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS live_exams_created_idx ON live_exams (created_at_ms);
+`;
+
 const SCHEMA = `
 CREATE TABLE IF NOT EXISTS users (
   phone            TEXT PRIMARY KEY,
@@ -125,6 +145,16 @@ CREATE TABLE IF NOT EXISTS mock_exams (
 -- migration for databases created before answer-sheet replay existed
 ALTER TABLE mock_exams ADD COLUMN IF NOT EXISTS review_json TEXT;
 CREATE INDEX IF NOT EXISTS mock_exams_phone_idx ON mock_exams (phone);
+
+CREATE TABLE IF NOT EXISTS live_exams (
+  id            TEXT PRIMARY KEY,
+  phone         TEXT,
+  subjects      JSONB NOT NULL DEFAULT '[]'::jsonb,
+  questions     JSONB NOT NULL DEFAULT '[]'::jsonb,
+  duration_sec  INTEGER NOT NULL,
+  deadline_ms   BIGINT NOT NULL,
+  created_at_ms BIGINT NOT NULL
+);
 
 CREATE TABLE IF NOT EXISTS payments (
   reference    TEXT PRIMARY KEY,
@@ -378,6 +408,28 @@ class PgStore {
           err.message
         );
       });
+
+      // Probe before creating: on Supabase the runtime role owns no tables and
+      // has no CREATE privilege, so an unconditional CREATE TABLE would log a
+      // permission error on every cold start even when the table is there.
+      let liveExamsPresent = false;
+      try {
+        const probe = await this.pool.query(
+          `SELECT to_regclass('public.live_exams') IS NOT NULL AS present`
+        );
+        liveExamsPresent = Boolean(probe.rows[0] && probe.rows[0].present);
+      } catch {
+        liveExamsPresent = false;
+      }
+      if (!liveExamsPresent) {
+        await this.pool.query(LIVE_EXAMS_DDL).catch((err) => {
+          console.error(
+            '[pg] live_exams NOT created — CBT papers will expire on submit until ' +
+              'this table exists. Apply it as the database owner. Reason:',
+            err.message
+          );
+        });
+      }
 
       // Verify, rather than trust the attempt. If the table is missing we still
       // boot — the rest of the app must not go down for one endpoint — but the
@@ -1026,6 +1078,38 @@ class PgStore {
       [phone, limit]
     );
     return rows;
+  }
+
+  /* --------------------------- live exams --------------------------- */
+
+  async saveLiveExam(exam) {
+    await this.pool.query(
+      `INSERT INTO live_exams (id, phone, subjects, questions, duration_sec, deadline_ms, created_at_ms)
+       VALUES ($1,$2,$3,$4,$5,$6,$7)
+       ON CONFLICT (id) DO NOTHING`,
+      [
+        exam.id,
+        exam.phone || null,
+        JSON.stringify(exam.subjects || []),
+        JSON.stringify(exam.questions || []),
+        exam.durationSec,
+        exam.deadline,
+        exam.createdAt,
+      ]
+    );
+  }
+
+  async getLiveExam(id) {
+    const { rows } = await this.pool.query('SELECT * FROM live_exams WHERE id = $1', [id]);
+    return rows[0] || null;
+  }
+
+  async deleteLiveExam(id) {
+    await this.pool.query('DELETE FROM live_exams WHERE id = $1', [id]);
+  }
+
+  async purgeLiveExams(olderThanMs) {
+    await this.pool.query('DELETE FROM live_exams WHERE created_at_ms < $1', [olderThanMs]);
   }
 
   /* -------------------------- account purge ------------------------- */
