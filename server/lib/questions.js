@@ -48,6 +48,13 @@ function isPassageDependent(text) {
    * the gap in the sentence", which carries its own sentence and is fine: the
    * "labelled N" is what marks a reference to an absent text. */
   if (/\bgap labelled\b/i.test(t)) return true;
+  /* "In question numbered 1 above…" is the classic WAEC summary/cloze format:
+   * a passage is printed once and five numbered questions follow it. The stem
+   * never says "passage", so the rule above missed it — 133 rows were being
+   * served to candidates with nothing to read, 123 of them WAEC. The tell is the
+   * numbered reference back to earlier material ("numbered 3 above", "questions
+   * 1 to 5 below"), which cannot be answered from the screen alone. */
+  if (/\b(numbered|questions?|items?)\s+\d+(\s*(to|-|–|and)\s*\d+)?\s+(above|below|before)\b/i.test(t)) return true;
   // "According to the writer/author…" — only answerable from the text itself.
   if (/\baccording to the (writer|author|passage)\b/i.test(t)) return true;
   // "The writer was puzzled because…" — the writer's feelings live in the text.
