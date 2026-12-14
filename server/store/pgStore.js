@@ -857,6 +857,46 @@ class PgStore {
     return rows.length > 0;
   }
 
+  /* ------------------------------ admin ----------------------------- */
+
+  /**
+   * Everything the admin dashboard needs, in as few round trips as possible.
+   *
+   * `/health` reports uptimeSeconds of ~57 on this deployment, so a lambda is
+   * recycled almost every minute. Every extra query is a fresh pool checkout
+   * and an extra chance to be killed mid-flight, so the two list queries run
+   * in parallel and every aggregate is computed here rather than fetched.
+   *
+   * `is_seed` rows are demo accounts created by scripts/seed. They are counted
+   * separately and never included in revenue, because money from a fake student
+   * is not money.
+   */
+  async adminSnapshot() {
+    const [usersRes, paymentsRes, answersRes, sessionsRes, mocksRes, pinsRes, credsRes] =
+      await Promise.all([
+        this.pool.query('SELECT phone, name, score, streak, premium_until, is_banned, is_seed, created_at, last_answer_date FROM users'),
+        this.pool.query('SELECT reference, phone, amount, status, channel, created_at, paid_at FROM payments ORDER BY created_at DESC'),
+        this.pool.query(
+          `SELECT phone, COUNT(*)::int AS n, MAX(created_at) AS last_at,
+                  SUM(CASE WHEN correct THEN 1 ELSE 0 END)::int AS correct
+             FROM answers GROUP BY phone`
+        ),
+        this.pool.query('SELECT phone, MAX(created_at) AS last_at FROM sessions GROUP BY phone'),
+        this.pool.query('SELECT COUNT(*)::int AS n FROM mock_exams'),
+        this.pool.query('SELECT reference, phone, product_id, amount, status, created_at FROM pin_orders ORDER BY created_at DESC LIMIT 200'),
+        this.pool.query('SELECT phone, email FROM credentials'),
+      ]);
+    return {
+      users: usersRes.rows,
+      payments: paymentsRes.rows,
+      answerStats: answersRes.rows,
+      sessionStats: sessionsRes.rows,
+      mockCount: mocksRes.rows[0] ? mocksRes.rows[0].n : 0,
+      pinOrders: pinsRes.rows,
+      credentials: credsRes.rows,
+    };
+  }
+
   /* ----------------------------- sessions --------------------------- */
 
   async createSession(token, phone, expiresAt) {

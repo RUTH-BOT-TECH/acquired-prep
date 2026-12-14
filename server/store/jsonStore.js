@@ -322,6 +322,41 @@ class JsonStore {
     return this.data.daily[key];
   }
 
+  /* ------------------------------ admin ----------------------------- */
+
+  /** Same shape as pgStore.adminSnapshot, for the file-backed fallback. */
+  async adminSnapshot() {
+    const users = this.allUsers();
+    const payments = Object.values(this.data.payments || {}).sort((a, b) =>
+      String(b.created_at || '').localeCompare(String(a.created_at || ''))
+    );
+    const byPhone = {};
+    for (const a of this.data.answers || []) {
+      const e = (byPhone[a.phone] = byPhone[a.phone] || { phone: a.phone, n: 0, correct: 0, last_at: null });
+      e.n += 1;
+      if (a.correct) e.correct += 1;
+      if (!e.last_at || String(a.created_at) > String(e.last_at)) e.last_at = a.created_at;
+    }
+    const sessionsByPhone = {};
+    for (const s of Object.values(this.data.sessions || {})) {
+      const prev = sessionsByPhone[s.phone];
+      if (!prev || String(s.created_at) > String(prev.last_at)) {
+        sessionsByPhone[s.phone] = { phone: s.phone, last_at: s.created_at };
+      }
+    }
+    return {
+      users,
+      payments,
+      answerStats: Object.values(byPhone),
+      sessionStats: Object.values(sessionsByPhone),
+      mockCount: (this.data.mockExams || []).length,
+      pinOrders: Object.values(this.data.pinOrders || {})
+        .sort((a, b) => String(b.created_at || '').localeCompare(String(a.created_at || '')))
+        .slice(0, 200),
+      credentials: Object.values(this.data.credentials || {}).map((c) => ({ phone: c.phone, email: c.email })),
+    };
+  }
+
   /* --------------------------- payments ---------------------------- */
 
   getPayment(reference) {

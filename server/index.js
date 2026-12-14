@@ -232,6 +232,18 @@ function createApp() {
   // reuse its stored copy without asking — that is the "I updated it but my
   // phone still shows the old thing" report. Send explicit no-store so the
   // only cache in the path is the service worker, which fetches network-first.
+  /* The admin dashboard is served from its own standalone file, never from the
+   * React bundle. /admin returns that file directly so the student app does not
+   * even ship the code path, and an unauthenticated visitor gets the admin
+   * sign-in page rather than the app's index.html. Nothing links here. */
+  app.get(['/admin', '/admin/'], (req, res, next) => {
+    const page = path.join(__dirname, '..', 'admin', 'index.html');
+    if (!fs.existsSync(page)) return next();
+    res.set('Cache-Control', 'no-store, must-revalidate');
+    res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+    res.sendFile(page);
+  });
+
   if (hasDist) {
     app.get('*', (req, res, next) => {
       if (req.path.startsWith('/api') || /\.[a-z0-9]+$/i.test(req.path)) return next();

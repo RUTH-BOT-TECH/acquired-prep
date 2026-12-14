@@ -593,6 +593,27 @@ class SqliteStore {
     return true;
   }
 
+  /* ------------------------------ admin ----------------------------- */
+
+  /** Same shape as pgStore.adminSnapshot, so local dev matches production. */
+  async adminSnapshot() {
+    return {
+      users: this.db.prepare('SELECT phone, name, score, streak, premium_until, is_banned, is_seed, created_at, last_answer_date FROM users').all(),
+      payments: this.db.prepare('SELECT reference, phone, amount, status, channel, created_at, paid_at FROM payments ORDER BY created_at DESC').all(),
+      answerStats: this.db
+        .prepare(
+          `SELECT phone, COUNT(*) AS n, MAX(created_at) AS last_at,
+                  SUM(CASE WHEN correct THEN 1 ELSE 0 END) AS correct
+             FROM answers GROUP BY phone`
+        )
+        .all(),
+      sessionStats: this.db.prepare('SELECT phone, MAX(created_at) AS last_at FROM sessions GROUP BY phone').all(),
+      mockCount: (this.db.prepare('SELECT COUNT(*) AS n FROM mock_exams').get() || {}).n || 0,
+      pinOrders: this.db.prepare('SELECT reference, phone, product_id, amount, status, created_at FROM pin_orders ORDER BY created_at DESC LIMIT 200').all(),
+      credentials: this.db.prepare('SELECT phone, email FROM credentials').all(),
+    };
+  }
+
   /* ---------------------------- sessions --------------------------- */
 
   async createSession(token, phone, expiresAt) {

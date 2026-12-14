@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
+<meta name="referrer" content="no-referrer" />
+<title>Acquired Prep — Admin</title>
+<link rel="icon" href="/icon.svg" />
+<style>
+  /* Self-contained on purpose: this file is served on its own, outside the
+     React build, so it must not depend on the app's CSS bundle or on any CDN.
+     A dashboard that renders unstyled because an asset hash changed is a
+     dashboard you cannot trust in an incident. */
+  :root {
+    --bg: #0b0e14; --panel: #12161f; --panel-2: #171d28; --line: #222a37;
+    --text: #e6ebf3; --muted: #8b98ad; --electric: #4d8dff;
+    --good: #2fbf71; --warn: #e0a02a; --bad: #e2564a;
+    --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg); color: var(--text); min-height: 100vh;
+    font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 24px 18px 64px; }
+  .num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+  /* ---------------------------------------------------------- sign-in */
+  #login { max-width: 380px; margin: 14vh auto 0; }
+  #login .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 26px; }
+  h1 { font-size: 19px; margin: 0 0 4px; letter-spacing: -0.01em; }
+  .sub { color: var(--muted); font-size: 13px; margin: 0 0 20px; }
+  label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+  input {
+    width: 100%; padding: 11px 12px; border-radius: 8px; border: 1px solid var(--line);
+    background: var(--bg); color: var(--text); font-size: 14px; font-family: inherit;
+  }
+  input:focus { outline: none; border-color: var(--electric); }
+  button {
+    font-family: inherit; font-size: 13.5px; font-weight: 550; cursor: pointer;
+    border-radius: 8px; border: 1px solid var(--line); background: var(--panel-2);
+    color: var(--text); padding: 10px 16px; transition: background .12s, border-color .12s;
+  }
+  button:hover { background: #1e2534; border-color: #2c3647; }
+  button.primary { background: var(--electric); border-color: var(--electric); color: #fff; width: 100%; margin-top: 16px; padding: 11px; }
+  button.primary:hover { background: #3d7df0; }
+  button.sm { padding: 5px 10px; font-size: 12px; }
+  .err { color: var(--bad); font-size: 12.5px; margin-top: 12px; min-height: 18px; }
+
+  /* ------------------------------------------------------------ chrome */
+  header.bar {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 14px; flex-wrap: wrap; padding-bottom: 18px; border-bottom: 1px solid var(--line); margin-bottom: 22px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand img { width: 26px; height: 26px; }
+  .brand b { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
+  .tag { font-size: 11px; color: var(--muted); border: 1px solid var(--line); padding: 2px 7px; border-radius: 20px; }
+  .updated { font-size: 12px; color: var(--muted); }
+
+  /* ------------------------------------------------------------- cards */
+  .grid { display: grid; gap: 12px; }
+  .k4 { grid-template-columns: repeat(4, 1fr); }
+  .k3 { grid-template-columns: repeat(3, 1fr); }
+  .k2 { grid-template-columns: 1.6fr 1fr; }
+  @media (max-width: 860px) { .k4, .k3, .k2 { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 520px) { .k4, .k3, .k2 { grid-template-columns: 1fr; } }
+
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 16px 14px; }
+  .card .label { font-size: 11.5px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; font-weight: 560; }
+  .card .big { font-size: 26px; font-weight: 600; letter-spacing: -0.02em; margin-top: 7px; font-family: var(--mono); font-variant-numeric: tabular-nums; }
+  .card .big.money { color: var(--good); }
+  .card .foot { font-size: 12px; color: var(--muted); margin-top: 5px; }
+  .card.accent { border-color: #24406e; background: linear-gradient(180deg, #101c30 0%, var(--panel) 100%); }
+
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 560; margin: 30px 0 10px; }
+
+  /* ------------------------------------------------------------- chart */
+  .chart { display: flex; align-items: flex-end; gap: 3px; height: 92px; margin-top: 14px; }
+  .chart .bar { flex: 1; background: #23324a; border-radius: 2px 2px 0 0; min-height: 2px; position: relative; transition: background .12s; }
+  .chart .bar.has { background: var(--electric); }
+  .chart .bar:hover { background: #5c97ff; }
+
+  /* ------------------------------------------------------------- table */
+  .scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  th { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 560; background: var(--panel-2); position: sticky; top: 0; }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover { background: #151b25; }
+  td.r, th.r { text-align: right; }
+  .dim { color: var(--muted); }
+  .pill { display: inline-block; font-size: 11px; padding: 1px 7px; border-radius: 20px; border: 1px solid var(--line); color: var(--muted); }
+  .pill.good { color: var(--good); border-color: #1f4d36; background: #0d2118; }
+  .pill.warn { color: var(--warn); border-color: #4d3c14; background: #201a0b; }
+  .pill.bad  { color: var(--bad);  border-color: #4d2320; background: #200f0e; }
+
+  .empty { padding: 26px; text-align: center; color: var(--muted); font-size: 13px; }
+  .note { font-size: 12px; color: var(--muted); margin-top: 10px; line-height: 1.6; }
+  .note code { font-family: var(--mono); font-size: 11.5px; background: var(--panel-2); padding: 1px 5px; border-radius: 4px; }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<!-- ------------------------------------------------------------- sign in -->
+<div id="login">
+  <div class="card">
+    <h1>Acquired Prep</h1>
+    <p class="sub">Admin dashboard. Not part of the student app.</p>
+    <div id="loginForm">
+      <label for="pw">Admin password</label>
+      <input id="pw" type="password" autocomplete="current-password" autofocus placeholder="••••••••••" />
+      <button class="primary" id="go">Sign in</button>
+      <div class="err" id="loginErr"></div>
+    </div>
+    <div id="notConfigured" class="hidden">
+      <p class="err" style="min-height:0">
+        This deployment has no <code>ADMIN_PASSWORD</code>, so the dashboard is
+        switched off rather than left open.
+      </p>
+      <p class="note">Set it in Vercel → Project → Settings → Environment Variables,
+        then redeploy. Nothing else is required.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ------------------------------------------------------------ dashboard -->
+<div id="app" class="wrap hidden">
+  <header class="bar">
+    <div class="brand">
+      <img src="/icon.svg" alt="" />
+      <b>Acquired Prep</b>
+      <span class="tag">ADMIN</span>
+      <span class="tag" id="envTag">—</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px">
+      <span class="updated" id="updated">—</span>
+      <button class="sm" id="reload">Refresh</button>
+      <button class="sm" id="out">Sign out</button>
+    </div>
+  </header>
+
+  <div class="grid k4">
+    <div class="card accent">
+      <div class="label">Earned (yours)</div>
+      <div class="big money" id="mNet">—</div>
+      <div class="foot" id="mNetFoot">after Flutterwave fee &amp; VAT</div>
+    </div>
+    <div class="card">
+      <div class="label">Collected from students</div>
+      <div class="big" id="mGross">—</div>
+      <div class="foot" id="mGrossFoot">—</div>
+    </div>
+    <div class="card">
+      <div class="label">Real students</div>
+      <div class="big" id="uTotal">—</div>
+      <div class="foot" id="uTotalFoot">—</div>
+    </div>
+    <div class="card">
+      <div class="label">Active today</div>
+      <div class="big" id="uActive">—</div>
+      <div class="foot" id="uActiveFoot">—</div>
+    </div>
+  </div>
+
+  <div class="grid k4" style="margin-top:12px">
+    <div class="card">
+      <div class="label">Active last 7 days</div>
+      <div class="big" id="u7">—</div>
+      <div class="foot">answered or opened the app</div>
+    </div>
+    <div class="card">
+      <div class="label">Premium active</div>
+      <div class="big" id="uPrem">—</div>
+      <div class="foot" id="uPremFoot">—</div>
+    </div>
+    <div class="card">
+      <div class="label">Paid at least once</div>
+      <div class="big" id="fPaid">—</div>
+      <div class="foot" id="fPaidFoot">—</div>
+    </div>
+    <div class="card">
+      <div class="label">Pending / abandoned</div>
+      <div class="big" id="mPending">—</div>
+      <div class="foot" id="mPendingFoot">—</div>
+    </div>
+  </div>
+
+  <h2>Revenue — last 30 days</h2>
+  <div class="grid k2">
+    <div class="card">
+      <div class="label">Daily (yours, after fees)</div>
+      <div class="chart" id="revChart"></div>
+      <div class="note" id="revNote">—</div>
+    </div>
+    <div class="card">
+      <div class="label">Funnel</div>
+      <div style="margin-top:14px">
+        <div id="funnel" class="num" style="font-size:13px;line-height:2.1"></div>
+      </div>
+      <div class="note">A signup that never answered is not a user worth counting twice.</div>
+    </div>
+  </div>
+
+  <h2>New students — last 30 days</h2>
+  <div class="card">
+    <div class="chart" id="signChart"></div>
+  </div>
+
+  <h2>Students <span class="dim" id="stuCount" style="text-transform:none;letter-spacing:0"></span></h2>
+  <div class="card" style="padding:0">
+    <div class="scroll" style="border:none;max-height:460px">
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th><th>Phone</th><th>Joined</th>
+            <th class="r">Answers</th><th class="r">Accuracy</th><th class="r">Score</th>
+            <th>Last active</th><th>Status</th><th></th>
+          </tr>
+        </thead>
+        <tbody id="stuBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <h2>Transactions <span class="dim" style="text-transform:none;letter-spacing:0">(latest 200)</span></h2>
+  <div class="card" style="padding:0">
+    <div class="scroll" style="border:none;max-height:420px">
+      <table>
+        <thead>
+          <tr><th>Reference</th><th>Phone</th><th class="r">Amount</th><th>Status</th><th>Created</th><th>Paid</th></tr>
+        </thead>
+        <tbody id="txBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <h2>System</h2>
+  <div class="card"><div id="sys" class="num" style="font-size:12.5px;line-height:1.9"></div></div>
+</div>
+
+<script>
+/* ------------------------------------------------------------------------
+ * Admin dashboard.
+ *
+ * Plain ES5-ish JavaScript, no framework and no build step. It lives outside
+ * the React app so that a student who guesses the URL is served this file's
+ * sign-in box and nothing else — the code path is not in their bundle at all.
+ * ---------------------------------------------------------------------- */
+(function () {
+  "use strict";
+
+  var TOKEN_KEY = "ap-admin-token";
+  var $ = function (id) { return document.getElementById(id); };
+
+  function token() {
+    try { return sessionStorage.getItem(TOKEN_KEY) || ""; } catch (e) { return ""; }
+  }
+  function setToken(t) {
+    try { if (t) sessionStorage.setItem(TOKEN_KEY, t); else sessionStorage.removeItem(TOKEN_KEY); } catch (e) {}
+  }
+
+  function api(path, opts) {
+    opts = opts || {};
+    var headers = { "Content-Type": "application/json" };
+    var t = token();
+    if (t) headers["x-admin-token"] = t;
+    return fetch(path, {
+      method: opts.method || "GET",
+      headers: headers,
+      body: opts.body ? JSON.stringify(opts.body) : undefined,
+    }).then(function (res) {
+      return res.text().then(function (txt) {
+        var data = null;
+        try { data = txt ? JSON.parse(txt) : null; } catch (e) { data = null; }
+        if (!res.ok) {
+          var err = new Error((data && data.error) || ("Request failed (" + res.status + ")"));
+          err.status = res.status;
+          throw err;
+        }
+        return data;
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------ formatting */
+
+  var money = function (n) {
+    n = Number(n || 0);
+    return "₦" + n.toLocaleString("en-NG", { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+  };
+  var num = function (n) { return Number(n || 0).toLocaleString("en-NG"); };
+
+  function when(v) {
+    if (!v) return "—";
+    var d = new Date(v);
+    if (isNaN(d.getTime())) return "—";
+    var diff = Date.now() - d.getTime();
+    var mins = Math.floor(diff / 60000);
+    if (mins < 1) return "just now";
+    if (mins < 60) return mins + "m ago";
+    var hrs = Math.floor(mins / 60);
+    if (hrs < 24) return hrs + "h ago";
+    var days = Math.floor(hrs / 24);
+    if (days < 30) return days + "d ago";
+    return d.toISOString().slice(0, 10);
+  }
+  function day(v) { return v ? String(v).slice(0, 10) : "—"; }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function bars(el, series, key) {
+    var max = 0;
+    series.forEach(function (d) { var v = Number(d[key] || 0); if (v > max) max = v; });
+    el.innerHTML = "";
+    series.forEach(function (d) {
+      var v = Number(d[key] || 0);
+      var b = document.createElement("div");
+      b.className = "bar" + (v > 0 ? " has" : "");
+      b.style.height = (max > 0 ? Math.max(2, Math.round((v / max) * 92)) : 2) + "px";
+      b.title = d.day + " — " + (key === "net" ? money(v) : num(v));
+      el.appendChild(b);
+    });
+  }
+
+  /* ------------------------------------------------------------------ boot */
+
+  function showLogin(configured) {
+    $("app").classList.add("hidden");
+    $("login").classList.remove("hidden");
+    if (configured === false) {
+      $("loginForm").classList.add("hidden");
+      $("notConfigured").classList.remove("hidden");
+    }
+  }
+
+  function signOut() {
+    setToken("");
+    showLogin(true);
+    $("pw").value = "";
+    $("pw").focus();
+  }
+
+  function load() {
+    return api("/admin/overview")
+      .then(render)
+      .catch(function (err) {
+        if (err.status === 401 || err.status === 503) { signOut(); return; }
+        $("updated").textContent = "Could not refresh: " + err.message;
+      });
+  }
+
+  /* ---------------------------------------------------------------- render */
+
+  function render(d) {
+    $("login").classList.add("hidden");
+    $("app").classList.remove("hidden");
+
+    $("updated").textContent = "Updated " + when(d.generatedAt);
+    $("envTag").textContent = (d.health.storage || "?").toUpperCase();
+
+    // money
+    $("mNet").textContent = money(d.money.net);
+    $("mNetFoot").textContent = money(d.money.price) + " per sale · " + num(d.money.paidCount) + " paid";
+    $("mGross").textContent = money(d.money.gross);
+    $("mGrossFoot").textContent = "fees & VAT " + money(d.money.fees) + " · students pay " + money(d.money.charge);
+    $("mPending").textContent = num(d.money.pendingCount);
+    $("mPendingFoot").textContent = money(d.money.pendingValue) + " not yet received";
+
+    // users
+    $("uTotal").textContent = num(d.users.total);
+    $("uTotalFoot").textContent =
+      "+" + num(d.users.newToday) + " today · +" + num(d.users.new7) + " this week" +
+      (d.users.seedRows ? " · " + num(d.users.seedRows) + " seed rows excluded" : "");
+    $("uActive").textContent = num(d.users.activeToday);
+    $("uActiveFoot").textContent = num(d.users.active7) + " in the last 7 days";
+    $("u7").textContent = num(d.users.active7);
+    $("uPrem").textContent = num(d.users.premiumActive);
+    $("uPremFoot").textContent = num(d.users.withEmail) + " have an email on file";
+    $("fPaid").textContent = num(d.funnel.paid);
+    var conv = d.funnel.signedUp > 0 ? (d.funnel.paid / d.funnel.signedUp) * 100 : 0;
+    $("fPaidFoot").textContent = conv.toFixed(1) + "% of signups have paid";
+
+    // charts
+    bars($("revChart"), d.money.series, "net");
+    bars($("signChart"), d.users.series, "count");
+
+    var last7net = d.money.series.slice(-7).reduce(function (s, x) { return s + Number(x.net || 0); }, 0);
+    $("revNote").textContent =
+      "Last 7 days: " + money(last7net) + ". Bars show what is yours, after the Flutterwave fee and VAT.";
+
+    // funnel
+    var f = d.funnel;
+    var pct = function (a, b) { return b > 0 ? ((a / b) * 100).toFixed(1) + "%" : "—"; };
+    $("funnel").innerHTML =
+      '<div>Signed up        <b style="float:right">' + num(f.signedUp) + "</b></div>" +
+      '<div class="dim">Answered 1+      <b style="float:right">' + num(f.answered) + "  (" + pct(f.answered, f.signedUp) + ")</b></div>" +
+      '<div class="dim">Paid             <b style="float:right">' + num(f.paid) + "  (" + pct(f.paid, f.signedUp) + ")</b></div>" +
+      '<div style="margin-top:10px" class="dim">Answers recorded <b style="float:right">' + num(d.engagement.answers) + "</b></div>" +
+      '<div class="dim">Mock exams       <b style="float:right">' + num(d.engagement.mocks) + "</b></div>";
+
+    // students
+    $("stuCount").textContent = "(" + num(d.students.length) + ")";
+    var tb = $("stuBody");
+    if (!d.students.length) {
+      tb.innerHTML = '<tr><td colspan="9" class="empty">No real students yet. Seed rows are hidden from this table.</td></tr>';
+    } else {
+      tb.innerHTML = d.students.map(function (s) {
+        var acc = s.answers > 0 ? Math.round((s.correct / s.answers) * 100) + "%" : "—";
+        var status = s.banned
+          ? '<span class="pill bad">banned</span>'
+          : s.premium
+          ? '<span class="pill good">premium</span>'
+          : '<span class="pill">free</span>';
+        return (
+          "<tr>" +
+            "<td>" + esc(s.name || "—") + "</td>" +
+            '<td class="num dim">' + esc(s.phone) + "</td>" +
+            '<td class="dim">' + day(s.joined) + "</td>" +
+            '<td class="r num">' + num(s.answers) + "</td>" +
+            '<td class="r num dim">' + acc + "</td>" +
+            '<td class="r num">' + num(s.score) + "</td>" +
+            '<td class="dim">' + when(s.lastActive) + "</td>" +
+            "<td>" + status + "</td>" +
+            '<td class="r"><button class="sm" data-ban="' + esc(s.phone) + '" data-to="' + (s.banned ? "0" : "1") + '">' +
+              (s.banned ? "Unban" : "Ban") + "</button></td>" +
+          "</tr>"
+        );
+      }).join("");
+    }
+
+    // transactions
+    var tx = $("txBody");
+    if (!d.transactions.length) {
+      tx.innerHTML = '<tr><td colspan="6" class="empty">No payments yet.</td></tr>';
+    } else {
+      tx.innerHTML = d.transactions.map(function (t) {
+        var st = String(t.status || "").toLowerCase();
+        var cls = st === "paid" ? "good" : st === "pending" ? "warn" : "bad";
+        return (
+          "<tr>" +
+            '<td class="num dim" style="font-size:11.5px">' + esc(t.reference) + "</td>" +
+            '<td class="num dim">' + esc(t.phone) + "</td>" +
+            '<td class="r num">' + money(t.amount) + "</td>" +
+            '<td><span class="pill ' + cls + '">' + esc(t.status) + "</span></td>" +
+            '<td class="dim">' + when(t.created) + "</td>" +
+            '<td class="dim">' + (t.paid ? when(t.paid) : "—") + "</td>" +
+          "</tr>"
+        );
+      }).join("");
+    }
+
+    // system
+    $("sys").innerHTML =
+      "storage          " + esc(d.health.storage) + "<br>" +
+      "questions        " + num(d.health.questions) + "<br>" +
+      "payments         " + (d.health.paymentsConfigured ? "configured" : '<span style="color:var(--bad)">NOT configured</span>') + "<br>" +
+      "checkout mode    " + esc(d.health.mockMode) + "<br>" +
+      "snapshot         " + esc(d.generatedAt);
+
+    // ban buttons
+    Array.prototype.forEach.call(document.querySelectorAll("[data-ban]"), function (btn) {
+      btn.addEventListener("click", function () {
+        var phone = btn.getAttribute("data-ban");
+        var banned = btn.getAttribute("data-to") === "1";
+        if (!confirm((banned ? "Ban " : "Unban ") + phone + "?")) return;
+        btn.disabled = true;
+        api("/admin/students/" + encodeURIComponent(phone) + "/ban", {
+          method: "POST",
+          body: { banned: banned },
+        })
+          .then(load)
+          .catch(function (e) { alert(e.message); btn.disabled = false; });
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------ wire */
+
+  $("go").addEventListener("click", function () {
+    var pw = $("pw").value;
+    if (!pw) return;
+    $("loginErr").textContent = "";
+    $("go").disabled = true;
+    api("/admin/login", { method: "POST", body: { password: pw } })
+      .then(function (res) {
+        setToken(res.token);
+        return load();
+      })
+      .catch(function (err) {
+        $("loginErr").textContent = err.message;
+      })
+      .then(function () { $("go").disabled = false; });
+  });
+
+  $("pw").addEventListener("keydown", function (e) {
+    if (e.key === "Enter") $("go").click();
+  });
+
+  $("out").addEventListener("click", signOut);
+  $("reload").addEventListener("click", load);
+
+  // Boot: is this deployment configured at all?
+  fetch("/admin/ping")
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      if (!d.configured) return showLogin(false);
+      if (token()) { load(); } else { showLogin(true); }
+    })
+    .catch(function () { showLogin(true); });
+})();
+</script>
+</body>
+</html>

@@ -16,5 +16,6 @@ router.use(require('./leaderboard'));
 router.use(require('./payments'));
 router.use(require('./pins').router);
 router.use(require('./whatsapp'));
+router.use(require('./admin').router);
 
 module.exports = router;
