@@ -463,10 +463,14 @@ class PgStore {
 
     if (avatarColumnReady) {
       try {
-        await this.pool.query('UPDATE users SET avatar = $2 WHERE phone = $1', [
-          user.phone,
-          user.avatar || null,
-        ]);
+        const saved = await this.pool.query(
+          'UPDATE users SET avatar = $2 WHERE phone = $1 RETURNING avatar',
+          [user.phone, user.avatar || null]
+        );
+        // Report what the database actually holds, not what the caller handed
+        // in — a response that echoes a value the save dropped is a lie the
+        // screen then repeats.
+        if (saved.rows[0]) base.rows[0].avatar = saved.rows[0].avatar;
       } catch (err) {
         // Once the column is genuinely missing, stop trying every save.
         if (err && /column .*avatar.* does not exist/i.test(err.message || '')) {
