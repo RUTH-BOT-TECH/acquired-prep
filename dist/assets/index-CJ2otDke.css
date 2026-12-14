@@ -93,6 +93,7 @@
     --color-amber-50: oklch(98.7% .022 95.277);
     --color-amber-300: oklch(87.9% .169 91.605);
     --color-amber-900: oklch(41.4% .112 45.904);
+    --color-black: #000;
     --color-white: #fff;
     --spacing: .25rem;
     --container-xs: 20rem;
@@ -103,6 +104,8 @@
     --container-2xl: 42rem;
     --container-3xl: 48rem;
     --text-lg: 1.125rem;
+    --text-xl: 1.25rem;
+    --text-xl--line-height: calc(1.75 / 1.25);
     --text-2xl: 1.5rem;
     --text-2xl--line-height: calc(2 / 1.5);
     --font-weight-normal: 400;
@@ -1143,6 +1146,10 @@
     height: 62px;
   }
 
+  .h-\[92px\] {
+    height: 92px;
+  }
+
   .h-\[104px\] {
     height: 104px;
   }
@@ -1335,6 +1342,10 @@
     width: 74px;
   }
 
+  .w-\[76px\] {
+    width: 76px;
+  }
+
   .w-\[80\%\] {
     width: 80%;
   }
@@ -1399,6 +1410,10 @@
     max-width: 85vw;
   }
 
+  .max-w-\[150px\] {
+    max-width: 150px;
+  }
+
   .max-w-\[220px\] {
     max-width: 220px;
   }
@@ -1433,6 +1448,10 @@
 
   .max-w-\[700px\] {
     max-width: 700px;
+  }
+
+  .max-w-\[760px\] {
+    max-width: 760px;
   }
 
   .max-w-\[820px\] {
@@ -1903,6 +1922,10 @@
     border-radius: 2px;
   }
 
+  .rounded-\[3px\] {
+    border-radius: 3px;
+  }
+
   .rounded-\[4px\] {
     border-radius: 4px;
   }
@@ -2047,6 +2070,11 @@
   .border-0 {
     border-style: var(--tw-border-style);
     border-width: 0;
+  }
+
+  .border-2 {
+    border-style: var(--tw-border-style);
+    border-width: 2px;
   }
 
   .border-\[1\.5px\] {
@@ -2549,6 +2577,16 @@
   @supports (color: color-mix(in lab, red, red)) {
     .bg-bg\/90 {
       background-color: color-mix(in oklab, var(--color-bg) 90%, transparent);
+    }
+  }
+
+  .bg-black\/45 {
+    background-color: #00000073;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .bg-black\/45 {
+      background-color: color-mix(in oklab, var(--color-black) 45%, transparent);
     }
   }
 
@@ -3326,8 +3364,16 @@
     padding-block: calc(var(--spacing) * 16);
   }
 
+  .py-20 {
+    padding-block: calc(var(--spacing) * 20);
+  }
+
   .py-24 {
     padding-block: calc(var(--spacing) * 24);
+  }
+
+  .py-32 {
+    padding-block: calc(var(--spacing) * 32);
   }
 
   .py-\[7px\] {
@@ -3480,8 +3526,17 @@
     line-height: calc(var(--spacing) * 7);
   }
 
+  .text-xl {
+    font-size: var(--text-xl);
+    line-height: var(--tw-leading, var(--text-xl--line-height));
+  }
+
   .\!text-\[9\.5px\] {
     font-size: 9.5px !important;
+  }
+
+  .\!text-\[10px\] {
+    font-size: 10px !important;
   }
 
   .text-\[0\.45em\] {
@@ -3680,6 +3735,11 @@
   .leading-\[1\.6\] {
     --tw-leading: 1.6;
     line-height: 1.6;
+  }
+
+  .leading-\[1\.7\] {
+    --tw-leading: 1.7;
+    line-height: 1.7;
   }
 
   .leading-\[1\.08\] {
@@ -4312,6 +4372,16 @@
     --tw-ring-color: var(--color-surface);
   }
 
+  .ring-white\/25 {
+    --tw-ring-color: #ffffff40;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .ring-white\/25 {
+      --tw-ring-color: color-mix(in oklab, var(--color-white) 25%, transparent);
+    }
+  }
+
   .ring-offset-1 {
     --tw-ring-offset-width: 1px;
     --tw-ring-offset-shadow: var(--tw-ring-inset, ) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
@@ -4619,6 +4689,10 @@
       scale: var(--tw-scale-x) var(--tw-scale-y);
     }
 
+    .hover\:border-electric:hover {
+      border-color: var(--color-electric);
+    }
+
     .hover\:border-flag:hover {
       border-color: var(--color-flag);
     }
@@ -4664,6 +4738,16 @@
     @supports (color: color-mix(in lab, red, red)) {
       .hover\:bg-electric\/20:hover {
         background-color: color-mix(in oklab, var(--color-electric) 20%, transparent);
+      }
+    }
+
+    .hover\:bg-electric\/\[0\.04\]:hover {
+      background-color: #0b5cab0a;
+    }
+
+    @supports (color: color-mix(in lab, red, red)) {
+      .hover\:bg-electric\/\[0\.04\]:hover {
+        background-color: color-mix(in oklab, var(--color-electric) 4%, transparent);
       }
     }
 
@@ -4737,6 +4821,10 @@
 
     .hover\:text-text:hover {
       color: var(--color-text);
+    }
+
+    .hover\:text-wrong:hover {
+      color: var(--color-wrong);
     }
 
     .hover\:underline:hover {
@@ -4978,6 +5066,10 @@
   @media (min-width: 48rem) {
     .md\:block {
       display: block;
+    }
+
+    .md\:flex {
+      display: flex;
     }
 
     .md\:inline {
@@ -5251,6 +5343,10 @@
 
   .\[\&_\.frac\]\:align-middle .frac {
     vertical-align: middle;
+  }
+
+  .\[\&_\.math\]\:text-\[1em\] .math {
+    font-size: 1em;
   }
 
   .\[\&\:\:-webkit-scrollbar\]\:hidden::-webkit-scrollbar {

@@ -10,10 +10,11 @@
  *   • API (/auth, /answer, /user, /leaderboard, /mock, /question, /payment)
  *                    → NEVER cached. Scores must be server-authoritative.
  */
-const VERSION = 'acquired-B-IJWXEM';
+const VERSION = 'acquired-C7g3g79W';
 const SHELL_CACHE = `${VERSION}-shell`;
 const IMG_CACHE = `${VERSION}-img`;
-const PACK_CACHE = `${VERSION}-packs`;
+/* Constant, not versioned: a new build must not orphan downloaded packs. */
+const PACK_CACHE = 'acquired-packs';
 
 /** Anything that must never be served from cache, ever. */
 const NEVER = [
@@ -211,15 +212,57 @@ self.addEventListener('fetch', (event) => {
 /** The offline page asks us to pre-download a set of packs. */
 self.addEventListener('message', (event) => {
   const data = event.data || {};
+
+  /* Download packs on request.
+   *
+   * This used to reply PACKS_CACHED unconditionally — including when every
+   * fetch had failed — so the page told a student "saved for offline" while
+   * storing nothing. It now counts what actually landed and says so.
+   *
+   * The cache name is a constant so the page can open the same one; it used to
+   * be versioned (VERSION-packs), which meant a new build silently orphaned
+   * every pack a student had already downloaded.
+   */
   if (data.type === 'CACHE_PACKS' && Array.isArray(data.urls)) {
     event.waitUntil(
       caches.open(PACK_CACHE).then(async (cache) => {
-        await Promise.all(
-          data.urls.map((u) => fetch(u).then((r) => (r.ok ? cache.put(u, r) : null)).catch(() => null))
-        );
-        event.source?.postMessage({ type: 'PACKS_CACHED', urls: data.urls });
+        const stored = [];
+        for (const u of data.urls) {
+          try {
+            const r = await fetch(u, { cache: 'no-cache' });
+            if (r.ok) {
+              await cache.put(u, r.clone());
+              stored.push(u);
+            }
+          } catch (_err) {
+            /* offline or 404 — reported below, not swallowed */
+          }
+        }
+        event.source?.postMessage({
+          type: 'PACKS_CACHED',
+          urls: data.urls,
+          stored,
+          failed: data.urls.filter((u) => !stored.includes(u)),
+        });
       })
     );
   }
+
+  if (data.type === 'PACK_STATUS' && Array.isArray(data.urls)) {
+    event.waitUntil(
+      caches.open(PACK_CACHE).then(async (cache) => {
+        const present = {};
+        for (const u of data.urls) present[u] = Boolean(await cache.match(u));
+        event.source?.postMessage({ type: 'PACK_STATUS', present });
+      })
+    );
+  }
+
+  if (data.type === 'CLEAR_PACKS') {
+    event.waitUntil(
+      caches.delete(PACK_CACHE).then(() => event.source?.postMessage({ type: 'PACKS_CLEARED' }))
+    );
+  }
+
   if (data.type === 'SKIP_WAITING') self.skipWaiting();
 });

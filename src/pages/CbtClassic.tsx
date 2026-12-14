@@ -7,6 +7,7 @@ import { useAuth } from "@/lib/auth";
 import { bank, mock as mockApi, type MockQuestion } from "@/lib/api";
 import { renderQuestionText } from "@/lib/mathrender";
 import { CbtCalculator, CalculatorButton } from "@/components/CbtCalculator";
+import { PassportCard } from "@/components/Passport";
 import { cn } from "@/utils/cn";
 
 /**
@@ -824,6 +825,18 @@ export default function CbtClassic({ subject: routeSubject }: { subject: string 
                 {formatClock(remaining)}
               </span>
             </div>
+            {/* JAMB's screen carries the candidate's photograph all through the
+                paper; a mock that leaves it out does not look like the exam.
+                It only appears once a student has added one in Settings. */}
+            {user?.avatar && (
+              <PassportCard
+                name={user.name}
+                phone={user.phone}
+                avatar={user.avatar}
+                compact
+                className="hidden border-line bg-surface-2 md:flex"
+              />
+            )}
             <CalculatorButton open={calcOpen} onClick={() => setCalcOpen((v) => !v)} />
             <Button size="sm" variant="outline" onClick={() => setPalette((v) => !v)} className="lg:hidden">
               <Grid3X3 className="h-3.5 w-3.5" />

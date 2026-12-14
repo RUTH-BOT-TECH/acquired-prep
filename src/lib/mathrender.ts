@@ -118,10 +118,22 @@ function tokenise(s) {
       // 'F_{\text{net}}' arrives as tokens ['F_{', '\text{net}']. Mark the
       // text token so the join below can attach it to the script before it,
       // instead of printing the underscore raw.
-      const open = /([_^])\{\s*$/.exec(pendingText);
+      // The group may already hold symbols — '^{&minus;\frac{1}{3}}' leaves
+      // '^{&minus;' in the pending text — so keep whatever precedes the command
+      // and put it inside the same <sup>/<sub>.
+      const open = /([_^])\{([^{}]*)$/.exec(pendingText);
       const script = open ? (open[1] === '^' ? 'sup' : 'sub') : null;
-      tokens.push({ type: 'op', cmd, index: extra, args: [first.content, second ? second.content : null], script });
+      const prefix = open ? open[2] : null;
+      if (open) {
+        const last = tokens[tokens.length - 1];
+        last.raw = last.raw.slice(0, open.index);
+        if (!last.raw) tokens.pop();
+      }
+      tokens.push({ type: 'op', cmd, index: extra, args: [first.content, second ? second.content : null], script, prefix });
       i = second ? second.next : first.next;
+      // the group that opened before the command closes here; it belongs to the
+      // wrapper, not to the page
+      if (open && s[i] === '}') i++;
       continue;
     }
     buf += s[i];
@@ -456,6 +468,20 @@ function repairPseudoLatex(input) {
     .join('');
   // "1/x2" → "1/x^{2}"
   t = t.replace(/\/x([23])\b/g, '/x^{$1}');
+  // An angle in the source was typeset with the letter o instead of a degree
+  // sign — "If angle θ is 135o" and "cos 90o cos 45o". A student reads that as
+  // a variable and the working turns to mush. Only a number followed by a lone
+  // o, and only where no word continues (so "video" is never touched).
+  // (A following apostrophe blocks it too: "12 o'clock" is a time, not an angle.)
+  t = t.replace(/(\d)\s*o(?![\p{L}\p{N}'’])/gu, '$1°');
+  // Worked steps were also written with no gap at all —
+  // "= cos90ocos45o - sin90osin45o" — where the o is only visible as a degree
+  // sign once the next function name has been split off. Do the split first,
+  // then the same repair catches the o.
+  t = t.replace(/\b(cos|sin|tan|cot|sec|cosec|log)(?=\d)/g, '$1 ');
+  t = t.replace(/(\d)\s*o(?=\s*(?:cos|sin|tan|cot|sec|cosec|log))/g, '$1° ');
+  // 'Cos(90 + 45)o' — the bracket sits between the number and the o.
+  t = t.replace(/(\d\s*[)])o(?![\p{L}'])/gu, '$1°');
   return t;
 }
 
@@ -500,6 +526,14 @@ function texToHtml(tex) {
         html += scriptWord === 'sup' ? `<sup>${out[i]}</sup>` : `<sub>${out[i]}</sub>`;
         continue;
       }
+    }
+    // A script group that already held symbols before its \frac — the source
+    // writes '^{&minus;\frac{1}{3}}' — arrives as the markup token itself.
+    const selfPrefix = tokens[i] && (tokens[i] as any).script && (tokens[i] as any).prefix;
+    if (selfPrefix) {
+      const body = `${textToHtml((tokens[i] as any).prefix)}${piece}`;
+      html += (tokens[i] as any).script === 'sup' ? `<sup>${body}</sup>` : `<sub>${body}</sub>`;
+      continue;
     }
     if (isMarkup) {
       const sup = /\^\s*$/.test(piece);
@@ -596,6 +630,20 @@ function formatPlain(text) {
   const keep = (html) => { stash.push(html); return `\u0003${stash.length - 1}\u0003`; };
   const mk = (inner) => /\\/.test(inner) ? texToHtml(inner) : esc(symbolise(inner));
 
+  // A caller that reaches formatPlain directly — a bare option, a caption, a
+  // card that is not a question — never went through render(), so a TeX pair
+  // still sitting in it was escaped with the rest of the prose and the student
+  // read literally '$$½$$'. Typeset those through the stash, or the escape
+  // pass below turns the markup into entities; anything that is only a number
+  // is money, and its dollars simply go.
+  if (s.includes('$$')) {
+    s = s.split(/(\$\$[\s\S]*?\$\$)/g).map((part) => {
+      if (!(part.startsWith('$$') && part.endsWith('$$'))) return part;
+      const body = part.slice(2, -2);
+      return looksLikeTex(body) ? keep(texToHtml(tidyTex(body))) : esc(symbolise(body));
+    }).join('');
+  }
+
   // A `\\frac{}{}` produced by the repair above must be typeset, not escaped
   // as literal braces. Swap each one for its rendered HTML before the
   // generic brace-group pass runs.
@@ -627,6 +675,21 @@ function formatPlain(text) {
   // (\w matches '_', so it must not be used for a script body — see textToHtml)
   s = s.replace(/\^\s+(?!<sup)([A-Za-z0-9.]+)/g, '<sup>$1</sup>');
   s = s.replace(/\^(?!<sup)((\d+(?:\.\d+)?|[A-Za-z][A-Za-z0-9.]*|[∞°]))/g, '<sup>$1</sup>');
+  /* Put the space back around inline maths.
+   *
+   * A converter that met a delimiter mid-sentence dropped one leading and one
+   * trailing space, because whitespace inside /.../ is not significant in
+   * maths. So 'angle θ is' was stored as 'angle$$\theta$$is' and reached the
+   * student as 'angleθis' — the exact shape reported against
+   * "If angle θ is 135°, evaluate cos θ".
+   *
+   * Only touch a gap when the tag genuinely opens or closes a maths group.
+   * The guard matters both ways: a sup/sub really is a suffix of the word
+   * before it, so 'x$$^2$$' (repaired to 'x^2') must stay glued; and a
+   * letter or brace closing a fraction is an operand, not prose —
+   * 'a$$\frac12$$b' means a·½·b and should stay tight.
+   */
+
   // Charge signs written after the caret: 'Cl^-', '2e^-', 'Na^+'. The word
   // rule above cannot see these because a sign is not a word character, so
   // they reached the student as raw text.
@@ -672,8 +735,7 @@ function formatPlain(text) {
  * currency amount such as "$$36"?  Requires a TeX command or a
  * grouping/script construct — plain numbers are money, not maths.
  */
-const looksLikeTex = (body) => /\\[a-zA-Z]+|[\^_{}]/.test(body);
-
+const looksLikeTex = (body) => /\\[a-zA-Z]+|[\^_{}$]/.test(body);
 /** Clean up stray delimiters that survive from malformed source markup. */
 const tidyTex = (body) => {
   // A matrix row separator is a backslash before '&', '-', a digit — exactly
@@ -712,11 +774,38 @@ function render(text) {
     .replace(/\$\$_([\w.]+)\$\$/g, (m, body) => `_{${body}}`);
   const parts = src.split(/(\$\$[\s\S]*?\$\$)/g);
   return parts
-    .map((part) => {
+    .map((part, idx) => {
       if (part.startsWith('$$') && part.endsWith('$$')) {
         const body = part.slice(2, -2);
-        // real LaTeX → typeset it; otherwise it's money like $$36 → show "36"
-        return looksLikeTex(body) ? texToHtml(tidyTex(body)) : formatPlain(body);
+        const html = looksLikeTex(body) ? texToHtml(tidyTex(body)) : esc(symbolise(body));
+        // Whitespace touching a delimiter was treated as part of the maths and
+        // dropped, so 'angle θ is' was stored 'angle$$\theta$$is' and reached
+        // the student as 'angleθis'. Put the gap back — but only where it was
+        // prose. The parts still record which side had a space, and formatPlain
+        // will trim any prose part's edges, so decide here:
+        //   · a space in the source           → re-add it (trim would eat it)
+        //   · glued to a letter               → it was prose: 'cos θ', 'θ is'
+        //   · glued to a digit                → coefficient: '9½', '125^-⅓'
+        //   · glued to '^'/'_'                → a script tail: 'x^2', keep tight
+        const prev = parts[idx - 1];
+        const next = parts[idx + 1];
+        const scriptBody = /^[\^_]/.test(body);
+        const prevTight = prev !== undefined && /[^ \t]$/.test(prev);
+        const nextTight = next !== undefined && /^[^ \t]/.test(next);
+        const prevChar = (prev || '').slice(-1);
+        const nextChar = (next || '').charAt(0);
+        // In the source the gap sat next to the delimiter, so the prose part
+        // ends in ' ' / starts with ' '. Once glued, it ends in a letter or a
+        // digit. That distinction is all the signal needed: a trailing space
+        // means prose, a trailing letter or '_' means prose, a trailing digit
+        // means a coefficient ('9½', '125^-⅓').
+        const prevProse = prev !== undefined && prev.trim() !== '' &&
+          (!prevTight || /[A-Za-z_]$/.test(prevChar));
+        const nextProse = next !== undefined && next.trim() !== '' &&
+          (!nextTight || /[A-Za-z]$/.test(nextChar));
+        const padBefore = prevProse && !scriptBody;
+        const padAfter = nextProse && !scriptBody && !/^[.,;:!?%)\]]/.test(next);
+        return `${padBefore ? ' ' : ''}${html}${padAfter ? ' ' : ''}`;
       }
       // stray delimiters left over from odd source markup. A SINGLE pair of $
       // around a short word is the source's way of marking a quotation

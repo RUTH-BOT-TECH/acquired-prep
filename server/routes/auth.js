@@ -20,11 +20,28 @@ const router = express.Router();
 
 const PASSWORD_MIN = 6;
 
+/**
+ * A passport photograph arrives already cropped and shrunk by the browser
+ * (240px square, JPEG), so all the server has to refuse is anything that is
+ * not an image data URL or has grown past a sane size. `null` removes it.
+ */
+function normaliseAvatar(value) {
+  if (value === null || value === '') return null;
+  const raw = String(value);
+  if (!/^data:image\/(png|jpeg|jpe?g|webp);base64,[A-Za-z0-9+/=]+$/.test(raw)) {
+    throw new ApiError(400, 'the photograph must be an image');
+  }
+  // 240px JPEG is ~16 KB of base64; 48 KB leaves room without storing a dump.
+  if (raw.length > 48 * 1024) throw new ApiError(400, 'that photograph is too large — try a smaller picture');
+  return raw;
+}
+
 function publicUser(user, today = scoring.lagosDate(), email = null) {
   return {
     phone: user.phone,
     email: email || null,
     name: user.name,
+    avatar: user.avatar || null,
     score: Number(user.score || 0),
     streak: scoring.isStreakAlive(user, today) ? Number(user.streak || 0) : 0,
     subjects: user.subjects || [],
@@ -240,21 +257,37 @@ router.post(
   })
 );
 
-/** POST /auth/profile { name, email? } — update name + email */
+/** POST /auth/profile { name?, email?, avatar? } — update name, email, photo.
+ *
+ * Every field is optional so one control can be saved without resending the
+ * rest: the passport photograph is uploaded on its own from Settings, and the
+ * old contract that made `name` mandatory meant that call had to pretend to
+ * rename the student to change a picture.
+ */
 router.post(
   '/auth/profile',
   requireAuth,
   wrap(async (req, res) => {
     const body = req.body || {};
-    const name = cleanName(body.name);
-    if (!name) throw new ApiError(400, 'name is required');
+    const hasAvatar = Object.prototype.hasOwnProperty.call(body, 'avatar');
+    const avatar = hasAvatar ? normaliseAvatar(body.avatar) : undefined;
+
+    const typedName = typeof body.name === 'string' ? body.name.trim() : '';
+    const name = typedName ? cleanName(body.name) : (req.user.name || '');
+    if (!name && !typedName) throw new ApiError(400, 'name is required');
+
     const email = body.email ? String(body.email).trim().toLowerCase() : null;
     if (email && !auth.isEmail(email)) throw new ApiError(400, 'that email does not look valid');
 
     const store = await getStore();
     const phone = req.user.phone;
 
-    const updated = await store.saveUser({ ...req.user, name });
+    const next = { ...req.user, name };
+    if (hasAvatar) {
+      if (avatar === null) delete next.avatar;
+      else next.avatar = avatar;
+    }
+    const updated = await store.saveUser(next);
 
     const cred = await store.getCredential(phone);
     if (cred) {

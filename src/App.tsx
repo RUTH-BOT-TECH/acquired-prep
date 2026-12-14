@@ -21,6 +21,7 @@ import Learning, { LessonDetail } from "@/pages/Learning";
 import Exams from "@/pages/Exams";
 import News from "@/pages/News";
 import NovelPage, { NovelsIndex } from "@/pages/Novel";
+import OfflinePage from "@/pages/Offline";
 import { PrivacyPolicy, TermsOfService } from "@/pages/Legal";
 import Checkout from "@/pages/Checkout";
 
@@ -95,7 +96,7 @@ function Routes() {
   // /learn/<lesson-id> — a single lesson
   const lesson = matchPath("/learn/:id", route);
   if (lesson) return <LessonDetail id={decodeURIComponent(lesson.id)} />;
-  if (route === "/offline") return <Bank offline />;
+  if (route === "/offline") return <OfflinePage />;
 
   // /ctf/<subject> — subject CBT, and /ctf/all — mixed paper
   const ctf = matchPath("/ctf/:subject", route);

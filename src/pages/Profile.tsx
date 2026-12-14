@@ -17,6 +17,7 @@ import {
   User,
 } from "lucide-react";
 import { AppShell } from "@/components/layout/AppShell";
+import { PassportUploader } from "@/components/Passport";
 import { Button, Card, Field, Input, Modal, Pill, Switch, Tabs, Textarea, useToast } from "@/lib/ui";
 import { useTheme } from "@/hooks/useTheme";
 import { useAuth } from "@/lib/auth";
@@ -156,13 +157,21 @@ export default function Profile() {
                 aria-hidden="true"
               />
               <div className="relative">
-                <span className="num mx-auto grid h-16 w-16 place-items-center rounded-full bg-white text-[20px] font-semibold text-electric">
-                  {(user?.name || "?")
-                    .split(" ")
-                    .filter(Boolean)
-                    .slice(0, 2)
-                    .map((w) => w[0]!.toUpperCase())
-                    .join("")}
+                <span className="num mx-auto grid h-16 w-16 place-items-center overflow-hidden rounded-full bg-white text-[20px] font-semibold text-electric ring-2 ring-white/25">
+                  {user?.avatar ? (
+                    <img
+                      src={user.avatar}
+                      alt="Your passport photograph"
+                      className="h-full w-full object-cover"
+                    />
+                  ) : (
+                    (user?.name || "?")
+                      .split(" ")
+                      .filter(Boolean)
+                      .slice(0, 2)
+                      .map((w) => w[0]!.toUpperCase())
+                      .join("")
+                  )}
                 </span>
                 <p className="mt-3.5 text-[15.5px] font-semibold">{profile.name}</p>
                 <p className="num mt-1 text-[11.5px] text-white/55">{user?.phone ?? ""}</p>
@@ -215,6 +224,18 @@ export default function Profile() {
                   <h3 className="text-[15.5px] font-semibold tracking-[-0.015em]">
                     Profile information
                   </h3>
+                </div>
+
+                {/* The photograph sits above the typed fields because it is
+                    saved by itself: choosing one uploads and stores it right
+                    away, and the circle in the rail above updates on the spot.
+                    Folding it into "Save changes" would leave a student who
+                    only wanted a photo unable to finish. */}
+                <div className="mt-5 border-b border-line pb-5">
+                  <PassportUploader
+                    avatar={user?.avatar}
+                    onSaved={() => refresh()}
+                  />
                 </div>
 
                 <div className="mt-5 grid gap-5 sm:grid-cols-2">

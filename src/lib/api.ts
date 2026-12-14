@@ -76,6 +76,8 @@ export type ApiUser = {
   phone: string;
   email: string | null;
   name: string;
+  /** JAMB-style passport photo: a 240px square JPEG data URL, or null. */
+  avatar?: string | null;
   score: number;
   streak: number;
   subjects: string[];
@@ -174,7 +176,7 @@ export const auth = {
 
   logout: () => request<{ ok: boolean }>("/auth/logout", { method: "POST" }),
 
-  updateProfile: (body: { name?: string; email?: string }) =>
+  updateProfile: (body: { name?: string; email?: string; avatar?: string | null }) =>
     request<{ ok: boolean; user: ApiUser }>("/auth/profile", {
       method: "POST",
       body: JSON.stringify(body),

@@ -1037,7 +1037,7 @@ function requireReactDom_production_min() {
     var b = a.textContent;
     b === a._wrapperState.initialValue && "" !== b && null !== b && (a.value = b);
   }
-  function kb(a) {
+  function kb2(a) {
     switch (a) {
       case "svg":
         return "http://www.w3.org/2000/svg";
@@ -1048,7 +1048,7 @@ function requireReactDom_production_min() {
     }
   }
   function lb(a, b) {
-    return null == a || "http://www.w3.org/1999/xhtml" === a ? kb(b) : "http://www.w3.org/2000/svg" === a && "foreignObject" === b ? "http://www.w3.org/1999/xhtml" : a;
+    return null == a || "http://www.w3.org/1999/xhtml" === a ? kb2(b) : "http://www.w3.org/2000/svg" === a && "foreignObject" === b ? "http://www.w3.org/1999/xhtml" : a;
   }
   var mb, nb = (function(a) {
     return "undefined" !== typeof MSApp && MSApp.execUnsafeLocalFunction ? function(b, c, d, e) {
@@ -4603,7 +4603,7 @@ function requireReactDom_production_min() {
             null !== d && (b.flags |= 4);
           } else {
             g = 9 === e.nodeType ? e : e.ownerDocument;
-            "http://www.w3.org/1999/xhtml" === a && (a = kb(c));
+            "http://www.w3.org/1999/xhtml" === a && (a = kb2(c));
             "http://www.w3.org/1999/xhtml" === a ? "script" === c ? (a = g.createElement("div"), a.innerHTML = "<script><\/script>", a = a.removeChild(a.firstChild)) : "string" === typeof d.is ? a = g.createElement(c, { is: d.is }) : (a = g.createElement(c), "select" === c && (g = a, d.multiple ? g.multiple = true : d.size && (g.size = d.size))) : a = g.createElementNS(a, c);
             a[Of] = b;
             a[Pf] = d;
@@ -16864,7 +16864,7 @@ function createLucideIcon(iconDataOrName, iconNode = [], aliases = []) {
   }
   return Component;
 }
-const __iconData$1b = {
+const __iconData$1g = {
   name: "arrow-left",
   size: 24,
   node: [
@@ -16872,9 +16872,9 @@ const __iconData$1b = {
     ["path", { d: "M19 12H5", key: "x3x0zl" }]
   ]
 };
-__iconData$1b.node;
-const ArrowLeft = createLucideIcon(__iconData$1b);
-const __iconData$1a = {
+__iconData$1g.node;
+const ArrowLeft = createLucideIcon(__iconData$1g);
+const __iconData$1f = {
   name: "arrow-right",
   size: 24,
   node: [
@@ -16882,9 +16882,9 @@ const __iconData$1a = {
     ["path", { d: "m12 5 7 7-7 7", key: "xquz4c" }]
   ]
 };
-__iconData$1a.node;
-const ArrowRight = createLucideIcon(__iconData$1a);
-const __iconData$19 = {
+__iconData$1f.node;
+const ArrowRight = createLucideIcon(__iconData$1f);
+const __iconData$1e = {
   name: "arrow-up-right",
   size: 24,
   node: [
@@ -16892,9 +16892,9 @@ const __iconData$19 = {
     ["path", { d: "M7 17 17 7", key: "1vkiza" }]
   ]
 };
-__iconData$19.node;
-const ArrowUpRight = createLucideIcon(__iconData$19);
-const __iconData$18 = {
+__iconData$1e.node;
+const ArrowUpRight = createLucideIcon(__iconData$1e);
+const __iconData$1d = {
   name: "badge-check",
   size: 24,
   node: [
@@ -16909,9 +16909,9 @@ const __iconData$18 = {
   ],
   aliases: ["verified"]
 };
-__iconData$18.node;
-const BadgeCheck = createLucideIcon(__iconData$18);
-const __iconData$17 = {
+__iconData$1d.node;
+const BadgeCheck = createLucideIcon(__iconData$1d);
+const __iconData$1c = {
   name: "bell",
   size: 24,
   node: [
@@ -16925,9 +16925,9 @@ const __iconData$17 = {
     ]
   ]
 };
-__iconData$17.node;
-const Bell = createLucideIcon(__iconData$17);
-const __iconData$16 = {
+__iconData$1c.node;
+const Bell = createLucideIcon(__iconData$1c);
+const __iconData$1b = {
   name: "book-open-check",
   size: 24,
   node: [
@@ -16942,9 +16942,9 @@ const __iconData$16 = {
     ]
   ]
 };
-__iconData$16.node;
-const BookOpenCheck = createLucideIcon(__iconData$16);
-const __iconData$15 = {
+__iconData$1b.node;
+const BookOpenCheck = createLucideIcon(__iconData$1b);
+const __iconData$1a = {
   name: "book-open",
   size: 24,
   node: [
@@ -16958,9 +16958,9 @@ const __iconData$15 = {
     ]
   ]
 };
-__iconData$15.node;
-const BookOpen = createLucideIcon(__iconData$15);
-const __iconData$14 = {
+__iconData$1a.node;
+const BookOpen = createLucideIcon(__iconData$1a);
+const __iconData$19 = {
   name: "bookmark",
   size: 24,
   node: [
@@ -16973,9 +16973,9 @@ const __iconData$14 = {
     ]
   ]
 };
-__iconData$14.node;
-const Bookmark = createLucideIcon(__iconData$14);
-const __iconData$13 = {
+__iconData$19.node;
+const Bookmark = createLucideIcon(__iconData$19);
+const __iconData$18 = {
   name: "calculator",
   size: 24,
   node: [
@@ -16991,9 +16991,9 @@ const __iconData$13 = {
     ["path", { d: "M8 18h.01", key: "lrp35t" }]
   ]
 };
-__iconData$13.node;
-const Calculator = createLucideIcon(__iconData$13);
-const __iconData$12 = {
+__iconData$18.node;
+const Calculator = createLucideIcon(__iconData$18);
+const __iconData$17 = {
   name: "calendar-days",
   size: 24,
   node: [
@@ -17009,30 +17009,46 @@ const __iconData$12 = {
     ["path", { d: "M16 17h.01", key: "ql8jdd" }]
   ]
 };
-__iconData$12.node;
-const CalendarDays = createLucideIcon(__iconData$12);
-const __iconData$11 = {
+__iconData$17.node;
+const CalendarDays = createLucideIcon(__iconData$17);
+const __iconData$16 = {
+  name: "camera",
+  size: 24,
+  node: [
+    [
+      "path",
+      {
+        d: "M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z",
+        key: "18u6gg"
+      }
+    ],
+    ["circle", { cx: "12", cy: "13", r: "3", key: "1vg3eu" }]
+  ]
+};
+__iconData$16.node;
+const Camera = createLucideIcon(__iconData$16);
+const __iconData$15 = {
   name: "check",
   size: 24,
   node: [["path", { d: "M20 6 9 17l-5-5", key: "1gmf2c" }]]
 };
-__iconData$11.node;
-const Check = createLucideIcon(__iconData$11);
-const __iconData$10 = {
+__iconData$15.node;
+const Check = createLucideIcon(__iconData$15);
+const __iconData$14 = {
   name: "chevron-down",
   size: 24,
   node: [["path", { d: "m6 9 6 6 6-6", key: "qrunsl" }]]
 };
-__iconData$10.node;
-const ChevronDown = createLucideIcon(__iconData$10);
-const __iconData$$ = {
+__iconData$14.node;
+const ChevronDown = createLucideIcon(__iconData$14);
+const __iconData$13 = {
   name: "chevron-right",
   size: 24,
   node: [["path", { d: "m9 18 6-6-6-6", key: "mthhwq" }]]
 };
-__iconData$$.node;
-const ChevronRight = createLucideIcon(__iconData$$);
-const __iconData$_ = {
+__iconData$13.node;
+const ChevronRight = createLucideIcon(__iconData$13);
+const __iconData$12 = {
   name: "circle-check",
   size: 24,
   node: [
@@ -17041,9 +17057,9 @@ const __iconData$_ = {
   ],
   aliases: ["check-circle-2"]
 };
-__iconData$_.node;
-const CircleCheck = createLucideIcon(__iconData$_);
-const __iconData$Z = {
+__iconData$12.node;
+const CircleCheck = createLucideIcon(__iconData$12);
+const __iconData$11 = {
   name: "circle-question-mark",
   size: 24,
   node: [
@@ -17053,9 +17069,9 @@ const __iconData$Z = {
   ],
   aliases: ["help-circle", "circle-help"]
 };
-__iconData$Z.node;
-const CircleQuestionMark = createLucideIcon(__iconData$Z);
-const __iconData$Y = {
+__iconData$11.node;
+const CircleQuestionMark = createLucideIcon(__iconData$11);
+const __iconData$10 = {
   name: "clipboard-list",
   size: 24,
   node: [
@@ -17073,9 +17089,9 @@ const __iconData$Y = {
     ["path", { d: "M8 16h.01", key: "18s6g9" }]
   ]
 };
-__iconData$Y.node;
-const ClipboardList = createLucideIcon(__iconData$Y);
-const __iconData$X = {
+__iconData$10.node;
+const ClipboardList = createLucideIcon(__iconData$10);
+const __iconData$$ = {
   name: "clock",
   size: 24,
   node: [
@@ -17083,9 +17099,23 @@ const __iconData$X = {
     ["path", { d: "M12 6v6l4 2", key: "mmk7yg" }]
   ]
 };
-__iconData$X.node;
-const Clock = createLucideIcon(__iconData$X);
-const __iconData$W = {
+__iconData$$.node;
+const Clock = createLucideIcon(__iconData$$);
+const __iconData$_ = {
+  name: "cloud-off",
+  size: 24,
+  node: [
+    [
+      "path",
+      { d: "M10.94 5.274A7 7 0 0 1 15.71 10h1.79a4.5 4.5 0 0 1 4.222 6.057", key: "1uxyv8" }
+    ],
+    ["path", { d: "M18.796 18.81A4.5 4.5 0 0 1 17.5 19H9A7 7 0 0 1 5.79 5.78", key: "99tcn7" }],
+    ["path", { d: "m2 2 20 20", key: "1ooewy" }]
+  ]
+};
+__iconData$_.node;
+const CloudOff = createLucideIcon(__iconData$_);
+const __iconData$Z = {
   name: "crown",
   size: 24,
   node: [
@@ -17099,9 +17129,9 @@ const __iconData$W = {
     ["path", { d: "M5 21h14", key: "11awu3" }]
   ]
 };
-__iconData$W.node;
-const Crown = createLucideIcon(__iconData$W);
-const __iconData$V = {
+__iconData$Z.node;
+const Crown = createLucideIcon(__iconData$Z);
+const __iconData$Y = {
   name: "download",
   size: 24,
   node: [
@@ -17110,9 +17140,9 @@ const __iconData$V = {
     ["path", { d: "m7 10 5 5 5-5", key: "brsn70" }]
   ]
 };
-__iconData$V.node;
-const Download = createLucideIcon(__iconData$V);
-const __iconData$U = {
+__iconData$Y.node;
+const Download = createLucideIcon(__iconData$Y);
+const __iconData$X = {
   name: "external-link",
   size: 24,
   node: [
@@ -17121,9 +17151,9 @@ const __iconData$U = {
     ["path", { d: "M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6", key: "a6xqqp" }]
   ]
 };
-__iconData$U.node;
-const ExternalLink = createLucideIcon(__iconData$U);
-const __iconData$T = {
+__iconData$X.node;
+const ExternalLink = createLucideIcon(__iconData$X);
+const __iconData$W = {
   name: "eye-off",
   size: 24,
   node: [
@@ -17145,9 +17175,9 @@ const __iconData$T = {
     ["path", { d: "m2 2 20 20", key: "1ooewy" }]
   ]
 };
-__iconData$T.node;
-const EyeOff = createLucideIcon(__iconData$T);
-const __iconData$S = {
+__iconData$W.node;
+const EyeOff = createLucideIcon(__iconData$W);
+const __iconData$V = {
   name: "eye",
   size: 24,
   node: [
@@ -17161,9 +17191,9 @@ const __iconData$S = {
     ["circle", { cx: "12", cy: "12", r: "3", key: "1v7zrd" }]
   ]
 };
-__iconData$S.node;
-const Eye = createLucideIcon(__iconData$S);
-const __iconData$R = {
+__iconData$V.node;
+const Eye = createLucideIcon(__iconData$V);
+const __iconData$U = {
   name: "feather",
   size: 24,
   node: [
@@ -17178,9 +17208,9 @@ const __iconData$R = {
     ["path", { d: "M17.488 15H9", key: "16yirz" }]
   ]
 };
-__iconData$R.node;
-const Feather = createLucideIcon(__iconData$R);
-const __iconData$Q = {
+__iconData$U.node;
+const Feather = createLucideIcon(__iconData$U);
+const __iconData$T = {
   name: "file-text",
   size: 24,
   node: [
@@ -17197,9 +17227,9 @@ const __iconData$Q = {
     ["path", { d: "M16 17H8", key: "z1uh3a" }]
   ]
 };
-__iconData$Q.node;
-const FileText = createLucideIcon(__iconData$Q);
-const __iconData$P = {
+__iconData$T.node;
+const FileText = createLucideIcon(__iconData$T);
+const __iconData$S = {
   name: "flag",
   size: 24,
   node: [
@@ -17212,9 +17242,9 @@ const __iconData$P = {
     ]
   ]
 };
-__iconData$P.node;
-const Flag = createLucideIcon(__iconData$P);
-const __iconData$O = {
+__iconData$S.node;
+const Flag = createLucideIcon(__iconData$S);
+const __iconData$R = {
   name: "flame",
   size: 24,
   node: [
@@ -17227,9 +17257,9 @@ const __iconData$O = {
     ]
   ]
 };
-__iconData$O.node;
-const Flame = createLucideIcon(__iconData$O);
-const __iconData$N = {
+__iconData$R.node;
+const Flame = createLucideIcon(__iconData$R);
+const __iconData$Q = {
   name: "gauge",
   size: 24,
   node: [
@@ -17237,9 +17267,9 @@ const __iconData$N = {
     ["path", { d: "M3.34 19a10 10 0 1 1 17.32 0", key: "19p75a" }]
   ]
 };
-__iconData$N.node;
-const Gauge = createLucideIcon(__iconData$N);
-const __iconData$M = {
+__iconData$Q.node;
+const Gauge = createLucideIcon(__iconData$Q);
+const __iconData$P = {
   name: "gift",
   size: 24,
   node: [
@@ -17252,9 +17282,9 @@ const __iconData$M = {
     ["rect", { x: "3", y: "7", width: "18", height: "4", rx: "1", key: "1hberx" }]
   ]
 };
-__iconData$M.node;
-const Gift = createLucideIcon(__iconData$M);
-const __iconData$L = {
+__iconData$P.node;
+const Gift = createLucideIcon(__iconData$P);
+const __iconData$O = {
   name: "graduation-cap",
   size: 24,
   node: [
@@ -17269,9 +17299,9 @@ const __iconData$L = {
     ["path", { d: "M6 12.5V16a6 3 0 0 0 12 0v-3.5", key: "1r8lef" }]
   ]
 };
-__iconData$L.node;
-const GraduationCap = createLucideIcon(__iconData$L);
-const __iconData$K = {
+__iconData$O.node;
+const GraduationCap = createLucideIcon(__iconData$O);
+const __iconData$N = {
   name: "grid-3x3",
   size: 24,
   node: [
@@ -17283,9 +17313,9 @@ const __iconData$K = {
   ],
   aliases: ["grid", "grid-3-x-3"]
 };
-__iconData$K.node;
-const Grid3x3 = createLucideIcon(__iconData$K);
-const __iconData$J = {
+__iconData$N.node;
+const Grid3x3 = createLucideIcon(__iconData$N);
+const __iconData$M = {
   name: "grip-horizontal",
   size: 24,
   node: [
@@ -17297,9 +17327,22 @@ const __iconData$J = {
     ["circle", { cx: "5", cy: "15", r: "1", key: "5r1jwy" }]
   ]
 };
-__iconData$J.node;
-const GripHorizontal = createLucideIcon(__iconData$J);
-const __iconData$I = {
+__iconData$M.node;
+const GripHorizontal = createLucideIcon(__iconData$M);
+const __iconData$L = {
+  name: "hard-drive-download",
+  size: 24,
+  node: [
+    ["path", { d: "M10 18h.01", key: "h775k" }],
+    ["path", { d: "M12 2v8", key: "1q4o3n" }],
+    ["path", { d: "m15 7-3 3-3-3", key: "uh5z7t" }],
+    ["path", { d: "M6 18h.01", key: "uhywen" }],
+    ["rect", { x: "2", y: "14", width: "20", height: "8", rx: "2", key: "rlpjsu" }]
+  ]
+};
+__iconData$L.node;
+const HardDriveDownload = createLucideIcon(__iconData$L);
+const __iconData$K = {
   name: "hash",
   size: 24,
   node: [
@@ -17309,9 +17352,9 @@ const __iconData$I = {
     ["line", { x1: "16", x2: "14", y1: "3", y2: "21", key: "weycgp" }]
   ]
 };
-__iconData$I.node;
-const Hash = createLucideIcon(__iconData$I);
-const __iconData$H = {
+__iconData$K.node;
+const Hash = createLucideIcon(__iconData$K);
+const __iconData$J = {
   name: "info",
   size: 24,
   node: [
@@ -17320,9 +17363,9 @@ const __iconData$H = {
     ["path", { d: "M12 8h.01", key: "e9boi3" }]
   ]
 };
-__iconData$H.node;
-const Info = createLucideIcon(__iconData$H);
-const __iconData$G = {
+__iconData$J.node;
+const Info = createLucideIcon(__iconData$J);
+const __iconData$I = {
   name: "layers",
   size: 24,
   node: [
@@ -17350,9 +17393,9 @@ const __iconData$G = {
   ],
   aliases: ["layers-3"]
 };
-__iconData$G.node;
-const Layers = createLucideIcon(__iconData$G);
-const __iconData$F = {
+__iconData$I.node;
+const Layers = createLucideIcon(__iconData$I);
+const __iconData$H = {
   name: "library-big",
   size: 24,
   node: [
@@ -17367,9 +17410,9 @@ const __iconData$F = {
     ]
   ]
 };
-__iconData$F.node;
-const LibraryBig = createLucideIcon(__iconData$F);
-const __iconData$E = {
+__iconData$H.node;
+const LibraryBig = createLucideIcon(__iconData$H);
+const __iconData$G = {
   name: "list-checks",
   size: 24,
   node: [
@@ -17380,17 +17423,17 @@ const __iconData$E = {
     ["path", { d: "m3 7 2 2 4-4", key: "1obspn" }]
   ]
 };
-__iconData$E.node;
-const ListChecks = createLucideIcon(__iconData$E);
-const __iconData$D = {
+__iconData$G.node;
+const ListChecks = createLucideIcon(__iconData$G);
+const __iconData$F = {
   name: "loader-circle",
   size: 24,
   node: [["path", { d: "M21 12a9 9 0 1 1-6.219-8.56", key: "13zald" }]],
   aliases: ["loader-2"]
 };
-__iconData$D.node;
-const LoaderCircle = createLucideIcon(__iconData$D);
-const __iconData$C = {
+__iconData$F.node;
+const LoaderCircle = createLucideIcon(__iconData$F);
+const __iconData$E = {
   name: "lock",
   size: 24,
   node: [
@@ -17398,9 +17441,9 @@ const __iconData$C = {
     ["path", { d: "M7 11V7a5 5 0 0 1 10 0v4", key: "fwvmzm" }]
   ]
 };
-__iconData$C.node;
-const Lock = createLucideIcon(__iconData$C);
-const __iconData$B = {
+__iconData$E.node;
+const Lock = createLucideIcon(__iconData$E);
+const __iconData$D = {
   name: "log-out",
   size: 24,
   node: [
@@ -17409,9 +17452,9 @@ const __iconData$B = {
     ["path", { d: "M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4", key: "1uf3rs" }]
   ]
 };
-__iconData$B.node;
-const LogOut = createLucideIcon(__iconData$B);
-const __iconData$A = {
+__iconData$D.node;
+const LogOut = createLucideIcon(__iconData$D);
+const __iconData$C = {
   name: "mail",
   size: 24,
   node: [
@@ -17419,9 +17462,9 @@ const __iconData$A = {
     ["rect", { x: "2", y: "4", width: "20", height: "16", rx: "2", key: "izxlao" }]
   ]
 };
-__iconData$A.node;
-const Mail = createLucideIcon(__iconData$A);
-const __iconData$z = {
+__iconData$C.node;
+const Mail = createLucideIcon(__iconData$C);
+const __iconData$B = {
   name: "map-pin",
   size: 24,
   node: [
@@ -17435,9 +17478,9 @@ const __iconData$z = {
     ["circle", { cx: "12", cy: "10", r: "3", key: "ilqhr7" }]
   ]
 };
-__iconData$z.node;
-const MapPin = createLucideIcon(__iconData$z);
-const __iconData$y = {
+__iconData$B.node;
+const MapPin = createLucideIcon(__iconData$B);
+const __iconData$A = {
   name: "medal",
   size: 24,
   node: [
@@ -17455,9 +17498,9 @@ const __iconData$y = {
     ["path", { d: "M12 18v-2h-.5", key: "fawc4q" }]
   ]
 };
-__iconData$y.node;
-const Medal = createLucideIcon(__iconData$y);
-const __iconData$x = {
+__iconData$A.node;
+const Medal = createLucideIcon(__iconData$A);
+const __iconData$z = {
   name: "menu",
   size: 24,
   node: [
@@ -17466,9 +17509,9 @@ const __iconData$x = {
     ["path", { d: "M4 19h16", key: "1djgab" }]
   ]
 };
-__iconData$x.node;
-const Menu = createLucideIcon(__iconData$x);
-const __iconData$w = {
+__iconData$z.node;
+const Menu = createLucideIcon(__iconData$z);
+const __iconData$y = {
   name: "monitor-play",
   size: 24,
   node: [
@@ -17484,9 +17527,9 @@ const __iconData$w = {
     ["rect", { x: "2", y: "3", width: "20", height: "14", rx: "2", key: "x3v2xh" }]
   ]
 };
-__iconData$w.node;
-const MonitorPlay = createLucideIcon(__iconData$w);
-const __iconData$v = {
+__iconData$y.node;
+const MonitorPlay = createLucideIcon(__iconData$y);
+const __iconData$x = {
   name: "monitor",
   size: 24,
   node: [
@@ -17495,9 +17538,9 @@ const __iconData$v = {
     ["line", { x1: "12", x2: "12", y1: "17", y2: "21", key: "vw1qmm" }]
   ]
 };
-__iconData$v.node;
-const Monitor = createLucideIcon(__iconData$v);
-const __iconData$u = {
+__iconData$x.node;
+const Monitor = createLucideIcon(__iconData$x);
+const __iconData$w = {
   name: "moon",
   size: 24,
   node: [
@@ -17510,9 +17553,9 @@ const __iconData$u = {
     ]
   ]
 };
-__iconData$u.node;
-const Moon = createLucideIcon(__iconData$u);
-const __iconData$t = {
+__iconData$w.node;
+const Moon = createLucideIcon(__iconData$w);
+const __iconData$v = {
   name: "newspaper",
   size: 24,
   node: [
@@ -17528,9 +17571,9 @@ const __iconData$t = {
     ["rect", { width: "8", height: "4", x: "10", y: "6", rx: "1", key: "aywv1n" }]
   ]
 };
-__iconData$t.node;
-const Newspaper = createLucideIcon(__iconData$t);
-const __iconData$s = {
+__iconData$v.node;
+const Newspaper = createLucideIcon(__iconData$v);
+const __iconData$u = {
   name: "palette",
   size: 24,
   node: [
@@ -17547,9 +17590,9 @@ const __iconData$s = {
     ["circle", { cx: "8.5", cy: "7.5", r: ".5", fill: "currentColor", key: "fotxhn" }]
   ]
 };
-__iconData$s.node;
-const Palette = createLucideIcon(__iconData$s);
-const __iconData$r = {
+__iconData$u.node;
+const Palette = createLucideIcon(__iconData$u);
+const __iconData$t = {
   name: "pause",
   size: 24,
   node: [
@@ -17557,9 +17600,9 @@ const __iconData$r = {
     ["rect", { x: "5", y: "3", width: "5", height: "18", rx: "1", key: "1wsw3u" }]
   ]
 };
-__iconData$r.node;
-const Pause = createLucideIcon(__iconData$r);
-const __iconData$q = {
+__iconData$t.node;
+const Pause = createLucideIcon(__iconData$t);
+const __iconData$s = {
   name: "phone",
   size: 24,
   node: [
@@ -17572,9 +17615,9 @@ const __iconData$q = {
     ]
   ]
 };
-__iconData$q.node;
-const Phone = createLucideIcon(__iconData$q);
-const __iconData$p = {
+__iconData$s.node;
+const Phone = createLucideIcon(__iconData$s);
+const __iconData$r = {
   name: "play",
   size: 24,
   node: [
@@ -17587,9 +17630,9 @@ const __iconData$p = {
     ]
   ]
 };
-__iconData$p.node;
-const Play = createLucideIcon(__iconData$p);
-const __iconData$o = {
+__iconData$r.node;
+const Play = createLucideIcon(__iconData$r);
+const __iconData$q = {
   name: "refresh-cw",
   size: 24,
   node: [
@@ -17599,9 +17642,9 @@ const __iconData$o = {
     ["path", { d: "M8 16H3v5", key: "1cv678" }]
   ]
 };
-__iconData$o.node;
-const RefreshCw = createLucideIcon(__iconData$o);
-const __iconData$n = {
+__iconData$q.node;
+const RefreshCw = createLucideIcon(__iconData$q);
+const __iconData$p = {
   name: "rotate-ccw",
   size: 24,
   node: [
@@ -17609,9 +17652,9 @@ const __iconData$n = {
     ["path", { d: "M3 3v5h5", key: "1xhq8a" }]
   ]
 };
-__iconData$n.node;
-const RotateCcw = createLucideIcon(__iconData$n);
-const __iconData$m = {
+__iconData$p.node;
+const RotateCcw = createLucideIcon(__iconData$p);
+const __iconData$o = {
   name: "save",
   size: 24,
   node: [
@@ -17626,9 +17669,9 @@ const __iconData$m = {
     ["path", { d: "M7 3v4a1 1 0 0 0 1 1h7", key: "t51u73" }]
   ]
 };
-__iconData$m.node;
-const Save = createLucideIcon(__iconData$m);
-const __iconData$l = {
+__iconData$o.node;
+const Save = createLucideIcon(__iconData$o);
+const __iconData$n = {
   name: "search",
   size: 24,
   node: [
@@ -17636,9 +17679,9 @@ const __iconData$l = {
     ["circle", { cx: "11", cy: "11", r: "8", key: "4ej97u" }]
   ]
 };
-__iconData$l.node;
-const Search = createLucideIcon(__iconData$l);
-const __iconData$k = {
+__iconData$n.node;
+const Search = createLucideIcon(__iconData$n);
+const __iconData$m = {
   name: "send",
   size: 24,
   node: [
@@ -17652,9 +17695,9 @@ const __iconData$k = {
     ["path", { d: "M20.7 3.3 9.34 14.66", key: "zlf921" }]
   ]
 };
-__iconData$k.node;
-const Send = createLucideIcon(__iconData$k);
-const __iconData$j = {
+__iconData$m.node;
+const Send = createLucideIcon(__iconData$m);
+const __iconData$l = {
   name: "settings",
   size: 24,
   node: [
@@ -17668,9 +17711,9 @@ const __iconData$j = {
     ["circle", { cx: "12", cy: "12", r: "3", key: "1v7zrd" }]
   ]
 };
-__iconData$j.node;
-const Settings = createLucideIcon(__iconData$j);
-const __iconData$i = {
+__iconData$l.node;
+const Settings = createLucideIcon(__iconData$l);
+const __iconData$k = {
   name: "shield-check",
   size: 24,
   node: [
@@ -17684,9 +17727,9 @@ const __iconData$i = {
     ["path", { d: "m9 12 2 2 4-4", key: "dzmm74" }]
   ]
 };
-__iconData$i.node;
-const ShieldCheck = createLucideIcon(__iconData$i);
-const __iconData$h = {
+__iconData$k.node;
+const ShieldCheck = createLucideIcon(__iconData$k);
+const __iconData$j = {
   name: "skip-back",
   size: 24,
   node: [
@@ -17700,9 +17743,9 @@ const __iconData$h = {
     ["path", { d: "M3 20V4", key: "1ptbpl" }]
   ]
 };
-__iconData$h.node;
-const SkipBack = createLucideIcon(__iconData$h);
-const __iconData$g = {
+__iconData$j.node;
+const SkipBack = createLucideIcon(__iconData$j);
+const __iconData$i = {
   name: "skip-forward",
   size: 24,
   node: [
@@ -17716,9 +17759,9 @@ const __iconData$g = {
     ]
   ]
 };
-__iconData$g.node;
-const SkipForward = createLucideIcon(__iconData$g);
-const __iconData$f = {
+__iconData$i.node;
+const SkipForward = createLucideIcon(__iconData$i);
+const __iconData$h = {
   name: "sparkles",
   size: 24,
   node: [
@@ -17735,9 +17778,9 @@ const __iconData$f = {
   ],
   aliases: ["stars"]
 };
-__iconData$f.node;
-const Sparkles = createLucideIcon(__iconData$f);
-const __iconData$e = {
+__iconData$h.node;
+const Sparkles = createLucideIcon(__iconData$h);
+const __iconData$g = {
   name: "sun",
   size: 24,
   node: [
@@ -17752,9 +17795,9 @@ const __iconData$e = {
     ["path", { d: "m19.07 4.93-1.41 1.41", key: "1shlcs" }]
   ]
 };
-__iconData$e.node;
-const Sun = createLucideIcon(__iconData$e);
-const __iconData$d = {
+__iconData$g.node;
+const Sun = createLucideIcon(__iconData$g);
+const __iconData$f = {
   name: "target",
   size: 24,
   node: [
@@ -17763,9 +17806,9 @@ const __iconData$d = {
     ["circle", { cx: "12", cy: "12", r: "2", key: "1c9p78" }]
   ]
 };
-__iconData$d.node;
-const Target = createLucideIcon(__iconData$d);
-const __iconData$c = {
+__iconData$f.node;
+const Target = createLucideIcon(__iconData$f);
+const __iconData$e = {
   name: "ticket",
   size: 24,
   node: [
@@ -17781,9 +17824,9 @@ const __iconData$c = {
     ["path", { d: "M13 11v2", key: "1wjjxi" }]
   ]
 };
-__iconData$c.node;
-const Ticket = createLucideIcon(__iconData$c);
-const __iconData$b = {
+__iconData$e.node;
+const Ticket = createLucideIcon(__iconData$e);
+const __iconData$d = {
   name: "timer",
   size: 24,
   node: [
@@ -17792,9 +17835,9 @@ const __iconData$b = {
     ["circle", { cx: "12", cy: "14", r: "8", key: "1e1u0o" }]
   ]
 };
-__iconData$b.node;
-const Timer = createLucideIcon(__iconData$b);
-const __iconData$a = {
+__iconData$d.node;
+const Timer = createLucideIcon(__iconData$d);
+const __iconData$c = {
   name: "trash",
   size: 24,
   node: [
@@ -17806,9 +17849,9 @@ const __iconData$a = {
   ],
   aliases: ["trash-2"]
 };
-__iconData$a.node;
-const Trash = createLucideIcon(__iconData$a);
-const __iconData$9 = {
+__iconData$c.node;
+const Trash = createLucideIcon(__iconData$c);
+const __iconData$b = {
   name: "trending-down",
   size: 24,
   node: [
@@ -17816,9 +17859,9 @@ const __iconData$9 = {
     ["path", { d: "m22 17-8.5-8.5-5 5L2 7", key: "x473p" }]
   ]
 };
-__iconData$9.node;
-const TrendingDown = createLucideIcon(__iconData$9);
-const __iconData$8 = {
+__iconData$b.node;
+const TrendingDown = createLucideIcon(__iconData$b);
+const __iconData$a = {
   name: "trending-up",
   size: 24,
   node: [
@@ -17826,9 +17869,9 @@ const __iconData$8 = {
     ["path", { d: "m22 7-8.5 8.5-5-5L2 17", key: "1t1m79" }]
   ]
 };
-__iconData$8.node;
-const TrendingUp = createLucideIcon(__iconData$8);
-const __iconData$7 = {
+__iconData$a.node;
+const TrendingUp = createLucideIcon(__iconData$a);
+const __iconData$9 = {
   name: "triangle-exclamation-point",
   size: 24,
   node: [
@@ -17844,9 +17887,9 @@ const __iconData$7 = {
   ],
   aliases: ["alert-triangle", "triangle-alert"]
 };
-__iconData$7.node;
-const TriangleExclamationPoint = createLucideIcon(__iconData$7);
-const __iconData$6 = {
+__iconData$9.node;
+const TriangleExclamationPoint = createLucideIcon(__iconData$9);
+const __iconData$8 = {
   name: "trophy",
   size: 24,
   node: [
@@ -17858,9 +17901,20 @@ const __iconData$6 = {
     ["path", { d: "M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3", key: "i0yafy" }]
   ]
 };
-__iconData$6.node;
-const Trophy = createLucideIcon(__iconData$6);
-const __iconData$5 = {
+__iconData$8.node;
+const Trophy = createLucideIcon(__iconData$8);
+const __iconData$7 = {
+  name: "user-round",
+  size: 24,
+  node: [
+    ["circle", { cx: "12", cy: "8", r: "5", key: "1hypcn" }],
+    ["path", { d: "M20 21a8 8 0 0 0-16 0", key: "rfgkzh" }]
+  ],
+  aliases: ["user-2"]
+};
+__iconData$7.node;
+const UserRound = createLucideIcon(__iconData$7);
+const __iconData$6 = {
   name: "user",
   size: 24,
   node: [
@@ -17868,9 +17922,9 @@ const __iconData$5 = {
     ["circle", { cx: "12", cy: "7", r: "4", key: "17ys0d" }]
   ]
 };
-__iconData$5.node;
-const User = createLucideIcon(__iconData$5);
-const __iconData$4 = {
+__iconData$6.node;
+const User = createLucideIcon(__iconData$6);
+const __iconData$5 = {
   name: "users",
   size: 24,
   node: [
@@ -17880,9 +17934,9 @@ const __iconData$4 = {
     ["circle", { cx: "9", cy: "7", r: "4", key: "nufk8" }]
   ]
 };
-__iconData$4.node;
-const Users = createLucideIcon(__iconData$4);
-const __iconData$3 = {
+__iconData$5.node;
+const Users = createLucideIcon(__iconData$5);
+const __iconData$4 = {
   name: "volume-2",
   size: 24,
   node: [
@@ -17897,9 +17951,9 @@ const __iconData$3 = {
     ["path", { d: "M19.364 18.364a9 9 0 0 0 0-12.728", key: "ijwkga" }]
   ]
 };
-__iconData$3.node;
-const Volume2 = createLucideIcon(__iconData$3);
-const __iconData$2 = {
+__iconData$4.node;
+const Volume2 = createLucideIcon(__iconData$4);
+const __iconData$3 = {
   name: "wallet",
   size: 24,
   node: [
@@ -17913,8 +17967,23 @@ const __iconData$2 = {
     ["path", { d: "M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4", key: "xoc0q4" }]
   ]
 };
+__iconData$3.node;
+const Wallet = createLucideIcon(__iconData$3);
+const __iconData$2 = {
+  name: "wifi-off",
+  size: 24,
+  node: [
+    ["path", { d: "M12 20h.01", key: "zekei9" }],
+    ["path", { d: "M8.5 16.429a5 5 0 0 1 7 0", key: "1bycff" }],
+    ["path", { d: "M5 12.859a10 10 0 0 1 5.17-2.69", key: "1dl1wf" }],
+    ["path", { d: "M19 12.859a10 10 0 0 0-2.007-1.523", key: "4k23kn" }],
+    ["path", { d: "M2 8.82a15 15 0 0 1 4.177-2.643", key: "1grhjp" }],
+    ["path", { d: "M22 8.82a15 15 0 0 0-11.288-3.764", key: "z3jwby" }],
+    ["path", { d: "m2 2 20 20", key: "1ooewy" }]
+  ]
+};
 __iconData$2.node;
-const Wallet = createLucideIcon(__iconData$2);
+const WifiOff = createLucideIcon(__iconData$2);
 const __iconData$1 = {
   name: "x",
   size: 24,
@@ -24795,6 +24864,154 @@ function Results() {
     }
   );
 }
+const MAX_STORED = 240;
+const ACCEPT = "image/png,image/jpeg,image/webp";
+async function toPassport(file) {
+  if (!file.type.startsWith("image/")) throw new Error("Choose a picture file (JPG or PNG).");
+  if (file.size > 12 * 1024 * 1024) throw new Error("That picture is too large — pick one under 12 MB.");
+  const bitmap = await createImageBitmap(file);
+  const side = Math.min(bitmap.width, bitmap.height);
+  const sx = (bitmap.width - side) / 2;
+  const sy = (bitmap.height - side) / 2;
+  const canvas = document.createElement("canvas");
+  canvas.width = MAX_STORED;
+  canvas.height = MAX_STORED;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) throw new Error("This browser cannot process the picture.");
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(0, 0, MAX_STORED, MAX_STORED);
+  ctx.drawImage(bitmap, sx, sy, side, side, 0, 0, MAX_STORED, MAX_STORED);
+  bitmap.close?.();
+  const url = canvas.toDataURL("image/jpeg", 0.82);
+  if (url.length > 4e4) throw new Error("That picture could not be shrunk enough — try another.");
+  return url;
+}
+function PassportCard({
+  name,
+  phone,
+  avatar,
+  compact = false,
+  className
+}) {
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs(
+    "div",
+    {
+      className: cn(
+        "flex items-center gap-2.5 rounded-[7px] border border-line bg-surface-2 p-1.5",
+        className
+      ),
+      title: name ? `${name}${phone ? ` · ${phone}` : ""}` : "Candidate",
+      children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "relative grid h-11 w-9 shrink-0 place-items-center overflow-hidden rounded-[3px] border border-line-strong bg-white", children: avatar ? /* @__PURE__ */ jsxRuntimeExports.jsx("img", { src: avatar, alt: name ? `${name} — passport photograph` : "Passport photograph", className: "h-full w-full object-cover" }) : /* @__PURE__ */ jsxRuntimeExports.jsx(UserRound, { className: "h-4 w-4 text-muted-warm", "aria-hidden": "true" }) }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: cn("min-w-0", compact && "hidden sm:block"), children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "block max-w-[150px] truncate text-[12px] font-semibold leading-tight", children: name || "Candidate" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "num block text-[10px] leading-tight text-muted", children: phone || "No reg. number" })
+        ] })
+      ]
+    }
+  );
+}
+function PassportUploader({
+  avatar,
+  onSaved
+}) {
+  const input = reactExports.useRef(null);
+  const [busy, setBusy] = reactExports.useState(false);
+  const [preview, setPreview] = reactExports.useState(avatar ?? null);
+  const toast = useToast();
+  reactExports.useEffect(() => setPreview(avatar ?? null), [avatar]);
+  const save = async (next) => {
+    setBusy(true);
+    const before = preview;
+    setPreview(next);
+    try {
+      await auth.updateProfile({ avatar: next });
+      await onSaved(next);
+      toast(next ? "Passport photograph saved." : "Photograph removed.", "success");
+    } catch (err) {
+      setPreview(before);
+      toast(err.message || "Could not save the photograph.", "error");
+    } finally {
+      setBusy(false);
+    }
+  };
+  const pick = async (file) => {
+    if (!file) return;
+    setBusy(true);
+    try {
+      const url = await toPassport(file);
+      await save(url);
+    } catch (err) {
+      toast(err.message || "That picture did not work.", "error");
+      setBusy(false);
+    }
+  };
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex flex-col gap-4 sm:flex-row sm:items-center", children: [
+    /* @__PURE__ */ jsxRuntimeExports.jsxs(
+      "button",
+      {
+        type: "button",
+        onClick: () => input.current?.click(),
+        disabled: busy,
+        className: cn(
+          "group relative grid h-[92px] w-[76px] shrink-0 place-items-center overflow-hidden rounded-[5px] border-2 border-dashed border-line-strong bg-surface-2 transition-colors",
+          !busy && "hover:border-electric hover:bg-electric/[0.04]"
+        ),
+        "aria-label": preview ? "Replace passport photograph" : "Add passport photograph",
+        children: [
+          preview ? /* @__PURE__ */ jsxRuntimeExports.jsx("img", { src: preview, alt: "Your passport photograph", className: "h-full w-full object-cover" }) : /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "flex flex-col items-center gap-1 text-muted", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx(UserRound, { className: "h-6 w-6", "aria-hidden": "true" }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-[9.5px] font-medium uppercase tracking-wide", children: "No photo" })
+          ] }),
+          busy && /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "absolute inset-0 grid place-items-center bg-black/45", children: /* @__PURE__ */ jsxRuntimeExports.jsx(LoaderCircle, { className: "h-5 w-5 animate-spin text-white" }) }),
+          !busy && preview && /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "absolute inset-0 grid place-items-center bg-black/45 opacity-0 transition-opacity group-hover:opacity-100", children: /* @__PURE__ */ jsxRuntimeExports.jsx(Camera, { className: "h-5 w-5 text-white", "aria-hidden": "true" }) })
+        ]
+      }
+    ),
+    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "min-w-0", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-[13.5px] font-semibold", children: "Passport photograph" }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-1 max-w-[380px] text-[12px] leading-relaxed text-muted", children: "Shows beside your name on every mock paper, the way JAMB's exam screen shows it. A clear, front-facing picture of your face is what you want here — it is cropped square and kept small." }),
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-2.5 flex flex-wrap items-center gap-2", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx(
+          "button",
+          {
+            type: "button",
+            onClick: () => input.current?.click(),
+            disabled: busy,
+            className: "rounded-[6px] border border-line-strong bg-surface px-3 py-1.5 text-[12px] font-medium transition-colors hover:border-electric hover:text-electric disabled:opacity-50",
+            children: preview ? "Replace photo" : "Upload photo"
+          }
+        ),
+        preview && /* @__PURE__ */ jsxRuntimeExports.jsxs(
+          "button",
+          {
+            type: "button",
+            onClick: () => save(null),
+            disabled: busy,
+            className: "inline-flex items-center gap-1.5 rounded-[6px] px-2.5 py-1.5 text-[12px] font-medium text-muted transition-colors hover:text-wrong disabled:opacity-50",
+            children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx(Trash, { className: "h-3.5 w-3.5" }),
+              " Remove"
+            ]
+          }
+        )
+      ] })
+    ] }),
+    /* @__PURE__ */ jsxRuntimeExports.jsx(
+      "input",
+      {
+        ref: input,
+        type: "file",
+        accept: ACCEPT,
+        className: "hidden",
+        onChange: (e) => {
+          void pick(e.target.files?.[0]);
+          e.target.value = "";
+        }
+      }
+    )
+  ] });
+}
 const EMPTY_PROFILE = { name: "", email: "", phone: "", school: "", bio: "" };
 function Profile() {
   const toast = useToast();
@@ -24912,7 +25129,14 @@ function Profile() {
                 }
               ),
               /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "relative", children: [
-                /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "num mx-auto grid h-16 w-16 place-items-center rounded-full bg-white text-[20px] font-semibold text-electric", children: (user?.name || "?").split(" ").filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join("") }),
+                /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "num mx-auto grid h-16 w-16 place-items-center overflow-hidden rounded-full bg-white text-[20px] font-semibold text-electric ring-2 ring-white/25", children: user?.avatar ? /* @__PURE__ */ jsxRuntimeExports.jsx(
+                  "img",
+                  {
+                    src: user.avatar,
+                    alt: "Your passport photograph",
+                    className: "h-full w-full object-cover"
+                  }
+                ) : (user?.name || "?").split(" ").filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join("") }),
                 /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-3.5 text-[15.5px] font-semibold", children: profile.name }),
                 /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "num mt-1 text-[11.5px] text-white/55", children: user?.phone ?? "" }),
                 /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-3.5 flex justify-center", children: /* @__PURE__ */ jsxRuntimeExports.jsx(Pill, { tone: "onband", children: user?.premium ? "Premium" : "Free plan" }) })
@@ -24950,6 +25174,13 @@ function Profile() {
                       /* @__PURE__ */ jsxRuntimeExports.jsx(User, { className: "h-4 w-4 text-electric" }),
                       /* @__PURE__ */ jsxRuntimeExports.jsx("h3", { className: "text-[15.5px] font-semibold tracking-[-0.015em]", children: "Profile information" })
                     ] }),
+                    /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-5 border-b border-line pb-5", children: /* @__PURE__ */ jsxRuntimeExports.jsx(
+                      PassportUploader,
+                      {
+                        avatar: user?.avatar,
+                        onSaved: () => refresh()
+                      }
+                    ) }),
                     /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-5 grid gap-5 sm:grid-cols-2", children: [
                       /* @__PURE__ */ jsxRuntimeExports.jsx(Field, { label: "Full name", htmlFor: "p-name", error: errors.name, children: /* @__PURE__ */ jsxRuntimeExports.jsx(
                         Input,
@@ -25602,10 +25833,17 @@ const MathRender = /* @__PURE__ */ (() => {
           while (s[k] === " ") k++;
           second = readGroup(s, k);
         }
-        const open = /([_^])\{\s*$/.exec(pendingText);
+        const open = /([_^])\{([^{}]*)$/.exec(pendingText);
         const script = open ? open[1] === "^" ? "sup" : "sub" : null;
-        tokens.push({ type: "op", cmd, index: extra, args: [first.content, second ? second.content : null], script });
+        const prefix = open ? open[2] : null;
+        if (open) {
+          const last = tokens[tokens.length - 1];
+          last.raw = last.raw.slice(0, open.index);
+          if (!last.raw) tokens.pop();
+        }
+        tokens.push({ type: "op", cmd, index: extra, args: [first.content, second ? second.content : null], script, prefix });
         i = second ? second.next : first.next;
+        if (open && s[i] === "}") i++;
         continue;
       }
       buf += s[i];
@@ -25834,6 +26072,10 @@ const MathRender = /* @__PURE__ */ (() => {
     t = t.replace(/\\sqrt\s*(\\sum)/g, "\\sqrt{$1}");
     t = t.split(/(\\begin\{(?:b|p|v)?matrix\}[\s\S]*?\\end\{(?:b|p|v)?matrix\})/g).map((chunk, i2) => i2 % 2 === 1 ? chunk : chunk.replace(/(\d)\\(\d)/g, "$1/$2")).join("");
     t = t.replace(/\/x([23])\b/g, "/x^{$1}");
+    t = t.replace(/(\d)\s*o(?![\p{L}\p{N}'’])/gu, "$1°");
+    t = t.replace(/\b(cos|sin|tan|cot|sec|cosec|log)(?=\d)/g, "$1 ");
+    t = t.replace(/(\d)\s*o(?=\s*(?:cos|sin|tan|cot|sec|cosec|log))/g, "$1° ");
+    t = t.replace(/(\d\s*[)])o(?![\p{L}'])/gu, "$1°");
     return t;
   }
   function texToHtml2(tex) {
@@ -25866,6 +26108,12 @@ const MathRender = /* @__PURE__ */ (() => {
           html += scriptWord === "sup" ? `<sup>${out[i]}</sup>` : `<sub>${out[i]}</sub>`;
           continue;
         }
+      }
+      const selfPrefix = tokens[i] && tokens[i].script && tokens[i].prefix;
+      if (selfPrefix) {
+        const body = `${textToHtml(tokens[i].prefix)}${piece}`;
+        html += tokens[i].script === "sup" ? `<sup>${body}</sup>` : `<sub>${body}</sub>`;
+        continue;
       }
       if (isMarkup) {
         const sup = /\^\s*$/.test(piece);
@@ -25934,6 +26182,13 @@ const MathRender = /* @__PURE__ */ (() => {
       return `${stash.length - 1}`;
     };
     const mk = (inner) => /\\/.test(inner) ? texToHtml2(inner) : esc(symbolise(inner));
+    if (s.includes("$$")) {
+      s = s.split(/(\$\$[\s\S]*?\$\$)/g).map((part) => {
+        if (!(part.startsWith("$$") && part.endsWith("$$"))) return part;
+        const body = part.slice(2, -2);
+        return looksLikeTex(body) ? keep(texToHtml2(tidyTex(body))) : esc(symbolise(body));
+      }).join("");
+    }
     s = s.replace(
       /\\frac\{([^{}]*)\}\{((?:[^{}]|\{[^{}]*\})*)\}/g,
       (_, a, b) => keep(`<span class="frac"><span class="frac-num">${texToHtml2(a)}</span><span class="frac-den">${texToHtml2(b)}</span></span>`)
@@ -25967,7 +26222,7 @@ const MathRender = /* @__PURE__ */ (() => {
     s = s.replace(/\n/g, "<br>");
     return s;
   }
-  const looksLikeTex = (body) => /\\[a-zA-Z]+|[\^_{}]/.test(body);
+  const looksLikeTex = (body) => /\\[a-zA-Z]+|[\^_{}$]/.test(body);
   const tidyTex = (body) => {
     const MATRIX = /(\\begin\{(?:b|p|v)?matrix\}[\s\S]*?\\end\{(?:b|p|v)?matrix\})/g;
     return String(body).split(MATRIX).map(
@@ -25978,10 +26233,22 @@ const MathRender = /* @__PURE__ */ (() => {
     if (!text) return "";
     let src = String(text).replace(/\r\n?/g, "\n").replace(/\^(\s*)\$\$([\s\S]*?)\$\$/g, (m, sp, body) => `^{${body}}`).replace(/_\$\$([\s\S]*?)\$\$/g, (m, body) => `_{${body}}`).replace(/\$\$_([\w.]+)\$\$/g, (m, body) => `_{${body}}`);
     const parts = src.split(/(\$\$[\s\S]*?\$\$)/g);
-    return parts.map((part) => {
+    return parts.map((part, idx) => {
       if (part.startsWith("$$") && part.endsWith("$$")) {
         const body = part.slice(2, -2);
-        return looksLikeTex(body) ? texToHtml2(tidyTex(body)) : formatPlain2(body);
+        const html = looksLikeTex(body) ? texToHtml2(tidyTex(body)) : esc(symbolise(body));
+        const prev = parts[idx - 1];
+        const next = parts[idx + 1];
+        const scriptBody = /^[\^_]/.test(body);
+        const prevTight = prev !== void 0 && /[^ \t]$/.test(prev);
+        const nextTight = next !== void 0 && /^[^ \t]/.test(next);
+        const prevChar = (prev || "").slice(-1);
+        const nextChar = (next || "").charAt(0);
+        const prevProse = prev !== void 0 && prev.trim() !== "" && (!prevTight || /[A-Za-z_]$/.test(prevChar));
+        const nextProse = next !== void 0 && next.trim() !== "" && (!nextTight || /[A-Za-z]$/.test(nextChar));
+        const padBefore = prevProse && !scriptBody;
+        const padAfter = nextProse && !scriptBody && !/^[.,;:!?%)\]]/.test(next);
+        return `${padBefore ? " " : ""}${html}${padAfter ? " " : ""}`;
       }
       return formatPlain2(
         part.replace(/\$\$+/g, "").replace(/\$([^$\n]{1,60})\$/g, "$1")
@@ -26934,6 +27201,16 @@ function CbtClassic({ subject: routeSubject }) {
                 /* @__PURE__ */ jsxRuntimeExports.jsx(Clock, { className: cn("h-3.5 w-3.5", urgent && "urgent") }),
                 /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: cn("num text-[14px] font-semibold tabular-nums", urgent && "urgent"), children: formatClock(remaining) })
               ]
+            }
+          ),
+          user?.avatar && /* @__PURE__ */ jsxRuntimeExports.jsx(
+            PassportCard,
+            {
+              name: user.name,
+              phone: user.phone,
+              avatar: user.avatar,
+              compact: true,
+              className: "hidden border-line bg-surface-2 md:flex"
             }
           ),
           /* @__PURE__ */ jsxRuntimeExports.jsx(CalculatorButton, { open: calcOpen, onClick: () => setCalcOpen((v) => !v) }),
@@ -30696,6 +30973,398 @@ function NovelsIndex() {
     ) }, n.title)) })
   ] });
 }
+const CACHE = "acquired-packs";
+const INDEX_KEY = "/packs/index.json";
+const packUrl = (slug) => `/packs/${slug}.json`;
+function swReady() {
+  return typeof navigator !== "undefined" && Boolean(navigator.serviceWorker?.controller);
+}
+function swMessage(payload, expect, timeoutMs = 12e4) {
+  return new Promise((resolve2, reject) => {
+    const sw = navigator.serviceWorker?.controller;
+    if (!sw) {
+      reject(new Error("Offline storage is not ready yet. Reload the page and try again."));
+      return;
+    }
+    const timer = setTimeout(() => {
+      navigator.serviceWorker.removeEventListener("message", onMessage);
+      reject(new Error("The download took too long. Check your connection and try again."));
+    }, timeoutMs);
+    function onMessage(ev) {
+      if (ev.data && ev.data.type === expect) {
+        clearTimeout(timer);
+        navigator.serviceWorker.removeEventListener("message", onMessage);
+        resolve2(ev.data);
+      }
+    }
+    navigator.serviceWorker.addEventListener("message", onMessage);
+    sw.postMessage(payload);
+  });
+}
+async function downloadPacks(slugs) {
+  const urls = slugs.map(packUrl);
+  const res = await swMessage(
+    { type: "CACHE_PACKS", urls },
+    "PACKS_CACHED"
+  );
+  const storedSlugs = (res.stored || []).map((u) => u.replace(/^\/packs\//, "").replace(/\.json$/, ""));
+  return { stored: storedSlugs, failed: res.failed || [] };
+}
+async function readPackIndex() {
+  try {
+    const res = await fetch(INDEX_KEY, { cache: "no-cache" });
+    if (!res.ok) return null;
+    return await res.json();
+  } catch {
+    return null;
+  }
+}
+async function isCached(slug) {
+  if (!("caches" in window)) return false;
+  try {
+    const cache = await caches.open(CACHE);
+    const hit = await cache.match(packUrl(slug));
+    return Boolean(hit);
+  } catch {
+    return false;
+  }
+}
+async function cachedSlugs(slugs) {
+  const out = {};
+  await Promise.all(
+    slugs.map(async (s) => {
+      out[s] = await isCached(s);
+    })
+  );
+  return out;
+}
+async function loadPack(slug) {
+  const url = packUrl(slug);
+  let text = null;
+  if ("caches" in window) {
+    const cache = await caches.open(CACHE).catch(() => null);
+    const hit = await cache?.match(url);
+    if (hit) text = await hit.text();
+  }
+  if (!text) {
+    const res = await fetch(url, { cache: "no-cache" });
+    if (!res.ok) throw new Error("That pack has not been downloaded yet.");
+    text = await res.text();
+  }
+  const pack = JSON.parse(text);
+  const list = Array.isArray(pack) ? pack : pack.questions || [];
+  return list;
+}
+async function clearPacks() {
+  if (!("caches" in window)) return;
+  const cache = await caches.open(CACHE).catch(() => null);
+  const keys = cache ? await cache.keys() : [];
+  await Promise.all(keys.map((k) => cache.delete(k)));
+}
+function kb(n) {
+  return n >= 1024 ? `${(n / 1024).toFixed(1)} MB` : `${Math.round(n)} KB`;
+}
+function PackReader({ slug, title, onBack }) {
+  const { user } = useAuth();
+  const [rows, setRows] = reactExports.useState(null);
+  const [err, setErr] = reactExports.useState(null);
+  const [i, setI] = reactExports.useState(0);
+  const [picked, setPicked] = reactExports.useState(null);
+  reactExports.useEffect(() => {
+    let alive = true;
+    loadPack(slug).then((list) => {
+      if (!alive) return;
+      const shuffled = [...list].sort(() => Math.random() - 0.5);
+      setRows(shuffled);
+    }).catch((e) => alive && setErr(e instanceof Error ? e.message : "Could not open the pack."));
+    return () => {
+      alive = false;
+    };
+  }, [slug]);
+  if (err) {
+    return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mx-auto max-w-xl px-5 py-20 text-center", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsx(WifiOff, { className: "mx-auto h-8 w-8 text-flag" }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("h1", { className: "display mt-4 text-xl font-semibold", children: "This pack is not on the device." }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-2 text-[13.5px] leading-relaxed text-muted", children: err }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx(Button, { className: "mt-6", onClick: onBack, children: "Back to packs" })
+    ] });
+  }
+  if (!rows) {
+    return /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "grid place-items-center py-32", children: /* @__PURE__ */ jsxRuntimeExports.jsx(LoaderCircle, { className: "h-6 w-6 animate-spin text-muted" }) });
+  }
+  if (!rows.length) {
+    return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mx-auto max-w-xl px-5 py-20 text-center", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-[13.5px] text-muted", children: "That pack is empty." }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx(Button, { className: "mt-6", onClick: onBack, children: "Back to packs" })
+    ] });
+  }
+  const q = rows[i];
+  const correct = picked !== null && picked === q.a;
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mx-auto max-w-[760px] px-4 pb-24 pt-4 sm:px-6", children: [
+    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center justify-between gap-3", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsxs(
+        "button",
+        {
+          onClick: onBack,
+          className: "inline-flex items-center gap-1.5 text-[12.5px] text-muted hover:text-strong",
+          children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx(RotateCcw, { className: "h-3.5 w-3.5 rotate-180" }),
+            " Packs"
+          ]
+        }
+      ),
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-2", children: [
+        user?.avatar && /* @__PURE__ */ jsxRuntimeExports.jsx(PassportCard, { name: user.name, phone: user.phone, avatar: user.avatar, compact: true }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs(Pill, { tone: "green", className: "!text-[10px]", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx(CloudOff, { className: "mr-1 h-3 w-3" }),
+          " offline"
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "num text-[11.5px] text-muted", children: [
+          i + 1,
+          " / ",
+          rows.length
+        ] })
+      ] })
+    ] }),
+    /* @__PURE__ */ jsxRuntimeExports.jsx("h1", { className: "display mt-4 text-[15px] font-semibold text-muted", children: title }),
+    /* @__PURE__ */ jsxRuntimeExports.jsxs(Card, { className: "mt-3 p-5", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsx(
+        "div",
+        {
+          className: "q-text text-[15.5px] leading-[1.7] [&_.math]:text-[1em]",
+          dangerouslySetInnerHTML: { __html: renderQuestionText(q.q) }
+        }
+      ),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-4 space-y-2", children: Object.entries(q.o).map(([letter, text]) => {
+        const isPicked = picked === letter;
+        const isAnswer = letter === q.a;
+        return /* @__PURE__ */ jsxRuntimeExports.jsxs(
+          "button",
+          {
+            disabled: picked !== null,
+            onClick: () => setPicked(letter),
+            className: cn(
+              "flex w-full items-start gap-3 rounded-[7px] border px-3.5 py-3 text-left text-[14px] transition-colors",
+              picked === null && "hover:border-line-strong hover:bg-surface-2",
+              picked !== null && isAnswer && "border-correct bg-correct/10",
+              picked !== null && isPicked && !isAnswer && "border-wrong bg-wrong/10",
+              picked !== null && !isPicked && !isAnswer && "opacity-55"
+            ),
+            children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "num mt-px shrink-0 text-[11.5px] uppercase text-muted", children: letter }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx(
+                "span",
+                {
+                  className: "min-w-0 flex-1",
+                  dangerouslySetInnerHTML: { __html: renderQuestionText(text) }
+                }
+              ),
+              picked !== null && isAnswer && /* @__PURE__ */ jsxRuntimeExports.jsx(CircleCheck, { className: "h-4 w-4 shrink-0 text-correct" })
+            ]
+          },
+          letter
+        );
+      }) }),
+      picked !== null && /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-4 rounded-[7px] border border-line bg-bg-deep p-3.5", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-[12px] font-semibold text-strong", children: correct ? "Correct." : `Not quite — the answer is ${q.a}.` }),
+        q.e ? /* @__PURE__ */ jsxRuntimeExports.jsx(
+          "div",
+          {
+            className: "mt-1.5 text-[12.5px] leading-relaxed text-muted",
+            dangerouslySetInnerHTML: { __html: renderQuestionText(q.e) }
+          }
+        ) : /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-1.5 text-[12.5px] text-muted", children: "This question carries no explanation." })
+      ] }),
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-4 flex items-center justify-between", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-[11.5px] text-muted", children: q.y ? `JAMB ${q.y}` : "" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs(
+          Button,
+          {
+            size: "sm",
+            onClick: () => {
+              setPicked(null);
+              setI((n) => (n + 1) % rows.length);
+            },
+            children: [
+              "Next ",
+              /* @__PURE__ */ jsxRuntimeExports.jsx(ArrowRight, { className: "ml-1 h-3.5 w-3.5" })
+            ]
+          }
+        )
+      ] })
+    ] })
+  ] });
+}
+function OfflineInner() {
+  const toast = useToast();
+  const [index, setIndex] = reactExports.useState(null);
+  const [have, setHave] = reactExports.useState({});
+  const [busy, setBusy] = reactExports.useState({});
+  const [query, setQuery] = reactExports.useState("");
+  const [open, setOpen] = reactExports.useState(null);
+  const [supported, setSupported] = reactExports.useState(true);
+  const refreshHave = async (subjects) => {
+    const map = await cachedSlugs(subjects.map((s) => s.slug));
+    setHave(map);
+  };
+  reactExports.useEffect(() => {
+    setSupported(swReady());
+    readPackIndex().then((idx) => {
+      setIndex(idx);
+      if (idx) refreshHave(idx.subjects);
+    });
+  }, []);
+  const filtered = reactExports.useMemo(() => {
+    const list = index?.subjects || [];
+    const q = query.trim().toLowerCase();
+    return q ? list.filter((s) => s.subject.toLowerCase().includes(q)) : list;
+  }, [index, query]);
+  const savedCount = Object.values(have).filter(Boolean).length;
+  const savedKb = (index?.subjects || []).filter((s) => have[s.slug]).reduce((a, s) => a + s.kb, 0);
+  const grab = async (slug, subject) => {
+    setBusy((b) => ({ ...b, [slug]: true }));
+    try {
+      const res = await downloadPacks([slug]);
+      const ok = await isCached(slug);
+      setHave((h) => ({ ...h, [slug]: ok }));
+      if (ok) toast(`${subject} saved for offline.`, "success");
+      else if (res.failed.length) toast(`${subject} could not be downloaded. Check your connection.`, "error");
+      else toast("The download did not finish.", "error");
+    } catch (e) {
+      toast(e instanceof Error ? e.message : "Download failed.", "error");
+    } finally {
+      setBusy((b) => ({ ...b, [slug]: false }));
+    }
+  };
+  const grabAll = async () => {
+    const slugs = (index?.subjects || []).filter((s) => !have[s.slug]).map((s) => s.slug);
+    if (!slugs.length) return;
+    const total = (index?.subjects || []).filter((s) => !have[s.slug]).reduce((a, s) => a + s.kb, 0);
+    if (!window.confirm(`Download ${slugs.length} packs, about ${kb(total)} of data?`)) return;
+    for (const s of slugs) await grab(s, "Pack");
+    const now2 = await cachedSlugs(slugs);
+    const missed = slugs.filter((s) => !now2[s]).length;
+    await refreshHave(index.subjects);
+    toast(
+      missed ? `${missed} pack${missed === 1 ? "" : "s"} did not download.` : "Every pack is on the device.",
+      missed ? "error" : "success"
+    );
+  };
+  const wipe = async () => {
+    if (!window.confirm("Remove every downloaded pack from this device?")) return;
+    await clearPacks();
+    if (index) await refreshHave(index.subjects);
+    toast("Offline packs cleared.", "success");
+  };
+  if (open) {
+    return /* @__PURE__ */ jsxRuntimeExports.jsx(PackReader, { slug: open.slug, title: open.title, onBack: () => setOpen(null) });
+  }
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mx-auto max-w-[1000px] px-4 pb-24 pt-4 sm:px-6 lg:px-8", children: [
+    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex flex-wrap items-start justify-between gap-4", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx("h1", { className: "display text-[clamp(1.5rem,3vw,2rem)]", children: "Study offline" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-1 max-w-lg text-[13px] leading-relaxed text-muted", children: "Download a subject once and practise it with no connection. Packs stay on this device until you remove them." })
+      ] }),
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex flex-wrap gap-2", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsxs(Button, { variant: "outline", size: "sm", onClick: grabAll, disabled: !supported, children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx(HardDriveDownload, { className: "mr-1.5 h-3.5 w-3.5" }),
+          " Download all"
+        ] }),
+        savedCount > 0 && /* @__PURE__ */ jsxRuntimeExports.jsxs(Button, { variant: "ghost", size: "sm", onClick: wipe, children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx(Trash, { className: "mr-1.5 h-3.5 w-3.5" }),
+          " Clear"
+        ] })
+      ] })
+    ] }),
+    !supported && /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-4 flex items-start gap-2 rounded-[8px] border border-flag/30 bg-flag/[0.07] px-4 py-3 text-[12.5px] text-flag", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsx(WifiOff, { className: "mt-px h-4 w-4 shrink-0" }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: "Offline storage is not ready yet. It switches on a moment after the first visit — reload this page and it will work." })
+    ] }),
+    savedCount > 0 && /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-4 flex flex-wrap items-center gap-2 rounded-[8px] border border-correct/25 bg-correct/[0.07] px-4 py-2.5 text-[12.5px] text-correct", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsx(CircleCheck, { className: "h-4 w-4" }),
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "font-semibold", children: savedCount }),
+        " pack",
+        savedCount === 1 ? "" : "s",
+        " on this device · ",
+        " ",
+        /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "num", children: kb(savedKb) }),
+        " of data"
+      ] })
+    ] }),
+    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "relative mt-5 max-w-sm", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsx(Search, { className: "pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted" }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx(
+        Input,
+        {
+          value: query,
+          onChange: (e) => setQuery(e.target.value),
+          placeholder: "Find a subject",
+          className: "pl-9"
+        }
+      )
+    ] }),
+    /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-4 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3", children: filtered.map((s) => {
+      const cached = have[s.slug];
+      const loading = busy[s.slug];
+      return /* @__PURE__ */ jsxRuntimeExports.jsxs(Card, { className: "flex flex-col p-3.5", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-start gap-2.5", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-[18px] leading-none", children: s.emoji }),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "min-w-0 flex-1", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "truncate text-[13.5px] font-semibold", children: s.subject }),
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "num mt-0.5 text-[11px] text-muted", children: [
+              s.count.toLocaleString(),
+              " questions · ",
+              kb(s.kb)
+            ] })
+          ] }),
+          cached && /* @__PURE__ */ jsxRuntimeExports.jsx(CircleCheck, { className: "h-4 w-4 shrink-0 text-correct" })
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-3 flex gap-2", children: cached ? /* @__PURE__ */ jsxRuntimeExports.jsx(
+          Button,
+          {
+            size: "sm",
+            variant: "outline",
+            className: "flex-1 justify-center",
+            onClick: () => setOpen({ slug: s.slug, title: s.subject }),
+            children: "Practise"
+          }
+        ) : /* @__PURE__ */ jsxRuntimeExports.jsx(
+          Button,
+          {
+            size: "sm",
+            className: "flex-1 justify-center",
+            disabled: loading || !supported,
+            onClick: () => grab(s.slug, s.subject),
+            children: loading ? /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx(LoaderCircle, { className: "mr-1.5 h-3.5 w-3.5 animate-spin" }),
+              " Saving…"
+            ] }) : /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx(Download, { className: "mr-1.5 h-3.5 w-3.5" }),
+              " Download"
+            ] })
+          }
+        ) })
+      ] }, s.slug);
+    }) }),
+    index && /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "mt-6 text-[11.5px] leading-relaxed text-muted", children: [
+      index.totalQuestions.toLocaleString(),
+      " questions across ",
+      index.subjects.length,
+      " ",
+      "subjects · updated ",
+      new Date(index.built).toLocaleDateString("en-NG", { day: "numeric", month: "short" }),
+      ". Set-text questions are included."
+    ] })
+  ] });
+}
+function OfflinePage() {
+  const { user, ready } = useAuth();
+  if (ready && user) {
+    return /* @__PURE__ */ jsxRuntimeExports.jsx(AppShell, { title: "Study offline", subtitle: "Download once, practise anywhere.", chromeless: true, children: /* @__PURE__ */ jsxRuntimeExports.jsx(OfflineInner, {}) });
+  }
+  return /* @__PURE__ */ jsxRuntimeExports.jsx(PublicShell, { children: /* @__PURE__ */ jsxRuntimeExports.jsx(OfflineInner, {}) });
+}
 const UPDATED = "12 December 2026";
 function Page({ title, intro, children }) {
   return /* @__PURE__ */ jsxRuntimeExports.jsx(PublicShell, { children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mx-auto max-w-[820px] px-5 pb-20 pt-4 sm:px-8", children: [
@@ -31187,7 +31856,7 @@ function Routes() {
   if (payLink) return /* @__PURE__ */ jsxRuntimeExports.jsx(Checkout, { reference: decodeURIComponent(payLink.reference) });
   const lesson = matchPath("/learn/:id", route);
   if (lesson) return /* @__PURE__ */ jsxRuntimeExports.jsx(LessonDetail, { id: decodeURIComponent(lesson.id) });
-  if (route === "/offline") return /* @__PURE__ */ jsxRuntimeExports.jsx(Bank, { offline: true });
+  if (route === "/offline") return /* @__PURE__ */ jsxRuntimeExports.jsx(OfflinePage, {});
   const ctf = matchPath("/ctf/:subject", route);
   if (ctf) return /* @__PURE__ */ jsxRuntimeExports.jsx(CbtClassic, { subject: decodeURIComponent(ctf.subject) });
   return /* @__PURE__ */ jsxRuntimeExports.jsx(NotFound, {});

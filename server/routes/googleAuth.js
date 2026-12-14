@@ -153,6 +153,7 @@ function publicUser(user, today = scoring.lagosDate(), email = null) {
     phone: user.phone,
     email: email || null,
     name: user.name,
+    avatar: user.avatar || null,
     score: Number(user.score || 0),
     streak: scoring.isStreakAlive(user, today) ? Number(user.streak || 0) : 0,
     subjects: user.subjects || [],
