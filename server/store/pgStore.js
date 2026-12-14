@@ -37,6 +37,7 @@ CREATE TABLE IF NOT EXISTS users (
   longest_streak   INTEGER NOT NULL DEFAULT 0,
   last_answer_date TEXT,
   subjects         JSONB NOT NULL DEFAULT '[]'::jsonb,
+  avatar           TEXT,
   premium_until    DATE,
   is_banned        BOOLEAN NOT NULL DEFAULT FALSE,
   -- TRUE for demo rows created by scripts/seed, so they can be removed in one
@@ -315,6 +316,27 @@ class PgStore {
         .query('ALTER TABLE credentials ADD COLUMN IF NOT EXISTS username TEXT')
         .catch((err) => console.warn('[pg] username migration skipped:', err.message));
 
+      // The JAMB-style passport photograph, added after launch for the same
+      // reason as the columns above: SCHEMA only runs on an empty database.
+      // TEXT, because a 240px JPEG travels as a data URL.
+      await this.pool
+        .query('ALTER TABLE users ADD COLUMN IF NOT EXISTS avatar TEXT')
+        .catch((err) => console.warn('[pg] avatar migration skipped:', err.message));
+
+      // An ADD COLUMN that was refused must not take the rest of the app with
+      // it: saveUser below writes this column, and a missing one would fail
+      // every signup and every profile save, not just the photograph. Confirm
+      // it is really there and fall back to the old statement if it is not.
+      try {
+        const col = await this.pool.query(
+          "SELECT 1 FROM information_schema.columns WHERE table_name = 'users' AND column_name = 'avatar'"
+        );
+        this._hasAvatarColumn = col.rowCount > 0;
+      } catch {
+        this._hasAvatarColumn = false;
+      }
+      if (!this._hasAvatarColumn) console.warn('[pg] users.avatar is absent — photographs will not be stored');
+
       await this.pool
         .query(
           'CREATE UNIQUE INDEX IF NOT EXISTS credentials_username_idx ON credentials (lower(username)) WHERE username IS NOT NULL'
@@ -372,6 +394,7 @@ class PgStore {
       ...r,
       score: Number(r.score),
       streak: Number(r.streak),
+      avatar: r.avatar || null,
       longest_streak: Number(r.longest_streak),
       subjects: typeof r.subjects === 'string' ? JSON.parse(r.subjects) : r.subjects,
       premium_until: r.premium_until ? this._fmtDate(r.premium_until) : null,
@@ -386,34 +409,46 @@ class PgStore {
   }
 
   async saveUser(user) {
+    const withAvatar = this._hasAvatarColumn !== false;
+    const cols = withAvatar
+      ? 'phone, name, score, streak, longest_streak, last_answer_date, subjects, avatar, premium_until, is_banned, is_seed, created_at, updated_at'
+      : 'phone, name, score, streak, longest_streak, last_answer_date, subjects, premium_until, is_banned, is_seed, created_at, updated_at';
+    const values = withAvatar
+      ? '$1,$2,$3,$4,$5,$6,$7::jsonb,$8,$9,$10,$11,$12,COALESCE($13, now()),now()'
+      : '$1,$2,$3,$4,$5,$6,$7::jsonb,$8,$9,$10,$11,COALESCE($12, now()),now()';
+    const params = [
+      user.phone,
+      user.name || null,
+      user.score || 0,
+      user.streak || 0,
+      user.longest_streak || 0,
+      user.last_answer_date || null,
+      JSON.stringify(user.subjects || []),
+    ];
+    if (withAvatar) params.push(user.avatar || null);
+    params.push(
+      user.premium_until || null,
+      Boolean(user.is_banned),
+      Boolean(user.is_seed),
+      user.created_at || null
+    );
+
     const { rows } = await this.pool.query(
-      `INSERT INTO users (phone, name, score, streak, longest_streak, last_answer_date, subjects, premium_until, is_banned, is_seed, created_at, updated_at)
-       VALUES ($1,$2,$3,$4,$5,$6,$7::jsonb,$8,$9,$10,COALESCE($11, now()),now())
+      `INSERT INTO users (${cols})
+       VALUES (${values})
        ON CONFLICT (phone) DO UPDATE SET
          name = EXCLUDED.name,
          score = EXCLUDED.score,
          streak = EXCLUDED.streak,
          longest_streak = EXCLUDED.longest_streak,
          last_answer_date = EXCLUDED.last_answer_date,
-         subjects = EXCLUDED.subjects,
+         subjects = EXCLUDED.subjects,${withAvatar ? '\n         avatar = EXCLUDED.avatar,' : ''}
          premium_until = EXCLUDED.premium_until,
          is_banned = EXCLUDED.is_banned,
          is_seed = EXCLUDED.is_seed,
          updated_at = now()
        RETURNING *`,
-      [
-        user.phone,
-        user.name || null,
-        user.score || 0,
-        user.streak || 0,
-        user.longest_streak || 0,
-        user.last_answer_date || null,
-        JSON.stringify(user.subjects || []),
-        user.premium_until || null,
-        Boolean(user.is_banned),
-        Boolean(user.is_seed),
-        user.created_at || null,
-      ]
+      params
     );
     return this._mapUser(rows[0]);
   }

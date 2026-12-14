@@ -28,6 +28,7 @@ CREATE TABLE IF NOT EXISTS users (
   last_answer_date TEXT,
   subjects         TEXT NOT NULL DEFAULT '[]',
   session          TEXT NOT NULL DEFAULT '{}',
+  avatar           TEXT,
   premium_until    TEXT,
   is_banned        INTEGER NOT NULL DEFAULT 0,
   is_seed          INTEGER NOT NULL DEFAULT 0,
@@ -216,6 +217,14 @@ class SqliteStore {
       }
     } catch { /* table not created yet — the schema above covers it */ }
 
+    // passport photograph (added with the JAMB-style candidate slip)
+    try {
+      if (!cols.includes('avatar')) {
+        this.db.exec('ALTER TABLE users ADD COLUMN avatar TEXT');
+        console.log('[sqlite] added users.avatar');
+      }
+    } catch { /* schema above covers a fresh database */ }
+
     // username support (added with the Myschool-style signup form)
     try {
       const ccols = this.db.prepare('PRAGMA table_info(credentials)').all().map((c) => c.name);
@@ -266,8 +275,8 @@ class SqliteStore {
   async saveUser(user) {
     this.db
       .prepare(
-        `INSERT INTO users (phone, name, score, streak, longest_streak, last_answer_date, subjects, session, premium_until, is_banned, is_seed, created_at, updated_at)
-         VALUES (@phone, @name, @score, @streak, @longest_streak, @last_answer_date, @subjects, @session, @premium_until, @is_banned, @is_seed, @created_at, datetime('now'))
+        `INSERT INTO users (phone, name, score, streak, longest_streak, last_answer_date, subjects, session, avatar, premium_until, is_banned, is_seed, created_at, updated_at)
+         VALUES (@phone, @name, @score, @streak, @longest_streak, @last_answer_date, @subjects, @session, @avatar, @premium_until, @is_banned, @is_seed, @created_at, datetime('now'))
          ON CONFLICT (phone) DO UPDATE SET
            name = excluded.name,
            score = excluded.score,
@@ -276,6 +285,7 @@ class SqliteStore {
            last_answer_date = excluded.last_answer_date,
            subjects = excluded.subjects,
            session = excluded.session,
+           avatar = excluded.avatar,
            premium_until = excluded.premium_until,
            is_banned = excluded.is_banned,
            is_seed = excluded.is_seed,
@@ -290,6 +300,7 @@ class SqliteStore {
         last_answer_date: user.last_answer_date || null,
         subjects: JSON.stringify(user.subjects || []),
         session: JSON.stringify(user.session || {}),
+        avatar: user.avatar || null,
         premium_until: user.premium_until || null,
         is_banned: user.is_banned ? 1 : 0,
         is_seed: user.is_seed ? 1 : 0,
