@@ -414,9 +414,12 @@ router.post(
       minutes: config.resetTokenMinutes,
     });
 
-    // Not awaited into the response path: Resend taking ten seconds must not
-    // hold the browser. mailer.send never throws, so this cannot leak.
-    mailer.send({ to: cred.email, subject, html, text });
+    // Awaited on purpose. On Vercel the function is frozen the moment the
+    // response is sent, so a floating fetch never leaves the building — the
+    // link was saved but no email ever arrived. mailer.send never throws and
+    // times out at 10s, so awaiting costs at most that much in the worst
+    // case and nothing in the normal one.
+    await mailer.send({ to: cred.email, subject, html, text });
 
     return res.json(reply);
   })
