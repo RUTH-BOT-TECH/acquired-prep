@@ -61,4 +61,35 @@ if (!html.includes('__BUILD_ID__')) {
 html = html.replace(/__BUILD_ID__/g, BUILD);
 fs.writeFileSync(indexPath, html);
 
+/* 3. Prove the bundle did not ship a feature switched off.
+ *
+ * `vite build` inlines import.meta.env.VITE_GOOGLE_CLIENT_ID at build time. Run
+ * without that variable present and the bundle ships `const clientId = ""` —
+ * the Google button renders disabled and the site looks broken, with nothing in
+ * the logs to say why. It has happened at least twice.
+ *
+ * This check lives in postbuild rather than in build-prod so that it runs for
+ * EVERY build, including the plain `npm run build` that caused it. If the id is
+ * missing we refuse to leave a broken bundle sitting in dist/ to be deployed.
+ */
+const bundleDir = path.join(DIST, 'assets');
+const jsBundles = fs.existsSync(bundleDir)
+  ? fs.readdirSync(bundleDir).filter((f) => /^index-.*\.js$/.test(f))
+  : [];
+const googleId = /const clientId = "([^"]*)";/.exec(
+  jsBundles.length ? fs.readFileSync(path.join(bundleDir, jsBundles[jsBundles.length - 1]), 'utf8') : ''
+);
+
+if (!googleId || !googleId[1]) {
+  console.error('');
+  console.error('  postbuild: VITE_GOOGLE_CLIENT_ID is empty in this bundle.');
+  console.error('  Google sign-in would ship switched off. Refusing to leave it in dist/.');
+  console.error('');
+  console.error('  Rebuild with the value present:');
+  console.error('    VITE_GOOGLE_CLIENT_ID=…apps.googleusercontent.com npm run build:prod');
+  console.error('');
+  process.exit(1);
+}
+
 console.log(`postbuild: stamped build ${BUILD} into sw.js and index.html`);
+console.log(`postbuild: Google client id present (${googleId[1].slice(0, 24)}…)`);
