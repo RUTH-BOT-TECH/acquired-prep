@@ -246,7 +246,10 @@ export function PublicFooter() {
             Independent preparation platform. Not affiliated with, endorsed by or connected to
             JAMB, WAEC, NECO or any university.
           </p>
-          <p className="num shrink-0">{ORG.phone}</p>
+          <p className="shrink-0 text-right">
+            <span className="num">{ORG.phone}</span>
+            <span className="block leading-relaxed">{ORG.address}</span>
+          </p>
         </div>
       </div>
     </footer>

@@ -3,8 +3,8 @@ export const ORG = {
   parent: "Acquired Edu Consult",
   tagline: "Learn Smarter. Prepare Better. Achieve More.",
   email: "support@acquiredprep.ng",
-  phone: "+234 803 000 4120",
-  address: "Acquired Edu Consult, 14 Independence Way, Awka, Anambra State",
+  phone: "09078835850 | 08158206461",
+  address: "4, Niran Oyedele Street, Off U-Turn, Abule Egba, Lagos State",
 };
 
 export const NAV_LINKS = [
