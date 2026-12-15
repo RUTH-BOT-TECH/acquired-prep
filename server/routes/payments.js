@@ -445,6 +445,9 @@ router.post(
     } catch (err) {
       problem = err.message;
       console.warn('[premium] primary checkout failed, trying the other:', problem);
+      // Keep the gateway's full response in the note — "One or more required
+      // parameters missing" alone says nothing about WHICH parameter.
+      if (err.detail) problem = `${problem} — ${JSON.stringify(err.detail).slice(0, 240)}`;
       try {
         if (wantsLink) account = await makeAccount();
         else link = await makeLink();

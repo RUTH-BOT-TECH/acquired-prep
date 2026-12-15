@@ -138,7 +138,15 @@ async function createCheckout({ amountKobo, txRef, email, phone, name, purpose, 
     },
     // Flutterwave echoes this back on verify and on the webhook. It is how a
     // payment is tied to the student when they close the tab and come back.
-    meta: { phone, kind: purpose, ...meta },
+    // Every value must be a STRING — Flutterwave's validation rejects typed
+    // meta inconsistently across their edge nodes ("One or more required
+    // parameters missing"), so nothing here is allowed to serialise as a
+    // number or null.
+    meta: Object.fromEntries(
+      Object.entries({ phone, kind: purpose, ...meta })
+        .filter(([, v]) => v !== undefined && v !== null)
+        .map(([k, v]) => [k, String(v)])
+    ),
   };
 
   const res = await fetch(`${BASE}/payments`, {
