@@ -54,6 +54,72 @@ CREATE TABLE IF NOT EXISTS live_exams (
 CREATE INDEX IF NOT EXISTS live_exams_created_idx ON live_exams (created_at_ms);
 `;
 
+/* The agent / reseller programme tables. Same story as reset_tokens and
+ * live_exams: added after launch, so SCHEMA (empty-database bootstrap) never
+ * created them on an existing one. On the managed database the runtime role
+ * has no CREATE privilege and the owner applies this once via the Supabase
+ * SQL editor; the boot-time attempt is for self-hosted deployments where the
+ * app role can create, and the error log is the alarm for everyone else. */
+const AGENT_TABLES_DDL = `
+CREATE TABLE IF NOT EXISTS agents (
+  phone            TEXT PRIMARY KEY,
+  code             TEXT NOT NULL UNIQUE,
+  status           TEXT NOT NULL DEFAULT 'pending',
+  bank_name        TEXT,
+  bank_account     TEXT,
+  bank_account_name TEXT,
+  created_at       TIMESTAMPTZ NOT NULL DEFAULT now(),
+  approved_at      TIMESTAMPTZ
+);
+CREATE TABLE IF NOT EXISTS agent_sales (
+  reference   TEXT PRIMARY KEY,
+  agent_phone TEXT NOT NULL,
+  code        TEXT,
+  kind        TEXT NOT NULL DEFAULT 'premium',
+  detail      TEXT,
+  phone       TEXT,
+  created_at  TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS idx_agent_sales_phone ON agent_sales (agent_phone);
+CREATE TABLE IF NOT EXISTS agent_ledger (
+  id          BIGSERIAL PRIMARY KEY,
+  phone       TEXT NOT NULL,
+  kind        TEXT NOT NULL,
+  amount_kobo INTEGER NOT NULL,
+  ref         TEXT,
+  note        TEXT,
+  created_at  TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS idx_agent_ledger_phone ON agent_ledger (phone, id);
+CREATE TABLE IF NOT EXISTS vouchers (
+  code        TEXT PRIMARY KEY,
+  agent_phone TEXT NOT NULL,
+  price_kobo  INTEGER NOT NULL DEFAULT 0,
+  order_ref   TEXT,
+  created_at  TIMESTAMPTZ NOT NULL DEFAULT now(),
+  redeemed_by TEXT,
+  redeemed_at TIMESTAMPTZ
+);
+CREATE INDEX IF NOT EXISTS idx_vouchers_agent ON vouchers (agent_phone);
+CREATE TABLE IF NOT EXISTS payouts (
+  id            BIGSERIAL PRIMARY KEY,
+  phone         TEXT NOT NULL,
+  amount_kobo   INTEGER NOT NULL,
+  bank_name     TEXT,
+  bank_account  TEXT,
+  bank_account_name TEXT,
+  status        TEXT NOT NULL DEFAULT 'pending',
+  note          TEXT,
+  created_at    TIMESTAMPTZ NOT NULL DEFAULT now(),
+  decided_at    TIMESTAMPTZ
+);
+CREATE INDEX IF NOT EXISTS idx_payouts_phone ON payouts (phone);
+CREATE TABLE IF NOT EXISTS settings (
+  key   TEXT PRIMARY KEY,
+  value TEXT
+);
+`;
+
 const SCHEMA = `
 CREATE TABLE IF NOT EXISTS users (
   phone            TEXT PRIMARY KEY,
@@ -496,6 +562,29 @@ class PgStore {
           console.error(
             '[pg] live_exams NOT created — CBT papers will expire on submit until ' +
               'this table exists. Apply it as the database owner. Reason:',
+            err.message
+          );
+        });
+      }
+
+      // The agent programme tables (agents, agent_sales, agent_ledger,
+      // vouchers, payouts, settings) — same dance once more. Missing tables
+      // mean /agent answers 500, which looks like a crash and is really an
+      // unapplied migration; say so at error level with the reason.
+      let agentTablesPresent = false;
+      try {
+        const probe = await this.pool.query(
+          `SELECT to_regclass('public.agents') IS NOT NULL AS present`
+        );
+        agentTablesPresent = Boolean(probe.rows[0] && probe.rows[0].present);
+      } catch {
+        agentTablesPresent = false;
+      }
+      if (!agentTablesPresent) {
+        await this.pool.query(AGENT_TABLES_DDL).catch((err) => {
+          console.error(
+            '[pg] agent tables NOT created — the reseller programme will 500 until ' +
+              'they exist. Apply AGENT_TABLES_DDL as the database owner. Reason:',
             err.message
           );
         });
