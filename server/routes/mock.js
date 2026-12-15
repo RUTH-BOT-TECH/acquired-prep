@@ -54,13 +54,13 @@ function examFromRow(row) {
  * Draw `n` distinct questions spread across exam years.
  * A real paper never repeats an item, so neither do we.
  */
-function drawDistinct(subject, n) {
+function drawDistinct(subject, n, exclude) {
   const picked = [];
   const used = new Set();
   let guard = 0;
   while (picked.length < n && guard++ < n * 30) {
     const q = questions.randomQuestion(subject);
-    if (!q || used.has(q.id)) continue;
+    if (!q || used.has(q.id) || (exclude && exclude.has(q.id))) continue;
     used.add(q.id);
     picked.push(q);
   }
@@ -169,10 +169,13 @@ router.post(
       }
     }
     // top up to the requested size, cycling through every subject so a short
-    // bank in one subject never stalls the paper
+    // bank in one subject never stalls the paper. The top-up draw must know
+    // what the first pass already took — without that, a draw that lands on a
+    // question already in the paper is silently dropped and the student gets
+    // 24 questions when they asked for 25.
     for (const subject of subjects) {
       if (chosen.length >= size) break;
-      for (const q of drawDistinct(subject, size - chosen.length)) {
+      for (const q of drawDistinct(subject, size - chosen.length, used)) {
         if (used.has(q.id)) continue;
         used.add(q.id);
         chosen.push(q);

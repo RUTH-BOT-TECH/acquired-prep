@@ -747,3 +747,247 @@ test('a student who signed up with only a phone number can still get a receipt',
   assert.ok(res.skipped, 'unconfigured mail must skip rather than throw');
 });
 
+
+/* ----------------------- agent / reseller programme --------------------- */
+
+test('agent application is pending until the console approves it', async () => {
+  const agent = sessionClient();
+  const signup = await agent('POST', '/auth/signup', {
+    name: 'Agent Test',
+    phone: '2348092220001',
+    password: 'agent123',
+  });
+  assert.strictEqual(signup.status, 201);
+
+  const before = await agent('GET', '/agent/status');
+  assert.strictEqual(before.status, 200);
+  assert.strictEqual(before.body.agent, null, 'a fresh account has no agent record');
+
+  const missingBank = await agent('POST', '/agent/apply', {});
+  assert.strictEqual(missingBank.status, 422, 'bank details are required for withdrawals');
+
+  const applied = await agent('POST', '/agent/apply', {
+    bank_name: 'GTBank',
+    bank_account: '0123456789',
+    bank_account_name: 'Agent Test',
+  });
+  assert.strictEqual(applied.status, 200);
+  assert.strictEqual(applied.body.agent.status, 'pending');
+  assert.match(applied.body.agent.code, /^AG-[A-Z2-9]{5}$/, 'agent codes are readable and prefixed');
+
+  // Re-applying keeps the same code — a code is forever once handed out.
+  const again = await agent('POST', '/agent/apply', {
+    bank_name: 'GTBank',
+    bank_account: '0123456789',
+    bank_account_name: 'Agent Test',
+  });
+  assert.strictEqual(again.body.agent.code, applied.body.agent.code);
+
+  // Pending agents see the dashboard but earn nothing.
+  const dash = await agent('GET', '/agent/dashboard');
+  assert.strictEqual(dash.status, 200);
+  assert.strictEqual(dash.body.balanceKobo, 0);
+
+  // The console approves → status flips and selling may begin.
+  const { getStore } = require('../server/store');
+  const store = await getStore();
+  await store.saveAgent({
+    ...applied.body.agent,
+    status: 'approved',
+    approved_at: new Date().toISOString(),
+  });
+  const after = await agent('GET', '/agent/status');
+  assert.strictEqual(after.body.agent.status, 'approved');
+});
+
+test('commission credits a verified sale once — and never the agent themselves', async () => {
+  const agentsLib = require('../server/lib/agents');
+  const { getStore } = require('../server/store');
+  const store = await getStore();
+
+  const agentRow = await store.getAgent('2348092220001');
+  const rates = await agentsLib.rates();
+
+  // A settled sale attributed to the agent pays their commission.
+  await store.saveAgentSale({
+    reference: 'test-sale-0001',
+    agent_phone: agentRow.phone,
+    code: agentRow.code,
+    kind: 'premium',
+    phone: '2348093330001',
+  });
+  const credited = await agentsLib.creditCommission('test-sale-0001');
+  assert.ok(credited, 'a verified sale with an agent code credits the agent');
+  assert.strictEqual(credited.amount_kobo, rates.commissionKobo);
+
+  // The same settlement can arrive twice (webhook + confirm poll). Once only.
+  assert.strictEqual(await agentsLib.creditCommission('test-sale-0001'), null);
+
+  // Self-referral earns nothing: the agent is not their own customer.
+  await store.saveAgentSale({
+    reference: 'test-sale-0002',
+    agent_phone: agentRow.phone,
+    code: agentRow.code,
+    kind: 'premium',
+    phone: agentRow.phone,
+  });
+  assert.strictEqual(await agentsLib.creditCommission('test-sale-0002'), null);
+
+  // An applicant who is not approved earns nothing either.
+  await store.saveAgent({
+    phone: '2348092220002',
+    code: 'AG-PEND1',
+    status: 'pending',
+    bank_name: 'GTBank',
+    bank_account: '0999999999',
+    bank_account_name: 'Pending Agent',
+  });
+  await store.saveAgentSale({
+    reference: 'test-sale-0003',
+    agent_phone: '2348092220002',
+    code: 'AG-PEND1',
+    kind: 'premium',
+    phone: '2348093330002',
+  });
+  assert.strictEqual(await agentsLib.creditCommission('test-sale-0003'), null);
+
+  const balance = await agentsLib.balanceKobo(agentRow.phone);
+  assert.strictEqual(balance, rates.commissionKobo, 'exactly one commission is in the wallet');
+});
+
+test('withdrawals leave the wallet immediately and return when rejected', async () => {
+  const agentsLib = require('../server/lib/agents');
+  const { getStore } = require('../server/store');
+  const store = await getStore();
+
+  const agent = sessionClient();
+  await agent('POST', '/auth/login', { login: '2348092220001', password: 'agent123' });
+
+  const rates = await agentsLib.rates();
+  // Top the wallet up to ₦2,000 of commissions.
+  await store.addAgentLedger({
+    phone: '2348092220001',
+    kind: 'commission',
+    amount_kobo: rates.commissionKobo * 4,
+    ref: 'test-topup-1',
+    note: 'test top-up',
+  });
+
+  // Below the minimum payout: refused.
+  const tooSmall = await agent('POST', '/agent/withdraw', {
+    amount_kobo: Math.max(1, rates.minPayoutKobo - 1),
+  });
+  assert.strictEqual(tooSmall.status, 422);
+
+  // More than the wallet: refused.
+  const tooBig = await agent('POST', '/agent/withdraw', {
+    amount_kobo: rates.commissionKobo * 99,
+  });
+  assert.strictEqual(tooBig.status, 422);
+
+  const before = await agent('GET', '/agent/dashboard');
+  const ok = await agent('POST', '/agent/withdraw', { amount_kobo: rates.minPayoutKobo });
+  assert.strictEqual(ok.status, 200);
+  assert.strictEqual(ok.body.payout.status, 'pending');
+  assert.strictEqual(
+    ok.body.balanceKobo,
+    before.body.balanceKobo - rates.minPayoutKobo,
+    'the wallet pays out the moment the request is made'
+  );
+
+  // Two rapid requests cannot spend the same naira twice: what is already
+  // promised to a pending payout is not available to a second one.
+  const double = await agent('POST', '/agent/withdraw', {
+    amount_kobo: rates.minPayoutKobo + 50000,
+  });
+  assert.strictEqual(double.status, 422, 'money promised to a pending payout cannot be spent again');
+
+  // Rejected → the money walks back into the wallet.
+  await agentsLib.decidePayout(ok.body.payout.id, 'rejected', 'test rejection');
+  const restored = await agent('GET', '/agent/dashboard');
+  assert.strictEqual(restored.body.balanceKobo, before.body.balanceKobo);
+
+  // Paid → it stays out.
+  const ok2 = await agent('POST', '/agent/withdraw', { amount_kobo: rates.minPayoutKobo });
+  await agentsLib.decidePayout(ok2.body.payout.id, 'paid');
+  const paid = await agent('GET', '/agent/dashboard');
+  assert.strictEqual(paid.body.balanceKobo, before.body.balanceKobo - rates.minPayoutKobo);
+});
+
+test('voucher codes are minted on payment and redeem Premium exactly once', async () => {
+  const agentsLib = require('../server/lib/agents');
+  const { getStore } = require('../server/store');
+  const store = await getStore();
+
+  // A voucher ORDER (the agent bought stock). Minting is idempotent.
+  await store.saveAgentSale({
+    reference: 'test-vouchers-0001',
+    agent_phone: '2348092220001',
+    code: 'AG-TEST1',
+    kind: 'vouchers',
+    detail: JSON.stringify({ count: 2, priceKobo: 160000 }),
+    phone: '2348092220001',
+  });
+  const minted = await agentsLib.mintVouchers('test-vouchers-0001');
+  assert.strictEqual(minted.length, 2);
+  const remint = await agentsLib.mintVouchers('test-vouchers-0001');
+  assert.strictEqual(remint.length, 2, 'polling the order must not mint a second batch');
+  assert.deepStrictEqual(
+    remint.map((v) => v.code).sort(),
+    minted.map((v) => v.code).sort()
+  );
+
+  // A premium attribution must NEVER mint codes — kinds stay separate.
+  assert.deepStrictEqual(await agentsLib.mintVouchers('test-sale-0001'), []);
+
+  // The student's side: one code, one year of Premium.
+  const student = sessionClient();
+  await student('POST', '/auth/signup', {
+    name: 'Voucher Student',
+    phone: '2348093330010',
+    password: 'student1',
+  });
+  const redeemed = await student('POST', '/agent/voucher/redeem', { code: minted[0].code });
+  assert.strictEqual(redeemed.status, 200);
+  assert.ok(redeemed.body.premiumUntil, 'redemption returns the new premium_until');
+
+  const profile = await student('GET', '/user/profile?phone=2348093330010');
+  assert.strictEqual(profile.body.user.premium, true, 'the voucher must actually activate Premium');
+
+  // Second use of the same code is refused.
+  const other = sessionClient();
+  await other('POST', '/auth/signup', {
+    name: 'Second Try',
+    phone: '2348093330011',
+    password: 'student1',
+  });
+  const twice = await other('POST', '/agent/voucher/redeem', { code: minted[0].code });
+  assert.strictEqual(twice.status, 409);
+
+  // And a code that never existed is a plain 404.
+  const ghost = await other('POST', '/agent/voucher/redeem', { code: 'V-NOPE123' });
+  assert.strictEqual(ghost.status, 404);
+});
+
+test('agent rates are admin-configurable and kobo-clean', async () => {
+  const agentsLib = require('../server/lib/agents');
+  const before = await agentsLib.rates();
+
+  await agentsLib.saveRates({ commissionKobo: 50000 });
+  const after = await agentsLib.rates();
+  assert.strictEqual(after.commissionKobo, 50000, 'the console can change the commission');
+  assert.strictEqual(after.minPayoutKobo, before.minPayoutKobo, 'only the edited rate moves');
+
+  await agentsLib.saveRates({ commissionKobo: before.commissionKobo });
+  assert.strictEqual((await agentsLib.rates()).commissionKobo, before.commissionKobo);
+});
+
+test('agent endpoints refuse unsigned callers', async () => {
+  assert.strictEqual((await api('GET', '/agent/dashboard')).status, 401);
+  assert.strictEqual((await api('POST', '/agent/apply', {})).status, 401);
+  assert.strictEqual((await api('POST', '/agent/voucher/redeem', { code: 'V-X' })).status, 401);
+  // The console refuses too — 503 when ADMIN_PASSWORD is unset on the
+  // deployment, 401 when it is set and the caller has no token.
+  const admin = await api('GET', '/admin/agents');
+  assert.ok([401, 503].includes(admin.status), `expected refusal, got ${admin.status}`);
+});

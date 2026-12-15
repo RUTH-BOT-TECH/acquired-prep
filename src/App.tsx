@@ -24,6 +24,26 @@ import NovelPage, { NovelsIndex } from "@/pages/Novel";
 import OfflinePage from "@/pages/Offline";
 import { PrivacyPolicy, TermsOfService } from "@/pages/Legal";
 import Checkout from "@/pages/Checkout";
+import { AgentPortal } from "@/pages/agent/AgentPortal";
+
+/* Agent referral capture.
+ *
+ * An agent shares `https://acquiredprep.com.ng/premium?ref=AG-XXXXX` (or the
+ * plain site link with ?ref=). The code is remembered in localStorage so it
+ * survives the student signing up and coming back later — attribution must
+ * not depend on the checkout happening in the same tab session. */
+(function captureAgentRef() {
+  try {
+    const fromSearch = new URLSearchParams(window.location.search).get("ref");
+    const hash = window.location.hash || "";
+    const qIndex = hash.indexOf("?");
+    const fromHash = qIndex >= 0 ? new URLSearchParams(hash.slice(qIndex + 1)).get("ref") : null;
+    const code = (fromSearch || fromHash || "").trim().toUpperCase();
+    if (code) window.localStorage.setItem("ap-agent-code", code);
+  } catch {
+    /* private mode — the code simply is not remembered */
+  }
+})();
 
 function NotFound() {
   const { navigate } = useRouter();
@@ -72,6 +92,7 @@ function Routes() {
   if (route === "/bank") return <Bank />;
   if (route === "/leaderboard") return <Leaderboard />;
   if (route === "/premium") return <Premium />;
+  if (route === "/agent") return <AgentPortal />;
   if (route === "/pins") return <Pins />;
   if (route === "/pins/history") return <PinHistory />;
   if (route === "/news") return <News />;

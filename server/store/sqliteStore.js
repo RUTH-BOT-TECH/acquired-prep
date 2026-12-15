@@ -146,6 +146,76 @@ CREATE TABLE IF NOT EXISTS pin_orders (
   updated_at   TEXT NOT NULL DEFAULT (datetime('now'))
 );
 CREATE INDEX IF NOT EXISTS idx_pin_orders_phone ON pin_orders (phone);
+
+/* ---------------------- agent / reseller programme ---------------------- */
+
+CREATE TABLE IF NOT EXISTS agents (
+  phone            TEXT PRIMARY KEY,
+  code             TEXT NOT NULL UNIQUE,
+  status           TEXT NOT NULL DEFAULT 'pending', -- pending|approved|rejected|suspended
+  bank_name        TEXT,
+  bank_account     TEXT,
+  bank_account_name TEXT,
+  created_at       TEXT NOT NULL DEFAULT (datetime('now')),
+  approved_at      TEXT
+);
+
+/* Every payment reference an agent is attached to — commission attribution
+ * and voucher purchase orders both live here, told apart by kind. */
+CREATE TABLE IF NOT EXISTS agent_sales (
+  reference   TEXT PRIMARY KEY,
+  agent_phone TEXT NOT NULL,
+  code        TEXT,
+  kind        TEXT NOT NULL DEFAULT 'premium', -- premium|vouchers
+  detail      TEXT,                            -- e.g. '{"count":3}' for voucher orders
+  phone       TEXT,                            -- the buyer, so self-referral can be refused
+  created_at  TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX IF NOT EXISTS idx_agent_sales_phone ON agent_sales (agent_phone);
+
+/* The wallet: balance = SUM(amount_kobo). Every naira movement gets a row,
+ * including reversals, so an agent can always see why their balance is what
+ * it is. Refunds post a negative row; nothing is ever deleted. */
+CREATE TABLE IF NOT EXISTS agent_ledger (
+  id          INTEGER PRIMARY KEY AUTOINCREMENT,
+  phone       TEXT NOT NULL,
+  kind        TEXT NOT NULL,                -- commission|voucher_margin|payout|payout_refund|adjustment
+  amount_kobo INTEGER NOT NULL,             -- signed, kobo
+  ref         TEXT,                         -- payment reference / payout id, for idempotency
+  note        TEXT,
+  created_at  TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX IF NOT EXISTS idx_agent_ledger_phone ON agent_ledger (phone, id);
+
+CREATE TABLE IF NOT EXISTS vouchers (
+  code        TEXT PRIMARY KEY,
+  agent_phone TEXT NOT NULL,
+  price_kobo  INTEGER NOT NULL DEFAULT 0,
+  order_ref   TEXT,                         -- which agent purchase minted it
+  created_at  TEXT NOT NULL DEFAULT (datetime('now')),
+  redeemed_by TEXT,
+  redeemed_at TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_vouchers_agent ON vouchers (agent_phone);
+
+CREATE TABLE IF NOT EXISTS payouts (
+  id            INTEGER PRIMARY KEY AUTOINCREMENT,
+  phone         TEXT NOT NULL,
+  amount_kobo   INTEGER NOT NULL,
+  bank_name     TEXT,
+  bank_account  TEXT,
+  bank_account_name TEXT,
+  status        TEXT NOT NULL DEFAULT 'pending', -- pending|paid|rejected
+  note          TEXT,
+  created_at    TEXT NOT NULL DEFAULT (datetime('now')),
+  decided_at    TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_payouts_phone ON payouts (phone);
+
+CREATE TABLE IF NOT EXISTS settings (
+  key   TEXT PRIMARY KEY,
+  value TEXT
+);
 `;
 
 class SqliteStore {
@@ -722,6 +792,261 @@ class SqliteStore {
 
   async purgeLiveExams(olderThanMs) {
     this.db.prepare('DELETE FROM live_exams WHERE created_at_ms < ?').run(olderThanMs);
+  }
+
+  /* ---------------------- agent / reseller programme ----------------------
+   * Same method surface in every store: json, sqlite, pg. Money columns are
+   * integers in KOBO everywhere — never floats.
+   */
+
+  async getAgent(phone) {
+    return this.db.prepare('SELECT * FROM agents WHERE phone = ?').get(String(phone || '')) || null;
+  }
+
+  async saveAgent(agent) {
+    const phone = String(agent.phone || '');
+    const prev = (await this.getAgent(phone)) || {};
+    const row = {
+      code: agent.code || prev.code || `AG-${phone.slice(-4)}`,
+      status: 'pending',
+      bank_name: null,
+      bank_account: null,
+      bank_account_name: null,
+      created_at: new Date().toISOString(),
+      approved_at: null,
+      ...prev,
+      ...agent,
+      phone,
+    };
+    this.db
+      .prepare(
+        `INSERT INTO agents (phone, code, status, bank_name, bank_account, bank_account_name, created_at, approved_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+         ON CONFLICT (phone) DO UPDATE SET
+           code = excluded.code, status = excluded.status,
+           bank_name = excluded.bank_name, bank_account = excluded.bank_account,
+           bank_account_name = excluded.bank_account_name, approved_at = excluded.approved_at`
+      )
+      .run(
+        row.phone,
+        row.code,
+        row.status,
+        row.bank_name,
+        row.bank_account,
+        row.bank_account_name,
+        row.created_at,
+        row.approved_at
+      );
+    return this.getAgent(phone);
+  }
+
+  async listAgents() {
+    return this.db.prepare('SELECT * FROM agents ORDER BY created_at DESC').all();
+  }
+
+  async saveAgentSale(sale) {
+    const reference = String(sale.reference || '');
+    if (!reference) throw new Error('agent sale needs a reference');
+    const prev = (await this.getAgentSale(reference)) || {};
+    const row = {
+      kind: 'premium',
+      detail: null,
+      phone: null,
+      created_at: new Date().toISOString(),
+      ...prev,
+      ...sale,
+      reference,
+    };
+    this.db
+      .prepare(
+        `INSERT INTO agent_sales (reference, agent_phone, code, kind, detail, phone, created_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?)
+         ON CONFLICT (reference) DO UPDATE SET
+           agent_phone = excluded.agent_phone, code = excluded.code,
+           kind = excluded.kind, detail = excluded.detail, phone = excluded.phone`
+      )
+      .run(row.reference, row.agent_phone, row.code, row.kind, row.detail, row.phone, row.created_at);
+    return this.getAgentSale(reference);
+  }
+
+  async getAgentSale(reference) {
+    return (
+      this.db.prepare('SELECT * FROM agent_sales WHERE reference = ?').get(String(reference || '')) ||
+      null
+    );
+  }
+
+  async addAgentLedger(row) {
+    const info = this.db
+      .prepare(
+        `INSERT INTO agent_ledger (phone, kind, amount_kobo, ref, note)
+         VALUES (?, ?, ?, ?, ?)`
+      )
+      .run(
+        String(row.phone || ''),
+        String(row.kind || 'adjustment'),
+        Math.round(Number(row.amount_kobo) || 0),
+        row.ref || null,
+        row.note || null
+      );
+    return this.db.prepare('SELECT * FROM agent_ledger WHERE id = ?').get(info.lastInsertRowid);
+  }
+
+  async listAgentLedger(phone, limit = 50) {
+    return this.db
+      .prepare('SELECT * FROM agent_ledger WHERE phone = ? ORDER BY id DESC LIMIT ?')
+      .all(String(phone || ''), Math.min(Math.max(Number(limit) || 50, 1), 500));
+  }
+
+  async sumAgentLedger(phone) {
+    const row = this.db
+      .prepare('SELECT COALESCE(SUM(amount_kobo), 0) AS total FROM agent_ledger WHERE phone = ?')
+      .get(String(phone || ''));
+    return Number(row?.total || 0);
+  }
+
+  async hasLedgerRef(phone, ref) {
+    return Boolean(
+      this.db
+        .prepare('SELECT id FROM agent_ledger WHERE phone = ? AND ref = ?')
+        .get(String(phone || ''), String(ref || ''))
+    );
+  }
+
+  async saveVoucher(v) {
+    const code = String(v.code || '').toUpperCase();
+    if (!code) throw new Error('voucher needs a code');
+    const prev = (await this.getVoucher(code)) || {};
+    const row = {
+      agent_phone: null,
+      price_kobo: 0,
+      order_ref: null,
+      created_at: new Date().toISOString(),
+      redeemed_by: null,
+      redeemed_at: null,
+      ...prev,
+      ...v,
+      code,
+    };
+    this.db
+      .prepare(
+        `INSERT INTO vouchers (code, agent_phone, price_kobo, order_ref, created_at, redeemed_by, redeemed_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?)
+         ON CONFLICT (code) DO UPDATE SET
+           agent_phone = excluded.agent_phone, price_kobo = excluded.price_kobo,
+           order_ref = excluded.order_ref, redeemed_by = excluded.redeemed_by,
+           redeemed_at = excluded.redeemed_at`
+      )
+      .run(
+        row.code,
+        row.agent_phone,
+        Math.round(Number(row.price_kobo) || 0),
+        row.order_ref,
+        row.created_at,
+        row.redeemed_by,
+        row.redeemed_at
+      );
+    return this.getVoucher(code);
+  }
+
+  async getVoucher(code) {
+    return (
+      this.db.prepare('SELECT * FROM vouchers WHERE code = ?').get(String(code || '').toUpperCase()) ||
+      null
+    );
+  }
+
+  async listVouchers(agentPhone, limit = 200) {
+    return this.db
+      .prepare('SELECT * FROM vouchers WHERE agent_phone = ? ORDER BY created_at DESC LIMIT ?')
+      .all(String(agentPhone || ''), Math.min(Math.max(Number(limit) || 200, 1), 500));
+  }
+
+  async listVouchersByOrder(orderRef) {
+    return this.db
+      .prepare('SELECT * FROM vouchers WHERE order_ref = ?')
+      .all(String(orderRef || ''));
+  }
+
+  async savePayout(p) {
+    if (p.id) {
+      const prev = (await this.getPayout(p.id)) || {};
+      const row = {
+        status: 'pending',
+        note: null,
+        created_at: new Date().toISOString(),
+        decided_at: null,
+        ...prev,
+        ...p,
+        id: p.id,
+        amount_kobo: Math.round(Number(p.amount_kobo ?? prev.amount_kobo) || 0),
+      };
+      this.db
+        .prepare(
+          `UPDATE payouts SET phone = ?, amount_kobo = ?, bank_name = ?, bank_account = ?,
+             bank_account_name = ?, status = ?, note = ?, decided_at = ? WHERE id = ?`
+        )
+        .run(
+          row.phone,
+          row.amount_kobo,
+          row.bank_name,
+          row.bank_account,
+          row.bank_account_name,
+          row.status,
+          row.note,
+          row.decided_at,
+          row.id
+        );
+      return this.getPayout(row.id);
+    }
+    const info = this.db
+      .prepare(
+        `INSERT INTO payouts (phone, amount_kobo, bank_name, bank_account, bank_account_name, status, note)
+         VALUES (?, ?, ?, ?, ?, ?, ?)`
+      )
+      .run(
+        String(p.phone || ''),
+        Math.round(Number(p.amount_kobo) || 0),
+        p.bank_name || null,
+        p.bank_account || null,
+        p.bank_account_name || null,
+        p.status || 'pending',
+        p.note || null
+      );
+    return this.getPayout(info.lastInsertRowid);
+  }
+
+  async getPayout(id) {
+    return this.db.prepare('SELECT * FROM payouts WHERE id = ?').get(Number(id)) || null;
+  }
+
+  async listPayouts(phone, limit = 100) {
+    const lim = Math.min(Math.max(Number(limit) || 100, 1), 500);
+    return phone
+      ? this.db
+          .prepare('SELECT * FROM payouts WHERE phone = ? ORDER BY id DESC LIMIT ?')
+          .all(String(phone), lim)
+      : this.db.prepare('SELECT * FROM payouts ORDER BY id DESC LIMIT ?').all(lim);
+  }
+
+  async getSetting(key) {
+    const row = this.db.prepare('SELECT value FROM settings WHERE key = ?').get(String(key || ''));
+    if (!row) return null;
+    try {
+      return JSON.parse(row.value);
+    } catch {
+      return row.value;
+    }
+  }
+
+  async setSetting(key, value) {
+    this.db
+      .prepare(
+        `INSERT INTO settings (key, value) VALUES (?, ?)
+         ON CONFLICT (key) DO UPDATE SET value = excluded.value`
+      )
+      .run(String(key || ''), JSON.stringify(value));
+    return value;
   }
 
   /* -------------------------- leaderboard -------------------------- */

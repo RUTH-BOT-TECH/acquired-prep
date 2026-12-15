@@ -45,6 +45,17 @@ function Inner({ signedIn }: { signedIn: boolean }) {
   const [loading, setLoading] = useState(false);
   const [pins, setPins] = useState<PinItem[]>([]);
   const [pinsAvailable, setPinsAvailable] = useState<boolean | null>(null);
+  /* Agent attribution: the code an agent's link dropped here (see App.tsx),
+   * shown in the field so the student can see and change it. */
+  const [agentField, setAgentField] = useState<string>(() => {
+    try {
+      return window.localStorage.getItem("ap-agent-code") || "";
+    } catch {
+      return "";
+    }
+  });
+  const [voucherCode, setVoucherCode] = useState("");
+  const [redeeming, setRedeeming] = useState(false);
   // Bank-transfer checkout, shown inline so the student never leaves the page.
   const [transfer, setTransfer] = useState<{
     reference: string;
@@ -140,7 +151,11 @@ function Inner({ signedIn }: { signedIn: boolean }) {
       const res = await fetch("/payment/initiate", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ phone: user?.phone, email: typed || user?.email }),
+        body: JSON.stringify({
+          phone: user?.phone,
+          email: typed || user?.email,
+          agentCode: agentField.trim(),
+        }),
       });
       const data = await res.json().catch(() => ({}));
 
@@ -208,7 +223,11 @@ function Inner({ signedIn }: { signedIn: boolean }) {
       const res = await fetch("/payment/transfer-link", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ phone: phone.trim(), email: user?.email }),
+        body: JSON.stringify({
+          phone: phone.trim(),
+          email: user?.email,
+          agentCode: agentField.trim(),
+        }),
       });
       const data = await res.json().catch(() => ({}));
       if (data?.url) {
@@ -505,6 +524,32 @@ function Inner({ signedIn }: { signedIn: boolean }) {
                 </div>
               )}
 
+              {/* Agent code: optional, visible, editable. An agent's link
+               * pre-fills it — a student should always be able to see WHO is
+               * being credited and to clear it. */}
+              <div className="mt-4">
+                <label
+                  htmlFor="agent-code"
+                  className="mb-1.5 block text-[12.5px] font-medium text-ink"
+                >
+                  Agent code <span className="font-normal text-muted">(optional)</span>
+                </label>
+                <input
+                  id="agent-code"
+                  type="text"
+                  autoCapitalize="characters"
+                  autoComplete="off"
+                  spellCheck={false}
+                  value={agentField}
+                  onChange={(e) => setAgentField(e.target.value)}
+                  placeholder="e.g. AG-7K2M9"
+                  className="h-11 w-full rounded-[7px] border border-line bg-surface px-3 text-[14px] uppercase outline-none focus:border-electric"
+                />
+                <p className="mt-1.5 text-[11.5px] text-muted">
+                  Bought a code from an agent? Enter it here so they get credit — or skip it.
+                </p>
+              </div>
+
               <Button className="mt-4 w-full" size="lg" onClick={pay} loading={loading}>
                 <Wallet className="h-4 w-4" />
                 {user?.premium ? "Renew for another year" : "Continue to bank transfer"}
@@ -513,6 +558,57 @@ function Inner({ signedIn }: { signedIn: boolean }) {
                 ₦2,000 plus Flutterwave&rsquo;s transfer charge, confirmed on the next screen
                 · an account number appears instantly · unlocks itself when the money lands
               </p>
+
+              {/* Voucher redeem: the face-to-face path. The student paid the
+               * agent directly; the code is what turns that into Premium. */}
+              <div className="mt-4 rounded-[9px] border border-line bg-surface p-3.5">
+                <p className="text-[12.5px] font-medium text-ink">
+                  Have a voucher code from an agent?
+                </p>
+                <div className="mt-2 flex gap-2">
+                  <input
+                    type="text"
+                    autoCapitalize="characters"
+                    autoComplete="off"
+                    spellCheck={false}
+                    value={voucherCode}
+                    onChange={(e) => setVoucherCode(e.target.value)}
+                    placeholder="V-XXXXXXXX"
+                    className="h-10 flex-1 rounded-[7px] border border-line bg-surface px-3 text-[13.5px] uppercase outline-none focus:border-electric"
+                  />
+                  <Button
+                    variant="outline"
+                    loading={redeeming}
+                    disabled={!voucherCode.trim() || !signedIn}
+                    onClick={async () => {
+                      setRedeeming(true);
+                      try {
+                        const res = await fetch("/agent/voucher/redeem", {
+                          method: "POST",
+                          headers: { "Content-Type": "application/json" },
+                          body: JSON.stringify({ code: voucherCode.trim() }),
+                        });
+                        const data = await res.json().catch(() => ({}));
+                        if (!res.ok) throw new Error(data.error || "could not redeem that code");
+                        toast(data.message || "Voucher redeemed 🎉", "success");
+                        setVoucherCode("");
+                        await refreshUser().catch(() => {});
+                        setTimeout(() => window.location.reload(), 1200);
+                      } catch (err) {
+                        toast((err as Error).message, "error");
+                      } finally {
+                        setRedeeming(false);
+                      }
+                    }}
+                  >
+                    Redeem
+                  </Button>
+                </div>
+                {!signedIn && (
+                  <p className="mt-1.5 text-[11.5px] text-muted">Sign in first to redeem a code.</p>
+                )}
+              </div>
+
               <button
                 onClick={makeShareLink}
                 disabled={shareBusy}

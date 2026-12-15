@@ -275,7 +275,7 @@ export function GoogleSignIn({ label = "Continue with Google" }: { label?: strin
               className="absolute inset-0 inline-flex w-full cursor-wait items-center justify-center gap-2.5 rounded-[9px] border border-line bg-surface px-4 py-2.5 text-[13.5px] font-medium text-muted"
             >
               <GoogleMark muted />
-              {status === "failed" ? "Google sign-in is unavailable right now" : label}
+              {label}
             </button>
           )}
         </div>

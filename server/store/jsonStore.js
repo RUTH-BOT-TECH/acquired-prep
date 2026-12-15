@@ -16,6 +16,12 @@ const EMPTY = () => ({
   pinOrders: {}, // reference -> { phone, product_id, amount, status, pins, ... }
   credentials: {}, // phone -> { phone, email, username, password, created_at, updated_at }
   sessions: {}, // token -> { token, phone, expires_at, created_at }
+  agents: {}, // phone -> agent row
+  agentSales: {}, // reference -> { reference, agent_phone, code, kind, detail, phone, created_at }
+  agentLedger: [], // { id, phone, kind, amount_kobo, ref, note, created_at }
+  vouchers: {}, // code -> voucher row
+  payouts: [], // { id, phone, amount_kobo, ..., status, created_at, decided_at }
+  settings: {}, // key -> parsed JSON value
   meta: { version: 1, created_at: new Date().toISOString() },
 });
 
@@ -36,6 +42,14 @@ class JsonStore {
         this.data.credentials = this.data.credentials || {};
         this.data.sessions = this.data.sessions || {};
         this.data.pinOrders = this.data.pinOrders || {};
+        // Files written before the agent programme existed simply gain the
+        // new collections empty — no migration, no version bump needed.
+        this.data.agents = this.data.agents || {};
+        this.data.agentSales = this.data.agentSales || {};
+        this.data.agentLedger = this.data.agentLedger || [];
+        this.data.vouchers = this.data.vouchers || {};
+        this.data.payouts = this.data.payouts || [];
+        this.data.settings = this.data.settings || {};
       } catch (err) {
         const backup = `${this.file}.corrupt-${Date.now()}`;
         fs.renameSync(this.file, backup);
@@ -517,6 +531,174 @@ class JsonStore {
       .filter((o) => o.phone === phone)
       .sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)))
       .slice(0, limit);
+  }
+
+  /* ---------------------- agent / reseller programme ----------------------
+   * Same method surface in every store: json, sqlite, pg. Money columns are
+   * integers in KOBO everywhere — never floats.
+   */
+
+  async getAgent(phone) {
+    return this.data.agents[String(phone || '')] || null;
+  }
+
+  async saveAgent(agent) {
+    const phone = String(agent.phone || '');
+    const prev = this.data.agents[phone] || {};
+    const row = {
+      code: prev.code || agent.code,
+      status: 'pending',
+      bank_name: null,
+      bank_account: null,
+      bank_account_name: null,
+      created_at: new Date().toISOString(),
+      approved_at: null,
+      ...prev,
+      ...agent,
+      phone,
+    };
+    this.data.agents[phone] = row;
+    await this.persist();
+    return row;
+  }
+
+  async listAgents() {
+    return Object.values(this.data.agents).sort((a, b) =>
+      String(b.created_at || '').localeCompare(String(a.created_at || ''))
+    );
+  }
+
+  async saveAgentSale(sale) {
+    const reference = String(sale.reference || '');
+    if (!reference) throw new Error('agent sale needs a reference');
+    this.data.agentSales[reference] = {
+      kind: 'premium',
+      detail: null,
+      phone: null,
+      created_at: new Date().toISOString(),
+      ...this.data.agentSales[reference],
+      ...sale,
+      reference,
+    };
+    await this.persist();
+    return this.data.agentSales[reference];
+  }
+
+  async getAgentSale(reference) {
+    return this.data.agentSales[String(reference || '')] || null;
+  }
+
+  async addAgentLedger(row) {
+    const id = this.data.agentLedger.reduce((m, r) => Math.max(m, Number(r.id) || 0), 0) + 1;
+    const entry = {
+      id,
+      phone: String(row.phone || ''),
+      kind: String(row.kind || 'adjustment'),
+      amount_kobo: Math.round(Number(row.amount_kobo) || 0),
+      ref: row.ref || null,
+      note: row.note || null,
+      created_at: new Date().toISOString(),
+    };
+    this.data.agentLedger.push(entry);
+    await this.persist();
+    return entry;
+  }
+
+  async listAgentLedger(phone, limit = 50) {
+    return this.data.agentLedger
+      .filter((r) => r.phone === String(phone || ''))
+      .sort((a, b) => b.id - a.id)
+      .slice(0, limit);
+  }
+
+  async sumAgentLedger(phone) {
+    return this.data.agentLedger
+      .filter((r) => r.phone === String(phone || ''))
+      .reduce((s, r) => s + (Number(r.amount_kobo) || 0), 0);
+  }
+
+  async hasLedgerRef(phone, ref) {
+    return this.data.agentLedger.some(
+      (r) => r.phone === String(phone || '') && r.ref && r.ref === String(ref || '')
+    );
+  }
+
+  async saveVoucher(v) {
+    const code = String(v.code || '').toUpperCase();
+    if (!code) throw new Error('voucher needs a code');
+    this.data.vouchers[code] = {
+      agent_phone: null,
+      price_kobo: 0,
+      order_ref: null,
+      created_at: new Date().toISOString(),
+      redeemed_by: null,
+      redeemed_at: null,
+      ...this.data.vouchers[code],
+      ...v,
+      code,
+    };
+    await this.persist();
+    return this.data.vouchers[code];
+  }
+
+  async getVoucher(code) {
+    return this.data.vouchers[String(code || '').toUpperCase()] || null;
+  }
+
+  async listVouchers(agentPhone, limit = 200) {
+    return Object.values(this.data.vouchers)
+      .filter((v) => v.agent_phone === String(agentPhone || ''))
+      .sort((a, b) => String(b.created_at || '').localeCompare(String(a.created_at || '')))
+      .slice(0, limit);
+  }
+
+  async listVouchersByOrder(orderRef) {
+    return Object.values(this.data.vouchers).filter((v) => v.order_ref === String(orderRef || ''));
+  }
+
+  async savePayout(p) {
+    let id = p.id;
+    if (!id) {
+      id = this.data.payouts.reduce((m, r) => Math.max(m, Number(r.id) || 0), 0) + 1;
+    }
+    const prev = this.data.payouts.find((r) => Number(r.id) === Number(id)) || {};
+    const row = {
+      status: 'pending',
+      note: null,
+      created_at: new Date().toISOString(),
+      decided_at: null,
+      ...prev,
+      ...p,
+      id,
+      amount_kobo: Math.round(Number(p.amount_kobo ?? prev.amount_kobo) || 0),
+    };
+    const idx = this.data.payouts.findIndex((r) => Number(r.id) === Number(id));
+    if (idx >= 0) this.data.payouts[idx] = row;
+    else this.data.payouts.push(row);
+    await this.persist();
+    return row;
+  }
+
+  async getPayout(id) {
+    return this.data.payouts.find((r) => Number(r.id) === Number(id)) || null;
+  }
+
+  async listPayouts(phone, limit = 100) {
+    return this.data.payouts
+      .filter((r) => (phone ? r.phone === String(phone) : true))
+      .sort((a, b) => b.id - a.id)
+      .slice(0, limit);
+  }
+
+  async getSetting(key) {
+    const v = this.data.settings[String(key || '')];
+    return v === undefined ? null : v;
+  }
+
+  async setSetting(key, value) {
+    this.data.settings[String(key || '')] = value;
+    await this.persist();
+    return value;
   }
 
   /* -------------------------- leaderboard -------------------------- */

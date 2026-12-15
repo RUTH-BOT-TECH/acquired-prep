@@ -128,6 +128,22 @@ const config = {
   premiumPriceKobo: Number(process.env.PREMIUM_PRICE_KOBO || 200000), // ₦2,000
   premiumDays: Number(process.env.PREMIUM_DAYS || 365),
 
+  /* ---------------------------------------------------------------- agent
+   * The reseller programme ("agents"): ordinary people who sell Premium to
+   * students. Two ways to earn, both worth the same ₦400 a sale on defaults:
+   *
+   *   1. Commission — share their link/code; when a student pays, the agent
+   *      is credited after the payment settles (never before).
+   *   2. Vouchers — buy Premium codes at the agent price and resell at face
+   *      value; the margin is theirs immediately and nothing can claw it back.
+   *
+   * Rates are admin-editable at /admin (stored in settings, these are just the
+   * defaults). Nothing here involves exam PINs — the programme sells Premium
+   * only, deliberately, until PIN selling is designed properly. */
+  agentCommissionKobo: Number(process.env.AGENT_COMMISSION_KOBO || 40000), // ₦400 per Premium sold
+  agentVoucherPriceKobo: Number(process.env.AGENT_VOUCHER_PRICE_KOBO || 160000), // ₦1,600 (face ₦2,000)
+  agentMinPayoutKobo: Number(process.env.AGENT_MIN_PAYOUT_KOBO || 100000), // ₦1,000
+
   // Exam PIN vending (WAEC / NECO / NABTEB / JAMB) — VTUAfrica
   //
   // Pins are PAID FOR UP FRONT from a prepaid reseller wallet, so the server

@@ -239,6 +239,55 @@
     </div>
   </div>
 
+  <h2>Agents <span class="dim" style="text-transform:none;letter-spacing:0">reseller programme — Premium only</span></h2>
+  <div class="grid k2">
+    <div class="card">
+      <div class="label">Rates</div>
+      <div id="rateForm" style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">
+        <div style="flex:1;min-width:130px">
+          <label>Commission per sale (₦)</label>
+          <input id="rCommission" inputmode="numeric" />
+        </div>
+        <div style="flex:1;min-width:130px">
+          <label>Voucher price (₦)</label>
+          <input id="rVoucher" inputmode="numeric" />
+        </div>
+        <div style="flex:1;min-width:130px">
+          <label>Minimum payout (₦)</label>
+          <input id="rMin" inputmode="numeric" />
+        </div>
+        <button class="sm primary" id="rSave" style="width:auto;margin-top:0">Save rates</button>
+      </div>
+      <div class="note" id="ratesNote">Changing a rate never touches a commission already earned.</div>
+    </div>
+    <div class="card">
+      <div class="label">Payout queue</div>
+      <div class="scroll" style="border:none;max-height:240px;margin-top:10px">
+        <table>
+          <thead>
+            <tr><th>Agent</th><th class="r">Amount</th><th>Bank</th><th>Status</th><th></th></tr>
+          </thead>
+          <tbody id="payoutBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="padding:0;margin-top:12px">
+    <div class="scroll" style="border:none;max-height:420px">
+      <table>
+        <thead>
+          <tr>
+            <th>Code</th><th>Phone</th><th>Status</th>
+            <th class="r">Balance</th><th class="r">Earned</th>
+            <th>Bank</th><th>Joined</th><th></th>
+          </tr>
+        </thead>
+        <tbody id="agentBody"></tbody>
+      </table>
+    </div>
+  </div>
+
   <h2>System</h2>
   <div class="card"><div id="sys" class="num" style="font-size:12.5px;line-height:1.9"></div></div>
 </div>
@@ -348,9 +397,122 @@
     $("pw").focus();
   }
 
+  /* ------------------------------------------------------- agent programme */
+
+  function loadAgents() {
+    api("/admin/agent-rates").then(function (d) {
+      var r = d.rates || {};
+      $("rCommission").value = Math.round((Number(r.commissionKobo) || 0) / 100);
+      $("rVoucher").value = Math.round((Number(r.voucherPriceKobo) || 0) / 100);
+      $("rMin").value = Math.round((Number(r.minPayoutKobo) || 0) / 100);
+    }).catch(function () {});
+
+    api("/admin/agents").then(function (d) {
+      var rows = d.agents || [];
+      $("agentBody").innerHTML = rows.length
+        ? rows.map(function (a) {
+            var actions =
+              a.status === "pending"
+                ? '<button class="sm" data-act="approve" data-phone="' + esc(a.phone) + '">Approve</button> ' +
+                  '<button class="sm" data-act="reject" data-phone="' + esc(a.phone) + '">Reject</button>'
+                : a.status === "approved"
+                ? '<button class="sm" data-act="suspend" data-phone="' + esc(a.phone) + '">Suspend</button>'
+                : '<button class="sm" data-act="reopen" data-phone="' + esc(a.phone) + '">Restore</button>';
+            return (
+              "<tr>" +
+              '<td class="num">' + esc(a.code) + "</td>" +
+              "<td>" + esc(a.phone) + "</td>" +
+              "<td>" + esc(a.status) + "</td>" +
+              '<td class="r num">' + money((Number(a.balanceKobo) || 0) / 100) + "</td>" +
+              '<td class="r num">' + money((Number(a.earnedKobo) || 0) / 100) + "</td>" +
+              "<td>" + esc(a.bank_name || "—") + " " + esc(a.bank_account || "") + "</td>" +
+              "<td>" + day(a.created_at) + "</td>" +
+              "<td class='r'>" + actions + "</td>" +
+              "</tr>"
+            );
+          }).join("")
+        : '<tr><td colspan="8" style="color:var(--muted)">No agents yet. The application form is at /agent.</td></tr>';
+    }).catch(function (err) {
+      $("agentBody").innerHTML = '<tr><td colspan="8" style="color:var(--bad)">' + esc(err.message) + "</td></tr>";
+    });
+
+    api("/admin/agent-payouts").then(function (d) {
+      var rows = d.payouts || [];
+      $("payoutBody").innerHTML = rows.length
+        ? rows.map(function (p) {
+            var actions =
+              p.status === "pending"
+                ? '<button class="sm" data-pay="paid" data-id="' + Number(p.id) + '">Mark paid</button> ' +
+                  '<button class="sm" data-pay="rejected" data-id="' + Number(p.id) + '">Reject</button>'
+                : esc(p.status);
+            return (
+              "<tr>" +
+              "<td>" + esc(p.phone) + "</td>" +
+              '<td class="r num">' + money((Number(p.amount_kobo) || 0) / 100) + "</td>" +
+              "<td>" + esc(p.bank_name || "—") + " " + esc(p.bank_account || "") + "</td>" +
+              "<td>" + esc(p.status) + "</td>" +
+              "<td class='r'>" + actions + "</td>" +
+              "</tr>"
+            );
+          }).join("")
+        : '<tr><td colspan="5" style="color:var(--muted)">No withdrawal requests.</td></tr>';
+    }).catch(function (err) {
+      $("payoutBody").innerHTML = '<tr><td colspan="5" style="color:var(--bad)">' + esc(err.message) + "</td></tr>";
+    });
+  }
+
+  document.addEventListener("click", function (e) {
+    var t = e.target;
+    if (!t || !t.getAttribute) return;
+
+    var act = t.getAttribute("data-act");
+    if (act) {
+      var phone = t.getAttribute("data-phone");
+      t.disabled = true;
+      api("/admin/agents/" + encodeURIComponent(phone) + "/decide", { method: "POST", body: { action: act } })
+        .then(loadAgents)
+        .catch(function (err) { t.disabled = false; alert(err.message); });
+      return;
+    }
+
+    var payAct = t.getAttribute("data-pay");
+    if (payAct) {
+      var id = t.getAttribute("data-id");
+      t.disabled = true;
+      api("/admin/agent-payouts/" + encodeURIComponent(id) + "/decide", {
+        method: "POST",
+        body: { action: payAct, note: payAct === "paid" ? "paid from console" : "rejected from console" },
+      })
+        .then(loadAgents)
+        .catch(function (err) { t.disabled = false; alert(err.message); });
+    }
+  });
+
+  $("rSave").addEventListener("click", function () {
+    var body = {
+      commissionKobo: Math.round((Number($("rCommission").value) || 0) * 100),
+      voucherPriceKobo: Math.round((Number($("rVoucher").value) || 0) * 100),
+      minPayoutKobo: Math.round((Number($("rMin").value) || 0) * 100),
+    };
+    $("rSave").disabled = true;
+    api("/admin/agent-rates", { method: "POST", body: body })
+      .then(function () {
+        $("rSave").disabled = false;
+        $("ratesNote").textContent = "Rates saved at " + new Date().toLocaleTimeString() + ".";
+        loadAgents();
+      })
+      .catch(function (err) {
+        $("rSave").disabled = false;
+        $("ratesNote").textContent = "Could not save: " + err.message;
+      });
+  });
+
   function load() {
     return api("/admin/overview")
-      .then(render)
+      .then(function (d) {
+        render(d);
+        loadAgents();
+      })
       .catch(function (err) {
         if (err.status === 401 || err.status === 503) { signOut(); return; }
         $("updated").textContent = "Could not refresh: " + err.message;

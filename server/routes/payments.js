@@ -23,6 +23,7 @@ const config = require('../config');
 const gateway = require('../lib/paymentGateway');
 const { normalisePhone, prettyPhone } = require('../lib/utils');
 const mailer = require('../lib/mailer');
+const agentsLib = require('../lib/agents');
 
 const router = express.Router();
 
@@ -67,9 +68,50 @@ async function activatePremium(phone, reference, paidKobo) {
     paid_at: new Date().toISOString(),
   });
 
+  /* The agent who sold this Premium gets their commission here — after the
+   * money is recorded, never before, and only once (creditCommission checks
+   * the ledger for this reference first). A ledger hiccup must never take
+   * the student's purchase down with it. */
+  try {
+    await agentsLib.creditCommission(reference);
+  } catch (err) {
+    console.warn('[premium] commission not credited:', err.message);
+  }
+
   await sendPremiumReceipt(user, reference, paidKobo);
 
   return user;
+}
+
+/**
+ * Attach an agent's referral code to a payment that is being created.
+ *
+ * Called at initiate time — the moment the student checks out with a code —
+ * because the reference is minted once and everything settled later hangs off
+ * it. The code must belong to an APPROVED agent, and an agent buying their
+ * own Premium (or their own vouchers) is never their own customer: no
+ * self-referral, no commission on their own money. A bad or stale code is
+ * silently ignored — it must never block a student's purchase.
+ */
+async function attachAgent({ reference, agentCode, buyerPhone }) {
+  const code = String(agentCode || '').trim().toUpperCase();
+  if (!code) return null;
+  try {
+    const agent = await agentsLib.findAgentByCode(code);
+    if (!agent || agent.status !== 'approved') return null;
+    if (agentsLib.isSelfReferral(agent.phone, buyerPhone)) return null;
+    const store = await getStore();
+    return store.saveAgentSale({
+      reference,
+      agent_phone: agent.phone,
+      code: agent.code,
+      kind: 'premium',
+      phone: buyerPhone || null,
+    });
+  } catch (err) {
+    console.warn('[premium] agent code not attached:', err.message);
+    return null;
+  }
 }
 
 /**
@@ -142,6 +184,12 @@ async function issueTransfer({ phone, email, amountKobo, purpose, kind, meta = {
     created_at: new Date().toISOString(),
   });
 
+  await attachAgent({
+    reference: txRef,
+    agentCode: meta && meta.agentCode,
+    buyerPhone: phone,
+  });
+
   const account = await gatewayLib.createVirtualAccount({
     amountKobo: split.totalKobo,
     txRef,
@@ -177,7 +225,7 @@ router.post(
       amountKobo: config.premiumPriceKobo,
       purpose: 'ACQUIRED PREP Premium',
       kind: 'premium',
-      meta: { phone, product: 'premium' },
+      meta: { phone, product: 'premium', agentCode: body.agentCode || body.ref || '' },
     });
 
     res.json({
@@ -341,6 +389,12 @@ router.post(
       created_at: new Date().toISOString(),
     });
 
+    await attachAgent({
+      reference: txRef,
+      agentCode: body.agentCode || body.ref || '',
+      buyerPhone: phone,
+    });
+
     const makeLink = async () =>
       (
         await gateway.createCheckout({
@@ -491,7 +545,32 @@ async function verifyPayment({ txRef, transactionId }) {
   if (!phone) throw new ApiError(400, 'unknown payment reference');
 
   const already = SETTLED_STATUSES.has(String(stored?.status || '').toLowerCase());
-  if (!already) await activatePremium(phone, reference, result.paidKobo);
+  if (!already) {
+    /* What did this reference pay for? A voucher order mints codes — it must
+     * NEVER activate Premium on the buyer: the agent bought stock, not a
+     * subscription, and their margin already happened at purchase. */
+    const sale = await store.getAgentSale(reference);
+    if (sale && sale.kind === 'vouchers') {
+      await store.savePayment({
+        ...stored,
+        reference,
+        phone,
+        amount: stored?.amount ?? result.paidKobo,
+        status: 'success',
+        channel: 'agent-vouchers',
+        paid_at: new Date().toISOString(),
+      });
+      const minted = await agentsLib.mintVouchers(reference);
+      return {
+        ok: true,
+        paid: true,
+        newlyActivated: !already,
+        vouchers: minted.map((v) => v.code),
+        message: `✅ Payment confirmed — ${minted.length} voucher code${minted.length === 1 ? '' : 's'} ready in your agent dashboard.`,
+      };
+    }
+    await activatePremium(phone, reference, result.paidKobo);
+  }
 
   const user = await (await getStore()).getUser(phone);
   return {
@@ -542,6 +621,24 @@ router.get(
 
     if (!result.paid) {
       return res.json({ ok: true, paid: false, status: 'waiting' });
+    }
+
+    const sale = await store.getAgentSale(reference);
+    if (sale && sale.kind === 'vouchers') {
+      await store.savePayment({
+        ...payment,
+        reference,
+        status: 'success',
+        channel: 'agent-vouchers',
+        paid_at: new Date().toISOString(),
+      });
+      const minted = await agentsLib.mintVouchers(reference);
+      return res.json({
+        ok: true,
+        paid: true,
+        status: 'paid',
+        vouchers: minted.map((v) => v.code),
+      });
     }
 
     await activatePremium(payment.phone, reference, result.paidKobo);
