@@ -748,6 +748,82 @@ test('a student who signed up with only a phone number can still get a receipt',
 });
 
 
+/* ---------------------- money first (15 Dec dashboard gap) ------------- */
+
+test('a failed money write leaves the student un-activated — and the retry converges', async () => {
+  /* Regression for the 15 Dec 2026 dashboard gap: a student paid ₦2,000,
+   * activation recorded premium FIRST and the payment SECOND, the second
+   * write died, and every later recovery pass skipped them because they
+   * were "already premium" — the money stayed 'pending' forever while the
+   * dashboard showed ₦4,000 instead of ₦6,000. Money must be written
+   * FIRST: a failure then leaves nothing granted and the same webhook can
+   * simply be retried until both halves complete. */
+  const gateway = require('../server/lib/paymentGateway');
+  const { getStore } = require('../server/store');
+  const store = await getStore();
+
+  const phone = '2348123450099';
+  const signup = await api('POST', '/auth/signup', { phone, name: 'Ada Pay', password: 'Pass12345' });
+  assert.strictEqual(signup.status, 201);
+
+  const reference = 'premium_1765000000000_mnyfirst';
+  await store.savePayment({ reference, phone, amount: 204395, status: 'pending', channel: 'flutterwave' });
+
+  // Flutterwave verification is faked; the webhook is only the trigger.
+  // (The route also needs the gateway "configured" and the verif-hash check
+  // to pass — both are stubbed; the real ones key off FLW_* env vars.)
+  const realConfirm = gateway.confirm;
+  const realConfigured = gateway.configured;
+  const realSecretMatches = gateway.webhookSecretMatches;
+  gateway.confirm = async () => ({
+    paid: true,
+    paidKobo: 204395,
+    tx: { tx_ref: reference, amount: 2043.95, status: 'successful' },
+  });
+  gateway.configured = () => true;
+  gateway.webhookSecretMatches = () => true;
+
+  const realSave = store.savePayment.bind(store);
+  let failWrites = true;
+  store.savePayment = async (p) => {
+    if (failWrites && p.reference === reference && p.status === 'success') throw new Error('db hiccup');
+    return realSave(p);
+  };
+
+  const webhook = async () => {
+    const res = await fetch(base + '/payment/webhook', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      // Flutterwave posts the transaction under a nested `data` key.
+      body: JSON.stringify({ event: 'charge.completed', data: { id: 1, tx_ref: reference, status: 'successful', amount: 2043.95 } }),
+    });
+    return res.status;
+  };
+
+  try {
+    const status = await webhook();
+    assert.strictEqual(status, 200, 'webhook must ack even when activation hiccups');
+
+    let user = await store.getUser(phone);
+    const half = await store.getPayment(reference);
+    assert.ok(!user.premium_until, 'a failed money write must NOT leave premium granted');
+    assert.strictEqual(half.status, 'pending', 'the money row stays pending — retryable');
+
+    failWrites = false;
+    assert.strictEqual(await webhook(), 200);
+    user = await store.getUser(phone);
+    const settled = await store.getPayment(reference);
+    assert.strictEqual(settled.status, 'success', 'retry settles the money row');
+    assert.ok(user.premium_until, 'retry completes the activation');
+  } finally {
+    gateway.confirm = realConfirm;
+    gateway.configured = realConfigured;
+    gateway.webhookSecretMatches = realSecretMatches;
+    store.savePayment = realSave;
+  }
+});
+
+
 /* ----------------------- agent / reseller programme --------------------- */
 
 test('agent application is pending until the console approves it', async () => {

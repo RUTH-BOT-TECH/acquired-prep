@@ -135,6 +135,7 @@ CREATE TABLE IF NOT EXISTS users (
   -- TRUE for demo rows created by scripts/seed, so they can be removed in one
   -- statement once the board has real students on it
   is_seed          BOOLEAN NOT NULL DEFAULT FALSE,
+  agent_ref        TEXT,
   created_at       TIMESTAMPTZ NOT NULL DEFAULT now(),
   updated_at       TIMESTAMPTZ NOT NULL DEFAULT now()
 );
@@ -265,7 +266,7 @@ CREATE TABLE IF NOT EXISTS agents (
   approved_at      TIMESTAMPTZ
 );
 
-/* Every payment reference an agent is attached to — commission attribution
+/* Every payment reference an agent is attached to - commission attribution
  * and voucher purchase orders both live here, told apart by kind. */
 CREATE TABLE IF NOT EXISTS agent_sales (
   reference   TEXT PRIMARY KEY,
@@ -917,12 +918,14 @@ class PgStore {
            VALUES ($1,$2,$3,$4,$5,$6,$7)
            ON CONFLICT (reference) DO UPDATE SET
              status = EXCLUDED.status,
-             paid_at = EXCLUDED.paid_at,
+             paid_at = COALESCE(payments.paid_at, EXCLUDED.paid_at),
              virtual_account = COALESCE(EXCLUDED.virtual_account, payments.virtual_account)
            RETURNING *`
         : `INSERT INTO payments (reference, phone, amount, status, channel, paid_at)
            VALUES ($1,$2,$3,$4,$5,$6)
-           ON CONFLICT (reference) DO UPDATE SET status = EXCLUDED.status, paid_at = EXCLUDED.paid_at
+           ON CONFLICT (reference) DO UPDATE SET
+             status = EXCLUDED.status,
+             paid_at = COALESCE(payments.paid_at, EXCLUDED.paid_at)
            RETURNING *`,
       hasAccount
         ? [

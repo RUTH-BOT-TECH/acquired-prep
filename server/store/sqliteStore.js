@@ -32,6 +32,7 @@ CREATE TABLE IF NOT EXISTS users (
   premium_until    TEXT,
   is_banned        INTEGER NOT NULL DEFAULT 0,
   is_seed          INTEGER NOT NULL DEFAULT 0,
+  agent_ref        TEXT,
   created_at       TEXT NOT NULL DEFAULT (datetime('now')),
   updated_at       TEXT NOT NULL DEFAULT (datetime('now'))
 );
@@ -528,7 +529,9 @@ class SqliteStore {
       .prepare(
         `INSERT INTO payments (reference, phone, amount, status, channel, paid_at)
          VALUES (?, ?, ?, ?, ?, ?)
-         ON CONFLICT (reference) DO UPDATE SET status = excluded.status, paid_at = excluded.paid_at`
+         ON CONFLICT (reference) DO UPDATE SET
+           status = excluded.status,
+           paid_at = COALESCE(payments.paid_at, excluded.paid_at)`
       )
       .run(
         payment.reference,

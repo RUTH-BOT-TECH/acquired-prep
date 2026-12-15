@@ -40,6 +40,24 @@ const SETTLED_STATUSES = new Set(['paid', 'success', 'successful', 'completed'])
 async function activatePremium(phone, reference, paidKobo) {
   const store = await getStore();
   const today = scoring.lagosDate();
+
+  /* MONEY FIRST, THEN THE ENTITLEMENT — and that order is the whole point.
+   *
+   * This used to extend premium first and record the payment second. When the
+   * second write failed once, the student was already premium, so every later
+   * recovery pass skipped them ("already premium") while their ₦2,000 stayed
+   * 'pending' forever — paid, delivered, and invisible to the dashboard.
+   * Reversed, a failure leaves the money unrecorded and the student
+   * unactivated: the next verify or status poll simply runs this again. */
+  await store.savePayment({
+    reference,
+    phone,
+    amount: Number(paidKobo || config.premiumPriceKobo),
+    status: 'success',
+    channel: 'flutterwave',
+    paid_at: new Date().toISOString(),
+  });
+
   let user = await store.getUser(phone);
   if (!user) {
     user = {
@@ -58,15 +76,6 @@ async function activatePremium(phone, reference, paidKobo) {
   const base = scoring.isPremium(user, today) ? user.premium_until : today;
   user.premium_until = scoring.addDaysToDate(base, config.premiumDays);
   user = await store.saveUser(user);
-
-  await store.savePayment({
-    reference,
-    phone,
-    amount: Number(paidKobo || config.premiumPriceKobo),
-    status: 'success',
-    channel: 'flutterwave',
-    paid_at: new Date().toISOString(),
-  });
 
   /* The agent who sold this Premium gets their commission here — after the
    * money is recorded, never before, and only once (creditCommission checks
