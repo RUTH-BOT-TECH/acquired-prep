@@ -250,8 +250,15 @@ function VoucherBuyer({
   } | null>(null);
   const [codes, setCodes] = useState<string[]>([]);
 
-  const total = count * (rates.voucherPriceKobo / 100);
-  const margin = count * ((rates.faceValueKobo - rates.voucherPriceKobo) / 100);
+  // The payment API reports amounts in naira (not kobo like the wallet) —
+  // format those with a plain naira sign, not naira().
+  const showNaira = (n: number) => `₦${(Number(n) || 0).toLocaleString("en-NG")}`;
+
+  // Money maths stays in kobo and is only converted at format time — mixing
+  // the two units is how "₦8,000" once rendered as "₦80".
+  const totalKobo = count * rates.voucherPriceKobo;
+  const marginKobo = count * (rates.faceValueKobo - rates.voucherPriceKobo);
+  const resellKobo = count * rates.faceValueKobo;
 
   const buy = async () => {
     setBusy(true);
@@ -341,7 +348,7 @@ function VoucherBuyer({
       ) : order ? (
         <div className="mt-4">
           <p className="text-[13px] text-muted">
-            Pay <b className="num">{naira(order.amount)}</b> for {count} code{count === 1 ? "" : "s"}.
+            Pay <b className="num">{showNaira(order.amount)}</b> for {count} code{count === 1 ? "" : "s"}.
             The codes appear here automatically once payment lands.
           </p>
           {order.authorization_url && (
@@ -354,7 +361,7 @@ function VoucherBuyer({
               <p className="label text-muted-warm">Or transfer to</p>
               <p className="num mt-1 text-[16px]">{order.bank.accountNumber}</p>
               <p className="text-[12.5px] text-muted">
-                {order.bank.bankName} — {naira(order.bank.amount)}
+                {order.bank.bankName} — {showNaira(order.bank.amount)}
               </p>
             </div>
           )}
@@ -376,9 +383,9 @@ function VoucherBuyer({
             />
           </label>
           <div className="pb-1 text-[13px] text-muted">
-            Total <b className="num">{naira(total)}</b> — resell value{" "}
-            <b className="num">{naira(count * (rates.faceValueKobo / 100))}</b>, your margin{" "}
-            <b className="num text-correct">{naira(margin)}</b>
+            Total <b className="num">{naira(totalKobo)}</b> — resell value{" "}
+            <b className="num">{naira(resellKobo)}</b>, your margin{" "}
+            <b className="num text-correct">{naira(marginKobo)}</b>
           </div>
           <Button onClick={buy} loading={busy}>
             <Wallet className="h-4 w-4" /> Buy codes

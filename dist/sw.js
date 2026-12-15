@@ -10,7 +10,7 @@
  *   • API (/auth, /answer, /user, /leaderboard, /mock, /question, /payment)
  *                    → NEVER cached. Scores must be server-authoritative.
  */
-const VERSION = 'acquired-CTHL8RR3';
+const VERSION = 'acquired-Dr2mO4yt';
 const SHELL_CACHE = `${VERSION}-shell`;
 const IMG_CACHE = `${VERSION}-img`;
 /* Constant, not versioned: a new build must not orphan downloaded packs. */

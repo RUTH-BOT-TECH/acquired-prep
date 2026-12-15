@@ -32283,8 +32283,10 @@ function VoucherBuyer({
   const [busy, setBusy] = reactExports.useState(false);
   const [order, setOrder] = reactExports.useState(null);
   const [codes, setCodes] = reactExports.useState([]);
-  const total = count * (rates.voucherPriceKobo / 100);
-  const margin = count * ((rates.faceValueKobo - rates.voucherPriceKobo) / 100);
+  const showNaira = (n) => `₦${(Number(n) || 0).toLocaleString("en-NG")}`;
+  const totalKobo = count * rates.voucherPriceKobo;
+  const marginKobo = count * (rates.faceValueKobo - rates.voucherPriceKobo);
+  const resellKobo = count * rates.faceValueKobo;
   const buy = async () => {
     setBusy(true);
     setCodes([]);
@@ -32369,7 +32371,7 @@ function VoucherBuyer({
     ] }) : order ? /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-4", children: [
       /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "text-[13px] text-muted", children: [
         "Pay ",
-        /* @__PURE__ */ jsxRuntimeExports.jsx("b", { className: "num", children: naira(order.amount) }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("b", { className: "num", children: showNaira(order.amount) }),
         " for ",
         count,
         " code",
@@ -32386,7 +32388,7 @@ function VoucherBuyer({
         /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "text-[12.5px] text-muted", children: [
           order.bank.bankName,
           " — ",
-          naira(order.bank.amount)
+          showNaira(order.bank.amount)
         ] })
       ] }),
       /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "mt-3 flex items-center gap-1.5 text-[12px] text-muted", children: [
@@ -32410,13 +32412,13 @@ function VoucherBuyer({
       ] }),
       /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "pb-1 text-[13px] text-muted", children: [
         "Total ",
-        /* @__PURE__ */ jsxRuntimeExports.jsx("b", { className: "num", children: naira(total) }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("b", { className: "num", children: naira(totalKobo) }),
         " — resell value",
         " ",
-        /* @__PURE__ */ jsxRuntimeExports.jsx("b", { className: "num", children: naira(count * (rates.faceValueKobo / 100)) }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("b", { className: "num", children: naira(resellKobo) }),
         ", your margin",
         " ",
-        /* @__PURE__ */ jsxRuntimeExports.jsx("b", { className: "num text-correct", children: naira(margin) })
+        /* @__PURE__ */ jsxRuntimeExports.jsx("b", { className: "num text-correct", children: naira(marginKobo) })
       ] }),
       /* @__PURE__ */ jsxRuntimeExports.jsxs(Button, { onClick: buy, loading: busy, children: [
         /* @__PURE__ */ jsxRuntimeExports.jsx(Wallet, { className: "h-4 w-4" }),
