@@ -22034,7 +22034,7 @@ const auth = {
   }),
   changePassword: (current, next) => request("/auth/password", {
     method: "POST",
-    body: JSON.stringify({ current, password: next })
+    body: JSON.stringify({ current, next })
   }),
   saveSubjects: (subjects) => request("/auth/subjects", {
     method: "POST",
@@ -25071,6 +25071,30 @@ function Profile() {
   const [saving, setSaving] = reactExports.useState(false);
   const [errors, setErrors] = reactExports.useState({});
   const [deleteOpen, setDeleteOpen] = reactExports.useState(false);
+  const [pwCur, setPwCur] = reactExports.useState("");
+  const [pwNext, setPwNext] = reactExports.useState("");
+  const [pwSaving, setPwSaving] = reactExports.useState(false);
+  const savePassword = async () => {
+    if (!pwCur) {
+      toast("Enter your current password.", "error");
+      return;
+    }
+    if (pwNext.length < 8) {
+      toast("New password must be at least 8 characters.", "error");
+      return;
+    }
+    setPwSaving(true);
+    try {
+      await auth.changePassword(pwCur, pwNext);
+      toast("Password updated.", "success");
+      setPwCur("");
+      setPwNext("");
+    } catch (err) {
+      toast(err instanceof Error ? err.message : "Could not update password.", "error");
+    } finally {
+      setPwSaving(false);
+    }
+  };
   const [prefs, setPrefs] = reactExports.useState({
     targetExam: "JAMB UTME",
     examYear: "2027",
@@ -25390,17 +25414,30 @@ function Profile() {
                       /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-5 space-y-4", children: [
                         /* @__PURE__ */ jsxRuntimeExports.jsx(Field, { label: "Email address", htmlFor: "a-email", hint: "Used to sign in", children: /* @__PURE__ */ jsxRuntimeExports.jsx(Input, { id: "a-email", value: profile.email, readOnly: true, className: "bg-surface-2" }) }),
                         /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "grid gap-5 sm:grid-cols-2", children: [
-                          /* @__PURE__ */ jsxRuntimeExports.jsx(Field, { label: "Current password", htmlFor: "a-cur", children: /* @__PURE__ */ jsxRuntimeExports.jsx(Input, { id: "a-cur", type: "password", placeholder: "••••••••" }) }),
-                          /* @__PURE__ */ jsxRuntimeExports.jsx(Field, { label: "New password", htmlFor: "a-new", hint: "Min. 8 characters", children: /* @__PURE__ */ jsxRuntimeExports.jsx(Input, { id: "a-new", type: "password", placeholder: "••••••••" }) })
+                          /* @__PURE__ */ jsxRuntimeExports.jsx(Field, { label: "Current password", htmlFor: "a-cur", children: /* @__PURE__ */ jsxRuntimeExports.jsx(
+                            Input,
+                            {
+                              id: "a-cur",
+                              type: "password",
+                              placeholder: "••••••••",
+                              value: pwCur,
+                              onChange: (e) => setPwCur(e.target.value),
+                              autoComplete: "current-password"
+                            }
+                          ) }),
+                          /* @__PURE__ */ jsxRuntimeExports.jsx(Field, { label: "New password", htmlFor: "a-new", hint: "Min. 8 characters", children: /* @__PURE__ */ jsxRuntimeExports.jsx(
+                            Input,
+                            {
+                              id: "a-new",
+                              type: "password",
+                              placeholder: "••••••••",
+                              value: pwNext,
+                              onChange: (e) => setPwNext(e.target.value),
+                              autoComplete: "new-password"
+                            }
+                          ) })
                         ] }),
-                        /* @__PURE__ */ jsxRuntimeExports.jsx(
-                          Button,
-                          {
-                            variant: "outline",
-                            onClick: () => toast("Password change requires backend verification.", "info"),
-                            children: "Update password"
-                          }
-                        )
+                        /* @__PURE__ */ jsxRuntimeExports.jsx(Button, { variant: "outline", onClick: savePassword, loading: pwSaving, children: "Update password" })
                       ] })
                     ] }),
                     /* @__PURE__ */ jsxRuntimeExports.jsxs(Card, { className: "border-wrong/30 p-5 sm:p-6", children: [
@@ -26755,6 +26792,8 @@ function CbtClassic({ subject: routeSubject }) {
   const [submitting, setSubmitting] = reactExports.useState(false);
   const [starting2, setStarting] = reactExports.useState(false);
   const [paywall, setPaywall] = reactExports.useState(false);
+  const [freeRemaining, setFreeRemaining] = reactExports.useState(null);
+  const [paywalled, setPaywalled] = reactExports.useState(false);
   const [calcOpen, setCalcOpen] = reactExports.useState(false);
   const [submitArmed, setSubmitArmed] = reactExports.useState(false);
   const [report, setReport] = reactExports.useState(null);
@@ -26825,6 +26864,22 @@ function CbtClassic({ subject: routeSubject }) {
       submit(true);
     }
   }, [remaining, phase, submit, toast]);
+  const pick = reactExports.useCallback(
+    (qid, letter) => {
+      if (answers[qid]) {
+        setAnswers((a) => ({ ...a, [qid]: letter }));
+        return;
+      }
+      const done = Object.keys(answers).length;
+      if (freeRemaining !== null && done >= freeRemaining) {
+        setPaywalled(true);
+        return;
+      }
+      setAnswers((a) => ({ ...a, [qid]: letter }));
+      if (freeRemaining !== null && done + 1 >= freeRemaining) setPaywalled(true);
+    },
+    [answers, freeRemaining]
+  );
   reactExports.useEffect(() => {
     if (phase !== "paper") return;
     const onKey = (e) => {
@@ -26877,11 +26932,11 @@ function CbtClassic({ subject: routeSubject }) {
       const idx = ALL_LETTERS.indexOf(upper);
       const q2 = questions[current];
       const usable = lettersFor(q2);
-      if (idx >= 0 && q2 && idx < usable.length) setAnswers((a) => ({ ...a, [q2.id]: usable[idx] }));
+      if (idx >= 0 && q2 && idx < usable.length) pick(q2.id, usable[idx]);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [phase, questions, current, calcOpen, submitArmed, toast]);
+  }, [phase, questions, current, calcOpen, submitArmed, toast, pick]);
   const begin = async () => {
     if (!picked.length) {
       toast("Pick at least one subject to sit.", "error");
@@ -26896,9 +26951,10 @@ function CbtClassic({ subject: routeSubject }) {
         phone: user?.phone
       });
       if (!res.questions?.length) throw new Error("This paper came back empty. Try another subject.");
-      if (res.capped) {
-        toast(`Free accounts get 5 questions a day — so this paper has ${res.questions.length} question${res.questions.length === 1 ? "" : "s"}.`, "info");
-      }
+      setFreeRemaining(
+        res.allowance && res.allowance.remaining != null ? res.allowance.remaining : null
+      );
+      setPaywalled(false);
       setExamId(res.examId);
       setQuestions(res.questions);
       setDurationSec(res.durationSec);
@@ -27097,6 +27153,26 @@ function CbtClassic({ subject: routeSubject }) {
               ] })
             ] })
           ] }) }),
+          report.paperTotal != null && report.lockedCount != null && report.lockedCount > 0 && /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex flex-wrap items-center justify-between gap-3 border-b border-line bg-surface-2 px-6 py-4 sm:px-9", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "text-[13px] leading-relaxed text-muted", children: [
+              "Free practice — you answered",
+              " ",
+              /* @__PURE__ */ jsxRuntimeExports.jsxs("b", { className: "text-text", children: [
+                report.total,
+                " of ",
+                report.paperTotal
+              ] }),
+              " ",
+              "questions today. The other ",
+              report.lockedCount,
+              " answer",
+              report.lockedCount === 1 ? "" : "s",
+              " stay",
+              report.lockedCount === 1 ? "s" : "",
+              " locked — Premium unlocks full papers now, and your free questions reset at midnight."
+            ] }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx(Button, { size: "sm", onClick: () => navigate("/premium"), children: "Unlock full papers" })
+          ] }),
           report.breakdown && report.breakdown.length > 0 && /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "grid gap-px bg-line sm:grid-cols-2", children: report.breakdown.map((b) => /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "bg-surface px-5 py-4", children: [
             /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-baseline justify-between gap-3", children: [
               /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-[13.5px] font-medium", children: b.subject }),
@@ -27370,7 +27446,19 @@ function CbtClassic({ subject: routeSubject }) {
             animate: { opacity: 1, y: 0 },
             transition: { duration: 0.22 },
             className: "mt-4 rounded-[12px] border border-line bg-surface p-5 sm:p-7",
-            children: q ? /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
+            children: paywalled ? (
+              /* The free run is finished — the paywall replaces the question,
+                 exactly as it replaces the next draw in past questions. The
+                 paper stays around it: the student can still review, submit,
+                 or pay to answer the rest. */
+              /* @__PURE__ */ jsxRuntimeExports.jsx(
+                PaywallCard,
+                {
+                  dailyLimit: freeRemaining ?? void 0,
+                  onDismiss: () => setPaywalled(false)
+                }
+              )
+            ) : q ? /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
               isOrphanGap(q) && /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mb-4 rounded-[9px] border border-amber-300/70 bg-amber-50 p-3.5 text-[12.5px] leading-relaxed text-amber-900", children: [
                 /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mb-1 font-semibold", children: "Passage not available" }),
                 "The reading passage for this question never came through from the source, so there is nothing to read and nothing to eliminate.",
@@ -27402,7 +27490,7 @@ function CbtClassic({ subject: routeSubject }) {
                 return /* @__PURE__ */ jsxRuntimeExports.jsx("li", { children: /* @__PURE__ */ jsxRuntimeExports.jsxs(
                   "button",
                   {
-                    onClick: () => setAnswers((a) => ({ ...a, [q.id]: l })),
+                    onClick: () => pick(q.id, l),
                     "aria-pressed": chosen,
                     className: cn(
                       "flex w-full items-start gap-3 rounded-[9px] border p-3.5 text-left transition-all duration-150",

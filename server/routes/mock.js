@@ -111,14 +111,16 @@ router.post(
     /* ---- the paywall: the same daily allowance as the practice bank -----
      * CBT practice used to start for anyone, unlimited — the "5 free
      * questions a day" limit lived only in past-questions practice, so a
-     * non-paying account could sit CBT mocks all day. A paper now draws from
-     * the same daily allowance: free accounts get what is left of their five,
-     * and are stopped with the paywall once it is gone. Anonymous visitors
-     * get the same five-question teaser, counted per network address.
+     * non-paying account could sit CBT mocks all day. The paper itself is
+     * never trimmed: a free student sits the normal full-length paper
+     * ("Question 5 of 40", not "1 of 4"), and the allowance gates the
+     * ANSWERS. Every question whose key the report reveals costs one unit,
+     * exactly as the practice bank charges one unit per question it serves
+     * with its answer. Anonymous visitors get the same five-question
+     * allowance, counted per network address.
      */
     const store = await getStore();
     const today = scoring.lagosDate();
-    const requestedTotal = total;
 
     let user = null;
     const phoneGuess = sessionPhone || safePhone(body.phone);
@@ -126,12 +128,12 @@ router.post(
       try { user = await store.getUser(phoneGuess); } catch { user = null; }
     }
     const premiumNow = Boolean(user && scoring.isPremium(user, today));
-    let size = total;
+    let remaining = null;
     if (!premiumNow) {
       const key = user ? user.phone : `anon:${req.get('x-forwarded-for')?.split(',')[0]?.trim() || req.ip || 'unknown'}`;
       let usedToday = 0;
       try { usedToday = await store.countUsageToday(key, today); } catch { usedToday = 0; }
-      const remaining = Math.max(0, config.freeQuestionsPerDay - usedToday);
+      remaining = Math.max(0, config.freeQuestionsPerDay - usedToday);
       if (remaining <= 0) {
         return res.status(402).json({
           ok: false,
@@ -150,8 +152,8 @@ router.post(
           },
         });
       }
-      size = Math.min(total, remaining);
     }
+    const size = total;
 
     const perSubject = Math.max(1, Math.floor(size / subjects.length));
 
@@ -213,9 +215,15 @@ router.post(
       ok: true,
       examId,
       total: chosen.length,
-      // true when the free allowance trimmed the paper below what was asked
-      // for — the client says so instead of leaving the student wondering.
-      capped: !premiumNow && chosen.length < requestedTotal,
+      /* How many questions this student may still answer with keys today.
+         `remaining: null` means unlimited (Premium). The client uses this to
+         bring the paywall at the same moment the practice bank does — the
+         instant their free run is finished. */
+      allowance: {
+        limit: config.freeQuestionsPerDay,
+        remaining,
+        premium: premiumNow,
+      },
       subjects,
       durationSec,
       deadline,
@@ -259,6 +267,36 @@ router.post(
     }
 
     const answers = body.answers && typeof body.answers === 'object' ? body.answers : {};
+
+    /* Who is handing this in, and how many answer keys may this report
+     * reveal? The rule is the practice bank's rule: every question delivered
+     * WITH its key costs one unit of the day's five, counted server-side —
+     * the browser never gets to decide. A free report therefore covers only
+     * the questions the student answered within their allowance; everything
+     * else stays locked instead of leaking through the review. */
+    let phone = exam.phone;
+    if (!phone && body.phone) phone = safePhone(body.phone);
+    if (!phone) {
+      try {
+        const found = await resolveUser(req);
+        if (found) phone = found.user.phone;
+      } catch { /* anonymous */ }
+    }
+    const store = await getStore();
+    const today = scoring.lagosDate();
+    const usageKey = phone || `anon:${req.get('x-forwarded-for')?.split(',')[0]?.trim() || req.ip || 'unknown'}`;
+    let submitter = null;
+    if (phone) {
+      try { submitter = await store.getUser(phone); } catch { submitter = null; }
+    }
+    const premiumNow = Boolean(submitter && scoring.isPremium(submitter, today));
+    let revealBudget = Infinity;
+    if (!premiumNow) {
+      let usedBefore = 0;
+      try { usedBefore = await store.countUsageToday(usageKey, today); } catch { usedBefore = 0; }
+      revealBudget = Math.max(0, config.freeQuestionsPerDay - usedBefore);
+    }
+
     let correct = 0;
     const review = [];
 
@@ -274,6 +312,16 @@ router.post(
 
     for (const q of exam.questions) {
       const given = cleanLetter(answers[q.id]);
+      /* Free reports carry only the questions the student actually took —
+       * an unanswered row would hand over its key without spending anything,
+       * the "half-empty paper farms the free five" hole. Answers sent beyond
+       * the allowance (a hand-rolled client) get nothing back either.
+       * Premium marks the whole paper, as ever. */
+      if (!premiumNow) {
+        if (!given) continue;
+        if (revealBudget <= 0) continue;
+        revealBudget -= 1;
+      }
       const isCorrect = given === q.answer;
       const counted = !unanswerable(q);
       if (counted) scoredTotal++;
@@ -295,18 +343,22 @@ router.post(
       });
     }
 
-    const total = exam.questions.length;
+    // The report covers what was actually revealed: for a free student that
+    // is their answered-within-allowance questions; for Premium it is the
+    // whole paper. `paperTotal` keeps the full paper size visible either way.
+    const total = review.length;
+    const paperTotal = exam.questions.length;
     // `scoredTotal` excludes items with no passage to read. Guard against a
     // paper where every item was excluded.
     const marked = scoredTotal || total;
-    const percent = Math.round((correct / marked) * 100);
+    const percent = marked ? Math.round((correct / marked) * 100) : 0;
     const durationS = Math.min(
       Math.round((Date.now() - (exam.deadline - exam.durationSec * 1000)) / 1000),
       exam.durationSec
     );
 
     // JAMB-style scaled score out of 400 (4 subjects × 100)
-    const scaled = Math.round((correct / marked) * 400);
+    const scaled = marked ? Math.round((correct / marked) * 400) : 0;
 
     const bySubject = {};
     for (const r of review) {
@@ -316,20 +368,9 @@ router.post(
     }
 
     // persist
-    let phone = exam.phone;
-    if (!phone && body.phone) phone = safePhone(body.phone);
-    if (!phone) {
-      try {
-        const found = await resolveUser(req);
-        if (found) phone = found.user.phone;
-      } catch { /* anonymous */ }
-    }
-    const store = await getStore();
     let examRow = null;
-    let submitter = null;
     if (phone) {
-      const user = await store.getUser(phone);
-      submitter = user;
+      const user = submitter;
       if (user) {
         examRow = await store.createMockExam({ phone, subject: exam.subjects.join(', '), total });
         await store.finishMockExam(examRow.id, {
@@ -370,18 +411,17 @@ router.post(
       }
     }
 
-    /* Every question on the paper counts against the daily free allowance —
-     * answered ones were already written to `answers` above, so those are
-     * skipped here. The rest (and everything on an anonymous submit) goes to
-     * `usage_events`: the answer keys for a submitted paper are on screen
-     * whether or not the student typed a choice, so a half-empty paper must
-     * not be a way to farm the free five. */
-    const usageKey = phone || `anon:${req.get('x-forwarded-for')?.split(',')[0]?.trim() || req.ip || 'unknown'}`;
-    for (const r of review) {
-      if (submitter && r.your_answer) continue;
-      try {
-        await store.addUsage({ phone: usageKey, kind: 'cbt', question_id: r.id, used_on: scoring.lagosDate() });
-      } catch { /* a counter row must never lose the paper */ }
+    /* Anonymous papers leave no `answers` rows, so their revealed questions
+     * are counted through `usage_events` instead. Only what the report
+     * actually revealed counts — same rule as the signed-in flow, where the
+     * addAnswer rows above did the counting. A half-empty paper reveals (and
+     * costs) nothing beyond the questions the student took. */
+    if (!submitter) {
+      for (const r of review) {
+        try {
+          await store.addUsage({ phone: usageKey, kind: 'cbt', question_id: r.id, used_on: scoring.lagosDate() });
+        } catch { /* a counter row must never lose the paper */ }
+      }
     }
 
     liveExams.delete(examId);
@@ -397,6 +437,9 @@ router.post(
       paperId: examRow ? examRow.id : null,
       finished: true,
       total,
+      // the full paper — the report may cover fewer questions (free accounts)
+      paperTotal,
+      lockedCount: Math.max(paperTotal - total, 0),
       // `excluded` never counted toward the score, so it is not wrong either.
       excluded: total - (scoredTotal || total),
       scoredTotal: scoredTotal || total,

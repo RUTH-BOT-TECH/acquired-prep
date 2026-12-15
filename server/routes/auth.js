@@ -242,7 +242,7 @@ router.post(
   wrap(async (req, res) => {
     const body = req.body || {};
     const current = String(body.current || body.currentPassword || '');
-    const next = String(body.next || body.newPassword || '');
+    const next = String(body.next || body.newPassword || body.password || '');
     if (next.length < PASSWORD_MIN) throw new ApiError(400, `new password must be at least ${PASSWORD_MIN} characters`);
 
     const store = await getStore();

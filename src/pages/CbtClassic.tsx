@@ -177,6 +177,14 @@ export default function CbtClassic({ subject: routeSubject }: { subject: string 
   const [starting, setStarting] = useState(false);
   // the daily free allowance ran out — show the paywall instead of the setup
   const [paywall, setPaywall] = useState(false);
+  /* How many questions this student may still answer with keys today
+   * (null = unlimited / Premium). The paper is never trimmed — a free
+   * student sits the normal full-length paper — but every answer spends one
+   * unit of the day's five, exactly like the practice bank, and the paywall
+   * comes the moment their run is finished. */
+  const [freeRemaining, setFreeRemaining] = useState<number | null>(null);
+  // the free run is finished — the paywall replaces the question, as in PQ
+  const [paywalled, setPaywalled] = useState(false);
   // JAMB forbids personal calculators, so the software carries its own. It
   // floats above the paper and can be dragged clear of the question stem.
   const [calcOpen, setCalcOpen] = useState(false);
@@ -269,6 +277,29 @@ export default function CbtClassic({ subject: routeSubject }: { subject: string 
   }, [remaining, phase, submit, toast]);
 
   /* --------------------------------------------------------- keyboard */
+  /* One answer costs one unit of the day's five — the practice bank's rule,
+   * applied inside the paper. The free run is never shortened: the student
+   * sits the normal paper ("Question 5 of 40"), and the paywall arrives the
+   * moment their run is finished — right after their last free answer, and
+   * again on any attempt beyond it. Changing an answer already paid for is
+   * free. */
+  const pick = useCallback(
+    (qid: string, letter: Letter) => {
+      if (answers[qid]) {
+        setAnswers((a) => ({ ...a, [qid]: letter }));
+        return;
+      }
+      const done = Object.keys(answers).length;
+      if (freeRemaining !== null && done >= freeRemaining) {
+        setPaywalled(true);
+        return;
+      }
+      setAnswers((a) => ({ ...a, [qid]: letter }));
+      if (freeRemaining !== null && done + 1 >= freeRemaining) setPaywalled(true);
+    },
+    [answers, freeRemaining]
+  );
+
   useEffect(() => {
     if (phase !== "paper") return;
     const onKey = (e: KeyboardEvent) => {
@@ -343,11 +374,11 @@ export default function CbtClassic({ subject: routeSubject }: { subject: string 
       const idx = ALL_LETTERS.indexOf(upper as Letter);
       const q = questions[current];
       const usable = lettersFor(q);
-      if (idx >= 0 && q && idx < usable.length) setAnswers((a) => ({ ...a, [q.id]: usable[idx] }));
+      if (idx >= 0 && q && idx < usable.length) pick(q.id, usable[idx]);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [phase, questions, current, calcOpen, submitArmed, toast]);
+  }, [phase, questions, current, calcOpen, submitArmed, toast, pick]);
 
   const begin = async () => {
     if (!picked.length) {
@@ -363,11 +394,10 @@ export default function CbtClassic({ subject: routeSubject }: { subject: string 
         phone: user?.phone,
       });
       if (!res.questions?.length) throw new Error("This paper came back empty. Try another subject.");
-      if (res.capped) {
-        // the free allowance trimmed the paper — say so rather than leaving
-        // the student wondering why their 40-question mock came back short
-        toast(`Free accounts get 5 questions a day — so this paper has ${res.questions.length} question${res.questions.length === 1 ? "" : "s"}.`, "info");
-      }
+      setFreeRemaining(
+        res.allowance && res.allowance.remaining != null ? res.allowance.remaining : null
+      );
+      setPaywalled(false);
       setExamId(res.examId);
       setQuestions(res.questions);
       setDurationSec(res.durationSec);
@@ -628,7 +658,27 @@ export default function CbtClassic({ subject: routeSubject }: { subject: string 
               </div>
             </div>
 
-            {report.breakdown && report.breakdown.length > 0 && (
+            {/* Free practice covers the day's allowance; the rest of the paper
+              stays locked. Say so plainly and give one obvious way forward. */}
+          {report.paperTotal != null && report.lockedCount != null && report.lockedCount > 0 && (
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line bg-surface-2 px-6 py-4 sm:px-9">
+              <p className="text-[13px] leading-relaxed text-muted">
+                Free practice — you answered{" "}
+                <b className="text-text">
+                  {report.total} of {report.paperTotal}
+                </b>{" "}
+                questions today. The other {report.lockedCount} answer
+                {report.lockedCount === 1 ? "" : "s"} stay
+                {report.lockedCount === 1 ? "s" : ""} locked — Premium unlocks full papers now,
+                and your free questions reset at midnight.
+              </p>
+              <Button size="sm" onClick={() => navigate("/premium")}>
+                Unlock full papers
+              </Button>
+            </div>
+          )}
+
+          {report.breakdown && report.breakdown.length > 0 && (
               <div className="grid gap-px bg-line sm:grid-cols-2">
                 {report.breakdown.map((b) => (
                   <div key={b.subject} className="bg-surface px-5 py-4">
@@ -944,7 +994,16 @@ export default function CbtClassic({ subject: routeSubject }: { subject: string 
             transition={{ duration: 0.22 }}
             className="mt-4 rounded-[12px] border border-line bg-surface p-5 sm:p-7"
           >
-            {q ? (
+            {paywalled ? (
+              /* The free run is finished — the paywall replaces the question,
+                 exactly as it replaces the next draw in past questions. The
+                 paper stays around it: the student can still review, submit,
+                 or pay to answer the rest. */
+              <PaywallCard
+                dailyLimit={freeRemaining ?? undefined}
+                onDismiss={() => setPaywalled(false)}
+              />
+            ) : q ? (
               <>
                 {/* A gap question whose passage was never captured cannot be
                     attempted — the student has nothing to read. Rather than
@@ -998,7 +1057,7 @@ export default function CbtClassic({ subject: routeSubject }: { subject: string 
                     return (
                       <li key={l}>
                         <button
-                          onClick={() => setAnswers((a) => ({ ...a, [q.id]: l }))}
+                          onClick={() => pick(q.id, l)}
                           aria-pressed={chosen}
                           className={cn(
                             "flex w-full items-start gap-3 rounded-[9px] border p-3.5 text-left transition-all duration-150",

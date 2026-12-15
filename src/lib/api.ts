@@ -185,7 +185,7 @@ export const auth = {
   changePassword: (current: string, next: string) =>
     request<{ ok: boolean }>("/auth/password", {
       method: "POST",
-      body: JSON.stringify({ current, password: next }),
+      body: JSON.stringify({ current, next }),
     }),
 
   saveSubjects: (subjects: string[]) =>
@@ -312,8 +312,9 @@ export const mock = {
       ok: boolean;
       examId: string;
       total: number;
-      /** true when the free daily allowance trimmed the paper short */
-      capped?: boolean;
+      /** how many questions this student may still answer with keys today;
+       *  `remaining: null` means unlimited (Premium) */
+      allowance?: { limit: number; remaining: number | null; premium: boolean };
       subjects: string[];
       durationSec: number;
       deadline: number;
@@ -329,6 +330,10 @@ export const mock = {
       /** stored paper id — use this to re-open the answer sheet later */
       paperId: number | null;
       total: number;
+      /** the full paper size — a free report may cover fewer questions */
+      paperTotal?: number;
+      /** questions whose answers stayed locked behind the free allowance */
+      lockedCount?: number;
       correct: number;
       wrong: number;
       skipped: number;

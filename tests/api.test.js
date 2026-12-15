@@ -494,8 +494,8 @@ test('a mock exam never repeats a question', async () => {
   await student('POST', '/auth/signup', {
     name: 'Mock Test', phone: '2348091112227', password: 'repeat123',
   });
-  // Premium: the free daily allowance would trim the paper to five questions
-  // and hide the bank-capping behaviour this test is about.
+  // Premium: the free daily allowance would gate the answers at five
+  // questions and hide the bank-capping behaviour this test is about.
   const { getStore } = require('../server/store');
   const store = await getStore();
   const premiumUser = await store.getUser('2348091112227');
@@ -513,27 +513,65 @@ test('a mock exam never repeats a question', async () => {
   assert.ok(ids.length <= 40);
 });
 
-test('CBT practice stops free accounts at the daily allowance', async () => {
+test('CBT practice gives free accounts a normal paper and gates the answers', async () => {
   const limit = Number(process.env.FREE_QUESTIONS_PER_DAY) || 5;
   const student = sessionClient();
   await student('POST', '/auth/signup', {
     name: 'Free Capper', phone: '2348091112995', password: 'free1234',
   });
-  // the paper is trimmed to whatever is left of the daily allowance
+  // the paper comes back at full length — free practice never trims it
   const first = await student('POST', '/mock/start', {
     subjects: ['English', 'Biology', 'Physics', 'Chemistry'], count: limit + 5,
   });
   assert.strictEqual(first.status, 200);
-  assert.strictEqual(first.body.questions.length, limit, 'free paper must be capped at the daily allowance');
-  assert.strictEqual(first.body.capped, true);
-  // submitting spends the allowance — the keys were on screen whether or not
-  // every question was answered, so they all count
-  const sub = await student('POST', '/mock/submit', { examId: first.body.examId, answers: {} });
+  assert.strictEqual(first.body.questions.length, limit + 5, 'the paper must be normal full length');
+  assert.strictEqual(first.body.allowance.remaining, limit);
+  // the client stops the student at the allowance, but the server decides
+  // what the report may reveal — answer the whole paper and overshoot it
+  const answers = {};
+  for (const q of first.body.questions) answers[q.id] = 'A';
+  const sub = await student('POST', '/mock/submit', { examId: first.body.examId, answers });
   assert.strictEqual(sub.status, 200);
+  // keys are revealed for the day's allowance only, and every key is counted
+  assert.strictEqual(sub.body.total, limit, 'the report covers the free allowance');
+  assert.strictEqual(sub.body.paperTotal, limit + 5);
+  assert.strictEqual(sub.body.lockedCount, 5);
+  assert.strictEqual(sub.body.review.length, limit);
+  for (const r of sub.body.review) {
+    assert.ok(r.answer, 'every revealed row must carry the key');
+  }
   // and the next paper is refused with the paywall
   const second = await student('POST', '/mock/start', { subjects: ['English'], count: 5 });
   assert.strictEqual(second.status, 402);
   assert.strictEqual(second.body.paywall, true);
+});
+
+test('a half-empty CBT paper reveals nothing and costs nothing', async () => {
+  // A skipped question must not hand over its key: that was the old
+  // "half-empty paper farms the free five" hole. Questions the student never
+  // took stay locked and are not counted.
+  const student = sessionClient();
+  await student('POST', '/auth/signup', {
+    name: 'Half Empty', phone: '2348091112996', password: 'free1234',
+  });
+  const start = await student('POST', '/mock/start', {
+    subjects: ['English'], count: 10,
+  });
+  assert.strictEqual(start.status, 200);
+  const n = start.body.questions.length;
+  assert.ok(n > 1, 'need a few questions on the paper');
+  const sub = await student('POST', '/mock/submit', {
+    examId: start.body.examId,
+    answers: { [start.body.questions[0].id]: 'A' },
+  });
+  assert.strictEqual(sub.status, 200);
+  assert.strictEqual(sub.body.total, 1, 'only the answered question is revealed');
+  assert.strictEqual(sub.body.paperTotal, n);
+  assert.strictEqual(sub.body.lockedCount, n - 1);
+  // one question spent, the rest of the allowance is still theirs
+  const again = await student('POST', '/mock/start', { subjects: ['English'], count: 5 });
+  assert.strictEqual(again.status, 200);
+  assert.strictEqual(again.body.allowance.remaining, Number(process.env.FREE_QUESTIONS_PER_DAY || 5) - 1);
 });
 
 test('a mock paper survives a submit served by another instance', async () => {

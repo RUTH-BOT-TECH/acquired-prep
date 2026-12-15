@@ -61,6 +61,34 @@ export default function Profile() {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [deleteOpen, setDeleteOpen] = useState(false);
 
+  /* Change password. The button used to show "requires backend verification"
+   * and do nothing — but /auth/password has always been there. This wires it
+   * up: current password checked server-side, new one hashed and stored. */
+  const [pwCur, setPwCur] = useState("");
+  const [pwNext, setPwNext] = useState("");
+  const [pwSaving, setPwSaving] = useState(false);
+  const savePassword = async () => {
+    if (!pwCur) {
+      toast("Enter your current password.", "error");
+      return;
+    }
+    if (pwNext.length < 8) {
+      toast("New password must be at least 8 characters.", "error");
+      return;
+    }
+    setPwSaving(true);
+    try {
+      await authApi.changePassword(pwCur, pwNext);
+      toast("Password updated.", "success");
+      setPwCur("");
+      setPwNext("");
+    } catch (err) {
+      toast(err instanceof Error ? err.message : "Could not update password.", "error");
+    } finally {
+      setPwSaving(false);
+    }
+  };
+
   const [prefs, setPrefs] = useState({
     targetExam: "JAMB UTME",
     examYear: "2027",
@@ -434,16 +462,27 @@ export default function Profile() {
                     </Field>
                     <div className="grid gap-5 sm:grid-cols-2">
                       <Field label="Current password" htmlFor="a-cur">
-                        <Input id="a-cur" type="password" placeholder="••••••••" />
+                        <Input
+                          id="a-cur"
+                          type="password"
+                          placeholder="••••••••"
+                          value={pwCur}
+                          onChange={(e) => setPwCur(e.target.value)}
+                          autoComplete="current-password"
+                        />
                       </Field>
                       <Field label="New password" htmlFor="a-new" hint="Min. 8 characters">
-                        <Input id="a-new" type="password" placeholder="••••••••" />
+                        <Input
+                          id="a-new"
+                          type="password"
+                          placeholder="••••••••"
+                          value={pwNext}
+                          onChange={(e) => setPwNext(e.target.value)}
+                          autoComplete="new-password"
+                        />
                       </Field>
                     </div>
-                    <Button
-                      variant="outline"
-                      onClick={() => toast("Password change requires backend verification.", "info")}
-                    >
+                    <Button variant="outline" onClick={savePassword} loading={pwSaving}>
                       Update password
                     </Button>
                   </div>
