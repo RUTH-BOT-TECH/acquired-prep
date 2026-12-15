@@ -15,8 +15,11 @@ import { useRouter } from "@/lib/router";
  *   2. known account -> straight in
  *   3. new account   -> one screen asking for a phone, once
  *
- * If GOOGLE_CLIENT_ID is absent the button renders disabled with a plain
- * explanation rather than doing nothing when tapped.
+ * If no client id is available at all the button renders disabled with a
+ * plain explanation rather than doing nothing when tapped. The id is public
+ * (every page that shows a Google button ships it), so the page happily takes
+ * it from the server's /auth/google/status when the bundle was built without
+ * VITE_GOOGLE_CLIENT_ID — the button must never die over a build setting.
  */
 
 type GoogleCredentialResponse = { credential?: string; select_by?: string };
@@ -102,7 +105,13 @@ export function GoogleSignIn({ label = "Continue with Google" }: { label?: strin
   const [phone, setPhone] = useState("");
   const [saving, setSaving] = useState(false);
 
-  const clientId = (import.meta.env.VITE_GOOGLE_CLIENT_ID as string | undefined) || "";
+  // The Google client id is public — it ships in every page that shows a
+  // Google button. Prefer the value baked in at build time; otherwise ask the
+  // server (which holds the real GOOGLE_CLIENT_ID) so the button works no
+  // matter how the bundle was built.
+  const [clientId, setClientId] = useState<string>(
+    (import.meta.env.VITE_GOOGLE_CLIENT_ID as string | undefined) || ""
+  );
 
   const handleCredential = useCallback(
     async (credential: string) => {
@@ -138,17 +147,29 @@ export function GoogleSignIn({ label = "Continue with Google" }: { label?: strin
   );
 
   useEffect(() => {
-    if (!clientId) {
-      setStatus("failed");
-      return;
-    }
     let cancelled = false;
     (async () => {
+      let id = clientId;
+      if (!id) {
+        try {
+          const res = await fetch("/auth/google/status");
+          const data = await res.json().catch(() => ({}));
+          id = typeof data?.clientId === "string" ? data.clientId : "";
+        } catch {
+          id = "";
+        }
+      }
+      if (cancelled) return;
+      if (!id) {
+        setStatus("failed");
+        return;
+      }
+      setClientId(id);
       try {
         await loadGis();
         if (cancelled || !window.google?.accounts?.id) return;
         window.google.accounts.id.initialize({
-          client_id: clientId,
+          client_id: id,
           callback: (r) => {
             if (r.credential) handleCredential(r.credential);
           },
@@ -242,7 +263,7 @@ export function GoogleSignIn({ label = "Continue with Google" }: { label?: strin
   // refuses to paint into a display:none node, which is why a "render when
   // ready" div shows nothing. The placeholder is laid over the top so the
   // space never collapses while the script is still loading.
-  if (clientId) {
+  if (status !== "failed") {
     return (
       <div className="w-full">
         <div className="relative w-full min-h-[44px]">
@@ -267,7 +288,7 @@ export function GoogleSignIn({ label = "Continue with Google" }: { label?: strin
     <button
       type="button"
       disabled
-      title="Google sign-in is not set up yet — use your phone and password"
+      title="Google sign-in is unavailable right now — use your phone and password"
       className="inline-flex w-full cursor-not-allowed items-center justify-center gap-2.5 rounded-[9px] border border-line bg-surface px-4 py-2.5 text-[13.5px] font-medium text-muted"
     >
       <GoogleMark muted />

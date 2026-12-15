@@ -165,11 +165,22 @@ function publicUser(user, today = scoring.lagosDate(), email = null) {
 
 const isConfigured = () => Boolean(config.googleClientId && config.googleClientSecret);
 
-/** GET /auth/google/status — should the button be enabled? */
+/**
+ * GET /auth/google/status — should the button be enabled, and for which app?
+ *
+ * The client id is public (every page that shows a Google button ships it in
+ * its HTML/JS). Returning it here means the button keeps working even when the
+ * client bundle was built without VITE_GOOGLE_CLIENT_ID baked in — the page
+ * asks the server instead of trusting the build environment.
+ */
 router.get(
   '/auth/google/status',
   wrap(async (_req, res) => {
-    res.json({ ok: true, enabled: isConfigured() });
+    res.json({
+      ok: true,
+      enabled: isConfigured(),
+      clientId: config.googleClientId || null,
+    });
   })
 );
 

@@ -22883,6 +22883,25 @@ function Landing() {
     ] })
   ] }) });
 }
+const GIS_SRC = "https://accounts.google.com/gsi/client";
+function loadGis() {
+  return new Promise((resolve2, reject) => {
+    if (window.google?.accounts?.id) return resolve2();
+    const existing = document.querySelector(`script[src="${GIS_SRC}"]`);
+    if (existing) {
+      existing.addEventListener("load", () => resolve2());
+      existing.addEventListener("error", () => reject(new Error("Google script failed")));
+      return;
+    }
+    const s = document.createElement("script");
+    s.src = GIS_SRC;
+    s.async = true;
+    s.defer = true;
+    s.onload = () => resolve2();
+    s.onerror = () => reject(new Error("Google script failed"));
+    document.head.appendChild(s);
+  });
+}
 function GoogleMark({ muted = false }) {
   return /* @__PURE__ */ jsxRuntimeExports.jsxs("svg", { width: "17", height: "17", viewBox: "0 0 48 48", "aria-hidden": "true", children: [
     /* @__PURE__ */ jsxRuntimeExports.jsx(
@@ -22919,13 +22938,15 @@ function GoogleSignIn({ label = "Continue with Google" }) {
   const toast = useToast();
   const { navigate } = useRouter();
   const { refresh } = useAuth();
-  reactExports.useRef(null);
+  const buttonRef = reactExports.useRef(null);
   const [status, setStatus] = reactExports.useState("loading");
   const [busy, setBusy] = reactExports.useState(false);
   const [needsPhone, setNeedsPhone] = reactExports.useState(null);
   const [phone, setPhone] = reactExports.useState("");
   const [saving, setSaving] = reactExports.useState(false);
-  const clientId = "";
+  const [clientId, setClientId] = reactExports.useState(
+    "139694970891-rfc8ttjjgid6vakvbkdk8jefkmcdedu0.apps.googleusercontent.com"
+  );
   const handleCredential = reactExports.useCallback(
     async (credential) => {
       setBusy(true);
@@ -22957,10 +22978,51 @@ function GoogleSignIn({ label = "Continue with Google" }) {
     [navigate, refresh, toast]
   );
   reactExports.useEffect(() => {
-    {
-      setStatus("failed");
-      return;
-    }
+    let cancelled = false;
+    (async () => {
+      let id2 = clientId;
+      if (!id2) {
+        try {
+          const res = await fetch("/auth/google/status");
+          const data = await res.json().catch(() => ({}));
+          id2 = typeof data?.clientId === "string" ? data.clientId : "";
+        } catch {
+          id2 = "";
+        }
+      }
+      if (cancelled) return;
+      if (!id2) {
+        setStatus("failed");
+        return;
+      }
+      setClientId(id2);
+      try {
+        await loadGis();
+        if (cancelled || !window.google?.accounts?.id) return;
+        window.google.accounts.id.initialize({
+          client_id: id2,
+          callback: (r2) => {
+            if (r2.credential) handleCredential(r2.credential);
+          },
+          cancel_on_tap_outside: true
+        });
+        if (!buttonRef.current) return;
+        buttonRef.current.innerHTML = "";
+        window.google.accounts.id.renderButton(buttonRef.current, {
+          theme: "outline",
+          size: "large",
+          width: 320,
+          text: "continue_with",
+          shape: "rectangular"
+        });
+        if (!cancelled) setStatus("ready");
+      } catch {
+        if (!cancelled) setStatus("failed");
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
   }, [clientId, handleCredential]);
   if (needsPhone) {
     const finish = async () => {
@@ -23018,12 +23080,32 @@ function GoogleSignIn({ label = "Continue with Google" }) {
       ] })
     ] });
   }
+  if (status !== "failed") {
+    return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "w-full", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "relative w-full min-h-[44px]", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx("div", { ref: buttonRef, className: "flex justify-center" }),
+        status !== "ready" && /* @__PURE__ */ jsxRuntimeExports.jsxs(
+          "button",
+          {
+            type: "button",
+            disabled: true,
+            className: "absolute inset-0 inline-flex w-full cursor-wait items-center justify-center gap-2.5 rounded-[9px] border border-line bg-surface px-4 py-2.5 text-[13.5px] font-medium text-muted",
+            children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx(GoogleMark, { muted: true }),
+              status === "failed" ? "Google sign-in is unavailable right now" : label
+            ]
+          }
+        )
+      ] }),
+      busy && /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-2 text-center text-[11.5px] text-muted", children: "Signing you in…" })
+    ] });
+  }
   return /* @__PURE__ */ jsxRuntimeExports.jsxs(
     "button",
     {
       type: "button",
       disabled: true,
-      title: "Google sign-in is not set up yet — use your phone and password",
+      title: "Google sign-in is unavailable right now — use your phone and password",
       className: "inline-flex w-full cursor-not-allowed items-center justify-center gap-2.5 rounded-[9px] border border-line bg-surface px-4 py-2.5 text-[13.5px] font-medium text-muted",
       children: [
         /* @__PURE__ */ jsxRuntimeExports.jsx(GoogleMark, { muted: true }),

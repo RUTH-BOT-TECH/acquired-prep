@@ -61,29 +61,37 @@ if (!html.includes('__BUILD_ID__')) {
 html = html.replace(/__BUILD_ID__/g, BUILD);
 fs.writeFileSync(indexPath, html);
 
-/* 3. Prove the bundle did not ship a feature switched off.
+/* 3. Prove the bundle can actually show a Google button.
  *
  * `vite build` inlines import.meta.env.VITE_GOOGLE_CLIENT_ID at build time. Run
- * without that variable present and the bundle ships `const clientId = ""` —
- * the Google button renders disabled and the site looks broken, with nothing in
- * the logs to say why. It has happened at least twice.
+ * without that variable present and older bundles shipped `const clientId = ""`
+ * — the Google button renders disabled and the site looks broken, with nothing
+ * in the logs to say why. It has happened at least twice.
+ *
+ * The page can now also fetch the client id at runtime from
+ * /auth/google/status (the server holds the real value), so a missing baked-in
+ * id is a warning, not a death sentence — as long as that fallback is present.
+ * If BOTH are missing we refuse to leave a broken bundle sitting in dist/ to be
+ * deployed.
  *
  * This check lives in postbuild rather than in build-prod so that it runs for
- * EVERY build, including the plain `npm run build` that caused it. If the id is
- * missing we refuse to leave a broken bundle sitting in dist/ to be deployed.
+ * EVERY build, including plain `npm run build`.
  */
 const bundleDir = path.join(DIST, 'assets');
 const jsBundles = fs.existsSync(bundleDir)
   ? fs.readdirSync(bundleDir).filter((f) => /^index-.*\.js$/.test(f))
   : [];
-const googleId = /const clientId = "([^"]*)";/.exec(
-  jsBundles.length ? fs.readFileSync(path.join(bundleDir, jsBundles[jsBundles.length - 1]), 'utf8') : ''
-);
+const bundleSource = jsBundles.length
+  ? fs.readFileSync(path.join(bundleDir, jsBundles[jsBundles.length - 1]), 'utf8')
+  : '';
+const bakedId = /"([0-9A-Za-z_-]+\.apps\.googleusercontent\.com)"/.exec(bundleSource);
+const runtimeFallback = bundleSource.includes('auth/google/status');
 
-if (!googleId || !googleId[1]) {
+if (!bakedId && !runtimeFallback) {
   console.error('');
-  console.error('  postbuild: VITE_GOOGLE_CLIENT_ID is empty in this bundle.');
-  console.error('  Google sign-in would ship switched off. Refusing to leave it in dist/.');
+  console.error('  postbuild: this bundle cannot show a Google button.');
+  console.error('  No client id was baked in AND the runtime /auth/google/status');
+  console.error('  fallback is missing. Refusing to leave it in dist/.');
   console.error('');
   console.error('  Rebuild with the value present:');
   console.error('    VITE_GOOGLE_CLIENT_ID=…apps.googleusercontent.com npm run build:prod');
@@ -92,4 +100,5 @@ if (!googleId || !googleId[1]) {
 }
 
 console.log(`postbuild: stamped build ${BUILD} into sw.js and index.html`);
-console.log(`postbuild: Google client id present (${googleId[1].slice(0, 24)}…)`);
+if (bakedId) console.log(`postbuild: Google client id present (${bakedId[1].slice(0, 24)}…)`);
+else console.log('postbuild: Google client id not baked in — the page will fetch it from /auth/google/status');

@@ -108,6 +108,21 @@ test('GET /health reports 25 subjects', async () => {
   assert.strictEqual(body.storage, 'sqlite');
 });
 
+test('GET /auth/google/status tells the page which Google app to use', async () => {
+  // The button must survive a bundle built without VITE_GOOGLE_CLIENT_ID, so
+  // the server hands the (public) client id to the page at runtime.
+  const { status, body } = await api('GET', '/auth/google/status');
+  assert.strictEqual(status, 200);
+  assert.strictEqual(body.ok, true);
+  assert.strictEqual(typeof body.enabled, 'boolean');
+  assert.ok('clientId' in body, 'clientId field present');
+  if (body.enabled) {
+    assert.match(String(body.clientId), /\.apps\.googleusercontent\.com$/);
+  } else {
+    assert.strictEqual(body.clientId, null);
+  }
+});
+
 test('GET /subjects lists all 25 with counts and groups', async () => {
   const { status, body } = await api('GET', '/subjects');
   assert.strictEqual(status, 200);
