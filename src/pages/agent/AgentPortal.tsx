@@ -496,7 +496,10 @@ function Dashboard({ agent, onRefresh }: { agent: Agent; onRefresh: () => void }
 
   const shareLink = useMemo(() => {
     const origin = typeof window === "undefined" ? "https://acquiredprep.com.ng" : window.location.origin;
-    return `${origin}/premium?ref=${agent.code}`;
+    // The link leads to SIGNUP with the code auto-filled: once the student
+    // registers through it, the code sticks to their account and every
+    // Premium they ever buy credits this agent.
+    return `${origin}/register?ref=${agent.code}`;
   }, [agent.code]);
 
   const copy = (value: string, what: string) => {
@@ -548,8 +551,9 @@ function Dashboard({ agent, onRefresh }: { agent: Agent; onRefresh: () => void }
               <div>
                 <span className="label text-muted-warm">Your selling link</span>
                 <p className="mt-1 text-[13px] text-muted">
-                  Share it anywhere — WhatsApp status, DMs, your school group. When someone buys
-                  Premium through it, you earn {rates ? naira(rates.commissionKobo) : "your commission"}.
+                  Share it anywhere — WhatsApp status, DMs, your school group. When someone signs
+                  up through it, your code sticks to their account — whenever they buy Premium, you
+                  earn {rates ? naira(rates.commissionKobo) : "your commission"}.
                 </p>
               </div>
               <Link2 className="h-6 w-6 shrink-0 text-muted-warm" />
@@ -566,8 +570,9 @@ function Dashboard({ agent, onRefresh }: { agent: Agent; onRefresh: () => void }
               </Button>
             </div>
             <p className="mt-2 text-[11.5px] text-muted">
-              Students can also type your code <b className="num">{agent.code}</b> at checkout. Your
-              own purchases never count — no self-referral.
+              Students can also type your code <b className="num">{agent.code}</b> in the
+              &ldquo;Referral Code&rdquo; box when signing up. Your own signups never count — no
+              self-referral.
             </p>
           </Card>
 

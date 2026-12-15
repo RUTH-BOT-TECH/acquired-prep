@@ -23443,7 +23443,17 @@ function RegisterPage() {
     username: "",
     phone: "",
     email: "",
-    password: ""
+    password: "",
+    // The agent's ref link auto-fills this (App.tsx captured ?ref= into
+    // localStorage). Optional either way — it only decides who gets the
+    // commission when this student later buys Premium.
+    ref: (() => {
+      try {
+        return window.localStorage.getItem("ap-agent-code") || "";
+      } catch {
+        return "";
+      }
+    })()
   });
   const [serverError, setServerError] = reactExports.useState("");
   const [errors, setErrors] = reactExports.useState({});
@@ -23474,7 +23484,8 @@ function RegisterPage() {
         phone: digits,
         email: form.email.trim() || void 0,
         password: form.password,
-        subjects: ["English"]
+        subjects: ["English"],
+        ref: form.ref.trim() || void 0
       });
       toast(`Welcome to ACQUIRED PREP, ${user.name.split(" ")[0]}!`, "success");
       navigate("/dashboard");
@@ -23632,6 +23643,26 @@ function RegisterPage() {
             }
           ),
           /* @__PURE__ */ jsxRuntimeExports.jsx(FieldError, { children: errors.password })
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("label", { htmlFor: "rref", className: LABEL, children: [
+            "Referral Code ",
+            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "font-normal", children: "(optional)" })
+          ] }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(
+            "input",
+            {
+              id: "rref",
+              value: form.ref,
+              autoCapitalize: "characters",
+              autoComplete: "off",
+              spellCheck: false,
+              placeholder: "Agent code, e.g. AG-7K2M9",
+              onChange: (e) => set("ref", e.target.value),
+              className: cn(INPUT, "uppercase")
+            }
+          ),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(FieldError, { children: errors.ref })
         ] }),
         /* @__PURE__ */ jsxRuntimeExports.jsx("button", { type: "submit", disabled: loading, className: cn(BTN, "!h-11"), children: loading ? "Creating account…" : "Create an Account" })
       ] })
@@ -28447,7 +28478,7 @@ function Inner({ signedIn }) {
   const [loading, setLoading] = reactExports.useState(false);
   const [pins, setPins] = reactExports.useState([]);
   const [pinsAvailable, setPinsAvailable] = reactExports.useState(null);
-  const [agentField, setAgentField] = reactExports.useState(() => {
+  const [agentField] = reactExports.useState(() => {
     try {
       return window.localStorage.getItem("ap-agent-code") || "";
     } catch {
@@ -28456,6 +28487,7 @@ function Inner({ signedIn }) {
   });
   const [voucherCode, setVoucherCode] = reactExports.useState("");
   const [redeeming, setRedeeming] = reactExports.useState(false);
+  const [showVoucher, setShowVoucher] = reactExports.useState(false);
   const [transfer, setTransfer] = reactExports.useState(null);
   const [paid, setPaid] = reactExports.useState(false);
   const [checking, setChecking] = reactExports.useState(false);
@@ -28800,40 +28832,19 @@ function Inner({ signedIn }) {
             ] }),
             /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-1.5 text-[11.5px] text-muted", children: "Optional — but without it we cannot email you proof of payment." })
           ] }),
-          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-4", children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsxs(
-              "label",
-              {
-                htmlFor: "agent-code",
-                className: "mb-1.5 block text-[12.5px] font-medium text-ink",
-                children: [
-                  "Agent code ",
-                  /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "font-normal text-muted", children: "(optional)" })
-                ]
-              }
-            ),
-            /* @__PURE__ */ jsxRuntimeExports.jsx(
-              "input",
-              {
-                id: "agent-code",
-                type: "text",
-                autoCapitalize: "characters",
-                autoComplete: "off",
-                spellCheck: false,
-                value: agentField,
-                onChange: (e) => setAgentField(e.target.value),
-                placeholder: "e.g. AG-7K2M9",
-                className: "h-11 w-full rounded-[7px] border border-line bg-surface px-3 text-[14px] uppercase outline-none focus:border-electric"
-              }
-            ),
-            /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-1.5 text-[11.5px] text-muted", children: "Bought a code from an agent? Enter it here so they get credit — or skip it." })
-          ] }),
           /* @__PURE__ */ jsxRuntimeExports.jsxs(Button, { className: "mt-4 w-full", size: "lg", onClick: pay, loading, children: [
             /* @__PURE__ */ jsxRuntimeExports.jsx(Wallet, { className: "h-4 w-4" }),
             user?.premium ? "Renew for another year" : "Continue to bank transfer"
           ] }),
           /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-2.5 text-center text-[11.5px] text-muted", children: "₦2,000 plus Flutterwave’s transfer charge, confirmed on the next screen · an account number appears instantly · unlocks itself when the money lands" }),
-          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-4 rounded-[9px] border border-line bg-surface p-3.5", children: [
+          !showVoucher ? /* @__PURE__ */ jsxRuntimeExports.jsx(
+            "button",
+            {
+              onClick: () => setShowVoucher(true),
+              className: "mt-3 w-full text-center text-[11.5px] text-muted hover:text-ink hover:underline",
+              children: "Have a voucher code from an agent? Redeem it here"
+            }
+          ) : /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-4 rounded-[9px] border border-line bg-surface p-3.5", children: [
             /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-[12.5px] font-medium text-ink", children: "Have a voucher code from an agent?" }),
             /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-2 flex gap-2", children: [
               /* @__PURE__ */ jsxRuntimeExports.jsx(
@@ -32519,7 +32530,7 @@ function Dashboard({ agent, onRefresh }) {
   }, [load]);
   const shareLink = reactExports.useMemo(() => {
     const origin = typeof window === "undefined" ? "https://acquiredprep.com.ng" : window.location.origin;
-    return `${origin}/premium?ref=${agent.code}`;
+    return `${origin}/register?ref=${agent.code}`;
   }, [agent.code]);
   const copy = (value, what) => {
     navigator.clipboard?.writeText(value);
@@ -32567,7 +32578,7 @@ function Dashboard({ agent, onRefresh }) {
           /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
             /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "label text-muted-warm", children: "Your selling link" }),
             /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "mt-1 text-[13px] text-muted", children: [
-              "Share it anywhere — WhatsApp status, DMs, your school group. When someone buys Premium through it, you earn ",
+              "Share it anywhere — WhatsApp status, DMs, your school group. When someone signs up through it, your code sticks to their account — whenever they buy Premium, you earn ",
               rates ? naira(rates.commissionKobo) : "your commission",
               "."
             ] })
@@ -32588,7 +32599,7 @@ function Dashboard({ agent, onRefresh }) {
         /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "mt-2 text-[11.5px] text-muted", children: [
           "Students can also type your code ",
           /* @__PURE__ */ jsxRuntimeExports.jsx("b", { className: "num", children: agent.code }),
-          " at checkout. Your own purchases never count — no self-referral."
+          " in the “Referral Code” box when signing up. Your own signups never count — no self-referral."
         ] })
       ] }),
       /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-4 grid gap-4 lg:grid-cols-2", children: [

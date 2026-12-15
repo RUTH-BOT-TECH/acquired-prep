@@ -157,6 +157,8 @@ export const auth = {
     email?: string;
     password: string;
     subjects?: string[];
+    /** Agent referral code (optional) — sticks to the account for commission. */
+    ref?: string;
   }) =>
     request<{ ok: boolean; message: string; token: string; user: ApiUser; exam: ExamCountdown }>(
       "/auth/signup",

@@ -496,11 +496,23 @@ class PgStore {
       // refused on production — confirmed with "must be owner of table users".
       // The column is applied once, as the owner, through the Supabase SQL
       // editor; all this does is log loudly if that has not happened yet.
-      await this.pool.query('ALTER TABLE users ADD COLUMN IF NOT EXISTS avatar TEXT').catch((err) => {
-        if (!/must be owner/i.test(err.message || '')) {
-          console.warn('[pg] avatar migration skipped:', err.message);
-        }
-      });
+      await this.pool
+        .query('ALTER TABLE users ADD COLUMN IF NOT EXISTS avatar TEXT').catch((err) => {
+          if (!/must be owner/i.test(err.message || '')) {
+            console.warn('[pg] avatar migration skipped:', err.message);
+          }
+        });
+
+      // Referral attribution for the agent programme: the code the student
+      // signed up with. Owner-only on managed Postgres (applied once through
+      // the Supabase SQL editor); the attempt below covers self-hosted.
+      await this.pool
+        .query('ALTER TABLE users ADD COLUMN IF NOT EXISTS agent_ref TEXT')
+        .catch((err) => {
+          if (!/must be owner|permission denied/i.test(err.message || '')) {
+            console.warn('[pg] agent_ref migration skipped:', err.message);
+          }
+        });
 
       // An ADD COLUMN that was refused must not take the rest of the app with
       // it: saveUser below writes this column, and a missing one would fail
@@ -643,8 +655,8 @@ class PgStore {
     // never fail a signup — losing a profile picture is recoverable, losing
     // registration is not.
     const base = await this.pool.query(
-      `INSERT INTO users (phone, name, score, streak, longest_streak, last_answer_date, subjects, premium_until, is_banned, is_seed, created_at, updated_at)
-       VALUES ($1,$2,$3,$4,$5,$6,$7::jsonb,$8,$9,$10,COALESCE($11, now()),now())
+      `INSERT INTO users (phone, name, score, streak, longest_streak, last_answer_date, subjects, premium_until, is_banned, is_seed, created_at, updated_at, agent_ref)
+       VALUES ($1,$2,$3,$4,$5,$6,$7::jsonb,$8,$9,$10,COALESCE($11, now()),now(),$12)
        ON CONFLICT (phone) DO UPDATE SET
          name = EXCLUDED.name,
          score = EXCLUDED.score,
@@ -655,6 +667,7 @@ class PgStore {
          premium_until = EXCLUDED.premium_until,
          is_banned = EXCLUDED.is_banned,
          is_seed = EXCLUDED.is_seed,
+         agent_ref = COALESCE(EXCLUDED.agent_ref, users.agent_ref),
          updated_at = now()
        RETURNING *`,
       [
@@ -669,6 +682,7 @@ class PgStore {
         Boolean(user.is_banned),
         Boolean(user.is_seed),
         user.created_at || null,
+        user.agent_ref || null,
       ]
     );
 

@@ -320,6 +320,16 @@ export function RegisterPage() {
     phone: "",
     email: "",
     password: "",
+    // The agent's ref link auto-fills this (App.tsx captured ?ref= into
+    // localStorage). Optional either way — it only decides who gets the
+    // commission when this student later buys Premium.
+    ref: (() => {
+      try {
+        return window.localStorage.getItem("ap-agent-code") || "";
+      } catch {
+        return "";
+      }
+    })(),
   });
   const [serverError, setServerError] = useState("");
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -354,6 +364,7 @@ export function RegisterPage() {
         email: form.email.trim() || undefined,
         password: form.password,
         subjects: ["English"],
+        ref: form.ref.trim() || undefined,
       });
       toast(`Welcome to ACQUIRED PREP, ${user.name.split(" ")[0]}!`, "success");
       navigate("/dashboard");
@@ -511,6 +522,24 @@ export function RegisterPage() {
             autoComplete="new-password"
           />
           <FieldError>{errors.password}</FieldError>
+        </div>
+
+        {/* Agent referral — auto-filled from the agent's link, never required. */}
+        <div>
+          <label htmlFor="rref" className={LABEL}>
+            Referral Code <span className="font-normal">(optional)</span>
+          </label>
+          <input
+            id="rref"
+            value={form.ref}
+            autoCapitalize="characters"
+            autoComplete="off"
+            spellCheck={false}
+            placeholder="Agent code, e.g. AG-7K2M9"
+            onChange={(e) => set("ref", e.target.value)}
+            className={cn(INPUT, "uppercase")}
+          />
+          <FieldError>{errors.ref}</FieldError>
         </div>
 
         <button type="submit" disabled={loading} className={cn(BTN, "!h-11")}>

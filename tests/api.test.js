@@ -991,3 +991,75 @@ test('agent endpoints refuse unsigned callers', async () => {
   const admin = await api('GET', '/admin/agents');
   assert.ok([401, 503].includes(admin.status), `expected refusal, got ${admin.status}`);
 });
+
+/* ------------------- referral attribution at signup ------------------- */
+
+test('a ref link sticks to the account at signup and pays commission later', async () => {
+  const { getStore } = require('../server/store');
+  const agentsLib = require('../server/lib/agents');
+  const store = await getStore();
+
+  // AG-TEST1 belongs to the approved agent from the application test.
+  const agentRow = await store.getAgent('2348092220001');
+  assert.ok(agentRow && agentRow.status === 'approved');
+
+  const student = sessionClient();
+  const signup = await student('POST', '/auth/signup', {
+    name: 'Referral Student',
+    phone: '2348093330020',
+    password: 'student1',
+    ref: agentRow.code,
+  });
+  assert.strictEqual(signup.status, 201);
+
+  const stored = await store.getUser('2348093330020');
+  assert.strictEqual(stored.agent_ref, agentRow.code, 'the code must stick to the account');
+
+  // Later purchase — no code on the payment itself. The account ref decides.
+  await store.savePayment({
+    reference: 'test-sale-ref-1',
+    phone: '2348093330020',
+    amount: 200000,
+    status: 'success',
+    channel: 'flutterwave',
+    paid_at: new Date().toISOString(),
+  });
+  const rates = await agentsLib.rates();
+  const credited = await agentsLib.creditCommission('test-sale-ref-1');
+  assert.ok(credited, 'commission follows the signup ref even with no code at checkout');
+  assert.strictEqual(credited.amount_kobo, rates.commissionKobo);
+  assert.strictEqual(await agentsLib.creditCommission('test-sale-ref-1'), null, 'still once only');
+
+  // A bogus or unapproved code is ignored quietly — signup must not fail.
+  const other = sessionClient();
+  const ghost = await other('POST', '/auth/signup', {
+    name: 'Ghost Ref',
+    phone: '2348093330021',
+    password: 'student1',
+    ref: 'AG-NOPE9',
+  });
+  assert.strictEqual(ghost.status, 201);
+  assert.strictEqual((await store.getUser('2348093330021')).agent_ref, null);
+
+  const pending = await other('POST', '/auth/signup', {
+    name: 'Pending Ref',
+    phone: '2348093330022',
+    password: 'student1',
+    ref: 'AG-PEND1',
+  });
+  assert.strictEqual(pending.status, 201);
+  assert.strictEqual(
+    (await store.getUser('2348093330022')).agent_ref,
+    null,
+    'an unapproved agent earns no attribution'
+  );
+
+  // No ref at all is the normal path — nothing sticks, nothing is required.
+  const plain = sessionClient();
+  await plain('POST', '/auth/signup', {
+    name: 'Plain Student',
+    phone: '2348093330023',
+    password: 'student1',
+  });
+  assert.strictEqual((await store.getUser('2348093330023')).agent_ref, null);
+});

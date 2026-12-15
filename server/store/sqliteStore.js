@@ -305,6 +305,16 @@ class SqliteStore {
       }
     } catch { /* schema above covers a fresh database */ }
 
+    // referral attribution (added with the agent reseller programme): the
+    // agent code the student signed up with, if any. Commission follows it.
+    try {
+      const ucols = this.db.prepare('PRAGMA table_info(users)').all().map((c) => c.name);
+      if (!ucols.includes('agent_ref')) {
+        this.db.exec('ALTER TABLE users ADD COLUMN agent_ref TEXT');
+        console.log('[sqlite] added users.agent_ref');
+      }
+    } catch { /* schema above covers a fresh database */ }
+
     // username support (added with the Myschool-style signup form)
     try {
       const ccols = this.db.prepare('PRAGMA table_info(credentials)').all().map((c) => c.name);
@@ -355,8 +365,8 @@ class SqliteStore {
   async saveUser(user) {
     this.db
       .prepare(
-        `INSERT INTO users (phone, name, score, streak, longest_streak, last_answer_date, subjects, session, avatar, premium_until, is_banned, is_seed, created_at, updated_at)
-         VALUES (@phone, @name, @score, @streak, @longest_streak, @last_answer_date, @subjects, @session, @avatar, @premium_until, @is_banned, @is_seed, @created_at, datetime('now'))
+        `INSERT INTO users (phone, name, score, streak, longest_streak, last_answer_date, subjects, session, avatar, agent_ref, premium_until, is_banned, is_seed, created_at, updated_at)
+         VALUES (@phone, @name, @score, @streak, @longest_streak, @last_answer_date, @subjects, @session, @avatar, @agent_ref, @premium_until, @is_banned, @is_seed, @created_at, datetime('now'))
          ON CONFLICT (phone) DO UPDATE SET
            name = excluded.name,
            score = excluded.score,
@@ -366,6 +376,7 @@ class SqliteStore {
            subjects = excluded.subjects,
            session = excluded.session,
            avatar = excluded.avatar,
+           agent_ref = COALESCE(excluded.agent_ref, users.agent_ref),
            premium_until = excluded.premium_until,
            is_banned = excluded.is_banned,
            is_seed = excluded.is_seed,
@@ -381,6 +392,7 @@ class SqliteStore {
         subjects: JSON.stringify(user.subjects || []),
         session: JSON.stringify(user.session || {}),
         avatar: user.avatar || null,
+        agent_ref: user.agent_ref || null,
         premium_until: user.premium_until || null,
         is_banned: user.is_banned ? 1 : 0,
         is_seed: user.is_seed ? 1 : 0,

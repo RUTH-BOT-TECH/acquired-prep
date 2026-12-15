@@ -45,9 +45,10 @@ function Inner({ signedIn }: { signedIn: boolean }) {
   const [loading, setLoading] = useState(false);
   const [pins, setPins] = useState<PinItem[]>([]);
   const [pinsAvailable, setPinsAvailable] = useState<boolean | null>(null);
-  /* Agent attribution: the code an agent's link dropped here (see App.tsx),
-   * shown in the field so the student can see and change it. */
-  const [agentField, setAgentField] = useState<string>(() => {
+  /* Agent attribution: the code an agent's ref link dropped here (see
+   * App.tsx). No visible field — it rides along with the payment body
+   * silently, exactly as the "with ref → commission" rule asks. */
+  const [agentField] = useState<string>(() => {
     try {
       return window.localStorage.getItem("ap-agent-code") || "";
     } catch {
@@ -56,6 +57,7 @@ function Inner({ signedIn }: { signedIn: boolean }) {
   });
   const [voucherCode, setVoucherCode] = useState("");
   const [redeeming, setRedeeming] = useState(false);
+  const [showVoucher, setShowVoucher] = useState(false);
   // Bank-transfer checkout, shown inline so the student never leaves the page.
   const [transfer, setTransfer] = useState<{
     reference: string;
@@ -524,32 +526,10 @@ function Inner({ signedIn }: { signedIn: boolean }) {
                 </div>
               )}
 
-              {/* Agent code: optional, visible, editable. An agent's link
-               * pre-fills it — a student should always be able to see WHO is
-               * being credited and to clear it. */}
-              <div className="mt-4">
-                <label
-                  htmlFor="agent-code"
-                  className="mb-1.5 block text-[12.5px] font-medium text-ink"
-                >
-                  Agent code <span className="font-normal text-muted">(optional)</span>
-                </label>
-                <input
-                  id="agent-code"
-                  type="text"
-                  autoCapitalize="characters"
-                  autoComplete="off"
-                  spellCheck={false}
-                  value={agentField}
-                  onChange={(e) => setAgentField(e.target.value)}
-                  placeholder="e.g. AG-7K2M9"
-                  className="h-11 w-full rounded-[7px] border border-line bg-surface px-3 text-[14px] uppercase outline-none focus:border-electric"
-                />
-                <p className="mt-1.5 text-[11.5px] text-muted">
-                  Bought a code from an agent? Enter it here so they get credit — or skip it.
-                </p>
-              </div>
-
+              {/* No agent-code box here — the payment page is exactly as it
+               * always was. Attribution travels invisibly: the ref link that
+               * brought the student (localStorage) or the code on their
+               * account from signup. See lib/agents.js creditCommission. */}
               <Button className="mt-4 w-full" size="lg" onClick={pay} loading={loading}>
                 <Wallet className="h-4 w-4" />
                 {user?.premium ? "Renew for another year" : "Continue to bank transfer"}
@@ -560,7 +540,18 @@ function Inner({ signedIn }: { signedIn: boolean }) {
               </p>
 
               {/* Voucher redeem: the face-to-face path. The student paid the
-               * agent directly; the code is what turns that into Premium. */}
+               * agent directly; the code is what turns that into Premium.
+               * A one-line link by default — it expands only for the few
+               * students who actually hold a code, so the payment page stays
+               * exactly the way it was. */}
+              {!showVoucher ? (
+                <button
+                  onClick={() => setShowVoucher(true)}
+                  className="mt-3 w-full text-center text-[11.5px] text-muted hover:text-ink hover:underline"
+                >
+                  Have a voucher code from an agent? Redeem it here
+                </button>
+              ) : (
               <div className="mt-4 rounded-[9px] border border-line bg-surface p-3.5">
                 <p className="text-[12.5px] font-medium text-ink">
                   Have a voucher code from an agent?
@@ -608,6 +599,7 @@ function Inner({ signedIn }: { signedIn: boolean }) {
                   <p className="mt-1.5 text-[11.5px] text-muted">Sign in first to redeem a code.</p>
                 )}
               </div>
+              )}
 
               <button
                 onClick={makeShareLink}

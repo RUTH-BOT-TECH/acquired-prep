@@ -22,6 +22,8 @@ type AuthState = {
     email?: string;
     password: string;
     subjects?: string[];
+    /** Agent referral code (optional) — sticks to the account for commission. */
+    ref?: string;
   }) => Promise<ApiUser>;
   logout: () => Promise<void>;
   refresh: () => Promise<void>;

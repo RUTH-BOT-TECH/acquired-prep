@@ -121,17 +121,36 @@ router.post(
       ? normaliseSubjects(body.subjects)
       : ['English'];
 
+    /* Agent referral code — optional, exactly as the student typed it (or as
+     * the ref link auto-filled it). It sticks to the account: every Premium
+     * this student ever buys credits that agent's commission. A wrong or
+     * stale code is ignored quietly — signup must never fail over it. */
+    const refCode = String(body.ref || body.agentCode || '').trim().toUpperCase();
+    let agentRef = null;
+    if (refCode) {
+      try {
+        const agentsLib = require('../lib/agents');
+        const agent = await agentsLib.findAgentByCode(refCode);
+        if (agent && agent.status === 'approved' && !agentsLib.isSelfReferral(agent.phone, phone)) {
+          agentRef = agent.code;
+        }
+      } catch (err) {
+        console.warn('[signup] agent ref not applied:', err.message);
+      }
+    }
+
     let user = await store.getUser(phone);
     if (!user) {
       user = {
         phone, name, score: 0, streak: 0, longest_streak: 0,
         last_answer_date: null, subjects: [...new Set(['English', ...subjects])],
-        premium_until: null, is_banned: false, session: {},
+        premium_until: null, is_banned: false, session: {}, agent_ref: agentRef,
         created_at: new Date().toISOString(),
       };
     } else {
       user.name = user.name || name;
       user.subjects = [...new Set([...(user.subjects || []), ...subjects])];
+      if (agentRef && !user.agent_ref) user.agent_ref = agentRef;
     }
     user = await store.saveUser(user);
 

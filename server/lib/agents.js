@@ -171,13 +171,39 @@ async function apply(phone, { bank_name, bank_account, bank_account_name } = {},
  * lands here exactly once — and the `hasLedgerRef` check means even a double
  * call cannot pay twice.
  *
+ * Where the attribution comes from, in order:
+ *   1. the code attached to the payment (the student typed/pasted it at
+ *      checkout), else
+ *   2. the code the student SIGNED UP with — the ref-link flow, which sticks
+ *      to the account and pays commission on every later purchase.
+ *
  * No self-referral: the agent's own purchase earns nothing. No approval, no
  * commission — a pending applicant cannot earn from a code they created
  * before being let in.
  */
 async function creditCommission(reference) {
   const store = await getStore();
-  const sale = await store.getAgentSale(reference);
+  let sale = await store.getAgentSale(reference);
+
+  if (!sale) {
+    /* No code on the payment — try the code on the student's account. */
+    const payment = await store.getPayment(reference);
+    const buyer = payment?.phone || null;
+    const user = buyer ? await store.getUser(buyer) : null;
+    if (user?.agent_ref) {
+      const agent = await findAgentByCode(user.agent_ref);
+      if (agent) {
+        sale = {
+          reference,
+          agent_phone: agent.phone,
+          code: agent.code,
+          kind: 'premium',
+          phone: buyer,
+        };
+      }
+    }
+  }
+
   if (!sale || sale.kind !== 'premium') return null;
   if (await store.hasLedgerRef(sale.agent_phone, reference)) return null;
 
