@@ -4,7 +4,8 @@ import { ArrowLeft, ArrowRight, Check, Clock, Flag, Grid3X3, RotateCcw, Send, Tr
 import { Button, Card, Modal, Pill, Progress, useToast, Logo, EmptyState } from "@/lib/ui";
 import { useRouter } from "@/lib/router";
 import { useAuth } from "@/lib/auth";
-import { bank, mock as mockApi, type MockQuestion } from "@/lib/api";
+import { ApiError, bank, mock as mockApi, type MockQuestion } from "@/lib/api";
+import { PaywallCard } from "@/components/PaywallCard";
 import { renderQuestionText } from "@/lib/mathrender";
 import { CbtCalculator, CalculatorButton } from "@/components/CbtCalculator";
 import { PassportCard } from "@/components/Passport";
@@ -174,6 +175,8 @@ export default function CbtClassic({ subject: routeSubject }: { subject: string 
   const [confirmSubmit, setConfirmSubmit] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [starting, setStarting] = useState(false);
+  // the daily free allowance ran out — show the paywall instead of the setup
+  const [paywall, setPaywall] = useState(false);
   // JAMB forbids personal calculators, so the software carries its own. It
   // floats above the paper and can be dragged clear of the question stem.
   const [calcOpen, setCalcOpen] = useState(false);
@@ -360,6 +363,11 @@ export default function CbtClassic({ subject: routeSubject }: { subject: string 
         phone: user?.phone,
       });
       if (!res.questions?.length) throw new Error("This paper came back empty. Try another subject.");
+      if (res.capped) {
+        // the free allowance trimmed the paper — say so rather than leaving
+        // the student wondering why their 40-question mock came back short
+        toast(`Free accounts get 5 questions a day — so this paper has ${res.questions.length} question${res.questions.length === 1 ? "" : "s"}.`, "info");
+      }
       setExamId(res.examId);
       setQuestions(res.questions);
       setDurationSec(res.durationSec);
@@ -372,6 +380,11 @@ export default function CbtClassic({ subject: routeSubject }: { subject: string 
       setPhase("paper");
       setReport(null);
     } catch (err) {
+      // 402 = the daily free allowance is gone: show the paywall, not a toast.
+      if (err instanceof ApiError && err.status === 402) {
+        setPaywall(true);
+        return;
+      }
       toast(err instanceof Error ? err.message : "Could not start the paper.", "error");
     } finally {
       setStarting(false);
@@ -379,6 +392,28 @@ export default function CbtClassic({ subject: routeSubject }: { subject: string 
   };
 
   /* =========================================================== SETUP */
+  if (paywall) {
+    // Same card the practice bank shows when the five free questions are
+    // used — one obvious way forward (Premium), and an honest way out.
+    return (
+      <div className="min-h-screen bg-bg">
+        <header className="border-b border-line">
+          <div className="mx-auto flex h-16 max-w-[1280px] items-center justify-between gap-4 px-5 sm:px-8">
+            <button onClick={() => navigate("/")} aria-label="ACQUIRED PREP">
+              <Logo />
+            </button>
+            <Button variant="outline" size="sm" onClick={() => navigate("/dashboard")}>
+              <ArrowLeft className="h-3.5 w-3.5" /> Dashboard
+            </Button>
+          </div>
+        </header>
+        <div className="mx-auto max-w-[440px] px-5 py-10">
+          <PaywallCard onDismiss={() => setPaywall(false)} />
+        </div>
+      </div>
+    );
+  }
+
   if (phase === "setup") {
     return (
       <div className="min-h-screen bg-bg">

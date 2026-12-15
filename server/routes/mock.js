@@ -13,6 +13,7 @@
  */
 const express = require('express');
 const { wrap, ApiError } = require('../middleware/error');
+const config = require('../config');
 const { getStore } = require('../store');
 const questions = require('../lib/questions');
 const scoring = require('../lib/scoring');
@@ -106,7 +107,53 @@ router.post(
       : ['English'];
 
     const total = Math.min(Math.max(Number(body.count) || 40, 5), 120);
-    const perSubject = Math.max(1, Math.floor(total / subjects.length));
+
+    /* ---- the paywall: the same daily allowance as the practice bank -----
+     * CBT practice used to start for anyone, unlimited — the "5 free
+     * questions a day" limit lived only in past-questions practice, so a
+     * non-paying account could sit CBT mocks all day. A paper now draws from
+     * the same daily allowance: free accounts get what is left of their five,
+     * and are stopped with the paywall once it is gone. Anonymous visitors
+     * get the same five-question teaser, counted per network address.
+     */
+    const store = await getStore();
+    const today = scoring.lagosDate();
+    const requestedTotal = total;
+
+    let user = null;
+    const phoneGuess = sessionPhone || safePhone(body.phone);
+    if (phoneGuess) {
+      try { user = await store.getUser(phoneGuess); } catch { user = null; }
+    }
+    const premiumNow = Boolean(user && scoring.isPremium(user, today));
+    let size = total;
+    if (!premiumNow) {
+      const key = user ? user.phone : `anon:${req.get('x-forwarded-for')?.split(',')[0]?.trim() || req.ip || 'unknown'}`;
+      let usedToday = 0;
+      try { usedToday = await store.countUsageToday(key, today); } catch { usedToday = 0; }
+      const remaining = Math.max(0, config.freeQuestionsPerDay - usedToday);
+      if (remaining <= 0) {
+        return res.status(402).json({
+          ok: false,
+          paywall: true,
+          error: "You've used today's free questions.",
+          message: user
+            ? `Free accounts get ${config.freeQuestionsPerDay} questions a day. Upgrade to Premium for unlimited practice.`
+            : `Sign in free for ${config.freeQuestionsPerDay} practice questions a day, or upgrade to Premium for unlimited.`,
+          dailyLimit: config.freeQuestionsPerDay,
+          dailyRemaining: 0,
+          premium: false,
+          price: {
+            amount: config.premiumPriceKobo / 100,
+            label: `₦${Math.round(config.premiumPriceKobo / 100).toLocaleString()} / year`,
+            url: '/#/premium',
+          },
+        });
+      }
+      size = Math.min(total, remaining);
+    }
+
+    const perSubject = Math.max(1, Math.floor(size / subjects.length));
 
     const chosen = [];
     const used = new Set();
@@ -122,8 +169,8 @@ router.post(
     // top up to the requested size, cycling through every subject so a short
     // bank in one subject never stalls the paper
     for (const subject of subjects) {
-      if (chosen.length >= total) break;
-      for (const q of drawDistinct(subject, total - chosen.length)) {
+      if (chosen.length >= size) break;
+      for (const q of drawDistinct(subject, size - chosen.length)) {
         if (used.has(q.id)) continue;
         used.add(q.id);
         chosen.push(q);
@@ -166,6 +213,9 @@ router.post(
       ok: true,
       examId,
       total: chosen.length,
+      // true when the free allowance trimmed the paper below what was asked
+      // for — the client says so instead of leaving the student wondering.
+      capped: !premiumNow && chosen.length < requestedTotal,
       subjects,
       durationSec,
       deadline,
@@ -276,8 +326,10 @@ router.post(
     }
     const store = await getStore();
     let examRow = null;
+    let submitter = null;
     if (phone) {
       const user = await store.getUser(phone);
+      submitter = user;
       if (user) {
         examRow = await store.createMockExam({ phone, subject: exam.subjects.join(', '), total });
         await store.finishMockExam(examRow.id, {
@@ -316,6 +368,20 @@ router.post(
         scoring.applyStreak(user, scoring.lagosDate());
         await store.saveUser(user);
       }
+    }
+
+    /* Every question on the paper counts against the daily free allowance —
+     * answered ones were already written to `answers` above, so those are
+     * skipped here. The rest (and everything on an anonymous submit) goes to
+     * `usage_events`: the answer keys for a submitted paper are on screen
+     * whether or not the student typed a choice, so a half-empty paper must
+     * not be a way to farm the free five. */
+    const usageKey = phone || `anon:${req.get('x-forwarded-for')?.split(',')[0]?.trim() || req.ip || 'unknown'}`;
+    for (const r of review) {
+      if (submitter && r.your_answer) continue;
+      try {
+        await store.addUsage({ phone: usageKey, kind: 'cbt', question_id: r.id, used_on: scoring.lagosDate() });
+      } catch { /* a counter row must never lose the paper */ }
     }
 
     liveExams.delete(examId);

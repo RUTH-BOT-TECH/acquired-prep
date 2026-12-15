@@ -312,6 +312,8 @@ export const mock = {
       ok: boolean;
       examId: string;
       total: number;
+      /** true when the free daily allowance trimmed the paper short */
+      capped?: boolean;
       subjects: string[];
       durationSec: number;
       deadline: number;

@@ -22883,25 +22883,6 @@ function Landing() {
     ] })
   ] }) });
 }
-const GIS_SRC = "https://accounts.google.com/gsi/client";
-function loadGis() {
-  return new Promise((resolve2, reject) => {
-    if (window.google?.accounts?.id) return resolve2();
-    const existing = document.querySelector(`script[src="${GIS_SRC}"]`);
-    if (existing) {
-      existing.addEventListener("load", () => resolve2());
-      existing.addEventListener("error", () => reject(new Error("Google script failed")));
-      return;
-    }
-    const s = document.createElement("script");
-    s.src = GIS_SRC;
-    s.async = true;
-    s.defer = true;
-    s.onload = () => resolve2();
-    s.onerror = () => reject(new Error("Google script failed"));
-    document.head.appendChild(s);
-  });
-}
 function GoogleMark({ muted = false }) {
   return /* @__PURE__ */ jsxRuntimeExports.jsxs("svg", { width: "17", height: "17", viewBox: "0 0 48 48", "aria-hidden": "true", children: [
     /* @__PURE__ */ jsxRuntimeExports.jsx(
@@ -22938,13 +22919,13 @@ function GoogleSignIn({ label = "Continue with Google" }) {
   const toast = useToast();
   const { navigate } = useRouter();
   const { refresh } = useAuth();
-  const buttonRef = reactExports.useRef(null);
+  reactExports.useRef(null);
   const [status, setStatus] = reactExports.useState("loading");
   const [busy, setBusy] = reactExports.useState(false);
   const [needsPhone, setNeedsPhone] = reactExports.useState(null);
   const [phone, setPhone] = reactExports.useState("");
   const [saving, setSaving] = reactExports.useState(false);
-  const clientId = "139694970891-rfc8ttjjgid6vakvbkdk8jefkmcdedu0.apps.googleusercontent.com";
+  const clientId = "";
   const handleCredential = reactExports.useCallback(
     async (credential) => {
       setBusy(true);
@@ -22976,35 +22957,10 @@ function GoogleSignIn({ label = "Continue with Google" }) {
     [navigate, refresh, toast]
   );
   reactExports.useEffect(() => {
-    let cancelled = false;
-    (async () => {
-      try {
-        await loadGis();
-        if (cancelled || !window.google?.accounts?.id) return;
-        window.google.accounts.id.initialize({
-          client_id: clientId,
-          callback: (r2) => {
-            if (r2.credential) handleCredential(r2.credential);
-          },
-          cancel_on_tap_outside: true
-        });
-        if (!buttonRef.current) return;
-        buttonRef.current.innerHTML = "";
-        window.google.accounts.id.renderButton(buttonRef.current, {
-          theme: "outline",
-          size: "large",
-          width: 320,
-          text: "continue_with",
-          shape: "rectangular"
-        });
-        if (!cancelled) setStatus("ready");
-      } catch {
-        if (!cancelled) setStatus("failed");
-      }
-    })();
-    return () => {
-      cancelled = true;
-    };
+    {
+      setStatus("failed");
+      return;
+    }
   }, [clientId, handleCredential]);
   if (needsPhone) {
     const finish = async () => {
@@ -23062,26 +23018,19 @@ function GoogleSignIn({ label = "Continue with Google" }) {
       ] })
     ] });
   }
-  {
-    return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "w-full", children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "relative w-full min-h-[44px]", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsx("div", { ref: buttonRef, className: "flex justify-center" }),
-        status !== "ready" && /* @__PURE__ */ jsxRuntimeExports.jsxs(
-          "button",
-          {
-            type: "button",
-            disabled: true,
-            className: "absolute inset-0 inline-flex w-full cursor-wait items-center justify-center gap-2.5 rounded-[9px] border border-line bg-surface px-4 py-2.5 text-[13.5px] font-medium text-muted",
-            children: [
-              /* @__PURE__ */ jsxRuntimeExports.jsx(GoogleMark, { muted: true }),
-              status === "failed" ? "Google sign-in is unavailable right now" : label
-            ]
-          }
-        )
-      ] }),
-      busy && /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-2 text-center text-[11.5px] text-muted", children: "Signing you in…" })
-    ] });
-  }
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs(
+    "button",
+    {
+      type: "button",
+      disabled: true,
+      title: "Google sign-in is not set up yet — use your phone and password",
+      className: "inline-flex w-full cursor-not-allowed items-center justify-center gap-2.5 rounded-[9px] border border-line bg-surface px-4 py-2.5 text-[13.5px] font-medium text-muted",
+      children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx(GoogleMark, { muted: true }),
+        label
+      ]
+    }
+  );
 }
 const LABEL = "mb-2 inline-block text-[14px] font-medium text-text";
 const INPUT = "block h-[50px] w-full rounded-[16px] border border-[#C3C5C9] bg-white px-4 text-[16px] text-text placeholder:text-[#A1A1B2] outline-none transition-colors focus:border-electric focus:ring-[3px] focus:ring-electric/15 disabled:opacity-60";
@@ -25582,6 +25531,44 @@ function Profile() {
     }
   );
 }
+function PaywallCard({
+  dailyLimit,
+  onDismiss
+}) {
+  const { navigate } = useRouter();
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "rounded-[12px] border border-line bg-surface p-6 text-center sm:p-8", children: [
+    /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mx-auto grid h-12 w-12 place-items-center rounded-full bg-brand/[0.09]", children: /* @__PURE__ */ jsxRuntimeExports.jsx(Lock, { className: "h-5 w-5 text-brand-deep" }) }),
+    /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "mt-4 text-[19px] font-semibold text-ink", children: "You’ve finished your 5 free questions" }),
+    /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "mx-auto mt-2 max-w-[380px] text-[13.5px] leading-relaxed text-muted", children: [
+      dailyLimit ? `Free accounts get ${dailyLimit} questions a day, and yours are used.` : "Free accounts get 5 questions a day, and yours are used.",
+      " ",
+      "They come back tomorrow — or Premium removes the limit now, across all 25 subjects, for a full year."
+    ] }),
+    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mx-auto mt-5 max-w-[320px] rounded-[9px] border border-line bg-surface-2 px-4 py-3.5", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-baseline justify-between", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-[13px] text-muted", children: "ACQUIRED PREP Premium" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "num text-[17px] font-semibold text-ink", children: "₦2,000" })
+      ] }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-1 text-left text-[11.5px] text-muted", children: "One payment · a full year · all 25 subjects" }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-1 text-left text-[11px] text-muted", children: "Flutterwave adds its transfer charge at checkout — about ₦44." })
+    ] }),
+    /* @__PURE__ */ jsxRuntimeExports.jsxs(Button, { className: "mx-auto mt-5 w-full max-w-[320px]", size: "lg", onClick: () => navigate("/premium"), children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsx(Sparkles, { className: "h-4 w-4" }),
+      " Unlock unlimited practice"
+    ] }),
+    onDismiss && /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-3", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsx(
+        "button",
+        {
+          onClick: onDismiss,
+          className: "block w-full text-center text-[12.5px] font-medium text-muted hover:text-ink",
+          children: "I’ll come back tomorrow"
+        }
+      ),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-1.5 text-[11.5px] text-muted", children: "Your 5 free questions reset at midnight." })
+    ] })
+  ] });
+}
 const MathRender = /* @__PURE__ */ (() => {
   const ENTITIES = {
     "&minus;": "−",
@@ -26685,6 +26672,7 @@ function CbtClassic({ subject: routeSubject }) {
   const [confirmSubmit, setConfirmSubmit] = reactExports.useState(false);
   const [submitting, setSubmitting] = reactExports.useState(false);
   const [starting2, setStarting] = reactExports.useState(false);
+  const [paywall, setPaywall] = reactExports.useState(false);
   const [calcOpen, setCalcOpen] = reactExports.useState(false);
   const [submitArmed, setSubmitArmed] = reactExports.useState(false);
   const [report, setReport] = reactExports.useState(null);
@@ -26826,6 +26814,9 @@ function CbtClassic({ subject: routeSubject }) {
         phone: user?.phone
       });
       if (!res.questions?.length) throw new Error("This paper came back empty. Try another subject.");
+      if (res.capped) {
+        toast(`Free accounts get 5 questions a day — so this paper has ${res.questions.length} question${res.questions.length === 1 ? "" : "s"}.`, "info");
+      }
       setExamId(res.examId);
       setQuestions(res.questions);
       setDurationSec(res.durationSec);
@@ -26838,11 +26829,27 @@ function CbtClassic({ subject: routeSubject }) {
       setPhase("paper");
       setReport(null);
     } catch (err) {
+      if (err instanceof ApiError && err.status === 402) {
+        setPaywall(true);
+        return;
+      }
       toast(err instanceof Error ? err.message : "Could not start the paper.", "error");
     } finally {
       setStarting(false);
     }
   };
+  if (paywall) {
+    return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "min-h-screen bg-bg", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsx("header", { className: "border-b border-line", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mx-auto flex h-16 max-w-[1280px] items-center justify-between gap-4 px-5 sm:px-8", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx("button", { onClick: () => navigate("/"), "aria-label": "ACQUIRED PREP", children: /* @__PURE__ */ jsxRuntimeExports.jsx(Logo, {}) }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs(Button, { variant: "outline", size: "sm", onClick: () => navigate("/dashboard"), children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx(ArrowLeft, { className: "h-3.5 w-3.5" }),
+          " Dashboard"
+        ] })
+      ] }) }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mx-auto max-w-[440px] px-5 py-10", children: /* @__PURE__ */ jsxRuntimeExports.jsx(PaywallCard, { onDismiss: () => setPaywall(false) }) })
+    ] });
+  }
   if (phase === "setup") {
     return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "min-h-screen bg-bg", children: [
       /* @__PURE__ */ jsxRuntimeExports.jsx("header", { className: "border-b border-line", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mx-auto flex h-16 max-w-[1280px] items-center justify-between gap-4 px-5 sm:px-8", children: [
@@ -27524,44 +27531,6 @@ function CbtClassic({ subject: routeSubject }) {
       /* @__PURE__ */ jsxRuntimeExports.jsx("kbd", { className: "num mx-0.5 rounded border border-white/40 bg-white/20 px-1.5 py-0.5 text-[11px] font-bold", children: "R" }),
       " ",
       "to return to the paper."
-    ] })
-  ] });
-}
-function PaywallCard({
-  dailyLimit,
-  onDismiss
-}) {
-  const { navigate } = useRouter();
-  return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "rounded-[12px] border border-line bg-surface p-6 text-center sm:p-8", children: [
-    /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mx-auto grid h-12 w-12 place-items-center rounded-full bg-brand/[0.09]", children: /* @__PURE__ */ jsxRuntimeExports.jsx(Lock, { className: "h-5 w-5 text-brand-deep" }) }),
-    /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "mt-4 text-[19px] font-semibold text-ink", children: "You’ve finished your 5 free questions" }),
-    /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "mx-auto mt-2 max-w-[380px] text-[13.5px] leading-relaxed text-muted", children: [
-      dailyLimit ? `Free accounts get ${dailyLimit} questions a day, and yours are used.` : "Free accounts get 5 questions a day, and yours are used.",
-      " ",
-      "They come back tomorrow — or Premium removes the limit now, across all 25 subjects, for a full year."
-    ] }),
-    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mx-auto mt-5 max-w-[320px] rounded-[9px] border border-line bg-surface-2 px-4 py-3.5", children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-baseline justify-between", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-[13px] text-muted", children: "ACQUIRED PREP Premium" }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "num text-[17px] font-semibold text-ink", children: "₦2,000" })
-      ] }),
-      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-1 text-left text-[11.5px] text-muted", children: "One payment · a full year · all 25 subjects" }),
-      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-1 text-left text-[11px] text-muted", children: "Flutterwave adds its transfer charge at checkout — about ₦44." })
-    ] }),
-    /* @__PURE__ */ jsxRuntimeExports.jsxs(Button, { className: "mx-auto mt-5 w-full max-w-[320px]", size: "lg", onClick: () => navigate("/premium"), children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsx(Sparkles, { className: "h-4 w-4" }),
-      " Unlock unlimited practice"
-    ] }),
-    onDismiss && /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-3", children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsx(
-        "button",
-        {
-          onClick: onDismiss,
-          className: "block w-full text-center text-[12.5px] font-medium text-muted hover:text-ink",
-          children: "I’ll come back tomorrow"
-        }
-      ),
-      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-1.5 text-[11.5px] text-muted", children: "Your 5 free questions reset at midnight." })
     ] })
   ] });
 }

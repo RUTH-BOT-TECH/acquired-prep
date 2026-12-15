@@ -479,6 +479,13 @@ test('a mock exam never repeats a question', async () => {
   await student('POST', '/auth/signup', {
     name: 'Mock Test', phone: '2348091112227', password: 'repeat123',
   });
+  // Premium: the free daily allowance would trim the paper to five questions
+  // and hide the bank-capping behaviour this test is about.
+  const { getStore } = require('../server/store');
+  const store = await getStore();
+  const premiumUser = await store.getUser('2348091112227');
+  premiumUser.premium_until = '2099-12-31';
+  await store.saveUser(premiumUser);
   const { status, body } = await student('POST', '/mock/start', {
     subjects: ['English', 'Biology', 'Physics', 'Chemistry'],
     count: 40,
@@ -489,6 +496,29 @@ test('a mock exam never repeats a question', async () => {
   // fixtures hold 8 questions per subject, so the paper is capped by the bank
   assert.ok(ids.length >= 30, `expected a near-full paper, got ${ids.length}`);
   assert.ok(ids.length <= 40);
+});
+
+test('CBT practice stops free accounts at the daily allowance', async () => {
+  const limit = Number(process.env.FREE_QUESTIONS_PER_DAY) || 5;
+  const student = sessionClient();
+  await student('POST', '/auth/signup', {
+    name: 'Free Capper', phone: '2348091112995', password: 'free1234',
+  });
+  // the paper is trimmed to whatever is left of the daily allowance
+  const first = await student('POST', '/mock/start', {
+    subjects: ['English', 'Biology', 'Physics', 'Chemistry'], count: limit + 5,
+  });
+  assert.strictEqual(first.status, 200);
+  assert.strictEqual(first.body.questions.length, limit, 'free paper must be capped at the daily allowance');
+  assert.strictEqual(first.body.capped, true);
+  // submitting spends the allowance — the keys were on screen whether or not
+  // every question was answered, so they all count
+  const sub = await student('POST', '/mock/submit', { examId: first.body.examId, answers: {} });
+  assert.strictEqual(sub.status, 200);
+  // and the next paper is refused with the paywall
+  const second = await student('POST', '/mock/start', { subjects: ['English'], count: 5 });
+  assert.strictEqual(second.status, 402);
+  assert.strictEqual(second.body.paywall, true);
 });
 
 test('a mock paper survives a submit served by another instance', async () => {
