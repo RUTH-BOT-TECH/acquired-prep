@@ -4,12 +4,7 @@
   "outputDirectory": "dist",
   "functions": {
     "api/index.js": {
-      "includeFiles": [
-        "admin/**",
-        "data/**",
-        "dist/**",
-        "public/**"
-      ],
+      "includeFiles": "{dist,public,data,admin}/**",
       "memory": 1024,
       "maxDuration": 30
     }
