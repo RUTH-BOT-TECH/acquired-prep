@@ -5,6 +5,8 @@ export const ORG = {
   email: "support@acquiredprep.ng",
   phone: "09078835850 | 08158206461",
   address: "4, Niran Oyedele Street, Off U-Turn, Abule Egba, Lagos State",
+  mapsUrl:
+    "https://www.google.com/maps/search/?api=1&query=4+Niran+Oyedele+Street+Off+U-Turn+Abule+Egba+Lagos",
 };
 
 export const NAV_LINKS = [

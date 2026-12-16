@@ -248,7 +248,22 @@ export function PublicFooter() {
           </p>
           <p className="shrink-0 text-right">
             <span className="num">{ORG.phone}</span>
-            <span className="block leading-relaxed">{ORG.address}</span>
+            <a
+              href={ORG.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block leading-relaxed hover:underline"
+            >
+              {ORG.address}
+            </a>
+            <a
+              href={ORG.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block font-semibold text-[#0a8a56] hover:underline"
+            >
+              📍 View on Google Maps →
+            </a>
           </p>
         </div>
       </div>
