@@ -228,6 +228,16 @@ function createApp() {
     res.type('application/xml');
     res.sendFile(path.join(publicDir, 'sitemap.xml'));
   });
+  // Google Search and browsers still fetch /favicon.ico as the fallback —
+  // without it the search result shows a globe instead of the brand icon.
+  // Our icon is a 192px PNG (a multiple of 48px square, which is what Google
+  // asks for), so serve it from that exact path.
+  app.get('/favicon.ico', (_req, res) => {
+    const distIco = path.join(process.env.DIST_DIR || path.resolve(__dirname, '..', 'dist'), 'icon-192.png');
+    res.set('Content-Type', 'image/png');
+    res.set('Cache-Control', 'public, max-age=86400');
+    res.sendFile(fs.existsSync(distIco) ? distIco : path.join(publicDir, 'icon-192.png'));
+  });
 
   // Deep links are served by the React shell below. (These used to map to
   // standalone HTML files from the pre-React app; those files are gone, and
