@@ -220,6 +220,7 @@ function createApp() {
   // purpose: the React shell is hash-routed, so this is the one URL search
   // engines can actually read and rank ("Acquired Prep WhatsApp channel").
   app.get(['/whatsapp-channel', '/whatsapp-channel/'], page('whatsapp-channel.html'));
+  app.get(['/login', '/login/'], page('login.html'));
   app.get('/robots.txt', (_req, res) => {
     res.type('text/plain');
     res.sendFile(path.join(publicDir, 'robots.txt'));

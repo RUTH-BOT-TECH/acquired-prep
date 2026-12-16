@@ -3,6 +3,7 @@
 **Learn Smarter. Prepare Better. Achieve More.** — real JAMB past questions across 25 subjects, timed CBT mocks built like the real exam, worked explanations, streaks, leaderboard and offline study packs. By **ACQUIRED EDUCATIONAL CONSULT** — *Building New Generation*.
 
 - 🌐 **Website:** [acquiredprep.com.ng](https://acquiredprep.com.ng/)
+- 🔐 **Login:** [Acquired Prep login](https://acquiredprep.com.ng/login) — sign in to your student account
 - 📱 **WhatsApp channel:** [Join the Acquired Prep WhatsApp channel](https://whatsapp.com/channel/0029VbF2xRaLNSa4TkxFOE2C) — free exam updates, past questions, CBT practice and study tips for WAEC, NECO, JAMB and school exams in Nigeria.
 
 ## What's inside
