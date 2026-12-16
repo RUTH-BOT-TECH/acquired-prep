@@ -27207,6 +27207,10 @@ function CbtClassic({ subject: routeSubject }) {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [phase, questions, current, calcOpen, submitArmed, toast, pick]);
+  const [mode, setMode] = reactExports.useState("standard");
+  const [includeNovel, setIncludeNovel] = reactExports.useState(true);
+  const [includeComprehension, setIncludeComprehension] = reactExports.useState(true);
+  const MODE_MINUTES = { practice: 35, standard: 80, mock: 120 };
   const begin = async () => {
     if (!picked.length) {
       toast("Pick at least one subject to sit.", "error");
@@ -27217,7 +27221,9 @@ function CbtClassic({ subject: routeSubject }) {
       const res = await mock.start({
         subjects: picked,
         count,
-        secondsPerQuestion: 120,
+        durationMin: MODE_MINUTES[mode],
+        includeNovel,
+        includeComprehension,
         phone: user?.phone
       });
       if (!res.questions?.length) throw new Error("This paper came back empty. Try another subject.");
@@ -27334,12 +27340,61 @@ function CbtClassic({ subject: routeSubject }) {
           ] }),
           /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
             /* @__PURE__ */ jsxRuntimeExports.jsxs(Card, { className: "p-5", children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "label text-muted-warm", children: "Test mode" }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-3 grid grid-cols-3 gap-2", children: [
+                ["practice", "Practice", 35],
+                ["standard", "Standard", 80],
+                ["mock", "Full mock", 120]
+              ].map(([id2, label, mins]) => /* @__PURE__ */ jsxRuntimeExports.jsxs(
+                "button",
+                {
+                  onClick: () => setMode(id2),
+                  className: cn(
+                    "rounded-[8px] border p-2.5 text-center transition-colors",
+                    mode === id2 ? "border-electric bg-electric/10" : "border-line-strong hover:border-muted/50"
+                  ),
+                  children: [
+                    /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "block text-[10px] font-semibold uppercase tracking-wider text-muted", children: label }),
+                    /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "num mt-1 block text-[22px] font-extrabold leading-none text-text", children: mins }),
+                    /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "block text-[11px] text-muted", children: "Min" })
+                  ]
+                },
+                id2
+              )) }),
+              /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-3 space-y-1.5", children: [
+                /* @__PURE__ */ jsxRuntimeExports.jsxs("label", { className: "flex cursor-pointer items-center gap-2 text-[12.5px] text-text", children: [
+                  /* @__PURE__ */ jsxRuntimeExports.jsx(
+                    "input",
+                    {
+                      type: "checkbox",
+                      checked: includeNovel,
+                      onChange: (e) => setIncludeNovel(e.target.checked),
+                      className: "h-4 w-4 accent-[#0b5cab]"
+                    }
+                  ),
+                  "Include novel (set text) questions"
+                ] }),
+                /* @__PURE__ */ jsxRuntimeExports.jsxs("label", { className: "flex cursor-pointer items-center gap-2 text-[12.5px] text-text", children: [
+                  /* @__PURE__ */ jsxRuntimeExports.jsx(
+                    "input",
+                    {
+                      type: "checkbox",
+                      checked: includeComprehension,
+                      onChange: (e) => setIncludeComprehension(e.target.checked),
+                      className: "h-4 w-4 accent-[#0b5cab]"
+                    }
+                  ),
+                  "Include comprehension passages"
+                ] })
+              ] })
+            ] }),
+            /* @__PURE__ */ jsxRuntimeExports.jsxs(Card, { className: "p-5", children: [
               /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "label text-muted-warm", children: "Your paper" }),
               /* @__PURE__ */ jsxRuntimeExports.jsx("dl", { className: "mt-4 space-y-3 text-[13.5px]", children: [
                 ["Subjects", picked.length ? String(picked.length) : "All"],
                 ["Questions", String(count)],
-                ["Time allowed", `${Math.round(count * 120 / 60)} minutes`],
-                ["Pace", "2 minutes / question"],
+                ["Time allowed", `${MODE_MINUTES[mode]} minutes`],
+                ["Mode", mode === "practice" ? "Practice" : mode === "standard" ? "Standard" : "Full mock"],
                 ["Scoring", "JAMB 400-point scale"]
               ].map(([k, v]) => /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center justify-between gap-3", children: [
                 /* @__PURE__ */ jsxRuntimeExports.jsx("dt", { className: "text-muted", children: k }),

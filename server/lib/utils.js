@@ -96,6 +96,10 @@ function questionPayload(q, extra = {}) {
      * worked server-side while this was missing, which made the filter look
      * broken from outside: every question came back with no topic. */
     ...(q.topic ? { topic: q.topic } : {}),
+    /* Which set text a question is about. Same whitelist trap as topic: not
+     * named here, so every novel question reached the client stripped of the
+     * one field that says it is a set-text question. */
+    ...(q.novel ? { novel: q.novel } : {}),
     ...(q.image ? { image: q.image } : {}),
     ...(q.answer_image ? { answer_image: q.answer_image } : {}),
     ...(q.has_math ? { has_math: true } : {}),

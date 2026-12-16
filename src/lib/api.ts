@@ -308,6 +308,12 @@ export const mock = {
     subjects: string[];
     count: number;
     secondsPerQuestion?: number;
+    /** fixed exam clock in minutes (myschool-style: 35 practice / 120 mock) */
+    durationMin?: number;
+    /** include set-text (novel) questions in English papers — default true */
+    includeNovel?: boolean;
+    /** include comprehension passages — default true */
+    includeComprehension?: boolean;
     phone?: string;
   }) =>
     request<{

@@ -84,6 +84,11 @@ function isQuestionUsable(q) {
   // scraper stored the questions but never the text they refer to, so serving
   // one of these gives a candidate a question with nothing to read. `q.passage`
   // is checked first: if a future import does carry the text, the item is good.
+  /* Set-text questions are answerable by anyone who has read the novel:
+   * "According to the writer…" there points at the book, not at a passage on
+   * the screen. The comprehension gate below must not swallow the novel
+   * paper — that is exactly how the set-text questions "never showed up". */
+  if (q.novel) return true;
   if (!q.passage && isPassageDependent(q.question)) return false;
   return true;
 }
@@ -109,7 +114,22 @@ function load(force = false) {
 
     try {
       const raw = JSON.parse(fs.readFileSync(full, 'utf8'));
-      for (const q of raw) {
+      let rows = raw;
+      if (subject.name === 'English') {
+        /* The 2027 set-text questions were harvested into their own file and
+         * never joined to the bank, so all 42 questions about the novel sat
+         * invisible no matter what the student practised. Merge them into the
+         * English rows before the whitelist below — one clean path for both. */
+        try {
+          const novelRows = JSON.parse(
+            fs.readFileSync(path.join(config.dataDir, 'novel-original-42.json'), 'utf8')
+          );
+          if (Array.isArray(novelRows)) rows = raw.concat(novelRows);
+        } catch {
+          /* the file is optional — English still loads without it */
+        }
+      }
+      for (const q of rows) {
         if (!isQuestionUsable(q)) continue;
         const year = q.year ? Number(q.year) : null;
         if (!config.includeRecentYears && year && year > RECENT_CUTOFF_YEAR) {
@@ -334,6 +354,17 @@ function getStats() {
   };
 }
 
+/**
+ * The raw pool for one subject (already usability-filtered). Paper builders
+ * that compose the mix themselves — the mock's novel/comprehension split, for
+ * instance — draw from here instead of randomQuestion().
+ */
+function getPool(subject) {
+  load();
+  const name = normalise(subject);
+  return name ? (bank.bySubject[name] || []).slice() : [];
+}
+
 module.exports = {
   load,
   isQuestionUsable,
@@ -344,6 +375,7 @@ module.exports = {
   getAllSubjects,
   getYears,
   getTopics,
+  getPool,
   randomQuestion,
   randomUnseen,
   pickForStudent,

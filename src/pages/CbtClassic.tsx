@@ -380,6 +380,11 @@ export default function CbtClassic({ subject: routeSubject }: { subject: string 
     return () => window.removeEventListener("keydown", onKey);
   }, [phase, questions, current, calcOpen, submitArmed, toast, pick]);
 
+  const [mode, setMode] = useState<"practice" | "standard" | "mock">("standard");
+  const [includeNovel, setIncludeNovel] = useState(true);
+  const [includeComprehension, setIncludeComprehension] = useState(true);
+  const MODE_MINUTES = { practice: 35, standard: 80, mock: 120 } as const;
+
   const begin = async () => {
     if (!picked.length) {
       toast("Pick at least one subject to sit.", "error");
@@ -390,7 +395,9 @@ export default function CbtClassic({ subject: routeSubject }: { subject: string 
       const res = await mockApi.start({
         subjects: picked,
         count,
-        secondsPerQuestion: 120,
+        durationMin: MODE_MINUTES[mode],
+        includeNovel,
+        includeComprehension,
         phone: user?.phone,
       });
       if (!res.questions?.length) throw new Error("This paper came back empty. Try another subject.");
@@ -552,13 +559,65 @@ export default function CbtClassic({ subject: routeSubject }: { subject: string 
 
             <div>
               <Card className="p-5">
+                <span className="label text-muted-warm">Test mode</span>
+                <div className="mt-3 grid grid-cols-3 gap-2">
+                  {(
+                    [
+                      ["practice", "Practice", 35],
+                      ["standard", "Standard", 80],
+                      ["mock", "Full mock", 120],
+                    ] as const
+                  ).map(([id, label, mins]) => (
+                    <button
+                      key={id}
+                      onClick={() => setMode(id)}
+                      className={cn(
+                        "rounded-[8px] border p-2.5 text-center transition-colors",
+                        mode === id
+                          ? "border-electric bg-electric/10"
+                          : "border-line-strong hover:border-muted/50"
+                      )}
+                    >
+                      <span className="block text-[10px] font-semibold uppercase tracking-wider text-muted">
+                        {label}
+                      </span>
+                      <span className="num mt-1 block text-[22px] font-extrabold leading-none text-text">
+                        {mins}
+                      </span>
+                      <span className="block text-[11px] text-muted">Min</span>
+                    </button>
+                  ))}
+                </div>
+                <div className="mt-3 space-y-1.5">
+                  <label className="flex cursor-pointer items-center gap-2 text-[12.5px] text-text">
+                    <input
+                      type="checkbox"
+                      checked={includeNovel}
+                      onChange={(e) => setIncludeNovel(e.target.checked)}
+                      className="h-4 w-4 accent-[#0b5cab]"
+                    />
+                    Include novel (set text) questions
+                  </label>
+                  <label className="flex cursor-pointer items-center gap-2 text-[12.5px] text-text">
+                    <input
+                      type="checkbox"
+                      checked={includeComprehension}
+                      onChange={(e) => setIncludeComprehension(e.target.checked)}
+                      className="h-4 w-4 accent-[#0b5cab]"
+                    />
+                    Include comprehension passages
+                  </label>
+                </div>
+              </Card>
+
+              <Card className="p-5">
                 <span className="label text-muted-warm">Your paper</span>
                 <dl className="mt-4 space-y-3 text-[13.5px]">
                   {[
                     ["Subjects", picked.length ? String(picked.length) : "All"],
                     ["Questions", String(count)],
-                    ["Time allowed", `${Math.round((count * 120) / 60)} minutes`],
-                    ["Pace", "2 minutes / question"],
+                    ["Time allowed", `${MODE_MINUTES[mode]} minutes`],
+                    ["Mode", mode === "practice" ? "Practice" : mode === "standard" ? "Standard" : "Full mock"],
                     ["Scoring", "JAMB 400-point scale"],
                   ].map(([k, v]) => (
                     <div key={k} className="flex items-center justify-between gap-3">

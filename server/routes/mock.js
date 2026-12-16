@@ -51,16 +51,15 @@ function examFromRow(row) {
 }
 
 /**
- * Draw `n` distinct questions spread across exam years.
+ * Draw `n` distinct questions from a pool, never reusing one.
  * A real paper never repeats an item, so neither do we.
  */
-function drawDistinct(subject, n, exclude) {
+function drawFrom(pool, n, used) {
   const picked = [];
-  const used = new Set();
   let guard = 0;
-  while (picked.length < n && guard++ < n * 30) {
-    const q = questions.randomQuestion(subject);
-    if (!q || used.has(q.id) || (exclude && exclude.has(q.id))) continue;
+  while (picked.length < n && picked.length < pool.length && guard++ < n * 30) {
+    const q = pool[Math.floor(Math.random() * pool.length)];
+    if (!q || used.has(q.id)) continue;
     used.add(q.id);
     picked.push(q);
   }
@@ -155,36 +154,68 @@ router.post(
     }
     const size = total;
 
+    /* ---- what the paper may contain ---------------------------------
+     * Real Use of English carries set-text (novel) questions and
+     * comprehension passages, and myschool's simulator lets candidates switch
+     * each on and off before the paper starts. Same here — both default ON,
+     * so "practice English" produces a real paper mix instead of pure
+     * grammar, which is exactly why the novel questions "never showed". */
+    const includeNovel = body.includeNovel !== false;
+    const includeComprehension = body.includeComprehension !== false;
+    const usable = (subject) => {
+      let pool = questions.getPool(subject);
+      if (!includeNovel) pool = pool.filter((q) => !q.novel);
+      if (!includeComprehension) pool = pool.filter((q) => !q.passage);
+      return pool;
+    };
+
     const perSubject = Math.max(1, Math.floor(size / subjects.length));
 
     const chosen = [];
     const used = new Set();
     for (const subject of subjects) {
-      const available = questions.getStats().bySubject[subject] || 0;
-      if (!available) throw new ApiError(404, `${subject} has no questions yet`);
-      for (const q of drawDistinct(subject, Math.min(perSubject, available))) {
-        if (used.has(q.id)) continue;
-        used.add(q.id);
-        chosen.push(q);
+      const pool = usable(subject);
+      if (!pool.length) throw new ApiError(404, `${subject} has no questions yet`);
+      const want = Math.min(perSubject, pool.length);
+      if (subject === 'English' && includeNovel) {
+        /* The real paper devotes about a fifth of Use of English to the set
+         * text. Draw that share FIRST so the novel can never be crowded out
+         * by a random draw from a 7,500-row grammar bank. */
+        const novelPool = pool.filter((q) => q.novel);
+        const novelWant = Math.min(novelPool.length, Math.max(1, Math.round(want * 0.2)));
+        let got = 0;
+        for (const q of drawFrom(novelPool, novelWant, used)) {
+          chosen.push(q);
+          got++;
+        }
+        for (const q of drawFrom(pool, want - got, used)) {
+          chosen.push(q);
+        }
+      } else {
+        for (const q of drawFrom(pool, want, used)) {
+          chosen.push(q);
+        }
       }
     }
     // top up to the requested size, cycling through every subject so a short
-    // bank in one subject never stalls the paper. The top-up draw must know
-    // what the first pass already took — without that, a draw that lands on a
-    // question already in the paper is silently dropped and the student gets
-    // 24 questions when they asked for 25.
+    // bank in one subject never stalls the paper. The top-up draw shares the
+    // `used` set with the first pass, so a draw that lands on a question
+    // already in the paper is retried rather than dropped.
     for (const subject of subjects) {
       if (chosen.length >= size) break;
-      for (const q of drawDistinct(subject, size - chosen.length, used)) {
-        if (used.has(q.id)) continue;
-        used.add(q.id);
+      for (const q of drawFrom(usable(subject), size - chosen.length, used)) {
         chosen.push(q);
       }
     }
 
     const examId = `mock_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
     const secondsPerQuestion = Number(body.secondsPerQuestion) || 120;
-    const durationSec = chosen.length * secondsPerQuestion;
+    /* Exam time is the paper's clock, not a per-question allowance: practice
+     * sits 35 minutes, the full mock sits 120 — like the real hall. */
+    const durationMin = Number(body.durationMin);
+    const durationSec = Number.isFinite(durationMin) && durationMin > 0
+      ? Math.round(Math.min(durationMin, 240) * 60)
+      : chosen.length * secondsPerQuestion;
     const deadline = Date.now() + durationSec * 1000;
 
     const examRecord = {
@@ -235,7 +266,7 @@ router.post(
       instructions: [
         `You have ${Math.round(durationSec / 60)} minutes for ${chosen.length} questions.`,
         'Answer all questions — there is no penalty for guessing.',
-        'Tap A, B, C or D, then Next. You can review before submitting.',
+        'Tap your chosen option (A–D, or A–E on five-option English items), then Next. You can review before submitting.',
       ],
     });
   })

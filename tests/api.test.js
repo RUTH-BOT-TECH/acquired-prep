@@ -78,13 +78,13 @@ test('all 25 subject files load', () => {
   assert.ok(stats.total >= 25 * 5, `expected at least 125 questions, got ${stats.total}`);
 });
 
-test('every subject returns well-formed A–D questions', () => {
+test('every subject returns well-formed questions (A–D; five options for English)', () => {
   for (const s of SUBJECTS) {
     const q = questions.randomQuestion(s.name);
     assert.ok(q, `${s.name} has questions`);
-    assert.deepStrictEqual(Object.keys(q.options).sort(), ['A', 'B', 'C', 'D']);
-    assert.ok(['A', 'B', 'C', 'D'].includes(q.answer));
-    assert.ok(q.options[q.answer], 'answer letter points at a real option');
+    const keys = Object.keys(q.options).sort();
+    assert.ok(keys.length === 4 || keys.length === 5, `${s.name} carries 4 or 5 options`);
+    assert.ok(keys.includes(q.answer), 'answer letter points at a real option');
   }
 });
 
@@ -1350,4 +1350,50 @@ test('study rooms: room chat posts and reads back', async () => {
 
   const noRoom = await student('GET', '/rooms/not-a-subject/chat');
   assert.strictEqual(noRoom.status, 404);
+});
+
+/* ------------------------ exam time + novel mix ----------------------- */
+
+test('set-text (novel) questions are part of the English bank', () => {
+  const stats = questions.getStats().bySubject['English'];
+  assert.ok(stats > 8, `English bank must carry the novel rows too, got ${stats}`);
+  const novelQ = questions.randomQuestion('English', { novel: 'Wounds to Wings' });
+  assert.ok(novelQ, 'the set text must have servable questions');
+  assert.strictEqual(novelQ.novel, 'Wounds to Wings');
+});
+
+test('CBT papers honour the chosen exam time (myschool-style modes)', async () => {
+  const student = sessionClient();
+  await student('POST', '/auth/signup', { name: 'Clock Watcher', phone: '2348091115010', password: 'Passw0rd!23' });
+
+  const practice = await student('POST', '/mock/start', { subjects: ['English'], count: 10, durationMin: 35 });
+  assert.strictEqual(practice.status, 200);
+  assert.strictEqual(practice.body.durationSec, 35 * 60, 'practice sits 35 minutes, not 2 min x question');
+
+  const mock = await student('POST', '/mock/start', { subjects: ['English'], count: 10, durationMin: 120 });
+  assert.strictEqual(mock.body.durationSec, 120 * 60, 'the full mock sits 120 minutes');
+
+  const legacy = await student('POST', '/mock/start', { subjects: ['English'], count: 10 });
+  assert.strictEqual(legacy.body.durationSec, 10 * 120, 'without a mode the old 2 min/question applies');
+});
+
+test('English papers carry novel questions and can exclude them', async () => {
+  const student = sessionClient();
+  await student('POST', '/auth/signup', { name: 'Novel Reader', phone: '2348091115011', password: 'Passw0rd!23' });
+
+  const withNovel = await student('POST', '/mock/start', {
+    subjects: ['English'], count: 20, includeNovel: true, durationMin: 35,
+  });
+  assert.strictEqual(withNovel.status, 200);
+  assert.ok(withNovel.body.questions.some((q) => q.novel), 'the set text must appear in an English paper');
+
+  const without = await student('POST', '/mock/start', {
+    subjects: ['English'], count: 20, includeNovel: false,
+  });
+  assert.ok(!without.body.questions.some((q) => q.novel), 'includeNovel:false must exclude set-text questions');
+
+  const noPassage = await student('POST', '/mock/start', {
+    subjects: ['English'], count: 20, includeComprehension: false,
+  });
+  assert.ok(!noPassage.body.questions.some((q) => q.passage), 'includeComprehension:false must exclude passages');
 });

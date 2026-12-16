@@ -52,6 +52,47 @@ function makeQuestion(subject, i) {
 fs.mkdirSync(outDir, { recursive: true });
 for (const subject of SUBJECTS) {
   const rows = Array.from({ length: perSubject }, (_, i) => makeQuestion(subject, i));
+  if (subject.name === 'English') {
+    // Real Use of English carries set-text questions and five-option items;
+    // fixtures must too, or the novel-mix and A–E paths have nothing to test.
+    rows.push(
+      {
+        id: 'eng-novel-0001',
+        subject: 'English',
+        year: '2027',
+        question: 'According to the author, what does the journey to Jos symbolise in Wounds to Wings?',
+        options: { A: 'Greed', B: 'Growth and discovery', C: 'Revenge', D: 'Laziness' },
+        answer: 'B',
+        explanation: "Ikenna's excursion to Jos marks his growth in the text.",
+        source: 'fixture',
+        exam_type: 'JAMB UTME',
+        novel: 'Wounds to Wings',
+      },
+      {
+        id: 'eng-novel-0002',
+        subject: 'English',
+        year: '2027',
+        question: 'Who is the author of Wounds to Wings, the JAMB 2027 reading text?',
+        options: { A: 'Kabir Alabi Garba', B: 'Samuel Adekoya', C: 'Khadija Abubakar Jalli', D: 'Bolaji Abdullahi' },
+        answer: 'B',
+        explanation: 'Samuel Adekoya wrote the 2027 text.',
+        source: 'fixture',
+        exam_type: 'JAMB UTME',
+        novel: 'Wounds to Wings',
+      },
+      {
+        id: 'eng-vocab-0001',
+        subject: 'English',
+        year: '2020',
+        question: 'Choose the option that best conveys the meaning of the underlined portion: He spoke with his ____.',
+        options: { A: 'voice calmly', B: 'usual tone', C: 'with fright and agitation', D: 'normal manner', E: 'quietly and slowly' },
+        answer: 'C',
+        explanation: 'Five-option items are the English convention.',
+        source: 'fixture',
+        exam_type: 'JAMB UTME',
+      }
+    );
+  }
   fs.writeFileSync(
     path.join(outDir, `${subject.file}_questions.json`),
     JSON.stringify(rows, null, 2)
