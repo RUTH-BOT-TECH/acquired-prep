@@ -34,3 +34,6 @@ harvest/*.state.json
 harvest/*.repair-map.json
 harvest/*.repair-state.json
 harvest/*.repaired.jsonl
+
+# build output — Vercel runs \`npm run build\` itself; never commit dist
+dist/
