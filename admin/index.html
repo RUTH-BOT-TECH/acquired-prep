@@ -149,6 +149,7 @@
       <div class="label">Earned (yours)</div>
       <div class="big money" id="mNet">—</div>
       <div class="foot" id="mNetFoot">after Flutterwave fee &amp; VAT</div>
+      <button id="syncPay" style="margin-top:8px;padding:6px 12px;border-radius:8px;border:1px solid var(--line,#444);background:transparent;color:inherit;cursor:pointer;font-size:12px;font-weight:600">Sync payments</button>
     </div>
     <div class="card">
       <div class="label">Collected from students</div>
@@ -518,6 +519,29 @@
         $("updated").textContent = "Could not refresh: " + err.message;
       });
   }
+
+  /* Re-check recent unsettled payments with Flutterwave and settle whatever
+   * actually paid — same path the webhook would have taken. The owner's
+   * recovery button when the money card looks behind. */
+  $("syncPay").addEventListener("click", function () {
+    var b = $("syncPay");
+    b.disabled = true;
+    b.textContent = "Checking with Flutterwave…";
+    api("/admin/verify-payments", { method: "POST", body: {} })
+      .then(function (d) {
+        b.disabled = false;
+        b.textContent = "Sync payments";
+        return load().then(function () {
+          $("updated").textContent =
+            "Synced " + when(new Date().toISOString()) + " — " + num(d.settled) + " settled of " + num(d.checked) + " checked";
+        });
+      })
+      .catch(function (err) {
+        b.disabled = false;
+        b.textContent = "Sync payments";
+        $("updated").textContent = "Sync failed: " + err.message;
+      });
+  });
 
   /* ---------------------------------------------------------------- render */
 

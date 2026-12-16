@@ -433,4 +433,33 @@ router.post(
   })
 );
 
+/**
+ * POST /admin/verify-payments → re-check the recent unsettled payments with
+ * Flutterwave and settle whatever actually paid, through the exact same path
+ * the webhook would have used. This is the button the owner presses when the
+ * money card looks behind — no more waiting for a webhook that never arrived.
+ */
+router.post(
+  '/admin/verify-payments',
+  requireAdmin,
+  wrap(async (req, res) => {
+    const { getStore } = require('../store');
+    const { verifyPayment } = require('./payments');
+    const store = await getStore();
+    const rows = await store.listUnsettledPayments(Number((req.body || {}).limit) || 30);
+    let settled = 0;
+    const details = [];
+    for (const row of rows) {
+      try {
+        await verifyPayment({ txRef: row.reference });
+        settled += 1;
+        details.push({ reference: row.reference, result: 'settled' });
+      } catch (err) {
+        details.push({ reference: row.reference, result: err.message });
+      }
+    }
+    res.json({ ok: true, checked: rows.length, settled, details });
+  })
+);
+
 module.exports = { router, requireAdmin };

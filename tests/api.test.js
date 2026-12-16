@@ -1397,3 +1397,85 @@ test('English papers carry novel questions and can exclude them', async () => {
   });
   assert.ok(!noPassage.body.questions.some((q) => q.passage), 'includeComprehension:false must exclude passages');
 });
+
+/* --------------------- payment recovery hardening -------------------- */
+
+test('a settled payment can never be knocked back to pending', async () => {
+  const { getStore } = require('../server/store');
+  const store = await getStore();
+  const ref = 'premium_guard_test_001';
+  await store.savePayment({
+    reference: ref, phone: '2348091115012', amount: 204395,
+    status: 'success', channel: 'flutterwave', paid_at: '2026-12-16T08:15:36.849Z',
+  });
+  // a stale checkout re-save tries to resurrect the row as pending
+  await store.savePayment({
+    reference: ref, phone: '2348091115012', amount: 204395,
+    status: 'pending', channel: 'flutterwave',
+  });
+  const row = await store.getPayment(ref);
+  assert.strictEqual(row.status, 'success', 'the dashboard must not lose settled money');
+  assert.ok(row.paid_at, 'the paid timestamp survives');
+});
+
+test('/payment/status chases a paid attempt even when later retries bury it', async () => {
+  const gateway = require('../server/lib/paymentGateway');
+  const original = gateway.confirm;
+  gateway.confirm = async ({ txRef }) => ({ paid: txRef === 'premium_buried_paid', paidKobo: 204395, tx: {} });
+  try {
+    const phone = '2348091115013';
+    const student = sessionClient();
+    await student('POST', '/auth/signup', { name: 'Retry Victim', phone, password: 'Passw0rd!23' });
+    const { getStore } = require('../server/store');
+    const store = await getStore();
+    await store.savePayment({
+      reference: 'premium_buried_paid', phone, amount: 204395,
+      status: 'pending', channel: 'flutterwave', created_at: '2026-12-15T20:13:00.000Z',
+    });
+    await store.savePayment({
+      reference: 'premium_buried_dud', phone, amount: 204395,
+      status: 'pending', channel: 'flutterwave', created_at: '2026-12-15T20:56:00.000Z',
+    });
+
+    const res = await student('GET', `/payment/status?phone=${phone}`);
+    assert.strictEqual(res.status, 200);
+    assert.strictEqual(res.body.premium, true, 'the paid attempt must win over newer duds');
+    const paidRow = await store.getPayment('premium_buried_paid');
+    assert.strictEqual(paidRow.status, 'success');
+  } finally {
+    gateway.confirm = original;
+  }
+});
+
+test('admin can sync payments with Flutterwave on demand', async () => {
+  const gateway = require('../server/lib/paymentGateway');
+  const originalConfirm = gateway.confirm;
+  const originalConfigured = gateway.configured;
+  gateway.configured = () => true;
+  gateway.confirm = async ({ txRef }) => ({ paid: txRef === 'premium_sync_paid', paidKobo: 204395, tx: {} });
+  process.env.ADMIN_PASSWORD = 'test-admin-pass';
+  try {
+    const phone = '2348091115014';
+    const { getStore } = require('../server/store');
+    const store = await getStore();
+    await store.savePayment({ reference: 'premium_sync_paid', phone, amount: 204395, status: 'pending', channel: 'flutterwave' });
+    await store.savePayment({ reference: 'premium_sync_dud', phone, amount: 204395, status: 'pending', channel: 'flutterwave' });
+
+    const login = await api('POST', '/admin/login', { password: 'test-admin-pass' });
+    const res = await fetch(base + '/admin/verify-payments', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-admin-token': login.body.token },
+      body: JSON.stringify({}),
+    }).then((r) => r.json());
+    assert.strictEqual(res.ok, true);
+    assert.ok(res.settled >= 1, 'the paid row must settle');
+    const row = await store.getPayment('premium_sync_paid');
+    assert.strictEqual(row.status, 'success');
+    const dud = await store.getPayment('premium_sync_dud');
+    assert.notStrictEqual(dud.status, 'success', 'an unpaid row must stay unsettled');
+  } finally {
+    gateway.confirm = originalConfirm;
+    gateway.configured = originalConfigured;
+    delete process.env.ADMIN_PASSWORD;
+  }
+});

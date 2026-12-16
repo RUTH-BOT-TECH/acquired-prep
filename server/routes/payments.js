@@ -772,14 +772,18 @@ router.get(
      * Flutterwave's page — this is the only thing that would notice the money
      * arrived. The webhook is the backstop, and webhooks are late by nature.
      *
-     * Only our most recent pending payment is checked, so this can never walk
-     * a student's whole history, and a failure here answers from the database
+     * Up to five recent attempts are checked, newest first: a student who
+     * retried four times and paid on the third must not have that payment
+     * buried by the later duds. A failure here answers from the database
      * rather than throwing.
      */
     if (!scoring.isPremium(user, today)) {
       try {
-        const pending = await store.getLatestPendingPayment?.(phone);
-        if (pending?.reference) {
+        const pendings = store.listPendingPayments
+          ? await store.listPendingPayments(phone, 5)
+          : [await store.getLatestPendingPayment?.(phone)].filter(Boolean);
+        for (const pending of pendings) {
+          if (!pending?.reference) continue;
           const result = await gateway.confirm({
             txRef: pending.reference,
             expectedKobo: pending.amount,
@@ -787,6 +791,7 @@ router.get(
           if (result.paid) {
             await activatePremium(phone, pending.reference, result.paidKobo);
             user = (await store.getUser(phone)) || user;
+            break;
           }
         }
       } catch (err) {

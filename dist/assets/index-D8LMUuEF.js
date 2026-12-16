@@ -28873,7 +28873,6 @@ function Inner({ signedIn }) {
   reactExports.useEffect(() => {
     if (!signedIn || user?.premium || paid) return;
     const outstanding = Boolean(pending) || checking;
-    if (!outstanding) return;
     let alive = true;
     const tick = async () => {
       try {
@@ -28893,7 +28892,7 @@ function Inner({ signedIn }) {
       } catch {
       }
     };
-    const id2 = setInterval(tick, 6e3);
+    const id2 = outstanding ? setInterval(tick, 6e3) : 0;
     tick();
     return () => {
       alive = false;

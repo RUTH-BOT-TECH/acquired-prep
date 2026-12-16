@@ -524,13 +524,32 @@ class SqliteStore {
     return row || null;
   }
 
+  async listPendingPayments(phone, limit = 5) {
+    return this.db
+      .prepare(
+        `SELECT * FROM payments WHERE phone = ? AND status <> 'success'
+          ORDER BY created_at DESC LIMIT ?`
+      )
+      .all(phone, Math.min(Number(limit) || 5, 20));
+  }
+
+  async listUnsettledPayments(limit = 30) {
+    return this.db
+      .prepare(
+        `SELECT * FROM payments WHERE status <> 'success'
+          ORDER BY created_at DESC LIMIT ?`
+      )
+      .all(Math.min(Number(limit) || 30, 100));
+  }
+
   async savePayment(payment) {
     this.db
       .prepare(
         `INSERT INTO payments (reference, phone, amount, status, channel, paid_at)
          VALUES (?, ?, ?, ?, ?, ?)
          ON CONFLICT (reference) DO UPDATE SET
-           status = excluded.status,
+           status = CASE WHEN payments.status IN ('paid','success','successful','completed')
+                    THEN payments.status ELSE excluded.status END,
            paid_at = COALESCE(payments.paid_at, excluded.paid_at)`
       )
       .run(

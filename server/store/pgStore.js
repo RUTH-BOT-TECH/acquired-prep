@@ -906,6 +906,36 @@ class PgStore {
     }
   }
 
+  async listPendingPayments(phone, limit = 5) {
+    try {
+      const { rows } = await this.pool.query(
+        `SELECT * FROM payments
+          WHERE phone = $1 AND status <> 'success'
+          ORDER BY created_at DESC
+          LIMIT $2`,
+        [phone, Math.min(Number(limit) || 5, 20)]
+      );
+      return rows;
+    } catch {
+      return [];
+    }
+  }
+
+  async listUnsettledPayments(limit = 30) {
+    try {
+      const { rows } = await this.pool.query(
+        `SELECT * FROM payments
+          WHERE status <> 'success'
+          ORDER BY created_at DESC
+          LIMIT $1`,
+        [Math.min(Number(limit) || 30, 100)]
+      );
+      return rows;
+    } catch {
+      return [];
+    }
+  }
+
   async savePayment(payment) {
     // Only ever write columns this table is known to have. The payments table
     // predates virtual_account on live databases, and that column is added by
@@ -917,14 +947,16 @@ class PgStore {
         ? `INSERT INTO payments (reference, phone, amount, status, channel, paid_at, virtual_account)
            VALUES ($1,$2,$3,$4,$5,$6,$7)
            ON CONFLICT (reference) DO UPDATE SET
-             status = EXCLUDED.status,
+             status = CASE WHEN payments.status IN ('paid','success','successful','completed')
+                      THEN payments.status ELSE EXCLUDED.status END,
              paid_at = COALESCE(payments.paid_at, EXCLUDED.paid_at),
              virtual_account = COALESCE(EXCLUDED.virtual_account, payments.virtual_account)
            RETURNING *`
         : `INSERT INTO payments (reference, phone, amount, status, channel, paid_at)
            VALUES ($1,$2,$3,$4,$5,$6)
            ON CONFLICT (reference) DO UPDATE SET
-             status = EXCLUDED.status,
+             status = CASE WHEN payments.status IN ('paid','success','successful','completed')
+                      THEN payments.status ELSE EXCLUDED.status END,
              paid_at = COALESCE(payments.paid_at, EXCLUDED.paid_at)
            RETURNING *`,
       hasAccount

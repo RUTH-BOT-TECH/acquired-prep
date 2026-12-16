@@ -484,17 +484,42 @@ class JsonStore {
   }
 
   async getLatestPendingPayment(phone) {
-    const list = (this.data.payments || []).filter(
+    return (await this.listPendingPayments(phone, 1))[0] || null;
+  }
+
+  async listPendingPayments(phone, limit = 5) {
+    const list = Object.values(this.data.payments || {}).filter(
       (p) => p.phone === phone && p.status !== 'success'
     );
     list.sort((a, b) => String(b.created_at || '').localeCompare(String(a.created_at || '')));
-    return list[0] || null;
+    return list.slice(0, Math.min(Number(limit) || 5, 20));
+  }
+
+  async listUnsettledPayments(limit = 30) {
+    const list = Object.values(this.data.payments || {}).filter((p) => p.status !== 'success');
+    list.sort((a, b) => String(b.created_at || '').localeCompare(String(a.created_at || '')));
+    return list.slice(0, Math.min(Number(limit) || 30, 100));
   }
 
   async savePayment(payment) {
-    this.data.payments[payment.reference] = payment;
+    const prev = this.data.payments[payment.reference] || {};
+    const SETTLED = new Set(['paid', 'success', 'successful', 'completed']);
+    const wasSettled = SETTLED.has(String(prev.status || '').toLowerCase());
+    const incoming = String(payment.status || '').toLowerCase();
+    this.data.payments[payment.reference] = {
+      ...prev,
+      ...payment,
+      /* A settled row must never be knocked back to 'pending' by a stale
+       * re-save from checkout — that is how the dashboard lost real money
+       * and a paid student was told to pay again. */
+      status:
+        wasSettled && !SETTLED.has(incoming)
+          ? prev.status
+          : payment.status || prev.status || 'pending',
+      paid_at: prev.paid_at || payment.paid_at || null,
+    };
     await this.persist();
-    return payment;
+    return this.data.payments[payment.reference];
   }
 
   /* --------------------------- pin orders -------------------------- */

@@ -326,7 +326,6 @@ function Inner({ signedIn }: { signedIn: boolean }) {
   useEffect(() => {
     if (!signedIn || user?.premium || paid) return;
     const outstanding = Boolean(pending) || checking;
-    if (!outstanding) return;
     let alive = true;
     const tick = async () => {
       try {
@@ -347,8 +346,8 @@ function Inner({ signedIn }: { signedIn: boolean }) {
         /* a dropped poll is not an error; the next one catches up */
       }
     };
-    const id = setInterval(tick, 6000);
-    tick();
+    const id = outstanding ? setInterval(tick, 6000) : 0;
+    tick(); // always chase once — a paid-but-stuck attempt must surface on a fresh visit too
     return () => {
       alive = false;
       clearInterval(id);
