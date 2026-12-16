@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { BadgeCheck, Bell, BookOpen, ClipboardList, Gauge, GraduationCap, LibraryBig, LogOut, Menu, Mic, MonitorPlay, Moon, Search, Settings, Sun, Ticket, Trophy, User, X } from "lucide-react";
+import { BadgeCheck, Bell, BookOpen, ClipboardList, Gauge, GraduationCap, LibraryBig, LogOut, Menu, MessageCircle, Mic, MonitorPlay, Moon, Search, Settings, Sun, Ticket, Trophy, User, X } from "lucide-react";
 import { Logo } from "@/lib/ui";
 import { useRouter } from "@/lib/router";
 import { useTheme } from "@/hooks/useTheme";
@@ -395,6 +395,19 @@ export function AppShell({
               <div className="hidden md:block">
                 <SearchBox />
               </div>
+
+              {/* WhatsApp channel — every signed-in student sees it on every page */}
+              <a
+                href="https://whatsapp.com/channel/0029VbF2xRaLNSa4TkxFOE2C"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Join our WhatsApp channel"
+                title="Join our WhatsApp channel — free exam updates"
+                className="flex h-10 shrink-0 items-center gap-1.5 rounded-[7px] bg-[#12a86b] px-2.5 text-[12.5px] font-semibold text-white transition-colors hover:bg-[#0e8f5b] sm:px-3.5"
+              >
+                <MessageCircle className="h-4 w-4" />
+                <span className="hidden sm:inline">Join channel</span>
+              </a>
 
               <button
                 onClick={toggle}

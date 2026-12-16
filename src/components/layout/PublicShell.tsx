@@ -1,6 +1,6 @@
 import { type ReactNode, useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { ArrowUpRight, Menu, MessageCircle, X } from "lucide-react";
 import { Button, Logo } from "@/lib/ui";
 import { NAV_LINKS, ORG } from "@/data/site";
 import { useRouter } from "@/lib/router";
@@ -76,6 +76,18 @@ export function PublicNav() {
           ))}
         </nav>
 
+        {/* WhatsApp channel — visible on every screen size so every visitor can join */}
+        <a
+          href="https://whatsapp.com/channel/0029VbF2xRaLNSa4TkxFOE2C"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="Join our WhatsApp channel — free exam updates"
+          className="flex h-10 shrink-0 items-center gap-1.5 rounded-[7px] bg-[#12a86b] px-2.5 text-[12.5px] font-semibold text-white shadow-[0_10px_24px_-12px_rgba(18,168,107,0.9)] transition-colors duration-200 hover:bg-[#0e8f5b] sm:px-3.5"
+        >
+          <MessageCircle className="h-4 w-4" />
+          <span className="hidden sm:inline">Join channel</span>
+        </a>
+
         <div className="hidden items-center gap-2 lg:flex">
           <Button variant="ghost" size="sm" onClick={() => navigate("/login")}>
             Sign in
@@ -130,6 +142,15 @@ export function PublicNav() {
                 </Button>
                 <Button onClick={() => go("#/register")}>Get started</Button>
               </div>
+              <a
+                href="https://whatsapp.com/channel/0029VbF2xRaLNSa4TkxFOE2C"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-2.5 flex w-full items-center justify-center gap-2 rounded-[7px] bg-[#12a86b] px-3 py-3 text-[14px] font-semibold text-white"
+              >
+                <MessageCircle className="h-4 w-4" />
+                Join our WhatsApp channel
+              </a>
             </div>
           </motion.div>
         )}
