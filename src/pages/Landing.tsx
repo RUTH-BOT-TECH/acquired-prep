@@ -471,6 +471,14 @@ export default function Landing() {
             <span className="hidden text-[12.5px] text-muted sm:block">
               Built for Nigerian candidates. No affiliate of JAMB, WAEC or NECO.
             </span>
+            <a
+              href="https://whatsapp.com/channel/0029VbF2xRaLNSa4TkxFOE2C"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[12.5px] font-semibold text-[#0a8a56] hover:underline"
+            >
+              Join our WhatsApp channel →
+            </a>
           </div>
           <div className="flex flex-wrap gap-2">
             <Button size="sm" variant="outline" onClick={() => navigate("/bank")}>

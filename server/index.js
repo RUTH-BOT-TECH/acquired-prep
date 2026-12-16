@@ -216,6 +216,19 @@ function createApp() {
     res.sendFile(path.join(publicDir, 'manifest.webmanifest'));
   });
 
+  // The Acquired Prep WhatsApp channel page + crawler files. Standalone HTML on
+  // purpose: the React shell is hash-routed, so this is the one URL search
+  // engines can actually read and rank ("Acquired Prep WhatsApp channel").
+  app.get(['/whatsapp-channel', '/whatsapp-channel/'], page('whatsapp-channel.html'));
+  app.get('/robots.txt', (_req, res) => {
+    res.type('text/plain');
+    res.sendFile(path.join(publicDir, 'robots.txt'));
+  });
+  app.get('/sitemap.xml', (_req, res) => {
+    res.type('application/xml');
+    res.sendFile(path.join(publicDir, 'sitemap.xml'));
+  });
+
   // Deep links are served by the React shell below. (These used to map to
   // standalone HTML files from the pre-React app; those files are gone, and
   // sending a visitor to a missing file returned 404 for every shared link.)
