@@ -1139,3 +1139,215 @@ test('a ref link sticks to the account at signup and pays commission later', asy
   });
   assert.strictEqual((await store.getUser('2348093330023')).agent_ref, null);
 });
+
+/* ----------------------------- study rooms ---------------------------- */
+
+test('study rooms: the question board is read-able but posting is Premium', async () => {
+  const phone = '2348091115001';
+  const student = sessionClient();
+  const reg = await student('POST', '/auth/signup', { name: 'Free Reader', phone, password: 'Passw0rd!23' });
+  assert.strictEqual(reg.status, 201);
+
+  const list = await student('GET', '/community/questions');
+  assert.strictEqual(list.status, 200, 'free students must be able to READ the board');
+  assert.ok(Array.isArray(list.body.questions));
+
+  const post = await student('POST', '/community/questions', {
+    subject: 'general',
+    body: 'Why is the sky blue during the day?',
+  });
+  assert.strictEqual(post.status, 402, 'posting must be Premium-only');
+  assert.strictEqual(post.body.paywall, true);
+});
+
+test('study rooms: premium students ask, comment and get notified', async () => {
+  const askerPhone = '2348091115002';
+  const helperPhone = '2348091115003';
+  const asker = sessionClient();
+  const helper = sessionClient();
+  await asker('POST', '/auth/signup', { name: 'Asker One', phone: askerPhone, password: 'Passw0rd!23' });
+  await helper('POST', '/auth/signup', { name: 'Helper Two', phone: helperPhone, password: 'Passw0rd!23' });
+  const { getStore } = require('../server/store');
+  const store = await getStore();
+  for (const phone of [askerPhone, helperPhone]) {
+    const u = await store.getUser(phone);
+    u.premium_until = '2099-12-31';
+    await store.saveUser(u);
+  }
+
+  const post = await asker('POST', '/community/questions', {
+    subject: 'english-language',
+    body: 'I do not understand this comprehension passage on page 12.',
+  });
+  assert.strictEqual(post.status, 201);
+  const qid = post.body.question.id;
+
+  const comment = await helper('POST', `/community/questions/${qid}/comments`, {
+    body: 'Break the passage into paragraphs, then summarise each one in a sentence.',
+  });
+  assert.strictEqual(comment.status, 201);
+
+  const notes = await asker('GET', '/community/notifications');
+  assert.strictEqual(notes.status, 200);
+  assert.ok(
+    notes.body.notifications.some((n) => n.question_id === qid),
+    'the asker must be notified when someone answers'
+  );
+
+  // only the asker can mark it helped
+  const denied = await helper('POST', `/community/questions/${qid}/helped`, { comment_id: comment.body.comment.id });
+  assert.strictEqual(denied.status, 403);
+  const helped = await asker('POST', `/community/questions/${qid}/helped`, { comment_id: comment.body.comment.id });
+  assert.strictEqual(helped.status, 200);
+  assert.strictEqual(helped.body.question.helped, 1);
+
+  const feed = await asker('GET', '/community/questions?subject=english-language');
+  assert.ok(feed.body.questions.some((q) => q.id === qid && Number(q.comment_count) === 1));
+});
+
+test('study rooms: question images must be small real pictures', async () => {
+  const phone = '2348091115004';
+  const student = sessionClient();
+  await student('POST', '/auth/signup', { name: 'Pic Poster', phone, password: 'Passw0rd!23' });
+  const { getStore } = require('../server/store');
+  const store = await getStore();
+  const u = await store.getUser(phone);
+  u.premium_until = '2099-12-31';
+  await store.saveUser(u);
+
+  const bad = await student('POST', '/community/questions', {
+    subject: 'general',
+    body: 'Look at this question please',
+    image: 'data:text/html;base64,PGI+YmFk',
+  });
+  assert.strictEqual(bad.status, 400);
+
+  const ok = await student('POST', '/community/questions', {
+    subject: 'general',
+    body: 'Look at this question please',
+    image: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==',
+  });
+  assert.strictEqual(ok.status, 201);
+  assert.ok(ok.body.question.image.startsWith('data:image/png'));
+});
+
+test('study rooms: reports reach the admins', async () => {
+  const phone = '2348091115005';
+  const student = sessionClient();
+  await student('POST', '/auth/signup', { name: 'Reporter', phone, password: 'Passw0rd!23' });
+
+  const missing = await student('POST', '/community/report', { kind: 'question' });
+  assert.strictEqual(missing.status, 400);
+  const sent = await student('POST', '/community/report', {
+    kind: 'comment',
+    target_id: '42',
+    reason: 'abusive language',
+  });
+  assert.strictEqual(sent.status, 201);
+});
+
+test('study rooms: one voice room per subject plus the general hall', async () => {
+  const phone = '2348091115006';
+  const student = sessionClient();
+  await student('POST', '/auth/signup', { name: 'Room Lister', phone, password: 'Passw0rd!23' });
+
+  const res = await student('GET', '/rooms');
+  assert.strictEqual(res.status, 200);
+  const slugs = res.body.rooms.map((r) => r.slug);
+  assert.ok(slugs.includes('general'), 'the general study hall must exist');
+  assert.ok(slugs.includes('english-language'), 'every subject gets a room');
+  assert.strictEqual(slugs.length, 26, '25 subjects + the general hall');
+  assert.ok(res.body.rooms.every((r) => typeof r.name === 'string' && r.name.length > 0));
+});
+
+test('study rooms: voice tokens are Premium-only and carry LiveKit grants', async () => {
+  process.env.LIVEKIT_URL = 'wss://test.livekit.example';
+  process.env.LIVEKIT_API_KEY = 'test-key';
+  process.env.LIVEKIT_API_SECRET = 'test-secret';
+  const phone = '2348091115007';
+  const student = sessionClient();
+  await student('POST', '/auth/signup', { name: 'Voice User', phone, password: 'Passw0rd!23' });
+
+  const gated = await student('POST', '/rooms/general/token');
+  assert.strictEqual(gated.status, 402, 'voice must be Premium-only');
+  assert.strictEqual(gated.body.paywall, true);
+
+  const { getStore } = require('../server/store');
+  const store = await getStore();
+  const u = await store.getUser(phone);
+  u.premium_until = '2099-12-31';
+  await store.saveUser(u);
+
+  const ok = await student('POST', '/rooms/general/token');
+  assert.strictEqual(ok.status, 200);
+  assert.strictEqual(ok.body.url, 'https://test.livekit.example');
+  assert.strictEqual(ok.body.identity, `u${phone}`);
+  assert.strictEqual(ok.body.room, 'prep-general');
+  const payload = JSON.parse(Buffer.from(ok.body.token.split('.')[1], 'base64url').toString('utf8'));
+  assert.strictEqual(payload.iss, 'test-key');
+  assert.strictEqual(payload.sub, `u${phone}`);
+  assert.strictEqual(payload.video.roomJoin, true);
+  assert.strictEqual(payload.video.room, 'prep-general');
+  assert.strictEqual(payload.video.canPublish, true);
+  assert.strictEqual(payload.video.roomAdmin, false, 'students must never get room admin');
+  delete process.env.LIVEKIT_URL;
+  delete process.env.LIVEKIT_API_KEY;
+  delete process.env.LIVEKIT_API_SECRET;
+});
+
+test('study rooms: admins ban students out of rooms', async () => {
+  process.env.LIVEKIT_URL = 'wss://test.livekit.example';
+  process.env.LIVEKIT_API_KEY = 'test-key';
+  process.env.LIVEKIT_API_SECRET = 'test-secret';
+  const phone = '2348091115008';
+  const student = sessionClient();
+  await student('POST', '/auth/signup', { name: 'Noisy Student', phone, password: 'Passw0rd!23' });
+  const { getStore } = require('../server/store');
+  const store = await getStore();
+  const u = await store.getUser(phone);
+  u.premium_until = '2099-12-31';
+  await store.saveUser(u);
+
+  process.env.ADMIN_PASSWORD = 'test-admin-pass';
+  try {
+    const login = await api('POST', '/admin/login', { password: 'test-admin-pass' });
+    assert.ok(login.body.token);
+    const ban = await fetch(base + '/rooms/general/ban', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-admin-token': login.body.token },
+      body: JSON.stringify({ phone, reason: 'abuse' }),
+    }).then((r) => r.json());
+    assert.strictEqual(ban.ok, true);
+
+    const blocked = await student('POST', '/rooms/general/token');
+    assert.strictEqual(blocked.status, 403, 'a banned student must not receive a token');
+  } finally {
+    delete process.env.ADMIN_PASSWORD;
+  }
+  delete process.env.LIVEKIT_URL;
+  delete process.env.LIVEKIT_API_KEY;
+  delete process.env.LIVEKIT_API_SECRET;
+});
+
+test('study rooms: room chat posts and reads back', async () => {
+  const phone = '2348091115009';
+  const student = sessionClient();
+  await student('POST', '/auth/signup', { name: 'Chatter', phone, password: 'Passw0rd!23' });
+  const { getStore } = require('../server/store');
+  const store = await getStore();
+  const u = await store.getUser(phone);
+  u.premium_until = '2099-12-31';
+  await store.saveUser(u);
+
+  const posted = await student('POST', '/rooms/general/chat', { body: 'Hello everyone 👋' });
+  assert.strictEqual(posted.status, 201);
+  const history = await student('GET', '/rooms/general/chat');
+  assert.strictEqual(history.status, 200);
+  assert.ok(history.body.messages.some((m) => m.body === 'Hello everyone 👋'));
+
+  const tooLong = await student('POST', '/rooms/general/chat', { body: 'x'.repeat(501) });
+  assert.strictEqual(tooLong.status, 400);
+
+  const noRoom = await student('GET', '/rooms/not-a-subject/chat');
+  assert.strictEqual(noRoom.status, 404);
+});

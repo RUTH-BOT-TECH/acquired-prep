@@ -16864,7 +16864,7 @@ function createLucideIcon(iconDataOrName, iconNode = [], aliases = []) {
   }
   return Component;
 }
-const __iconData$1m = {
+const __iconData$1t = {
   name: "arrow-left",
   size: 24,
   node: [
@@ -16872,9 +16872,9 @@ const __iconData$1m = {
     ["path", { d: "M19 12H5", key: "x3x0zl" }]
   ]
 };
-__iconData$1m.node;
-const ArrowLeft = createLucideIcon(__iconData$1m);
-const __iconData$1l = {
+__iconData$1t.node;
+const ArrowLeft = createLucideIcon(__iconData$1t);
+const __iconData$1s = {
   name: "arrow-right",
   size: 24,
   node: [
@@ -16882,9 +16882,9 @@ const __iconData$1l = {
     ["path", { d: "m12 5 7 7-7 7", key: "xquz4c" }]
   ]
 };
-__iconData$1l.node;
-const ArrowRight = createLucideIcon(__iconData$1l);
-const __iconData$1k = {
+__iconData$1s.node;
+const ArrowRight = createLucideIcon(__iconData$1s);
+const __iconData$1r = {
   name: "arrow-up-right",
   size: 24,
   node: [
@@ -16892,9 +16892,9 @@ const __iconData$1k = {
     ["path", { d: "M7 17 17 7", key: "1vkiza" }]
   ]
 };
-__iconData$1k.node;
-const ArrowUpRight = createLucideIcon(__iconData$1k);
-const __iconData$1j = {
+__iconData$1r.node;
+const ArrowUpRight = createLucideIcon(__iconData$1r);
+const __iconData$1q = {
   name: "badge-check",
   size: 24,
   node: [
@@ -16909,9 +16909,9 @@ const __iconData$1j = {
   ],
   aliases: ["verified"]
 };
-__iconData$1j.node;
-const BadgeCheck = createLucideIcon(__iconData$1j);
-const __iconData$1i = {
+__iconData$1q.node;
+const BadgeCheck = createLucideIcon(__iconData$1q);
+const __iconData$1p = {
   name: "banknote",
   size: 24,
   node: [
@@ -16920,9 +16920,9 @@ const __iconData$1i = {
     ["path", { d: "M6 12h.01M18 12h.01", key: "113zkx" }]
   ]
 };
-__iconData$1i.node;
-const Banknote = createLucideIcon(__iconData$1i);
-const __iconData$1h = {
+__iconData$1p.node;
+const Banknote = createLucideIcon(__iconData$1p);
+const __iconData$1o = {
   name: "bell",
   size: 24,
   node: [
@@ -16936,9 +16936,9 @@ const __iconData$1h = {
     ]
   ]
 };
-__iconData$1h.node;
-const Bell = createLucideIcon(__iconData$1h);
-const __iconData$1g = {
+__iconData$1o.node;
+const Bell = createLucideIcon(__iconData$1o);
+const __iconData$1n = {
   name: "book-open-check",
   size: 24,
   node: [
@@ -16953,9 +16953,9 @@ const __iconData$1g = {
     ]
   ]
 };
-__iconData$1g.node;
-const BookOpenCheck = createLucideIcon(__iconData$1g);
-const __iconData$1f = {
+__iconData$1n.node;
+const BookOpenCheck = createLucideIcon(__iconData$1n);
+const __iconData$1m = {
   name: "book-open",
   size: 24,
   node: [
@@ -16969,9 +16969,9 @@ const __iconData$1f = {
     ]
   ]
 };
-__iconData$1f.node;
-const BookOpen = createLucideIcon(__iconData$1f);
-const __iconData$1e = {
+__iconData$1m.node;
+const BookOpen = createLucideIcon(__iconData$1m);
+const __iconData$1l = {
   name: "bookmark",
   size: 24,
   node: [
@@ -16984,9 +16984,9 @@ const __iconData$1e = {
     ]
   ]
 };
-__iconData$1e.node;
-const Bookmark = createLucideIcon(__iconData$1e);
-const __iconData$1d = {
+__iconData$1l.node;
+const Bookmark = createLucideIcon(__iconData$1l);
+const __iconData$1k = {
   name: "calculator",
   size: 24,
   node: [
@@ -17002,9 +17002,9 @@ const __iconData$1d = {
     ["path", { d: "M8 18h.01", key: "lrp35t" }]
   ]
 };
-__iconData$1d.node;
-const Calculator = createLucideIcon(__iconData$1d);
-const __iconData$1c = {
+__iconData$1k.node;
+const Calculator = createLucideIcon(__iconData$1k);
+const __iconData$1j = {
   name: "calendar-days",
   size: 24,
   node: [
@@ -17020,9 +17020,9 @@ const __iconData$1c = {
     ["path", { d: "M16 17h.01", key: "ql8jdd" }]
   ]
 };
-__iconData$1c.node;
-const CalendarDays = createLucideIcon(__iconData$1c);
-const __iconData$1b = {
+__iconData$1j.node;
+const CalendarDays = createLucideIcon(__iconData$1j);
+const __iconData$1i = {
   name: "camera",
   size: 24,
   node: [
@@ -17036,30 +17036,30 @@ const __iconData$1b = {
     ["circle", { cx: "12", cy: "13", r: "3", key: "1vg3eu" }]
   ]
 };
-__iconData$1b.node;
-const Camera = createLucideIcon(__iconData$1b);
-const __iconData$1a = {
+__iconData$1i.node;
+const Camera = createLucideIcon(__iconData$1i);
+const __iconData$1h = {
   name: "check",
   size: 24,
   node: [["path", { d: "M20 6 9 17l-5-5", key: "1gmf2c" }]]
 };
-__iconData$1a.node;
-const Check = createLucideIcon(__iconData$1a);
-const __iconData$19 = {
+__iconData$1h.node;
+const Check = createLucideIcon(__iconData$1h);
+const __iconData$1g = {
   name: "chevron-down",
   size: 24,
   node: [["path", { d: "m6 9 6 6 6-6", key: "qrunsl" }]]
 };
-__iconData$19.node;
-const ChevronDown = createLucideIcon(__iconData$19);
-const __iconData$18 = {
+__iconData$1g.node;
+const ChevronDown = createLucideIcon(__iconData$1g);
+const __iconData$1f = {
   name: "chevron-right",
   size: 24,
   node: [["path", { d: "m9 18 6-6-6-6", key: "mthhwq" }]]
 };
-__iconData$18.node;
-const ChevronRight = createLucideIcon(__iconData$18);
-const __iconData$17 = {
+__iconData$1f.node;
+const ChevronRight = createLucideIcon(__iconData$1f);
+const __iconData$1e = {
   name: "circle-check",
   size: 24,
   node: [
@@ -17068,9 +17068,9 @@ const __iconData$17 = {
   ],
   aliases: ["check-circle-2"]
 };
-__iconData$17.node;
-const CircleCheck = createLucideIcon(__iconData$17);
-const __iconData$16 = {
+__iconData$1e.node;
+const CircleCheck = createLucideIcon(__iconData$1e);
+const __iconData$1d = {
   name: "circle-question-mark",
   size: 24,
   node: [
@@ -17080,9 +17080,9 @@ const __iconData$16 = {
   ],
   aliases: ["help-circle", "circle-help"]
 };
-__iconData$16.node;
-const CircleQuestionMark = createLucideIcon(__iconData$16);
-const __iconData$15 = {
+__iconData$1d.node;
+const CircleQuestionMark = createLucideIcon(__iconData$1d);
+const __iconData$1c = {
   name: "clipboard-list",
   size: 24,
   node: [
@@ -17100,9 +17100,9 @@ const __iconData$15 = {
     ["path", { d: "M8 16h.01", key: "18s6g9" }]
   ]
 };
-__iconData$15.node;
-const ClipboardList = createLucideIcon(__iconData$15);
-const __iconData$14 = {
+__iconData$1c.node;
+const ClipboardList = createLucideIcon(__iconData$1c);
+const __iconData$1b = {
   name: "clock",
   size: 24,
   node: [
@@ -17110,9 +17110,9 @@ const __iconData$14 = {
     ["path", { d: "M12 6v6l4 2", key: "mmk7yg" }]
   ]
 };
-__iconData$14.node;
-const Clock$1 = createLucideIcon(__iconData$14);
-const __iconData$13 = {
+__iconData$1b.node;
+const Clock$1 = createLucideIcon(__iconData$1b);
+const __iconData$1a = {
   name: "cloud-off",
   size: 24,
   node: [
@@ -17124,9 +17124,9 @@ const __iconData$13 = {
     ["path", { d: "m2 2 20 20", key: "1ooewy" }]
   ]
 };
-__iconData$13.node;
-const CloudOff = createLucideIcon(__iconData$13);
-const __iconData$12 = {
+__iconData$1a.node;
+const CloudOff = createLucideIcon(__iconData$1a);
+const __iconData$19 = {
   name: "copy",
   size: 24,
   node: [
@@ -17134,9 +17134,9 @@ const __iconData$12 = {
     ["path", { d: "M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2", key: "zix9uf" }]
   ]
 };
-__iconData$12.node;
-const Copy = createLucideIcon(__iconData$12);
-const __iconData$11 = {
+__iconData$19.node;
+const Copy = createLucideIcon(__iconData$19);
+const __iconData$18 = {
   name: "crown",
   size: 24,
   node: [
@@ -17150,9 +17150,9 @@ const __iconData$11 = {
     ["path", { d: "M5 21h14", key: "11awu3" }]
   ]
 };
-__iconData$11.node;
-const Crown = createLucideIcon(__iconData$11);
-const __iconData$10 = {
+__iconData$18.node;
+const Crown = createLucideIcon(__iconData$18);
+const __iconData$17 = {
   name: "download",
   size: 24,
   node: [
@@ -17161,9 +17161,9 @@ const __iconData$10 = {
     ["path", { d: "m7 10 5 5 5-5", key: "brsn70" }]
   ]
 };
-__iconData$10.node;
-const Download = createLucideIcon(__iconData$10);
-const __iconData$$ = {
+__iconData$17.node;
+const Download = createLucideIcon(__iconData$17);
+const __iconData$16 = {
   name: "external-link",
   size: 24,
   node: [
@@ -17172,9 +17172,9 @@ const __iconData$$ = {
     ["path", { d: "M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6", key: "a6xqqp" }]
   ]
 };
-__iconData$$.node;
-const ExternalLink = createLucideIcon(__iconData$$);
-const __iconData$_ = {
+__iconData$16.node;
+const ExternalLink = createLucideIcon(__iconData$16);
+const __iconData$15 = {
   name: "eye-off",
   size: 24,
   node: [
@@ -17196,9 +17196,9 @@ const __iconData$_ = {
     ["path", { d: "m2 2 20 20", key: "1ooewy" }]
   ]
 };
-__iconData$_.node;
-const EyeOff = createLucideIcon(__iconData$_);
-const __iconData$Z = {
+__iconData$15.node;
+const EyeOff = createLucideIcon(__iconData$15);
+const __iconData$14 = {
   name: "eye",
   size: 24,
   node: [
@@ -17212,9 +17212,9 @@ const __iconData$Z = {
     ["circle", { cx: "12", cy: "12", r: "3", key: "1v7zrd" }]
   ]
 };
-__iconData$Z.node;
-const Eye = createLucideIcon(__iconData$Z);
-const __iconData$Y = {
+__iconData$14.node;
+const Eye = createLucideIcon(__iconData$14);
+const __iconData$13 = {
   name: "feather",
   size: 24,
   node: [
@@ -17229,9 +17229,9 @@ const __iconData$Y = {
     ["path", { d: "M17.488 15H9", key: "16yirz" }]
   ]
 };
-__iconData$Y.node;
-const Feather = createLucideIcon(__iconData$Y);
-const __iconData$X = {
+__iconData$13.node;
+const Feather = createLucideIcon(__iconData$13);
+const __iconData$12 = {
   name: "file-text",
   size: 24,
   node: [
@@ -17248,9 +17248,9 @@ const __iconData$X = {
     ["path", { d: "M16 17H8", key: "z1uh3a" }]
   ]
 };
-__iconData$X.node;
-const FileText = createLucideIcon(__iconData$X);
-const __iconData$W = {
+__iconData$12.node;
+const FileText = createLucideIcon(__iconData$12);
+const __iconData$11 = {
   name: "flag",
   size: 24,
   node: [
@@ -17263,9 +17263,9 @@ const __iconData$W = {
     ]
   ]
 };
-__iconData$W.node;
-const Flag = createLucideIcon(__iconData$W);
-const __iconData$V = {
+__iconData$11.node;
+const Flag = createLucideIcon(__iconData$11);
+const __iconData$10 = {
   name: "flame",
   size: 24,
   node: [
@@ -17278,9 +17278,9 @@ const __iconData$V = {
     ]
   ]
 };
-__iconData$V.node;
-const Flame = createLucideIcon(__iconData$V);
-const __iconData$U = {
+__iconData$10.node;
+const Flame = createLucideIcon(__iconData$10);
+const __iconData$$ = {
   name: "gauge",
   size: 24,
   node: [
@@ -17288,9 +17288,9 @@ const __iconData$U = {
     ["path", { d: "M3.34 19a10 10 0 1 1 17.32 0", key: "19p75a" }]
   ]
 };
-__iconData$U.node;
-const Gauge = createLucideIcon(__iconData$U);
-const __iconData$T = {
+__iconData$$.node;
+const Gauge = createLucideIcon(__iconData$$);
+const __iconData$_ = {
   name: "gift",
   size: 24,
   node: [
@@ -17303,9 +17303,9 @@ const __iconData$T = {
     ["rect", { x: "3", y: "7", width: "18", height: "4", rx: "1", key: "1hberx" }]
   ]
 };
-__iconData$T.node;
-const Gift = createLucideIcon(__iconData$T);
-const __iconData$S = {
+__iconData$_.node;
+const Gift = createLucideIcon(__iconData$_);
+const __iconData$Z = {
   name: "graduation-cap",
   size: 24,
   node: [
@@ -17320,9 +17320,9 @@ const __iconData$S = {
     ["path", { d: "M6 12.5V16a6 3 0 0 0 12 0v-3.5", key: "1r8lef" }]
   ]
 };
-__iconData$S.node;
-const GraduationCap = createLucideIcon(__iconData$S);
-const __iconData$R = {
+__iconData$Z.node;
+const GraduationCap = createLucideIcon(__iconData$Z);
+const __iconData$Y = {
   name: "grid-3x3",
   size: 24,
   node: [
@@ -17334,9 +17334,9 @@ const __iconData$R = {
   ],
   aliases: ["grid", "grid-3-x-3"]
 };
-__iconData$R.node;
-const Grid3x3 = createLucideIcon(__iconData$R);
-const __iconData$Q = {
+__iconData$Y.node;
+const Grid3x3 = createLucideIcon(__iconData$Y);
+const __iconData$X = {
   name: "grip-horizontal",
   size: 24,
   node: [
@@ -17348,9 +17348,9 @@ const __iconData$Q = {
     ["circle", { cx: "5", cy: "15", r: "1", key: "5r1jwy" }]
   ]
 };
-__iconData$Q.node;
-const GripHorizontal = createLucideIcon(__iconData$Q);
-const __iconData$P = {
+__iconData$X.node;
+const GripHorizontal = createLucideIcon(__iconData$X);
+const __iconData$W = {
   name: "hand-coins",
   size: 24,
   node: [
@@ -17367,9 +17367,9 @@ const __iconData$P = {
     ["circle", { cx: "6", cy: "5", r: "3", key: "151irh" }]
   ]
 };
-__iconData$P.node;
-const HandCoins = createLucideIcon(__iconData$P);
-const __iconData$O = {
+__iconData$W.node;
+const HandCoins = createLucideIcon(__iconData$W);
+const __iconData$V = {
   name: "hard-drive-download",
   size: 24,
   node: [
@@ -17380,9 +17380,9 @@ const __iconData$O = {
     ["rect", { x: "2", y: "14", width: "20", height: "8", rx: "2", key: "rlpjsu" }]
   ]
 };
-__iconData$O.node;
-const HardDriveDownload = createLucideIcon(__iconData$O);
-const __iconData$N = {
+__iconData$V.node;
+const HardDriveDownload = createLucideIcon(__iconData$V);
+const __iconData$U = {
   name: "hash",
   size: 24,
   node: [
@@ -17392,9 +17392,22 @@ const __iconData$N = {
     ["line", { x1: "16", x2: "14", y1: "3", y2: "21", key: "weycgp" }]
   ]
 };
-__iconData$N.node;
-const Hash = createLucideIcon(__iconData$N);
-const __iconData$M = {
+__iconData$U.node;
+const Hash = createLucideIcon(__iconData$U);
+const __iconData$T = {
+  name: "image-plus",
+  size: 24,
+  node: [
+    ["path", { d: "M16 5h6", key: "1vod17" }],
+    ["path", { d: "M19 2v6", key: "4bpg5p" }],
+    ["path", { d: "M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5", key: "1ue2ih" }],
+    ["path", { d: "m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21", key: "1xmnt7" }],
+    ["circle", { cx: "9", cy: "9", r: "2", key: "af1f0g" }]
+  ]
+};
+__iconData$T.node;
+const ImagePlus = createLucideIcon(__iconData$T);
+const __iconData$S = {
   name: "info",
   size: 24,
   node: [
@@ -17403,9 +17416,9 @@ const __iconData$M = {
     ["path", { d: "M12 8h.01", key: "e9boi3" }]
   ]
 };
-__iconData$M.node;
-const Info = createLucideIcon(__iconData$M);
-const __iconData$L = {
+__iconData$S.node;
+const Info = createLucideIcon(__iconData$S);
+const __iconData$R = {
   name: "layers",
   size: 24,
   node: [
@@ -17433,9 +17446,9 @@ const __iconData$L = {
   ],
   aliases: ["layers-3"]
 };
-__iconData$L.node;
-const Layers = createLucideIcon(__iconData$L);
-const __iconData$K = {
+__iconData$R.node;
+const Layers = createLucideIcon(__iconData$R);
+const __iconData$Q = {
   name: "library-big",
   size: 24,
   node: [
@@ -17450,9 +17463,9 @@ const __iconData$K = {
     ]
   ]
 };
-__iconData$K.node;
-const LibraryBig = createLucideIcon(__iconData$K);
-const __iconData$J = {
+__iconData$Q.node;
+const LibraryBig = createLucideIcon(__iconData$Q);
+const __iconData$P = {
   name: "link-horizontal",
   size: 24,
   node: [
@@ -17462,9 +17475,9 @@ const __iconData$J = {
   ],
   aliases: ["link-2"]
 };
-__iconData$J.node;
-const LinkHorizontal = createLucideIcon(__iconData$J);
-const __iconData$I = {
+__iconData$P.node;
+const LinkHorizontal = createLucideIcon(__iconData$P);
+const __iconData$O = {
   name: "list-checks",
   size: 24,
   node: [
@@ -17475,17 +17488,17 @@ const __iconData$I = {
     ["path", { d: "m3 7 2 2 4-4", key: "1obspn" }]
   ]
 };
-__iconData$I.node;
-const ListChecks = createLucideIcon(__iconData$I);
-const __iconData$H = {
+__iconData$O.node;
+const ListChecks = createLucideIcon(__iconData$O);
+const __iconData$N = {
   name: "loader-circle",
   size: 24,
   node: [["path", { d: "M21 12a9 9 0 1 1-6.219-8.56", key: "13zald" }]],
   aliases: ["loader-2"]
 };
-__iconData$H.node;
-const LoaderCircle = createLucideIcon(__iconData$H);
-const __iconData$G = {
+__iconData$N.node;
+const LoaderCircle = createLucideIcon(__iconData$N);
+const __iconData$M = {
   name: "lock",
   size: 24,
   node: [
@@ -17493,9 +17506,9 @@ const __iconData$G = {
     ["path", { d: "M7 11V7a5 5 0 0 1 10 0v4", key: "fwvmzm" }]
   ]
 };
-__iconData$G.node;
-const Lock = createLucideIcon(__iconData$G);
-const __iconData$F = {
+__iconData$M.node;
+const Lock = createLucideIcon(__iconData$M);
+const __iconData$L = {
   name: "log-out",
   size: 24,
   node: [
@@ -17504,9 +17517,9 @@ const __iconData$F = {
     ["path", { d: "M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4", key: "1uf3rs" }]
   ]
 };
-__iconData$F.node;
-const LogOut = createLucideIcon(__iconData$F);
-const __iconData$E = {
+__iconData$L.node;
+const LogOut = createLucideIcon(__iconData$L);
+const __iconData$K = {
   name: "mail",
   size: 24,
   node: [
@@ -17514,9 +17527,9 @@ const __iconData$E = {
     ["rect", { x: "2", y: "4", width: "20", height: "16", rx: "2", key: "izxlao" }]
   ]
 };
-__iconData$E.node;
-const Mail = createLucideIcon(__iconData$E);
-const __iconData$D = {
+__iconData$K.node;
+const Mail = createLucideIcon(__iconData$K);
+const __iconData$J = {
   name: "map-pin",
   size: 24,
   node: [
@@ -17530,9 +17543,9 @@ const __iconData$D = {
     ["circle", { cx: "12", cy: "10", r: "3", key: "ilqhr7" }]
   ]
 };
-__iconData$D.node;
-const MapPin = createLucideIcon(__iconData$D);
-const __iconData$C = {
+__iconData$J.node;
+const MapPin = createLucideIcon(__iconData$J);
+const __iconData$I = {
   name: "medal",
   size: 24,
   node: [
@@ -17550,9 +17563,9 @@ const __iconData$C = {
     ["path", { d: "M12 18v-2h-.5", key: "fawc4q" }]
   ]
 };
-__iconData$C.node;
-const Medal = createLucideIcon(__iconData$C);
-const __iconData$B = {
+__iconData$I.node;
+const Medal = createLucideIcon(__iconData$I);
+const __iconData$H = {
   name: "menu",
   size: 24,
   node: [
@@ -17561,9 +17574,49 @@ const __iconData$B = {
     ["path", { d: "M4 19h16", key: "1djgab" }]
   ]
 };
-__iconData$B.node;
-const Menu = createLucideIcon(__iconData$B);
-const __iconData$A = {
+__iconData$H.node;
+const Menu = createLucideIcon(__iconData$H);
+const __iconData$G = {
+  name: "message-circle",
+  size: 24,
+  node: [
+    [
+      "path",
+      {
+        d: "M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719",
+        key: "1sd12s"
+      }
+    ]
+  ]
+};
+__iconData$G.node;
+const MessageCircle = createLucideIcon(__iconData$G);
+const __iconData$F = {
+  name: "mic-off",
+  size: 24,
+  node: [
+    ["path", { d: "M12 19v3", key: "npa21l" }],
+    ["path", { d: "M15 9.34V5a3 3 0 0 0-5.68-1.33", key: "1gzdoj" }],
+    ["path", { d: "M16.95 16.95A7 7 0 0 1 5 12v-2", key: "cqa7eg" }],
+    ["path", { d: "M18.89 13.23A7 7 0 0 0 19 12v-2", key: "16hl24" }],
+    ["path", { d: "m2 2 20 20", key: "1ooewy" }],
+    ["path", { d: "M9 9v3a3 3 0 0 0 5.12 2.12", key: "r2i35w" }]
+  ]
+};
+__iconData$F.node;
+const MicOff = createLucideIcon(__iconData$F);
+const __iconData$E = {
+  name: "mic",
+  size: 24,
+  node: [
+    ["path", { d: "M12 19v3", key: "npa21l" }],
+    ["path", { d: "M19 10v2a7 7 0 0 1-14 0v-2", key: "1vc78b" }],
+    ["rect", { x: "9", y: "2", width: "6", height: "13", rx: "3", key: "s6n7sd" }]
+  ]
+};
+__iconData$E.node;
+const Mic = createLucideIcon(__iconData$E);
+const __iconData$D = {
   name: "monitor-play",
   size: 24,
   node: [
@@ -17579,9 +17632,9 @@ const __iconData$A = {
     ["rect", { x: "2", y: "3", width: "20", height: "14", rx: "2", key: "x3v2xh" }]
   ]
 };
-__iconData$A.node;
-const MonitorPlay = createLucideIcon(__iconData$A);
-const __iconData$z = {
+__iconData$D.node;
+const MonitorPlay = createLucideIcon(__iconData$D);
+const __iconData$C = {
   name: "monitor",
   size: 24,
   node: [
@@ -17590,9 +17643,9 @@ const __iconData$z = {
     ["line", { x1: "12", x2: "12", y1: "17", y2: "21", key: "vw1qmm" }]
   ]
 };
-__iconData$z.node;
-const Monitor = createLucideIcon(__iconData$z);
-const __iconData$y = {
+__iconData$C.node;
+const Monitor = createLucideIcon(__iconData$C);
+const __iconData$B = {
   name: "moon",
   size: 24,
   node: [
@@ -17605,9 +17658,9 @@ const __iconData$y = {
     ]
   ]
 };
-__iconData$y.node;
-const Moon = createLucideIcon(__iconData$y);
-const __iconData$x = {
+__iconData$B.node;
+const Moon = createLucideIcon(__iconData$B);
+const __iconData$A = {
   name: "newspaper",
   size: 24,
   node: [
@@ -17623,9 +17676,9 @@ const __iconData$x = {
     ["rect", { width: "8", height: "4", x: "10", y: "6", rx: "1", key: "aywv1n" }]
   ]
 };
-__iconData$x.node;
-const Newspaper = createLucideIcon(__iconData$x);
-const __iconData$w = {
+__iconData$A.node;
+const Newspaper = createLucideIcon(__iconData$A);
+const __iconData$z = {
   name: "palette",
   size: 24,
   node: [
@@ -17642,9 +17695,9 @@ const __iconData$w = {
     ["circle", { cx: "8.5", cy: "7.5", r: ".5", fill: "currentColor", key: "fotxhn" }]
   ]
 };
-__iconData$w.node;
-const Palette = createLucideIcon(__iconData$w);
-const __iconData$v = {
+__iconData$z.node;
+const Palette = createLucideIcon(__iconData$z);
+const __iconData$y = {
   name: "pause",
   size: 24,
   node: [
@@ -17652,9 +17705,32 @@ const __iconData$v = {
     ["rect", { x: "5", y: "3", width: "5", height: "18", rx: "1", key: "1wsw3u" }]
   ]
 };
-__iconData$v.node;
-const Pause = createLucideIcon(__iconData$v);
-const __iconData$u = {
+__iconData$y.node;
+const Pause = createLucideIcon(__iconData$y);
+const __iconData$x = {
+  name: "phone-off",
+  size: 24,
+  node: [
+    [
+      "path",
+      {
+        d: "M10.1 13.9a14 14 0 0 0 3.732 2.668 1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2 18 18 0 0 1-12.728-5.272",
+        key: "1wngk7"
+      }
+    ],
+    ["path", { d: "M22 2 2 22", key: "y4kqgn" }],
+    [
+      "path",
+      {
+        d: "M4.76 13.582A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 .244.473",
+        key: "10hv5p"
+      }
+    ]
+  ]
+};
+__iconData$x.node;
+const PhoneOff = createLucideIcon(__iconData$x);
+const __iconData$w = {
   name: "phone",
   size: 24,
   node: [
@@ -17667,9 +17743,9 @@ const __iconData$u = {
     ]
   ]
 };
-__iconData$u.node;
-const Phone = createLucideIcon(__iconData$u);
-const __iconData$t = {
+__iconData$w.node;
+const Phone = createLucideIcon(__iconData$w);
+const __iconData$v = {
   name: "play",
   size: 24,
   node: [
@@ -17682,9 +17758,22 @@ const __iconData$t = {
     ]
   ]
 };
-__iconData$t.node;
-const Play = createLucideIcon(__iconData$t);
-const __iconData$s = {
+__iconData$v.node;
+const Play = createLucideIcon(__iconData$v);
+const __iconData$u = {
+  name: "radio",
+  size: 24,
+  node: [
+    ["path", { d: "M16.247 7.761a6 6 0 0 1 0 8.478", key: "1fwjs5" }],
+    ["path", { d: "M19.075 4.933a10 10 0 0 1 0 14.134", key: "ehdyv1" }],
+    ["path", { d: "M4.925 19.067a10 10 0 0 1 0-14.134", key: "1q22gi" }],
+    ["path", { d: "M7.753 16.239a6 6 0 0 1 0-8.478", key: "r2q7qm" }],
+    ["circle", { cx: "12", cy: "12", r: "2", key: "1c9p78" }]
+  ]
+};
+__iconData$u.node;
+const Radio = createLucideIcon(__iconData$u);
+const __iconData$t = {
   name: "refresh-cw",
   size: 24,
   node: [
@@ -17694,9 +17783,9 @@ const __iconData$s = {
     ["path", { d: "M8 16H3v5", key: "1cv678" }]
   ]
 };
-__iconData$s.node;
-const RefreshCw = createLucideIcon(__iconData$s);
-const __iconData$r = {
+__iconData$t.node;
+const RefreshCw = createLucideIcon(__iconData$t);
+const __iconData$s = {
   name: "rotate-ccw",
   size: 24,
   node: [
@@ -17704,9 +17793,9 @@ const __iconData$r = {
     ["path", { d: "M3 3v5h5", key: "1xhq8a" }]
   ]
 };
-__iconData$r.node;
-const RotateCcw = createLucideIcon(__iconData$r);
-const __iconData$q = {
+__iconData$s.node;
+const RotateCcw = createLucideIcon(__iconData$s);
+const __iconData$r = {
   name: "save",
   size: 24,
   node: [
@@ -17721,9 +17810,9 @@ const __iconData$q = {
     ["path", { d: "M7 3v4a1 1 0 0 0 1 1h7", key: "t51u73" }]
   ]
 };
-__iconData$q.node;
-const Save = createLucideIcon(__iconData$q);
-const __iconData$p = {
+__iconData$r.node;
+const Save = createLucideIcon(__iconData$r);
+const __iconData$q = {
   name: "search",
   size: 24,
   node: [
@@ -17731,9 +17820,9 @@ const __iconData$p = {
     ["circle", { cx: "11", cy: "11", r: "8", key: "4ej97u" }]
   ]
 };
-__iconData$p.node;
-const Search = createLucideIcon(__iconData$p);
-const __iconData$o = {
+__iconData$q.node;
+const Search = createLucideIcon(__iconData$q);
+const __iconData$p = {
   name: "send",
   size: 24,
   node: [
@@ -17747,9 +17836,9 @@ const __iconData$o = {
     ["path", { d: "M20.7 3.3 9.34 14.66", key: "zlf921" }]
   ]
 };
-__iconData$o.node;
-const Send = createLucideIcon(__iconData$o);
-const __iconData$n = {
+__iconData$p.node;
+const Send = createLucideIcon(__iconData$p);
+const __iconData$o = {
   name: "settings",
   size: 24,
   node: [
@@ -17763,9 +17852,9 @@ const __iconData$n = {
     ["circle", { cx: "12", cy: "12", r: "3", key: "1v7zrd" }]
   ]
 };
-__iconData$n.node;
-const Settings = createLucideIcon(__iconData$n);
-const __iconData$m = {
+__iconData$o.node;
+const Settings = createLucideIcon(__iconData$o);
+const __iconData$n = {
   name: "shield-check",
   size: 24,
   node: [
@@ -17779,8 +17868,26 @@ const __iconData$m = {
     ["path", { d: "m9 12 2 2 4-4", key: "dzmm74" }]
   ]
 };
+__iconData$n.node;
+const ShieldCheck = createLucideIcon(__iconData$n);
+const __iconData$m = {
+  name: "shield-exclamation-point",
+  size: 24,
+  node: [
+    [
+      "path",
+      {
+        d: "M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z",
+        key: "oel41y"
+      }
+    ],
+    ["path", { d: "M12 8v4", key: "1got3b" }],
+    ["path", { d: "M12 16h.01", key: "1drbdi" }]
+  ],
+  aliases: ["shield-alert"]
+};
 __iconData$m.node;
-const ShieldCheck = createLucideIcon(__iconData$m);
+const ShieldExclamationPoint = createLucideIcon(__iconData$m);
 const __iconData$l = {
   name: "skip-back",
   size: 24,
@@ -22166,6 +22273,47 @@ const social = {
   leaderboard: (limit = 15) => request(`/leaderboard?limit=${limit}&format=1`),
   progress: () => request("/user/progress")
 };
+const community = {
+  questions: (subject = "", limit = 20, offset = 0) => request(
+    `/community/questions?${new URLSearchParams({
+      ...subject ? { subject } : {},
+      limit: String(limit),
+      offset: String(offset)
+    })}`
+  ),
+  question: (id2) => request(
+    `/community/questions/${id2}`
+  ),
+  ask: (body) => request(`/community/questions`, {
+    method: "POST",
+    body: JSON.stringify(body)
+  }),
+  comment: (id2, body) => request(`/community/questions/${id2}/comments`, {
+    method: "POST",
+    body: JSON.stringify({ body })
+  }),
+  markHelped: (id2, commentId) => request(`/community/questions/${id2}/helped`, {
+    method: "POST",
+    body: JSON.stringify({ comment_id: commentId })
+  }),
+  report: (body) => request(`/community/report`, { method: "POST", body: JSON.stringify(body) }),
+  notifications: () => request(`/community/notifications`),
+  readNotifications: () => request(`/community/notifications/read`, { method: "POST" })
+};
+const rooms = {
+  list: () => request(`/rooms`),
+  token: (slug) => request(
+    `/rooms/${encodeURIComponent(slug)}/token`,
+    { method: "POST" }
+  ),
+  chat: (slug, after2 = 0) => request(
+    `/rooms/${encodeURIComponent(slug)}/chat?after=${after2}`
+  ),
+  say: (slug, body) => request(`/rooms/${encodeURIComponent(slug)}/chat`, {
+    method: "POST",
+    body: JSON.stringify({ body })
+  })
+};
 const Ctx = reactExports.createContext(null);
 const LAST_USER_KEY = "ap-last-user";
 function readLastUser() {
@@ -23976,6 +24124,13 @@ const NAV_ITEMS = [
     label: "Past questions",
     href: "/bank",
     icon: /* @__PURE__ */ jsxRuntimeExports.jsx(LibraryBig, { className: "h-4 w-4" })
+  },
+  {
+    id: "rooms",
+    label: "Study rooms",
+    href: "/rooms",
+    icon: /* @__PURE__ */ jsxRuntimeExports.jsx(Mic, { className: "h-4 w-4" }),
+    badge: "Live"
   },
   {
     id: "leaderboard",
@@ -27832,7 +27987,7 @@ function Figure({ image }) {
     }
   ) });
 }
-function QuestionCard({
+function QuestionCard$1({
   q,
   index,
   locked,
@@ -28273,7 +28428,7 @@ function BankInner({ offlineHint }) {
           }
         )
       ) : q ? /* @__PURE__ */ jsxRuntimeExports.jsx(
-        QuestionCard,
+        QuestionCard$1,
         {
           q,
           index: 0,
@@ -31301,6 +31456,741 @@ function NovelsIndex() {
     ) }, n.title)) })
   ] });
 }
+function timeAgo(iso) {
+  const diff = Date.now() - new Date(iso).getTime();
+  const m = Math.floor(diff / 6e4);
+  if (m < 1) return "just now";
+  if (m < 60) return `${m}m ago`;
+  const h = Math.floor(m / 60);
+  if (h < 24) return `${h}h ago`;
+  return `${Math.floor(h / 24)}d ago`;
+}
+function apiError$1(e, fallback) {
+  return e instanceof Error && e.message ? e.message : fallback;
+}
+function QuestionCard({
+  q,
+  subjectName,
+  canModerate,
+  onHelped
+}) {
+  const [open, setOpen] = reactExports.useState(false);
+  const [comments, setComments] = reactExports.useState(null);
+  const [text, setText] = reactExports.useState("");
+  const [busy, setBusy] = reactExports.useState(false);
+  const [err, setErr] = reactExports.useState("");
+  const load = reactExports.useCallback(async () => {
+    try {
+      const r2 = await community.question(q.id);
+      setComments(r2.comments);
+    } catch (e) {
+      setErr(apiError$1(e, "Could not load the comments"));
+    }
+  }, [q.id]);
+  reactExports.useEffect(() => {
+    if (open && comments === null) void load();
+  }, [open, comments, load]);
+  const send = async () => {
+    if (!text.trim() || busy) return;
+    setBusy(true);
+    setErr("");
+    try {
+      const r2 = await community.comment(q.id, text.trim());
+      setComments((prev) => [...prev || [], r2.comment]);
+      setText("");
+      onHelped(q.id);
+    } catch (e) {
+      setErr(apiError$1(e, "Could not post your comment"));
+    } finally {
+      setBusy(false);
+    }
+  };
+  return /* @__PURE__ */ jsxRuntimeExports.jsx(Card, { className: "p-4", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-start gap-3", children: [
+    /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand/10 text-sm font-bold text-brand", children: (q.user_name || "?").slice(0, 1).toUpperCase() }),
+    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "min-w-0 flex-1", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex flex-wrap items-center gap-2", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-sm font-semibold text-text", children: q.user_name || "Student" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx(Pill, { tone: "blue", children: subjectName }),
+        q.helped ? /* @__PURE__ */ jsxRuntimeExports.jsxs(Pill, { tone: "green", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx(CircleCheck, { className: "mr-1 inline h-3 w-3" }),
+          " Helped"
+        ] }) : null,
+        /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-xs text-muted", children: timeAgo(q.created_at) })
+      ] }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-1.5 whitespace-pre-wrap text-sm text-text", children: q.body }),
+      q.image ? /* @__PURE__ */ jsxRuntimeExports.jsx(
+        "img",
+        {
+          src: q.image,
+          alt: "question",
+          className: "mt-2 max-h-80 rounded-lg border border-line object-contain"
+        }
+      ) : null,
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-3 flex items-center gap-3", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsxs(
+          "button",
+          {
+            onClick: () => setOpen((v) => !v),
+            className: "flex items-center gap-1.5 text-xs font-semibold text-muted hover:text-text",
+            children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx(MessageCircle, { className: "h-4 w-4" }),
+              q.comment_count ?? 0,
+              " ",
+              q.comment_count === 1 ? "comment" : "comments"
+            ]
+          }
+        ),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs(
+          "button",
+          {
+            onClick: () => {
+              if (window.confirm("Report this question to the admins?")) {
+                void community.report({ kind: "question", target_id: q.id, reason: "reported from feed" }).then(() => window.alert("Thanks — an admin will review it.")).catch((e) => window.alert(apiError$1(e, "Could not send the report")));
+              }
+            },
+            className: "flex items-center gap-1.5 text-xs text-muted hover:text-wrong",
+            children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx(Flag, { className: "h-3.5 w-3.5" }),
+              " Report"
+            ]
+          }
+        )
+      ] }),
+      open && /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-3 border-t border-line pt-3", children: comments === null ? /* @__PURE__ */ jsxRuntimeExports.jsx(Skeleton, { className: "h-10 w-full" }) : /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "space-y-3", children: [
+        comments.map((c) => /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "rounded-lg bg-bg p-2.5", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-2", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-xs font-semibold text-text", children: c.user_name || "Student" }),
+            c.accepted ? /* @__PURE__ */ jsxRuntimeExports.jsx(Pill, { tone: "green", children: "Solved it" }) : null,
+            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-[11px] text-muted", children: timeAgo(c.created_at) })
+          ] }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-1 whitespace-pre-wrap text-sm text-text", children: c.body }),
+          canModerate && !q.helped ? /* @__PURE__ */ jsxRuntimeExports.jsx(
+            "button",
+            {
+              onClick: () => {
+                void community.markHelped(q.id, c.id).then(() => onHelped(q.id)).catch((e) => setErr(apiError$1(e, "Could not mark as helped")));
+              },
+              className: "mt-1.5 text-[11px] font-semibold text-correct hover:underline",
+              children: "This solved it ✓"
+            }
+          ) : null
+        ] }, c.id)),
+        comments.length === 0 ? /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-xs text-muted", children: "No comments yet — be the first to help." }) : null,
+        err ? /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-xs text-wrong", children: err }) : null,
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-end gap-2", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx(
+            Textarea,
+            {
+              value: text,
+              onChange: (e) => setText(e.target.value),
+              placeholder: "Write a comment…",
+              rows: 2,
+              className: "flex-1"
+            }
+          ),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(Button, { size: "sm", onClick: send, loading: busy, disabled: !text.trim(), children: /* @__PURE__ */ jsxRuntimeExports.jsx(Send, { className: "h-3.5 w-3.5" }) })
+        ] })
+      ] }) })
+    ] })
+  ] }) });
+}
+function Rooms() {
+  const { user, ready } = useRequireAuth();
+  const [tab, setTab] = reactExports.useState("questions");
+  const [roomList, setRoomList] = reactExports.useState([]);
+  const [voiceReady, setVoiceReady] = reactExports.useState(false);
+  const [questions, setQuestions] = reactExports.useState([]);
+  const [loading, setLoading] = reactExports.useState(true);
+  const [err, setErr] = reactExports.useState("");
+  const [subject, setSubject] = reactExports.useState("");
+  const [askSubject, setAskSubject] = reactExports.useState("general");
+  const [askBody, setAskBody] = reactExports.useState("");
+  const [askImage, setAskImage] = reactExports.useState(null);
+  const [posting, setPosting] = reactExports.useState(false);
+  const [notifications, setNotifications] = reactExports.useState([]);
+  const [showNotes, setShowNotes] = reactExports.useState(false);
+  const fileRef = reactExports.useRef(null);
+  const isPremium = Boolean(user?.premium);
+  const subjectName = (slug) => roomList.find((r2) => r2.slug === slug)?.name || slug.replace(/-/g, " ");
+  const refresh = reactExports.useCallback(async () => {
+    setLoading(true);
+    setErr("");
+    try {
+      const [q, r2] = await Promise.all([
+        community.questions(subject, 30),
+        rooms.list()
+      ]);
+      setQuestions(q.questions);
+      setRoomList(r2.rooms);
+      setVoiceReady(r2.voiceReady);
+    } catch (e) {
+      setErr(apiError$1(e, "Could not load the Study Rooms"));
+    } finally {
+      setLoading(false);
+    }
+  }, [subject]);
+  reactExports.useEffect(() => {
+    if (ready) void refresh();
+  }, [ready, refresh]);
+  reactExports.useEffect(() => {
+    if (!ready || !isPremium) return;
+    community.notifications().then((r2) => setNotifications(r2.notifications.filter((n) => !n.read_at))).catch(() => void 0);
+  }, [ready, isPremium]);
+  const pickImage = (file) => {
+    if (!file) return;
+    if (!/^image\/(png|jpe?g|webp)$/.test(file.type)) {
+      setErr("The question image must be a PNG, JPG or WEBP");
+      return;
+    }
+    if (file.size > 3 * 1024 * 1024) {
+      setErr("That image is over 3 MB — please choose a smaller one");
+      return;
+    }
+    const r2 = new FileReader();
+    r2.onload = () => setAskImage(String(r2.result));
+    r2.readAsDataURL(file);
+  };
+  const post = async () => {
+    if (!askBody.trim() || posting) return;
+    setPosting(true);
+    setErr("");
+    try {
+      await community.ask({ subject: askSubject, body: askBody.trim(), image: askImage });
+      setAskBody("");
+      setAskImage(null);
+      await refresh();
+    } catch (e) {
+      setErr(apiError$1(e, "Could not post your question"));
+    } finally {
+      setPosting(false);
+    }
+  };
+  return /* @__PURE__ */ jsxRuntimeExports.jsx(
+    AppShell,
+    {
+      title: "Study Rooms",
+      subtitle: "Ask the questions you don't understand — classmates answer, and voice rooms let you talk it through live.",
+      children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mx-auto max-w-[940px]", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-2", children: [
+          [
+            ["questions", "Question board", MessageCircle],
+            ["rooms", "Voice rooms", Mic]
+          ].map(([id2, label, Icon2]) => /* @__PURE__ */ jsxRuntimeExports.jsxs(
+            "button",
+            {
+              onClick: () => setTab(id2),
+              className: cn(
+                "flex items-center gap-1.5 rounded-[6px] px-3.5 py-2 text-sm font-semibold transition-colors",
+                tab === id2 ? "bg-brand text-white" : "bg-surface text-muted hover:text-text"
+              ),
+              children: [
+                /* @__PURE__ */ jsxRuntimeExports.jsx(Icon2, { className: "h-4 w-4" }),
+                " ",
+                label
+              ]
+            },
+            id2
+          )),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "ml-auto", children: /* @__PURE__ */ jsxRuntimeExports.jsxs(
+            "button",
+            {
+              onClick: () => {
+                setShowNotes((v) => !v);
+                if (!showNotes && notifications.length) {
+                  void community.readNotifications().catch(() => void 0);
+                }
+              },
+              className: "relative flex items-center gap-1.5 rounded-[6px] border border-line px-3 py-2 text-sm font-semibold text-muted hover:text-text",
+              children: [
+                /* @__PURE__ */ jsxRuntimeExports.jsx(Bell, { className: "h-4 w-4" }),
+                " Updates",
+                notifications.length > 0 && /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "absolute -right-1.5 -top-1.5 flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-wrong px-1 text-[10px] font-bold text-white", children: notifications.length })
+              ]
+            }
+          ) })
+        ] }),
+        showNotes ? /* @__PURE__ */ jsxRuntimeExports.jsxs(Card, { className: "mt-3 p-4", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx("h3", { className: "text-sm font-bold text-text", children: "Your updates" }),
+          notifications.length === 0 ? /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-2 text-xs text-muted", children: "Nothing new yet — we'll tell you when someone answers your question." }) : /* @__PURE__ */ jsxRuntimeExports.jsx("ul", { className: "mt-2 space-y-1.5", children: notifications.map((n) => /* @__PURE__ */ jsxRuntimeExports.jsxs("li", { className: "text-sm text-text", children: [
+            n.message,
+            " ",
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "text-xs text-muted", children: [
+              "· ",
+              timeAgo(n.created_at)
+            ] })
+          ] }, n.id)) })
+        ] }) : null,
+        err ? /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-3 rounded-[6px] border border-wrong/40 bg-wrong/10 px-3 py-2 text-sm text-wrong", children: err }) : null,
+        tab === "questions" ? /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-4 space-y-4", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsxs(Card, { className: "p-4", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("h3", { className: "text-sm font-bold text-text", children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx(Sparkles, { className: "mr-1.5 inline h-4 w-4 text-brand" }),
+              "Don't understand a question? Ask it here."
+            ] }),
+            isPremium ? /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-2 flex flex-wrap items-center gap-2", children: [
+                /* @__PURE__ */ jsxRuntimeExports.jsx(
+                  "select",
+                  {
+                    value: askSubject,
+                    onChange: (e) => setAskSubject(e.target.value),
+                    className: "rounded-[6px] border border-line bg-bg px-2.5 py-2 text-sm text-text",
+                    children: roomList.map((r2) => /* @__PURE__ */ jsxRuntimeExports.jsxs("option", { value: r2.slug, children: [
+                      r2.emoji,
+                      " ",
+                      r2.name
+                    ] }, r2.slug))
+                  }
+                ),
+                /* @__PURE__ */ jsxRuntimeExports.jsx(
+                  "input",
+                  {
+                    ref: fileRef,
+                    type: "file",
+                    accept: "image/png,image/jpeg,image/webp",
+                    hidden: true,
+                    onChange: (e) => pickImage(e.target.files?.[0])
+                  }
+                ),
+                /* @__PURE__ */ jsxRuntimeExports.jsxs(Button, { variant: "ghost", size: "sm", onClick: () => fileRef.current?.click(), children: [
+                  /* @__PURE__ */ jsxRuntimeExports.jsx(ImagePlus, { className: "h-4 w-4" }),
+                  " ",
+                  askImage ? "Photo added ✓" : "Add photo"
+                ] }),
+                askImage ? /* @__PURE__ */ jsxRuntimeExports.jsx("button", { onClick: () => setAskImage(null), className: "text-xs text-wrong", children: "remove" }) : null
+              ] }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx(
+                Textarea,
+                {
+                  value: askBody,
+                  onChange: (e) => setAskBody(e.target.value),
+                  rows: 3,
+                  placeholder: "Type the question, or describe the part that is confusing you…",
+                  className: "mt-2"
+                }
+              ),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-2 flex justify-end", children: /* @__PURE__ */ jsxRuntimeExports.jsxs(Button, { onClick: post, loading: posting, disabled: askBody.trim().length < 5, children: [
+                /* @__PURE__ */ jsxRuntimeExports.jsx(Send, { className: "mr-1.5 h-3.5 w-3.5" }),
+                " Post question"
+              ] }) })
+            ] }) : /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-2 rounded-[6px] border border-dashed border-line p-4 text-center", children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "text-sm text-text", children: [
+                "You can read every question and answer. ",
+                /* @__PURE__ */ jsxRuntimeExports.jsx("b", { children: "Premium students" }),
+                " can ask, comment and join voice rooms."
+              ] }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx(Button, { href: "/premium", className: "mt-3", size: "sm", children: "Upgrade to Premium" })
+            ] })
+          ] }),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex flex-wrap gap-1.5", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx(
+              "button",
+              {
+                onClick: () => setSubject(""),
+                className: cn(
+                  "rounded-full border px-3 py-1.5 text-xs font-semibold",
+                  subject === "" ? "border-brand bg-brand/10 text-brand" : "border-line text-muted"
+                ),
+                children: "All"
+              }
+            ),
+            roomList.slice(0, 12).map((r2) => /* @__PURE__ */ jsxRuntimeExports.jsxs(
+              "button",
+              {
+                onClick: () => setSubject(r2.slug),
+                className: cn(
+                  "rounded-full border px-3 py-1.5 text-xs font-semibold",
+                  subject === r2.slug ? "border-brand bg-brand/10 text-brand" : "border-line text-muted"
+                ),
+                children: [
+                  r2.emoji,
+                  " ",
+                  r2.name
+                ]
+              },
+              r2.slug
+            ))
+          ] }),
+          loading ? /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "space-y-3", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx(Skeleton, { className: "h-28 w-full" }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx(Skeleton, { className: "h-28 w-full" })
+          ] }) : questions.length === 0 ? /* @__PURE__ */ jsxRuntimeExports.jsx(
+            EmptyState,
+            {
+              icon: /* @__PURE__ */ jsxRuntimeExports.jsx(MessageCircle, { className: "h-5 w-5" }),
+              title: "No questions yet",
+              description: "Be the first to ask — someone in the community usually knows the answer."
+            }
+          ) : /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "space-y-3", children: questions.map((q) => /* @__PURE__ */ jsxRuntimeExports.jsx(motion.div, { initial: { opacity: 0, y: 6 }, animate: { opacity: 1, y: 0 }, children: /* @__PURE__ */ jsxRuntimeExports.jsx(
+            QuestionCard,
+            {
+              q,
+              subjectName: subjectName(q.subject),
+              canModerate: q.user_phone === user?.phone,
+              onHelped: refresh
+            }
+          ) }, q.id)) })
+        ] }) : /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-4", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsxs(Card, { className: "flex items-center gap-3 p-4", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx(Radio, { className: cn("h-5 w-5", voiceReady ? "text-correct" : "text-muted") }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "text-sm text-text", children: voiceReady ? /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx("b", { children: "Voice rooms are live." }),
+              " Join your subject room, talk through the hard questions together."
+            ] }) : /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx("b", { children: "Voice rooms are warming up." }),
+              " The question board works now; calling will switch on in a moment."
+            ] }) })
+          ] }),
+          !isPremium ? /* @__PURE__ */ jsxRuntimeExports.jsxs(Card, { className: "mt-3 p-4 text-center", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "text-sm text-text", children: [
+              "Voice rooms are part of ",
+              /* @__PURE__ */ jsxRuntimeExports.jsx("b", { children: "Premium" }),
+              " — listen in, ask live, learn faster."
+            ] }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx(Button, { href: "/premium", className: "mt-3", size: "sm", children: "Upgrade to Premium" })
+          ] }) : null,
+          /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3", children: roomList.map((r2) => /* @__PURE__ */ jsxRuntimeExports.jsxs(Card, { hover: true, className: "p-4", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-2", children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-2xl", children: r2.emoji }),
+              /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "min-w-0", children: [
+                /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "truncate text-sm font-bold text-text", children: r2.name }),
+                /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-[11px] text-muted", children: r2.group })
+              ] })
+            ] }),
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-3 flex items-center justify-between", children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "flex items-center gap-1.5 text-xs text-muted", children: [
+                /* @__PURE__ */ jsxRuntimeExports.jsx(Users, { className: "h-3.5 w-3.5" }),
+                " ",
+                r2.live,
+                " in the room"
+              ] }),
+              /* @__PURE__ */ jsxRuntimeExports.jsxs(
+                Button,
+                {
+                  href: `/rooms/${r2.slug}`,
+                  size: "sm",
+                  variant: isPremium ? "primary" : "ghost",
+                  children: [
+                    /* @__PURE__ */ jsxRuntimeExports.jsx(Mic, { className: "mr-1 h-3.5 w-3.5" }),
+                    " Join"
+                  ]
+                }
+              )
+            ] })
+          ] }, r2.slug)) })
+        ] })
+      ] })
+    }
+  );
+}
+const scriptRel = "modulepreload";
+const assetsURL = function(dep) {
+  return "/" + dep;
+};
+const seen = {};
+const __vitePreload = function preload(baseModule, deps, importerUrl) {
+  let promise = Promise.resolve();
+  if (deps && deps.length > 0) {
+    let allSettled2 = function(promises$2) {
+      return Promise.all(promises$2.map((p) => Promise.resolve(p).then((value$1) => ({
+        status: "fulfilled",
+        value: value$1
+      }), (reason) => ({
+        status: "rejected",
+        reason
+      }))));
+    };
+    var allSettled = allSettled2;
+    document.getElementsByTagName("link");
+    const cspNonceMeta = document.querySelector("meta[property=csp-nonce]");
+    const cspNonce = cspNonceMeta?.nonce || cspNonceMeta?.getAttribute("nonce");
+    promise = allSettled2(deps.map((dep) => {
+      dep = assetsURL(dep);
+      if (dep in seen) return;
+      seen[dep] = true;
+      const isCss = dep.endsWith(".css");
+      const cssSelector = isCss ? '[rel="stylesheet"]' : "";
+      if (document.querySelector(`link[href="${dep}"]${cssSelector}`)) return;
+      const link = document.createElement("link");
+      link.rel = isCss ? "stylesheet" : scriptRel;
+      if (!isCss) link.as = "script";
+      link.crossOrigin = "";
+      link.href = dep;
+      if (cspNonce) link.setAttribute("nonce", cspNonce);
+      document.head.appendChild(link);
+      if (isCss) return new Promise((res, rej) => {
+        link.addEventListener("load", res);
+        link.addEventListener("error", () => rej(/* @__PURE__ */ new Error(`Unable to preload CSS for ${dep}`)));
+      });
+    }));
+  }
+  function handlePreloadError(err$2) {
+    const e$1 = new Event("vite:preloadError", { cancelable: true });
+    e$1.payload = err$2;
+    window.dispatchEvent(e$1);
+    if (!e$1.defaultPrevented) throw err$2;
+  }
+  return promise.then((res) => {
+    for (const item of res || []) {
+      if (item.status !== "rejected") continue;
+      handlePreloadError(item.reason);
+    }
+    return baseModule().catch(handlePreloadError);
+  });
+};
+function apiError(e, fallback) {
+  return e instanceof Error && e.message ? e.message : fallback;
+}
+function RoomPage({ slug }) {
+  const { user } = useRequireAuth();
+  const [status, setStatus] = reactExports.useState("idle");
+  const [error, setError] = reactExports.useState("");
+  const [paywalled, setPaywalled] = reactExports.useState(false);
+  const [people, setPeople] = reactExports.useState([]);
+  const [speaking, setSpeaking] = reactExports.useState(/* @__PURE__ */ new Set());
+  const [muted, setMuted] = reactExports.useState(false);
+  const [messages, setMessages] = reactExports.useState([]);
+  const [text, setText] = reactExports.useState("");
+  const roomRef = reactExports.useRef(null);
+  const trackRef = reactExports.useRef(null);
+  const chatEndRef = reactExports.useRef(null);
+  const roomName = slug.replace(/-/g, " ");
+  const syncPeople = reactExports.useCallback(() => {
+    const r2 = roomRef.current;
+    if (!r2) return;
+    const T = trackRef.current;
+    const list = [];
+    const describe = (p, isLocal) => {
+      const pub = T ? p.getTrackPublication(T.Source.Microphone) : void 0;
+      list.push({
+        identity: p.identity,
+        name: p.name || p.identity.replace(/^u/, ""),
+        isLocal,
+        micOn: isLocal ? !muted : Boolean(pub && !pub.isMuted)
+      });
+    };
+    if (r2.localParticipant) describe(r2.localParticipant, true);
+    r2.participants.forEach((p) => describe(p, false));
+    setPeople(list);
+  }, [muted]);
+  const join = reactExports.useCallback(async () => {
+    setStatus("joining");
+    setError("");
+    setPaywalled(false);
+    try {
+      const mod = await __vitePreload(() => import("./livekit-client.esm-D8wB7Qzx.js"), true ? [] : void 0);
+      const cred = await rooms.token(slug);
+      const r2 = new mod.Room({ adaptiveStream: true, dynacast: true });
+      trackRef.current = mod.Track;
+      r2.on(mod.RoomEvent.Connected, () => {
+        setStatus("joined");
+        syncPeople();
+      });
+      r2.on(mod.RoomEvent.Disconnected, () => {
+        setStatus("idle");
+        setPeople([]);
+        roomRef.current = null;
+      });
+      r2.on(mod.RoomEvent.ActiveSpeakersChanged, (speakers) => {
+        setSpeaking(new Set(speakers.map((p) => p.identity)));
+        syncPeople();
+      });
+      r2.on(mod.RoomEvent.ParticipantConnected, syncPeople);
+      r2.on(mod.RoomEvent.ParticipantDisconnected, syncPeople);
+      r2.on(mod.RoomEvent.TrackSubscribed, (track) => {
+        if (track.kind === mod.Track.Kind.Audio) track.attach();
+      });
+      r2.on(mod.RoomEvent.TrackUnsubscribed, (track) => track.detach());
+      roomRef.current = r2;
+      await r2.connect(cred.url, cred.token);
+      await r2.localParticipant.setMicrophoneEnabled(true);
+      setMuted(false);
+      syncPeople();
+    } catch (e) {
+      const msg = apiError(e, "Could not join the room");
+      setPaywalled(/premium/i.test(msg));
+      setError(msg);
+      setStatus("error");
+    }
+  }, [slug, syncPeople]);
+  const leave2 = reactExports.useCallback(() => {
+    roomRef.current?.disconnect();
+    roomRef.current = null;
+    setPeople([]);
+    setStatus("idle");
+  }, []);
+  const toggleMic = reactExports.useCallback(async () => {
+    const r2 = roomRef.current;
+    if (!r2) return;
+    const next = !muted;
+    await r2.localParticipant.setMicrophoneEnabled(!next);
+    setMuted(next);
+    syncPeople();
+  }, [muted, syncPeople]);
+  const lastId = messages.length ? messages[messages.length - 1].id : 0;
+  reactExports.useEffect(() => {
+    if (status !== "joined") return;
+    let alive = true;
+    const tick = async () => {
+      try {
+        const r2 = await rooms.chat(slug, lastId);
+        if (alive && r2.messages.length) {
+          setMessages((prev) => {
+            const seen2 = new Set(prev.map((m) => m.id));
+            return [...prev, ...r2.messages.filter((m) => !seen2.has(m.id))];
+          });
+        }
+      } catch {
+      }
+    };
+    void tick();
+    const t = window.setInterval(tick, 3e3);
+    return () => {
+      alive = false;
+      window.clearInterval(t);
+    };
+  }, [status, slug, lastId]);
+  reactExports.useEffect(() => {
+    chatEndRef.current?.scrollIntoView({ block: "nearest" });
+  }, [messages.length]);
+  reactExports.useEffect(() => {
+    return () => {
+      roomRef.current?.disconnect();
+      roomRef.current = null;
+    };
+  }, []);
+  const send = async () => {
+    const body = text.trim();
+    if (!body) return;
+    setText("");
+    try {
+      const r2 = await rooms.say(slug, body);
+      setMessages((prev) => prev.some((m) => m.id === r2.message.id) ? prev : [...prev, r2.message]);
+    } catch (e) {
+      setError(apiError(e, "Could not send the message"));
+    }
+  };
+  return /* @__PURE__ */ jsxRuntimeExports.jsx(
+    AppShell,
+    {
+      title: `🎙 ${roomName}`,
+      subtitle: "Voice-only room — talk through the questions together. Be kind; admins can remove anyone.",
+      children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mx-auto grid max-w-[940px] gap-4 lg:grid-cols-[1fr_320px]", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsxs(Card, { className: "p-5", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center justify-between", children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsxs("a", { href: "/rooms", className: "flex items-center gap-1.5 text-sm font-semibold text-muted hover:text-text", children: [
+                /* @__PURE__ */ jsxRuntimeExports.jsx(ArrowLeft, { className: "h-4 w-4" }),
+                " All rooms"
+              ] }),
+              /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "flex items-center gap-1.5 text-xs text-muted", children: [
+                /* @__PURE__ */ jsxRuntimeExports.jsx(Users, { className: "h-3.5 w-3.5" }),
+                " ",
+                people.length,
+                " ",
+                people.length === 1 ? "person" : "people",
+                " here"
+              ] })
+            ] }),
+            status !== "joined" ? /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-6 flex flex-col items-center py-8 text-center", children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "grid h-16 w-16 place-items-center rounded-full bg-electric/10", children: /* @__PURE__ */ jsxRuntimeExports.jsx(Mic, { className: "h-7 w-7 text-electric" }) }),
+              /* @__PURE__ */ jsxRuntimeExports.jsxs("h2", { className: "mt-4 text-lg font-bold capitalize text-text", children: [
+                roomName,
+                " voice room"
+              ] }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-1 max-w-sm text-sm text-muted", children: "Join to listen and talk. Your microphone starts on — you can mute yourself any time." }),
+              error ? /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-4 rounded-[6px] border border-wrong/40 bg-wrong/10 px-3 py-2 text-sm text-wrong", children: error }) : null,
+              paywalled ? /* @__PURE__ */ jsxRuntimeExports.jsx(Button, { href: "/premium", className: "mt-4", children: "Upgrade to Premium" }) : /* @__PURE__ */ jsxRuntimeExports.jsxs(Button, { className: "mt-4", onClick: join, loading: status === "joining", children: [
+                /* @__PURE__ */ jsxRuntimeExports.jsx(Mic, { className: "mr-1.5 h-4 w-4" }),
+                " ",
+                status === "error" ? "Try again" : "Join the room"
+              ] })
+            ] }) : /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3", children: people.map((p) => /* @__PURE__ */ jsxRuntimeExports.jsxs(
+                "div",
+                {
+                  className: cn(
+                    "flex flex-col items-center rounded-[10px] border p-4 transition-colors",
+                    speaking.has(p.identity) ? "border-electric bg-electric/5" : "border-line"
+                  ),
+                  children: [
+                    /* @__PURE__ */ jsxRuntimeExports.jsx(
+                      "div",
+                      {
+                        className: cn(
+                          "grid h-12 w-12 place-items-center rounded-full text-base font-bold",
+                          speaking.has(p.identity) ? "bg-electric text-white" : "bg-bg-deep text-text"
+                        ),
+                        children: (p.name || "?").slice(0, 1).toUpperCase()
+                      }
+                    ),
+                    /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "mt-2 max-w-full truncate text-xs font-semibold text-text", children: [
+                      p.name,
+                      p.isLocal ? " (you)" : ""
+                    ] }),
+                    p.micOn ? /* @__PURE__ */ jsxRuntimeExports.jsx(Mic, { className: "mt-1 h-3.5 w-3.5 text-correct" }) : /* @__PURE__ */ jsxRuntimeExports.jsx(MicOff, { className: "mt-1 h-3.5 w-3.5 text-wrong" })
+                  ]
+                },
+                p.identity
+              )) }),
+              /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-6 flex items-center justify-center gap-3", children: [
+                /* @__PURE__ */ jsxRuntimeExports.jsxs(Button, { variant: muted ? "outline" : "primary", onClick: toggleMic, children: [
+                  muted ? /* @__PURE__ */ jsxRuntimeExports.jsx(MicOff, { className: "mr-1.5 h-4 w-4" }) : /* @__PURE__ */ jsxRuntimeExports.jsx(Mic, { className: "mr-1.5 h-4 w-4" }),
+                  muted ? "Unmute" : "Mute"
+                ] }),
+                /* @__PURE__ */ jsxRuntimeExports.jsxs(Button, { variant: "danger", onClick: leave2, children: [
+                  /* @__PURE__ */ jsxRuntimeExports.jsx(PhoneOff, { className: "mr-1.5 h-4 w-4" }),
+                  " Leave"
+                ] })
+              ] })
+            ] })
+          ] }),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-3 flex items-start gap-2 rounded-[8px] border border-line bg-surface-2 px-3 py-2.5 text-xs text-muted", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx(ShieldExclamationPoint, { className: "mt-0.5 h-4 w-4 shrink-0 text-flag" }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("p", { children: "House rules: keep it about learning, no abuse, no sharing exam malpractice. Students can be reported and admins can remove anyone from any room instantly." })
+          ] })
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs(Card, { className: "flex h-[560px] flex-col p-4", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("h3", { className: "flex items-center gap-1.5 text-sm font-bold text-text", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx(MessageCircle, { className: "h-4 w-4 text-electric" }),
+            " Room chat"
+          ] }),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-3 flex-1 space-y-2.5 overflow-y-auto", children: [
+            messages.length === 0 ? /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-xs text-muted", children: "No messages yet. Say hello, or paste the question you want the room to look at." }) : messages.map((m) => /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: cn("text-sm", m.user_phone === user?.phone ? "text-right" : ""), children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-[11px] font-semibold text-muted", children: m.user_name || "Student" }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx(
+                "p",
+                {
+                  className: cn(
+                    "mt-0.5 inline-block max-w-[95%] whitespace-pre-wrap rounded-[8px] px-2.5 py-1.5 text-left text-text",
+                    m.user_phone === user?.phone ? "bg-electric/10" : "bg-bg"
+                  ),
+                  children: m.body
+                }
+              )
+            ] }, m.id)),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("div", { ref: chatEndRef })
+          ] }),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-2 flex items-center gap-2", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx(
+              Input,
+              {
+                value: text,
+                onChange: (e) => setText(e.target.value),
+                placeholder: status === "joined" ? "Type a message…" : "Join to chat",
+                disabled: status !== "joined",
+                onKeyDown: (e) => {
+                  if (e.key === "Enter") void send();
+                }
+              }
+            ),
+            /* @__PURE__ */ jsxRuntimeExports.jsx(Button, { onClick: send, disabled: status !== "joined" || !text.trim(), size: "sm", children: /* @__PURE__ */ jsxRuntimeExports.jsx(Send, { className: "h-3.5 w-3.5" }) })
+          ] })
+        ] })
+      ] })
+    }
+  );
+}
 const CACHE = "acquired-packs";
 const INDEX_KEY = "/packs/index.json";
 const packUrl = (slug) => `/packs/${slug}.json`;
@@ -32858,6 +33748,9 @@ function Routes() {
   if (route === "/novels") return /* @__PURE__ */ jsxRuntimeExports.jsx(NovelsIndex, {});
   const novel = matchPath("/novels/:slug", route);
   if (novel) return /* @__PURE__ */ jsxRuntimeExports.jsx(NovelPage, { slug: decodeURIComponent(novel.slug) });
+  if (route === "/rooms") return /* @__PURE__ */ jsxRuntimeExports.jsx(Rooms, {});
+  const room = matchPath("/rooms/:slug", route);
+  if (room) return /* @__PURE__ */ jsxRuntimeExports.jsx(RoomPage, { slug: decodeURIComponent(room.slug) });
   const checkout = matchPath("/checkout/:reference", route);
   if (checkout) return /* @__PURE__ */ jsxRuntimeExports.jsx(Checkout, { reference: decodeURIComponent(checkout.reference) });
   const payLink = matchPath("/pay/:reference", route);

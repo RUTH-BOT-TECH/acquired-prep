@@ -394,3 +394,108 @@ export const social = {
       [k: string]: unknown;
     }>("/user/progress"),
 };
+
+/* ------------------------------------------------------- study rooms */
+
+export type CommunityQuestion = {
+  id: number;
+  user_phone: string;
+  user_name: string;
+  subject: string;
+  body: string;
+  image?: string | null;
+  helped: number;
+  created_at: string;
+  comment_count?: number;
+};
+
+export type CommunityComment = {
+  id: number;
+  question_id: number;
+  user_phone: string;
+  user_name: string;
+  body: string;
+  accepted: number;
+  created_at: string;
+};
+
+export type RoomInfo = {
+  slug: string;
+  name: string;
+  emoji: string;
+  group: string;
+  live: number;
+};
+
+export type RoomMessage = {
+  id: number;
+  room: string;
+  user_phone: string;
+  user_name: string;
+  body: string;
+  created_at: string;
+};
+
+export type CommunityNotification = {
+  id: number;
+  kind: string;
+  question_id: number | null;
+  message: string;
+  read_at: string | null;
+  created_at: string;
+};
+
+export const community = {
+  questions: (subject = "", limit = 20, offset = 0) =>
+    request<{ ok: true; questions: CommunityQuestion[] }>(
+      `/community/questions?${new URLSearchParams({
+        ...(subject ? { subject } : {}),
+        limit: String(limit),
+        offset: String(offset),
+      })}`
+    ),
+  question: (id: number) =>
+    request<{ ok: true; question: CommunityQuestion; comments: CommunityComment[] }>(
+      `/community/questions/${id}`
+    ),
+  ask: (body: { subject: string; body: string; image?: string | null }) =>
+    request<{ ok: true; question: CommunityQuestion }>(`/community/questions`, {
+      method: "POST",
+      body: JSON.stringify(body),
+    }),
+  comment: (id: number, body: string) =>
+    request<{ ok: true; comment: CommunityComment }>(`/community/questions/${id}/comments`, {
+      method: "POST",
+      body: JSON.stringify({ body }),
+    }),
+  markHelped: (id: number, commentId: number) =>
+    request<{ ok: true }>(`/community/questions/${id}/helped`, {
+      method: "POST",
+      body: JSON.stringify({ comment_id: commentId }),
+    }),
+  report: (body: { kind: string; target_id: string | number; reason?: string }) =>
+    request<{ ok: true }>(`/community/report`, { method: "POST", body: JSON.stringify(body) }),
+  notifications: () =>
+    request<{ ok: true; notifications: CommunityNotification[] }>(`/community/notifications`),
+  readNotifications: () =>
+    request<{ ok: true }>(`/community/notifications/read`, { method: "POST" }),
+};
+
+export const rooms = {
+  list: () =>
+    request<{ ok: true; voiceReady: boolean; rooms: RoomInfo[] }>(`/rooms`),
+  token: (slug: string) =>
+    request<{ ok: true; token: string; url: string; identity: string; name: string; room: string }>(
+      `/rooms/${encodeURIComponent(slug)}/token`,
+      { method: "POST" }
+    ),
+  chat: (slug: string, after = 0) =>
+    request<{ ok: true; messages: RoomMessage[] }>(
+      `/rooms/${encodeURIComponent(slug)}/chat?after=${after}`
+    ),
+  say: (slug: string, body: string) =>
+    request<{ ok: true; message: RoomMessage }>(`/rooms/${encodeURIComponent(slug)}/chat`, {
+      method: "POST",
+      body: JSON.stringify({ body }),
+    }),
+};

@@ -21,6 +21,8 @@ import Learning, { LessonDetail } from "@/pages/Learning";
 import Exams from "@/pages/Exams";
 import News from "@/pages/News";
 import NovelPage, { NovelsIndex } from "@/pages/Novel";
+import Rooms from "@/pages/Rooms";
+import RoomPage from "@/pages/RoomPage";
 import OfflinePage from "@/pages/Offline";
 import { PrivacyPolicy, TermsOfService } from "@/pages/Legal";
 import Checkout from "@/pages/Checkout";
@@ -104,6 +106,11 @@ function Routes() {
   if (route === "/novels") return <NovelsIndex />;
   const novel = matchPath("/novels/:slug", route);
   if (novel) return <NovelPage slug={decodeURIComponent(novel.slug)} />;
+
+  // /rooms — the Study Rooms hub; /rooms/<slug> — one voice room.
+  if (route === "/rooms") return <Rooms />;
+  const room = matchPath("/rooms/:slug", route);
+  if (room) return <RoomPage slug={decodeURIComponent(room.slug)} />;
 
 
   // /checkout/<reference> — the payment page (review, then transfer).

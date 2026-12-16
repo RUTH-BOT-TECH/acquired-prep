@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { BadgeCheck, Bell, BookOpen, ClipboardList, Gauge, GraduationCap, LibraryBig, LogOut, Menu, MonitorPlay, Moon, Search, Settings, Sun, Ticket, Trophy, User, X } from "lucide-react";
+import { BadgeCheck, Bell, BookOpen, ClipboardList, Gauge, GraduationCap, LibraryBig, LogOut, Menu, Mic, MonitorPlay, Moon, Search, Settings, Sun, Ticket, Trophy, User, X } from "lucide-react";
 import { Logo } from "@/lib/ui";
 import { useRouter } from "@/lib/router";
 import { useTheme } from "@/hooks/useTheme";
@@ -31,6 +31,13 @@ export const NAV_ITEMS: NavItem[] = [
     label: "Past questions",
     href: "/bank",
     icon: <LibraryBig className="h-4 w-4" />,
+  },
+  {
+    id: "rooms",
+    label: "Study rooms",
+    href: "/rooms",
+    icon: <Mic className="h-4 w-4" />,
+    badge: "Live",
   },
   {
     id: "leaderboard",
