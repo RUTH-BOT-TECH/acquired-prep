@@ -22,6 +22,17 @@ import { NOVELS, getNovel, novelSlug, type Chapter, type Novel } from "@/data/no
 import { bank } from "@/lib/api";
 import { cn } from "@/utils/cn";
 
+/* Rights holders — shown on every novel page so no one can ever claim we
+   pass the authors' work off as our own. Study guides only; never full text. */
+const RIGHTS: Record<string, string> = {
+  "Wounds to Wings":
+    "© 2025 Aturhoro Ogheneruona J.O. & Centurion Communication Ltd. All rights reserved.",
+  "Things Fall Apart":
+    "© 1958 Chinua Achebe. All rights reserved. First published by William Heinemann (African Writers Series).",
+  "Purple Hibiscus":
+    "© 2003 Chimamanda Ngozi Adichie. All rights reserved. Published by Fourth Estate (HarperCollins).",
+};
+
 /* ---------------------------------------------------------------- helpers */
 
 /** The published jacket when we have it (Wounds to Wings is a set text
@@ -455,6 +466,21 @@ export default function NovelPage({ slug }: { slug: string }) {
           <Card className="p-4">
             <h3 className="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-muted">Setting</h3>
             <p className="mt-2 text-[12px] leading-[1.6] text-muted">{novel.setting}</p>
+          </Card>
+
+          <Card className="p-4">
+            <h3 className="flex items-center gap-1.5 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-muted">
+              <BookOpen className="h-3 w-3" /> Rights & credit
+            </h3>
+            <p className="mt-3 text-[11.5px] font-medium leading-[1.6] text-strong">
+              {novel.title} {RIGHTS[novel.title] ?? "© the author & publisher. All rights reserved."}
+            </p>
+            <p className="mt-2 text-[11px] leading-[1.55] text-muted">
+              This page is an ACQUIRED PREP study guide — chapter summaries and exam notes only.
+              It is <em>not</em> the original book, and no part of the story is claimed as our
+              own. All rights to the story remain with the author and publisher. Students should
+              read the original text alongside these notes.
+            </p>
           </Card>
         </aside>
       </div>
