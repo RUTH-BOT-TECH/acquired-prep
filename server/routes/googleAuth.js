@@ -173,6 +173,28 @@ const isConfigured = () => Boolean(config.googleClientId && config.googleClientS
  * client bundle was built without VITE_GOOGLE_CLIENT_ID baked in — the page
  * asks the server instead of trusting the build environment.
  */
+/**
+ * GET /auth/google/callback — used ONLY by the owner's one-tap Google Drive
+ * backup link (state=drive-backup). It shows the consent code big and clear so
+ * it can be copied back; it never creates a session. Normal sign-in uses the
+ * POST /auth/google credential flow and never lands here.
+ */
+router.get(
+  '/auth/google/callback',
+  wrap(async (req, res) => {
+    const code = String(req.query.code || '');
+    if (!code) throw new ApiError(400, 'missing code');
+    res.setHeader('Content-Type', 'text/html; charset=utf-8');
+    res.send(`<!doctype html><html><body style="margin:0;padding:40px 20px;background:#0b5cab;color:#fff;font-family:sans-serif;text-align:center">
+  <h1 style="font-size:22px">Drive backup connected ✅</h1>
+  <p style="opacity:.9">Copy the code below and send it to your assistant:</p>
+  <div style="background:#fff;color:#131212;padding:18px;border-radius:12px;font:16px/1.6 ui-monospace,monospace;word-break:break-all;max-width:620px;margin:22px auto">${code
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')}</div>
+</body></html>`);
+  })
+);
+
 router.get(
   '/auth/google/status',
   wrap(async (_req, res) => {

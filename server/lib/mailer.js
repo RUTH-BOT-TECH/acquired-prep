@@ -51,7 +51,7 @@ const naira = (kobo) =>
  * Send one email. Returns { ok, skipped?, error? } and never throws.
  * Callers are allowed to ignore the result entirely.
  */
-async function send({ to, subject, html, text }) {
+async function send({ to, subject, html, text, attachments }) {
   if (!to || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(to))) {
     return { ok: false, skipped: 'no address' };
   }
@@ -73,6 +73,7 @@ async function send({ to, subject, html, text }) {
         subject,
         html,
         text: text || undefined,
+        attachments: attachments && attachments.length ? attachments : undefined,
       }),
       signal: AbortSignal.timeout(10_000),
     });

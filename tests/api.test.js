@@ -1502,3 +1502,11 @@ test('auth/me hands the session token back so a wiped client can self-heal', asy
   assert.strictEqual(me.status, 200);
   assert.strictEqual(me.body.token, issued, '/auth/me must return the proven token');
 });
+
+test('cron backup refuses callers without the secret', async () => {
+  const res = await api('GET', '/cron/backup');
+  assert.ok(
+    res.status === 401 || res.status === 503,
+    `expected 401 or 503 for an unauthenticated cron call, got ${res.status}`
+  );
+});
