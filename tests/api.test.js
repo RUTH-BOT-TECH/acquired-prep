@@ -1479,3 +1479,26 @@ test('admin can sync payments with Flutterwave on demand', async () => {
     delete process.env.ADMIN_PASSWORD;
   }
 });
+
+test('auth/me hands the session token back so a wiped client can self-heal', async () => {
+  const student = sessionClient();
+  const signup = await student('POST', '/auth/signup', {
+    name: 'Self Heal',
+    phone: '2348091112244',
+    password: 'heal1234',
+  });
+  assert.strictEqual(signup.status, 201);
+  const login = await student('POST', '/auth/login', {
+    login: '2348091112244',
+    password: 'heal1234',
+  });
+  assert.strictEqual(login.status, 200);
+  const issued = login.body.token;
+  assert.ok(typeof issued === 'string' && issued.length > 10, 'login must issue a token');
+
+  // Cookie-only call, exactly like a browser that lost localStorage but kept
+  // the 30-day session cookie: it must get the token back to re-seed storage.
+  const me = await student('GET', '/auth/me');
+  assert.strictEqual(me.status, 200);
+  assert.strictEqual(me.body.token, issued, '/auth/me must return the proven token');
+});

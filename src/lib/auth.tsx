@@ -80,13 +80,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
    * was still good, the account was still good, only the last request failed.
    */
   const refresh = useCallback(async () => {
-    if (!getToken()) {
-      setUser(null);
-      setReady(true);
-      return;
-    }
     try {
+      /* Always ask the server — even when the local token is gone. The 30-day
+       * session cookie rides along with same-origin requests, so a browser
+       * that lost its localStorage copy (storage eviction, private mode, a
+       * second origin) gets the session back and re-seeds the token here,
+       * instead of being dumped on the login form. That false "signed out"
+       * is exactly what kept forcing him to relog on every device. */
       const res = await apiAuth.me();
+      setToken(res.token);
       setUser(res.user);
       setExam(res.exam || null);
       // A confirmed account is the only thing worth caching.

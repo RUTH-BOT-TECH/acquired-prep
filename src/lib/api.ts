@@ -172,9 +172,13 @@ export const auth = {
     ),
 
   me: () =>
-    request<{ ok: boolean; user: ApiUser; exam: ExamCountdown; stats?: Record<string, number> }>(
-      "/auth/me"
-    ),
+    request<{
+      ok: boolean;
+      token: string;
+      user: ApiUser;
+      exam: ExamCountdown;
+      stats?: Record<string, number>;
+    }>("/auth/me"),
 
   logout: () => request<{ ok: boolean }>("/auth/logout", { method: "POST" }),
 

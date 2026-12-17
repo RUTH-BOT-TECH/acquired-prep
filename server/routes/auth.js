@@ -245,6 +245,10 @@ router.get(
     const cred = await store.getCredential(found.user.phone);
     res.json({
       ok: true,
+      // Hand the proven token back so a browser that lost its local copy
+      // (storage eviction, private mode, a second origin) can re-seed it
+      // and stop force-logging-out a session the server still trusts.
+      token: found.token,
       user: publicUser(found.user, today, cred?.email),
       progress: stats,
       rank: { position: rank, totalPlayers },
