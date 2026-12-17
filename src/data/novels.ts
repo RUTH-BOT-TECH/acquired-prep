@@ -33,6 +33,8 @@ export type Novel = {
   exams: string[];
   /** The title picture — a quiet cover, not a stock photo. */
   cover: { from: string; to: string; ink: string };
+  /** The real published jacket, when we have it. Wins over the designed cover. */
+  coverImage?: string;
   blurb: string;
   setting: string;
   narrator: string;
@@ -50,7 +52,8 @@ export const NOVELS: Novel[] = [
     author: "Samuel Adekoya",
     year: "2027",
     exams: ["JAMB"],
-    cover: { from: "#1b3a5c", to: "#0d1b2a", ink: "#e8dcc6" },
+    cover: { from: "#fbb708", to: "#ee7d04", ink: "#1f0b08" },
+    coverImage: "/img/wounds-to-wings-cover.jpg",
     blurb:
       "Ade Deji scores eight As and one B in his WAEC — the result of a boy who intends to become an ophthalmologist. On the trip his father takes him on to celebrate, his father dies in the car. What follows is not a story about grief so much as a story about paperwork, wages, receipts and other people's decisions: who feeds him, who suspects him, who believes him.",
     setting: "Contemporary urban South-Western Nigeria. Yoruba proverbs and adages run through the narration.",

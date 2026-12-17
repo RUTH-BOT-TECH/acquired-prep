@@ -24,8 +24,21 @@ import { cn } from "@/utils/cn";
 
 /* ---------------------------------------------------------------- helpers */
 
-/** Radial-navy placeholder that reads as a book jacket without shipping art. */
+/** The published jacket when we have it (Wounds to Wings is a set text
+ * candidates must recognise on sight), else a quiet book-jacket placeholder. */
 function Cover({ novel, className }: { novel: Novel; className?: string }) {
+  if (novel.coverImage) {
+    return (
+      <div className={cn("relative overflow-hidden rounded-[6px]", className)}>
+        <img
+          src={novel.coverImage}
+          alt={`${novel.title} by ${novel.author} — book cover`}
+          className="h-full w-full object-cover"
+          loading="lazy"
+        />
+      </div>
+    );
+  }
   const initials = novel.title
     .split(" ")
     .slice(0, 2)
@@ -291,19 +304,19 @@ export default function NovelPage({ slug }: { slug: string }) {
           }}
         />
         <div className="relative grid gap-6 p-5 sm:p-8 lg:grid-cols-[176px_1fr] lg:gap-9">
-          <Cover novel={novel} className="hidden h-[236px] w-[176px] lg:block" />
+          <Cover novel={novel} className="h-[214px] w-[156px] lg:h-[236px] lg:w-[176px]" />
 
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-1.5">
               {novel.exams.map((e) => (
                 <span
                   key={e}
-                  className="rounded-full bg-white/15 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.1em] text-white/90 backdrop-blur"
+                  className="rounded-full bg-black/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.1em] text-[#1f0b08]/85 backdrop-blur"
                 >
                   {e} {novel.year}
                 </span>
               ))}
-              <span className="rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-medium uppercase tracking-[0.1em] text-white/70">
+              <span className="rounded-full bg-black/[0.07] px-2 py-0.5 text-[10px] font-medium uppercase tracking-[0.1em] text-[#1f0b08]/70">
                 Set text
               </span>
             </div>
