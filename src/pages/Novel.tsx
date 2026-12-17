@@ -371,10 +371,24 @@ export default function NovelPage({ slug }: { slug: string }) {
             <p className="flex items-start gap-2 text-[13px] leading-relaxed text-muted">
               <Sparkles className="mt-[3px] h-3.5 w-3.5 shrink-0 text-flag" />
               <span>
-                <span className="font-medium text-strong">JAMB sets about {novel.expectedInExam} questions</span>{" "}
-                on this text in the UTME. They sit inside Use of English, unlabelled — no question
-                announces itself as a novel question. You recognise the book by recognising the
-                book.
+                {novel.expectedInExam > 0 ? (
+                  <>
+                    <span className="font-medium text-strong">
+                      JAMB sets about {novel.expectedInExam} questions
+                    </span>{" "}
+                    on this text in the UTME. They sit inside Use of English, unlabelled — no question
+                    announces itself as a novel question. You recognise the book by recognising the
+                    book.
+                  </>
+                ) : (
+                  <>
+                    <span className="font-medium text-strong">
+                      A core text for Arts and Literature students.
+                    </span>{" "}
+                    Read it for class discussions, essay answers and your school's literature exams —
+                    the notes below keep every examinable detail in one place.
+                  </>
+                )}
               </span>
             </p>
           </div>
@@ -458,9 +472,13 @@ export default function NovelPage({ slug }: { slug: string }) {
 
 /* --------------------------------------------------------- novels index */
 
+const examTone = (e: string): "blue" | "green" | "amber" | "red" | "neutral" =>
+  e === "JAMB" ? "blue" : e === "Arts" ? "amber" : e === "WAEC" ? "green" : e === "NECO" ? "red" : "neutral";
+
 export function NovelsIndex() {
   const { navigate } = useRouter();
   const [counts, setCounts] = useState<Record<string, number>>({});
+  const [filter, setFilter] = useState<string | null>(null);
 
   useEffect(() => {
     bank
@@ -473,16 +491,42 @@ export function NovelsIndex() {
       .catch(() => {});
   }, []);
 
+  const tags = Array.from(new Set(NOVELS.flatMap((n) => n.exams)));
+  const shown = filter ? NOVELS.filter((n) => n.exams.includes(filter)) : NOVELS;
+
   return (
     <div className="mx-auto max-w-[1180px] px-4 pb-20 pt-4 sm:px-6 lg:px-8">
       <h1 className="display text-[clamp(1.5rem,3vw,2rem)]">Set texts</h1>
       <p className="mt-1 max-w-xl text-[13px] leading-relaxed text-muted">
-        The novels and plays JAMB, WAEC and NECO have set. Read the chapter summary, then test
-        yourself on the questions we carry from that chapter.
+        The novels and plays JAMB, WAEC and NECO have set — plus the classics our Arts and
+        Literature students read. Read the chapter summary, then test yourself on the questions
+        we carry from that chapter.
       </p>
 
+      <div className="mt-4 flex flex-wrap items-center gap-1.5">
+        {[null, ...tags].map((t) => (
+          <button
+            key={t ?? "all"}
+            onClick={() => setFilter(t)}
+            className={cn(
+              "rounded-full border px-3 py-1 text-[11.5px] font-semibold transition-colors",
+              filter === t
+                ? "border-brand bg-brand text-white"
+                : "border-line bg-surface text-muted hover:text-text"
+            )}
+          >
+            {t ?? "All"}
+          </button>
+        ))}
+        {filter && (
+          <span className="ml-1 text-[11px] text-muted">
+            {shown.length} text{shown.length === 1 ? "" : "s"}
+          </span>
+        )}
+      </div>
+
       <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {NOVELS.map((n) => (
+        {shown.map((n) => (
           <Card key={n.title} hover className="overflow-hidden p-0">
             <button
               onClick={() => navigate(`/novels/${novelSlug(n.title)}`)}
@@ -492,7 +536,7 @@ export function NovelsIndex() {
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap gap-1">
                   {n.exams.map((e) => (
-                    <Pill key={e} tone="neutral" className="!px-1.5 !py-0.5 !text-[9.5px]">
+                    <Pill key={e} tone={examTone(e)} className="!px-1.5 !py-0.5 !text-[9.5px]">
                       {e}
                     </Pill>
                   ))}
