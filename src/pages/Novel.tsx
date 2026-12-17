@@ -188,7 +188,7 @@ function ChapterCard({
                   onClick={onPractice}
                   className="mt-3 w-full justify-center"
                 >
-                  Practise this text
+                  Test yourself — exam questions
                   <ArrowRight className="ml-1 h-3.5 w-3.5" />
                 </Button>
                 <p className="mt-2 text-[11px] leading-snug text-muted">
@@ -399,7 +399,8 @@ export default function NovelPage({ slug }: { slug: string }) {
               <div>
                 <h2 className="display text-[19px] font-semibold tracking-tight">Chapter by chapter</h2>
                 <p className="mt-0.5 text-[12.5px] text-muted">
-                  The events, the names and the numbers that get asked about.
+                  Tap any chapter to read what happens in it — the events, the names and the
+                  numbers that get asked about. (This is the chapter summary, not the full novel.)
                 </p>
               </div>
               <span className="hidden text-[11.5px] text-muted sm:block">
