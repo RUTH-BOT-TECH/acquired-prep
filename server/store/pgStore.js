@@ -1449,19 +1449,26 @@ class PgStore {
 
   async ensureSupportTable() {
     if (this._supportReady) return;
-    await this.pool.query(`CREATE TABLE IF NOT EXISTS support_tickets (
-      id TEXT PRIMARY KEY,
-      phone TEXT,
-      name TEXT,
-      category TEXT,
-      message TEXT,
-      bot_reply TEXT,
-      answered BOOLEAN DEFAULT FALSE,
-      status TEXT DEFAULT 'open',
-      created_at TEXT,
-      resolved_at TEXT,
-      note TEXT
-    )`);
+    try {
+      await this.pool.query(`CREATE TABLE IF NOT EXISTS support_tickets (
+        id TEXT PRIMARY KEY,
+        phone TEXT,
+        name TEXT,
+        category TEXT,
+        message TEXT,
+        bot_reply TEXT,
+        answered BOOLEAN DEFAULT FALSE,
+        status TEXT DEFAULT 'open',
+        created_at TEXT,
+        resolved_at TEXT,
+        note TEXT
+      )`);
+    } catch (err) {
+      // Same story as reset_tokens: the app role may not own the schema. The
+      // table is created out-of-band by the database owner; if it is missing
+      // the ticket save below will surface the real problem.
+      console.warn('[pg] support_tickets NOT created — apply it as the database owner. Reason:', err.message);
+    }
     this._supportReady = true;
   }
 

@@ -121,19 +121,27 @@ async function logMessage({ phone, name, message }) {
     `Thank you for reaching out. Your complaint has been logged — reference ${id}. ` +
       'Our team will look into it and get back to you shortly.';
 
-  const ticket = await store.saveSupportTicket({
-    id,
-    phone: String(phone || '').trim(),
-    name: name ? String(name).trim() : null,
-    category: answer.category,
-    message: text,
-    bot_reply: reply,
-    answered: answer.answered,
-    status: answer.answered ? 'answered' : 'open',
-    created_at: new Date().toISOString(),
-    resolved_at: null,
-    note: null,
-  });
+  // The student always gets an answer — even if the log itself fails, the
+  // reply (and the inbox email below) still go out. Silence is the one
+  // outcome customer care must never produce.
+  let ticket = { id, phone, name: name || null, category: answer.category, message: text, status: answer.answered ? 'answered' : 'open' };
+  try {
+    ticket = await store.saveSupportTicket({
+      id,
+      phone: String(phone || '').trim(),
+      name: name ? String(name).trim() : null,
+      category: answer.category,
+      message: text,
+      bot_reply: reply,
+      answered: answer.answered,
+      status: answer.answered ? 'answered' : 'open',
+      created_at: new Date().toISOString(),
+      resolved_at: null,
+      note: null,
+    });
+  } catch (err) {
+    console.error('[support] ticket NOT saved:', err.message);
+  }
 
   // An unanswered complaint must reach a human — email the support inbox.
   if (!answer.answered) {
