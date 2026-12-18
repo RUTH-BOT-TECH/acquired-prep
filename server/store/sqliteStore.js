@@ -910,6 +910,84 @@ class SqliteStore {
     );
   }
 
+  async listAgentSales(agentPhone) {
+    return this.db
+      .prepare('SELECT * FROM agent_sales WHERE agent_phone = ? ORDER BY reference')
+      .all(String(agentPhone || ''));
+  }
+
+  async listUsersByAgentRef(code) {
+    const wanted = String(code || '').trim().toUpperCase();
+    if (!wanted) return [];
+    return this.db
+      .prepare('SELECT * FROM users WHERE upper(trim(agent_ref)) = ?')
+      .all(wanted);
+  }
+
+  /* ------------------------- customer care tickets ---------------------- */
+
+  ensureSupportTable() {
+    if (this._supportReady) return;
+    this.db.exec(`CREATE TABLE IF NOT EXISTS support_tickets (
+      id TEXT PRIMARY KEY,
+      phone TEXT,
+      name TEXT,
+      category TEXT,
+      message TEXT,
+      bot_reply TEXT,
+      answered INTEGER DEFAULT 0,
+      status TEXT DEFAULT 'open',
+      created_at TEXT,
+      resolved_at TEXT,
+      note TEXT
+    )`);
+    this._supportReady = true;
+  }
+
+  async saveSupportTicket(t) {
+    this.ensureSupportTable();
+    this.db
+      .prepare(
+        `INSERT INTO support_tickets (id, phone, name, category, message, bot_reply, answered, status, created_at, resolved_at, note)
+         VALUES (@id, @phone, @name, @category, @message, @bot_reply, @answered, @status, @created_at, @resolved_at, @note)
+         ON CONFLICT (id) DO UPDATE SET
+           phone = excluded.phone, name = excluded.name, category = excluded.category,
+           message = excluded.message, bot_reply = excluded.bot_reply, answered = excluded.answered,
+           status = excluded.status, created_at = excluded.created_at,
+           resolved_at = excluded.resolved_at, note = excluded.note`
+      )
+      .run({
+        id: String(t.id),
+        phone: t.phone || null,
+        name: t.name || null,
+        category: t.category || 'other',
+        message: t.message || '',
+        bot_reply: t.bot_reply || null,
+        answered: t.answered ? 1 : 0,
+        status: t.status || 'open',
+        created_at: t.created_at || new Date().toISOString(),
+        resolved_at: t.resolved_at || null,
+        note: t.note || null,
+      });
+    return this.getSupportTicket(t.id);
+  }
+
+  async getSupportTicket(id) {
+    this.ensureSupportTable();
+    return this.db.prepare('SELECT * FROM support_tickets WHERE id = ?').get(String(id || '')) || null;
+  }
+
+  async listSupportTickets(limit = 200, status = null) {
+    this.ensureSupportTable();
+    const lim = Math.min(Math.max(Number(limit) || 200, 1), 500);
+    if (status) {
+      return this.db
+        .prepare('SELECT * FROM support_tickets WHERE status = ? ORDER BY created_at DESC LIMIT ?')
+        .all(String(status), lim);
+    }
+    return this.db.prepare('SELECT * FROM support_tickets ORDER BY created_at DESC LIMIT ?').all(lim);
+  }
+
   async addAgentLedger(row) {
     const info = this.db
       .prepare(

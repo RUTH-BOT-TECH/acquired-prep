@@ -1427,6 +1427,92 @@ class PgStore {
     return rows[0] || null;
   }
 
+  async listAgentSales(agentPhone) {
+    const { rows } = await this.pool.query(
+      'SELECT * FROM agent_sales WHERE agent_phone = $1 ORDER BY reference',
+      [String(agentPhone || '')]
+    );
+    return rows;
+  }
+
+  async listUsersByAgentRef(code) {
+    const wanted = String(code || '').trim().toUpperCase();
+    if (!wanted) return [];
+    const { rows } = await this.pool.query(
+      'SELECT * FROM users WHERE upper(trim(agent_ref)) = $1',
+      [wanted]
+    );
+    return rows;
+  }
+
+  /* ------------------------- customer care tickets ---------------------- */
+
+  async ensureSupportTable() {
+    if (this._supportReady) return;
+    await this.pool.query(`CREATE TABLE IF NOT EXISTS support_tickets (
+      id TEXT PRIMARY KEY,
+      phone TEXT,
+      name TEXT,
+      category TEXT,
+      message TEXT,
+      bot_reply TEXT,
+      answered BOOLEAN DEFAULT FALSE,
+      status TEXT DEFAULT 'open',
+      created_at TEXT,
+      resolved_at TEXT,
+      note TEXT
+    )`);
+    this._supportReady = true;
+  }
+
+  async saveSupportTicket(t) {
+    await this.ensureSupportTable();
+    await this.pool.query(
+      `INSERT INTO support_tickets (id, phone, name, category, message, bot_reply, answered, status, created_at, resolved_at, note)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11)
+       ON CONFLICT (id) DO UPDATE SET
+         phone = EXCLUDED.phone, name = EXCLUDED.name, category = EXCLUDED.category,
+         message = EXCLUDED.message, bot_reply = EXCLUDED.bot_reply, answered = EXCLUDED.answered,
+         status = EXCLUDED.status, created_at = EXCLUDED.created_at,
+         resolved_at = EXCLUDED.resolved_at, note = EXCLUDED.note`,
+      [
+        String(t.id),
+        t.phone || null,
+        t.name || null,
+        t.category || 'other',
+        t.message || '',
+        t.bot_reply || null,
+        Boolean(t.answered),
+        t.status || 'open',
+        t.created_at || new Date().toISOString(),
+        t.resolved_at || null,
+        t.note || null,
+      ]
+    );
+    return this.getSupportTicket(t.id);
+  }
+
+  async getSupportTicket(id) {
+    await this.ensureSupportTable();
+    const { rows } = await this.pool.query('SELECT * FROM support_tickets WHERE id = $1', [
+      String(id || ''),
+    ]);
+    return rows[0] || null;
+  }
+
+  async listSupportTickets(limit = 200, status = null) {
+    await this.ensureSupportTable();
+    const params = [];
+    let sql = 'SELECT * FROM support_tickets';
+    if (status) {
+      params.push(String(status));
+      sql += ' WHERE status = $1';
+    }
+    sql += ` ORDER BY created_at DESC LIMIT ${Math.min(Math.max(Number(limit) || 200, 1), 500)}`;
+    const { rows } = await this.pool.query(sql, params);
+    return rows;
+  }
+
   async addAgentLedger(row) {
     const { rows } = await this.pool.query(
       `INSERT INTO agent_ledger (phone, kind, amount_kobo, ref, note)

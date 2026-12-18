@@ -19,6 +19,7 @@ router.use(require('./rooms'));
 router.use(require('./cron'));
 router.use(require('./pins').router);
 router.use(require('./agents'));
+router.use(require('./support'));
 router.use(require('./whatsapp'));
 router.use(require('./admin').router);
 

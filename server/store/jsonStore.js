@@ -613,6 +613,43 @@ class JsonStore {
     return this.data.agentSales[String(reference || '')] || null;
   }
 
+  async listAgentSales(agentPhone) {
+    const phone = String(agentPhone || '');
+    return Object.values(this.data.agentSales || {}).filter((s) => s.agent_phone === phone);
+  }
+
+  async listUsersByAgentRef(code) {
+    const wanted = String(code || '').trim().toUpperCase();
+    if (!wanted) return [];
+    return Object.values(this.data.users || {}).filter(
+      (u) => String(u.agent_ref || '').trim().toUpperCase() === wanted
+    );
+  }
+
+  /* ------------------------- customer care tickets ---------------------- */
+
+  async saveSupportTicket(t) {
+    this.data.supportTickets = this.data.supportTickets || [];
+    const row = { ...t };
+    const i = this.data.supportTickets.findIndex((x) => x.id === row.id);
+    if (i >= 0) this.data.supportTickets[i] = row;
+    else this.data.supportTickets.push(row);
+    await this.persist();
+    return row;
+  }
+
+  async getSupportTicket(id) {
+    return (this.data.supportTickets || []).find((x) => x.id === String(id || '')) || null;
+  }
+
+  async listSupportTickets(limit = 200, status = null) {
+    let rows = this.data.supportTickets || [];
+    if (status) rows = rows.filter((x) => x.status === status);
+    return [...rows]
+      .sort((a, b) => String(b.created_at || '').localeCompare(String(a.created_at || '')))
+      .slice(0, Math.min(Math.max(Number(limit) || 200, 1), 500));
+  }
+
   async addAgentLedger(row) {
     const id = this.data.agentLedger.reduce((m, r) => Math.max(m, Number(r.id) || 0), 0) + 1;
     const entry = {

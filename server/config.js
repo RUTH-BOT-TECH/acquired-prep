@@ -140,9 +140,13 @@ const config = {
    * Rates are admin-editable at /admin (stored in settings, these are just the
    * defaults). Nothing here involves exam PINs — the programme sells Premium
    * only, deliberately, until PIN selling is designed properly. */
-  agentCommissionKobo: Number(process.env.AGENT_COMMISSION_KOBO || 40000), // ₦400 per Premium sold
+  agentCommissionKobo: Number(process.env.AGENT_COMMISSION_KOBO || 50000), // ₦500 per Premium sold
   agentVoucherPriceKobo: Number(process.env.AGENT_VOUCHER_PRICE_KOBO || 160000), // ₦1,600 (face ₦2,000)
   agentMinPayoutKobo: Number(process.env.AGENT_MIN_PAYOUT_KOBO || 100000), // ₦1,000
+
+  /* Customer care — where unanswered complaints land so a human rectifies
+   * them. The bot answers what it can; the rest is logged and emailed here. */
+  supportInboxEmail: process.env.SUPPORT_INBOX_EMAIL || 'acquirededuconsult@gmail.com',
 
   // Exam PIN vending (WAEC / NECO / NABTEB / JAMB) — VTUAfrica
   //

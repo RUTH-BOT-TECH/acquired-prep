@@ -931,6 +931,143 @@ test('commission credits a verified sale once — and never the agent themselves
   assert.strictEqual(balance, rates.commissionKobo, 'exactly one commission is in the wallet');
 });
 
+test('agents claim nickname codes and the dashboard tracks their students', async () => {
+  const { getStore } = require('../server/store');
+  const store = await getStore();
+
+  // A tutorial teacher applies WITH their nickname as the referral code.
+  const teacher = sessionClient();
+  const signup = await teacher('POST', '/auth/signup', {
+    phone: '2348094440001',
+    name: 'Mr Tunde',
+    password: 'teach123',
+  });
+  assert.strictEqual(signup.status, 201);
+  const applied = await teacher('POST', '/agent/apply', {
+    bank_name: 'GTBank',
+    bank_account: '0123456789',
+    bank_account_name: 'Tunde Teacher',
+    code: 'tunde',
+  });
+  assert.strictEqual(applied.status, 200);
+  assert.strictEqual(applied.body.agent.code, 'TUNDE', 'nickname codes are uppercased and kept');
+
+  // Reserved and malformed codes are refused.
+  const reserved = await teacher('PUT', '/agent/code', { code: 'admin' });
+  assert.strictEqual(reserved.status, 422);
+  const malformed = await teacher('PUT', '/agent/code', { code: 'my code!' });
+  assert.strictEqual(malformed.status, 422);
+
+  // Another teacher cannot squat the same code.
+  const rival = sessionClient();
+  await rival('POST', '/auth/signup', {
+    phone: '2348094440002',
+    name: 'Mrs Bisi',
+    password: 'teach123',
+  });
+  const squatted = await rival('POST', '/agent/apply', {
+    bank_name: 'UBA',
+    bank_account: '0987654321',
+    bank_account_name: 'Bisi Teacher',
+    code: 'TUNDE',
+  });
+  assert.strictEqual(squatted.status, 409);
+
+  // Two students sign up with the teacher's code — dashboard sees them even
+  // while the application is still pending.
+  for (const phone of ['2348095550001', '2348095550002']) {
+    const student = sessionClient();
+    await student('POST', '/auth/signup', {
+      phone,
+      name: `Student ${phone.slice(-1)}`,
+      password: 'stud1234',
+      ref: 'TUNDE',
+    });
+  }
+  const dash = await teacher('GET', '/agent/dashboard');
+  assert.strictEqual(dash.status, 200);
+  assert.strictEqual(dash.body.students.length, 2, 'both referred students are on the list');
+  assert.strictEqual(dash.body.stats.studentsCount, 2);
+
+  // Renaming is refused once students already carry the code.
+  const rename = await teacher('PUT', '/agent/code', { code: 'tunde2' });
+  assert.strictEqual(rename.status, 409);
+});
+
+test('sales made while an application was pending are credited on approval', async () => {
+  const agentsLib = require('../server/lib/agents');
+  const { getStore } = require('../server/store');
+  const store = await getStore();
+
+  const before = await agentsLib.balanceKobo('2348094440001');
+
+  // A student of the pending teacher pays Premium.
+  await store.saveAgentSale({
+    reference: 'test-pending-0001',
+    agent_phone: '2348094440001',
+    code: 'TUNDE',
+    kind: 'premium',
+    phone: '2348095550001',
+  });
+  await store.savePayment({
+    reference: 'test-pending-0001',
+    phone: '2348095550001',
+    amount_kobo: 200000,
+    status: 'success',
+  });
+
+  // Settlement during review records the sale but cannot credit yet.
+  assert.strictEqual(await agentsLib.creditCommission('test-pending-0001'), null);
+  assert.strictEqual(await agentsLib.balanceKobo('2348094440001'), before);
+
+  // The console approves → the backfill pays everything owed.
+  const agent = await store.getAgent('2348094440001');
+  await store.saveAgent({ ...agent, status: 'approved', approved_at: new Date().toISOString() });
+  const credited = await agentsLib.backfillCommission('2348094440001');
+  assert.strictEqual(credited, 1, 'the pending sale is credited on approval');
+  const rates = await agentsLib.rates();
+  assert.strictEqual(
+    await agentsLib.balanceKobo('2348094440001'),
+    before + rates.commissionKobo
+  );
+
+  // Idempotent — running the backfill again never pays twice.
+  assert.strictEqual(await agentsLib.backfillCommission('2348094440001'), 0);
+});
+
+test('customer care: the bot answers what it knows and logs the rest', async () => {
+  const anon = sessionClient();
+
+  // A payment problem → recognised, answered instantly.
+  const answered = await anon('POST', '/support/message', {
+    phone: '2348096660001',
+    name: 'Worried Student',
+    message: 'I paid but my Premium is not showing',
+  });
+  assert.strictEqual(answered.status, 200);
+  assert.strictEqual(answered.body.answered, true, 'payment problems are recognised');
+  assert.ok(answered.body.reply);
+
+  // Anything else → logged with a reference for the team.
+  const unknown = await anon('POST', '/support/message', {
+    phone: '2348096660002',
+    message: 'The colour of my profile picture looks different on my friend\'s phone',
+  });
+  assert.strictEqual(unknown.status, 200);
+  assert.strictEqual(unknown.body.answered, false);
+  assert.match(unknown.body.reference, /^SUP-[A-Z0-9]+$/, 'every complaint gets a reference');
+
+  const { getStore } = require('../server/store');
+  const store = await getStore();
+  const ticket = await store.getSupportTicket(unknown.body.reference);
+  assert.ok(ticket, 'the complaint is logged');
+  assert.strictEqual(ticket.status, 'open', 'unanswered complaints wait for the team');
+
+  // A complaint without a phone cannot be answered back — refused politely.
+  const bad = await anon('POST', '/support/message', { phone: '', message: 'help me' });
+  assert.strictEqual(bad.status, 422);
+});
+
 test('withdrawals leave the wallet immediately and return when rejected', async () => {
   const agentsLib = require('../server/lib/agents');
   const { getStore } = require('../server/store');
@@ -974,7 +1111,7 @@ test('withdrawals leave the wallet immediately and return when rejected', async 
   // Two rapid requests cannot spend the same naira twice: what is already
   // promised to a pending payout is not available to a second one.
   const double = await agent('POST', '/agent/withdraw', {
-    amount_kobo: rates.minPayoutKobo + 50000,
+    amount_kobo: before.body.balanceKobo,
   });
   assert.strictEqual(double.status, 422, 'money promised to a pending payout cannot be spent again');
 
@@ -1126,8 +1263,8 @@ test('a ref link sticks to the account at signup and pays commission later', asy
   assert.strictEqual(pending.status, 201);
   assert.strictEqual(
     (await store.getUser('2348093330022')).agent_ref,
-    null,
-    'an unapproved agent earns no attribution'
+    'AG-PEND1',
+    "a pending agent's code sticks too — approval backfills their commission"
   );
 
   // No ref at all is the normal path — nothing sticks, nothing is required.

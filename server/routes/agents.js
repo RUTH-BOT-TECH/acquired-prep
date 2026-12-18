@@ -27,17 +27,43 @@ const agents = require('../lib/agents');
 
 const router = express.Router();
 
+function maskPhone(p) {
+  const s = String(p || '');
+  return s.length < 7 ? s : `${s.slice(0, 4)}***${s.slice(-3)}`;
+}
+
 /** Everything the agent dashboard needs, in one payload. */
 async function dashboardPayload(phone) {
   const store = await getStore();
   const agent = await store.getAgent(phone);
-  const [balance, ledger, vouchers, payouts, liveRates] = await Promise.all([
+  const [balance, ledger, vouchers, payouts, liveRates, referred] = await Promise.all([
     agents.balanceKobo(phone),
     store.listAgentLedger(phone, 100),
     agent ? store.listVouchers(phone, 100) : [],
     store.listPayouts(phone, 50),
     agents.rates(),
+    agent ? store.listUsersByAgentRef(agent.code) : [],
   ]);
+
+  // The teacher's own students — who joined with their code and who has gone
+  // Premium. Phones are masked; the names are the ones students signed up with.
+  const students = referred
+    .map((u) => ({
+      name: u.name || null,
+      phone: maskPhone(u.phone),
+      joined: u.created_at || null,
+      premiumUntil: u.premium_until || null,
+      premium: Boolean(u.premium_until),
+    }))
+    .sort((a, b) => String(b.joined || '').localeCompare(String(a.joined || '')));
+
+  const earned = (row) => Number(row.amount_kobo) > 0 && row.kind !== 'payout_refund';
+  const monthAgo = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString();
+  const totalEarnedKobo = ledger.filter(earned).reduce((sum, r) => sum + Number(r.amount_kobo), 0);
+  const monthEarnedKobo = ledger
+    .filter((r) => earned(r) && String(r.created_at || '') >= monthAgo)
+    .reduce((sum, r) => sum + Number(r.amount_kobo), 0);
+
   return {
     ok: true,
     agent,
@@ -46,6 +72,13 @@ async function dashboardPayload(phone) {
     vouchers,
     payouts,
     rates: liveRates,
+    students,
+    stats: {
+      studentsCount: students.length,
+      payingCount: students.filter((s) => s.premium).length,
+      totalEarnedKobo,
+      monthEarnedKobo,
+    },
   };
 }
 
@@ -78,6 +111,7 @@ router.post(
     const bank_name = String(body.bank_name || body.bankName || '').trim();
     const bank_account = String(body.bank_account || body.bankAccount || '').trim();
     const bank_account_name = String(body.bank_account_name || body.bankAccountName || '').trim();
+    const code = String(body.code || body.ref_code || body.refCode || '').trim();
     if (!bank_account || !bank_name) {
       throw new ApiError(422, 'your bank name and account number are needed for withdrawals');
     }
@@ -85,6 +119,7 @@ router.post(
       bank_name,
       bank_account,
       bank_account_name,
+      code,
     });
     res.json({
       ok: true,
@@ -94,6 +129,23 @@ router.post(
           ? 'Your agent account is active.'
           : 'Application received — you will be able to sell as soon as it is approved.',
     });
+  })
+);
+
+/**
+ * PUT /agent/code  { code }
+ *
+ * Claim a personal referral code — a teacher wants their nickname as the
+ * code (TUNDE, MATHSCHAMP) because that is what their students will type
+ * and remember. Refused once students already carry the current code.
+ */
+router.put(
+  '/agent/code',
+  requireAuth,
+  wrap(async (req, res) => {
+    const code = String((req.body || {}).code || '').trim();
+    const agent = await agents.setCustomCode(req.user.phone, code);
+    res.json({ ok: true, agent, message: `Your referral code is now ${agent.code}.` });
   })
 );
 
@@ -395,7 +447,14 @@ router.post(
     if (!next) throw new ApiError(422, 'action must be approve, reject, suspend or reopen');
 
     const updated = await store.saveAgent({ ...agent, ...next });
-    res.json({ ok: true, agent: updated });
+
+    // Approving (or reopening) pays out every commission the agent earned
+    // while under review — a teacher's early sales are never lost.
+    let backfilled = 0;
+    if (updated.status === 'approved') {
+      backfilled = await agents.backfillCommission(phone);
+    }
+    res.json({ ok: true, agent: updated, backfilledCommission: backfilled });
   })
 );
 

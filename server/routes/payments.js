@@ -97,17 +97,20 @@ async function activatePremium(phone, reference, paidKobo) {
  *
  * Called at initiate time — the moment the student checks out with a code —
  * because the reference is minted once and everything settled later hangs off
- * it. The code must belong to an APPROVED agent, and an agent buying their
- * own Premium (or their own vouchers) is never their own customer: no
- * self-referral, no commission on their own money. A bad or stale code is
- * silently ignored — it must never block a student's purchase.
+ * it. The code must belong to a real agent — pending counts, because a
+ * teacher shares their link the day they apply and those sales are credited
+ * when approval lands (see backfillCommission); rejected/suspended agents
+ * never attach. An agent buying their own Premium (or their own vouchers) is
+ * never their own customer: no self-referral, no commission on their own
+ * money. A bad or stale code is silently ignored — it must never block a
+ * student's purchase.
  */
 async function attachAgent({ reference, agentCode, buyerPhone }) {
   const code = String(agentCode || '').trim().toUpperCase();
   if (!code) return null;
   try {
     const agent = await agentsLib.findAgentByCode(code);
-    if (!agent || agent.status !== 'approved') return null;
+    if (!agent || !['approved', 'pending'].includes(agent.status)) return null;
     if (agentsLib.isSelfReferral(agent.phone, buyerPhone)) return null;
     const store = await getStore();
     return store.saveAgentSale({

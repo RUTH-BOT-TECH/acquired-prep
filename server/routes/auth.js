@@ -123,15 +123,18 @@ router.post(
 
     /* Agent referral code — optional, exactly as the student typed it (or as
      * the ref link auto-filled it). It sticks to the account: every Premium
-     * this student ever buys credits that agent's commission. A wrong or
-     * stale code is ignored quietly — signup must never fail over it. */
+     * this student ever buys credits that agent's commission. Pending agents
+     * count — a teacher shares their link the day they apply, and those
+     * students must keep paying out once approval lands (backfillCommission).
+     * Rejected/suspended codes, and a student referring themselves, are
+     * ignored quietly — signup must never fail over it. */
     const refCode = String(body.ref || body.agentCode || '').trim().toUpperCase();
     let agentRef = null;
     if (refCode) {
       try {
         const agentsLib = require('../lib/agents');
         const agent = await agentsLib.findAgentByCode(refCode);
-        if (agent && agent.status === 'approved' && !agentsLib.isSelfReferral(agent.phone, phone)) {
+        if (agent && ['approved', 'pending'].includes(agent.status) && !agentsLib.isSelfReferral(agent.phone, phone)) {
           agentRef = agent.code;
         }
       } catch (err) {

@@ -146,21 +146,157 @@ async function grantPremiumDays(phone, days) {
 
 /* ---------------------------- application --------------------------- */
 
-async function apply(phone, { bank_name, bank_account, bank_account_name } = {}, user = null) {
+/**
+ * Referral codes a student may be asked to type must be friendly — a tutorial
+ * teacher wants their NAME as the code (TUNDE, MATHSCHAMP), not AG-8K3M2.
+ * Custom codes are 3–12 letters/digits, no dashes (dashes belong to the
+ * generated AG- codes, which keeps the two families collision-free).
+ */
+const RESERVED_CODES = new Set([
+  'ADMIN', 'AGENT', 'API', 'APP', 'AUTH', 'LOGIN', 'LOGOUT', 'SIGNUP', 'REGISTER',
+  'PREMIUM', 'SUPPORT', 'HELP', 'TEAM', 'OFFICIAL', 'ACQUIRED', 'PREP', 'SCHOOL',
+  'TEACHER', 'STUDENT', 'EXAM', 'JAMB', 'WAEC', 'NECO', 'ROOT', 'TEST', 'VOUCHER',
+  'PIN', 'PINS', 'PAY', 'PAYMENT', 'ABOUT', 'CONTACT', 'TERMS', 'PRIVACY',
+]);
+
+function normalizeCustomCode(raw) {
+  const code = String(raw || '').trim().toUpperCase();
+  if (!code) return null;
+  if (!/^[A-Z0-9]{3,12}$/.test(code)) {
+    const err = new Error('a referral code is 3–12 letters or numbers, no spaces or dashes');
+    err.status = 422;
+    throw err;
+  }
+  if (RESERVED_CODES.has(code)) {
+    const err = new Error('that code is reserved — pick another');
+    err.status = 422;
+    throw err;
+  }
+  return code;
+}
+
+/** Is `code` already another agent's code? (Their own code doesn't count.) */
+async function isCodeTaken(code, exceptPhone = null) {
+  const store = await getStore();
+  return (await store.listAgents()).some(
+    (a) => String(a.code || '').toUpperCase() === code && a.phone !== exceptPhone
+  );
+}
+
+/**
+ * Claim (or replace with) a personal referral code — the teacher's nickname.
+ * Once students carry the old code in their accounts the old code must keep
+ * resolving, so renaming is refused rather than silently breaking their
+ * attribution.
+ */
+async function setCustomCode(phone, raw) {
+  const store = await getStore();
+  const agent = await store.getAgent(phone);
+  if (!agent) {
+    const err = new Error('you have not applied as an agent yet');
+    err.status = 404;
+    throw err;
+  }
+  const wanted = normalizeCustomCode(raw);
+  if (!wanted) {
+    const err = new Error('enter the referral code you want');
+    err.status = 422;
+    throw err;
+  }
+  if (wanted === String(agent.code || '').toUpperCase()) return agent;
+  if (await isCodeTaken(wanted, phone)) {
+    const err = new Error('that referral code is already taken — pick another');
+    err.status = 409;
+    throw err;
+  }
+  const [students, sales] = await Promise.all([
+    store.listUsersByAgentRef(agent.code),
+    store.listAgentSales(phone),
+  ]);
+  if (students.length > 0 || sales.length > 0) {
+    const err = new Error(
+      'students are already using your code, so it cannot be changed — message support if you must'
+    );
+    err.status = 409;
+    throw err;
+  }
+  return store.saveAgent({ ...agent, code: wanted });
+}
+
+async function apply(phone, { bank_name, bank_account, bank_account_name, code } = {}, user = null) {
   const store = await getStore();
   const existing = await store.getAgent(phone);
   if (existing && ['approved', 'pending'].includes(existing.status)) {
     return existing; // idempotent — no second application, no new code
   }
+  // A personal code (their nickname) if one was given and it is free; the
+  // readable AG- fallback otherwise.
+  let agentCode = existing?.code || null;
+  if (!agentCode) {
+    const wanted = code && String(code).trim() ? normalizeCustomCode(code) : null;
+    if (wanted && (await isCodeTaken(wanted, phone))) {
+      const err = new Error('that referral code is already taken — pick another');
+      err.status = 409;
+      throw err;
+    }
+    agentCode = wanted || (await newAgentCode());
+  }
   return store.saveAgent({
     phone,
-    code: existing?.code || (await newAgentCode()),
+    code: agentCode,
     status: 'pending',
     bank_name: bank_name || existing?.bank_name || null,
     bank_account: bank_account || existing?.bank_account || null,
     bank_account_name: bank_account_name || existing?.bank_account_name || null,
     approved_at: null,
   });
+}
+
+/* ------------------------- approval backfill ------------------------ */
+
+const SETTLED_STATUSES = new Set(['paid', 'success', 'successful', 'completed']);
+
+/**
+ * Pay out every commission the agent earned while their application was still
+ * under review. A tutorial teacher shares their link the day they apply — the
+ * students they bring must never be lost just because approval landed later.
+ * Called whenever an agent is approved (or reopened). Idempotent: anything
+ * already in the ledger is skipped.
+ */
+async function backfillCommission(agentPhone) {
+  const store = await getStore();
+  const agent = await store.getAgent(agentPhone);
+  if (!agent || agent.status !== 'approved') return 0;
+
+  const sales = await store.listAgentSales(agentPhone);
+  const { commissionKobo } = await rates();
+  let credited = 0;
+
+  for (const sale of sales) {
+    if (sale.kind !== 'premium') continue;
+    const reference = sale.reference;
+    if (!reference || (await store.hasLedgerRef(agentPhone, reference))) continue;
+
+    // A sale row exists from the moment a code touched the payment — only
+    // settled payments actually earn.
+    const payment = await store.getPayment(reference);
+    const status = String(payment?.status || '').toLowerCase();
+    if (!payment || !SETTLED_STATUSES.has(status)) continue;
+
+    const buyer = sale.phone || payment.phone || null;
+    if (isSelfReferral(agentPhone, buyer)) continue;
+    if (commissionKobo <= 0) continue;
+
+    await store.addAgentLedger({
+      phone: agentPhone,
+      kind: 'commission',
+      amount_kobo: commissionKobo,
+      ref: reference,
+      note: `Premium sold to ${buyer || 'a student'}`,
+    });
+    credited += 1;
+  }
+  return credited;
 }
 
 /* ------------------------- commission credit ------------------------ */
@@ -177,9 +313,10 @@ async function apply(phone, { bank_name, bank_account, bank_account_name } = {},
  *   2. the code the student SIGNED UP with — the ref-link flow, which sticks
  *      to the account and pays commission on every later purchase.
  *
- * No self-referral: the agent's own purchase earns nothing. No approval, no
- * commission — a pending applicant cannot earn from a code they created
- * before being let in.
+ * No self-referral: the agent's own purchase earns nothing. While an
+ * application is still pending the sale is recorded but not credited — the
+ * approval backfill (see backfillCommission) pays it the moment the agent is
+ * let in, so nothing a teacher earns during review is ever lost.
  */
 async function creditCommission(reference) {
   const store = await getStore();
@@ -420,9 +557,12 @@ module.exports = {
   rates,
   saveRates,
   apply,
+  normalizeCustomCode,
+  setCustomCode,
   findAgentByCode,
   creditCommission,
   reverseCommission,
+  backfillCommission,
   mintVouchers,
   redeemVoucher,
   requestPayout,

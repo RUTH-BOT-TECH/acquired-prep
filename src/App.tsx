@@ -27,6 +27,7 @@ import OfflinePage from "@/pages/Offline";
 import { PrivacyPolicy, TermsOfService } from "@/pages/Legal";
 import Checkout from "@/pages/Checkout";
 import { AgentPortal } from "@/pages/agent/AgentPortal";
+import { Help } from "@/pages/Help";
 
 /* Agent referral capture.
  *
@@ -95,6 +96,7 @@ function Routes() {
   if (route === "/leaderboard") return <Leaderboard />;
   if (route === "/premium") return <Premium />;
   if (route === "/agent") return <AgentPortal />;
+  if (route === "/help") return <Help />;
   if (route === "/pins") return <Pins />;
   if (route === "/pins/history") return <PinHistory />;
   if (route === "/news") return <News />;
