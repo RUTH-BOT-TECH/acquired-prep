@@ -708,6 +708,45 @@ function formatPlain(text) {
   s = s.replace(/_{2,}/g, '\u0004');
   s = s.replace(/_(\d+(?:\.\d+)?|[A-Za-z][A-Za-z0-9.]*|[∞°])(?!<\/sup>)/g, '<sub>$1</sub>');
   s = s.replace(/\u0004/g, '____');
+  /* Fill-in-the-gap blanks arrive in every shape the scrapers ever produced:
+   *   '..................... is the highest body'   answer line of dots
+   *   'not ….16…. eyes' / 'not ....16.... eyes'     numbered gap in a passage
+   *   'the carefully chosen -19- [A. dialect'        numbered gap, dashes
+   *   'called ---------- entry'                      answer line of dashes
+   *   '__11__'  numbered gap, underscores (already a cloze-gap in applyEmphasis)
+   * The punctuation-noise rules below collapse repeated characters
+   * ('debit..' → 'debit.'), which deleted the dot-run blanks outright —
+   * '..................... is the highest body in ECOWAS organogram' reached
+   * the student as '. is the highest body…' with the blank gone. Normalise
+   * every blank BEFORE that pass. A numbered gap keeps its number in a
+   * cloze-gap box (same treatment __6__ gets). The trailing guards keep dates
+   * ('1 - 1 - 2007', '31-08-2007') and chemistry names
+   * ('2-methylprop-1-ene') intact: a real gap is never followed by a year or
+   * by a word glued to its dash.
+   */
+  s = s.replace(/([.…]{2,})\s*(\d{1,2})\s*([.…]{2,})/g, (m, a, n, b, off, str) => {
+    // A date ('… 1. 1. 2007') continues into the year; a run glued alnum on
+    // both sides is part of a bigger token, not a blank.
+    if (/^[ \t]*\d/.test(str.slice(off + m.length))) return m;
+    const before = str[off - 1] || '';
+    const after = str[off + m.length] || '';
+    if (/[A-Za-z0-9]/.test(before) && /[A-Za-z0-9]/.test(after)) return m;
+    return `<span class="cloze-gap">${n}</span>`;
+  });
+  s = s.replace(/([-–—]{1,})\s*(\d{1,2})\s*([-–—]{1,})/g, (m, a, n, b, off, str) => {
+    // '1 - 1 - 2007' / '31-08-2007' are dates (they continue into the year);
+    // '2-methylprop-1-ene' is a hyphenated word glued alnum on both sides.
+    // Everything else with dashes around a small number is a cloze gap —
+    // including '-12-than' (source glued the next word to the closing dash)
+    // and 'highly-16-[A.' (source glued the gap to the word before it).
+    if (/^[ \t]*\d/.test(str.slice(off + m.length))) return m;
+    const before = str[off - 1] || '';
+    const after = str[off + m.length] || '';
+    if (/[A-Za-z0-9]/.test(before) && /[A-Za-z0-9]/.test(after)) return m;
+    return `<span class="cloze-gap">${n}</span>`;
+  });
+  s = s.replace(/[.…]{4,}/g, '____');
+  s = s.replace(/[-–—]{3,}/g, '____');
   // Scraper punctuation noise. These are the shapes that are unambiguously
   // wrong in English prose; anything ambiguous is left alone.
   s = s.replace(/([.,;:!?])\1+/g, '$1');          // 'debit..' → 'debit.'

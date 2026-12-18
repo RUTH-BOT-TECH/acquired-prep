@@ -43,10 +43,17 @@ function formatClock(s: number) {
 /**
  * A "fill the gap labelled N" item whose passage was never captured. These
  * are counting on the reader having text that does not exist in the bank.
+ * The numbered-reference form counts too: "In question number 24 above…" /
+ * "In question numbered 3 above…" point back at a printed passage, and one of
+ * them reached a candidate as a bare stem with nothing to read.
  */
 function isOrphanGap(q: { question?: string; passage?: string } | null | undefined) {
   if (!q?.question) return false;
-  return /gap labelled/i.test(q.question) && !q.passage;
+  if (q.passage) return false;
+  return (
+    /gap labelled/i.test(q.question) ||
+    /\b(numbered|numbers?|questions?|items?)\s+\d+(\s*(to|-|–|and)\s*\d+)?\s+(above|below|before)\b/i.test(q.question)
+  );
 }
 
 /** Renders scraped question text safely — subscripts, fractions, diagrams. */

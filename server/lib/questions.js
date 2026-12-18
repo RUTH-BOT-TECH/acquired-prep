@@ -53,8 +53,11 @@ function isPassageDependent(text) {
    * never says "passage", so the rule above missed it — 133 rows were being
    * served to candidates with nothing to read, 123 of them WAEC. The tell is the
    * numbered reference back to earlier material ("numbered 3 above", "questions
-   * 1 to 5 below"), which cannot be answered from the screen alone. */
-  if (/\b(numbered|questions?|items?)\s+\d+(\s*(to|-|–|and)\s*\d+)?\s+(above|below|before)\b/i.test(t)) return true;
+   * 1 to 5 below"), which cannot be answered from the screen alone. `numbers?`
+   * (not just `numbered`) matters: JAMB papers write "In question number 24
+   * above", and that bare form slipped through every gate — one reached a
+   * candidate as "Question 5 of 120" with no passage and no warning. */
+  if (/\b(numbered|numbers?|questions?|items?)\s+\d+(\s*(to|-|–|and)\s*\d+)?\s+(above|below|before)\b/i.test(t)) return true;
   // "According to the writer/author…" — only answerable from the text itself.
   if (/\baccording to the (writer|author|passage)\b/i.test(t)) return true;
   // "The writer was puzzled because…" — the writer's feelings live in the text.
