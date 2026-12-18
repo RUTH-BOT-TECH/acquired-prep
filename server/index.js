@@ -117,7 +117,7 @@ function createApp() {
 
   app.get('/build', (_req, res) => {
     res.set('Cache-Control', 'no-store');
-    res.json({ ok: true, build: BUILD_ID, sw: 'acquired-v1' });
+    res.json({ ok: true, build: BUILD_ID, sw: 'acquired-v2' });
   });
 
   app.get('/health', (_req, res) => {
