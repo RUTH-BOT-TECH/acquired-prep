@@ -163,7 +163,7 @@ router.post(
 
     const token = auth.newToken();
     await store.createSession(token, phone, auth.sessionExpiry());
-    auth.setSessionCookie(res, token);
+    auth.setSessionCookie(res, token, { req });
 
     // Fire and forget: a failed WhatsApp/SMS must never cost someone their
     // account. Most numbers will not be on WhatsApp and that is fine.
@@ -209,7 +209,7 @@ router.post(
 
     const token = auth.newToken();
     await store.createSession(token, cred.phone, auth.sessionExpiry());
-    auth.setSessionCookie(res, token);
+    auth.setSessionCookie(res, token, { req });
 
     res.json({
       ok: true,
@@ -227,7 +227,7 @@ router.post(
   wrap(async (req, res) => {
     const found = await resolveUser(req);
     if (found) await (await getStore()).deleteSession(found.token);
-    auth.setSessionCookie(res, '', { clear: true });
+    auth.setSessionCookie(res, '', { clear: true, req });
     res.json({ ok: true, message: 'Signed out' });
   })
 );
@@ -365,7 +365,7 @@ router.delete(
       await store.deleteSession(req.token);
       await store.saveUser({ ...req.user, name: 'Deleted Student', score: 0, streak: 0 });
     }
-    auth.setSessionCookie(res, '', { clear: true });
+    auth.setSessionCookie(res, '', { clear: true, req });
     res.json({ ok: true, message: 'Account deleted' });
   })
 );

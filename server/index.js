@@ -60,6 +60,7 @@ function createApp() {
   getStore().catch((err) => console.error('[store] init failed', err.message));
 
   app.get('/api', (_req, res) => {
+    res.set('Cache-Control', 'private, no-store');
     res.json({
       ok: true,
       name: 'ACQUIRED PREP API',
@@ -120,6 +121,7 @@ function createApp() {
   });
 
   app.get('/health', (_req, res) => {
+    res.set('Cache-Control', 'private, no-store');
     const stats = questions.getStats();
     res.json({
       ok: true,
@@ -143,7 +145,29 @@ function createApp() {
   // ---- question bank & stores warm-up already triggered above ----
 
   app.use(rateLimit());
-  app.use('/', routes);   // API first (so /leaderboard returns JSON to API clients)
+  // Identity and scores must never live in a cache. Vercel's default for
+  // responses without Cache-Control is `public, max-age=0, must-revalidate`
+  // and the /auth/me "not signed in" body is a constant with a constant ETag,
+  // keyed by URL alone — so a carrier proxy, a school gateway or the edge
+  // cache can hand that 401 back to a student who IS signed in, and every
+  // refresh signs them out. `private, no-store` removes the whole class.
+  // Static assets are skipped: `send` only sets Cache-Control when the header
+  // is absent, so pre-setting it would silently strip their year-long caching.
+  const STATIC_PREFIXES = ['/assets/', '/fonts/', '/css/', '/js/', '/img/', '/packs/', '/dev/'];
+  const STATIC_FILES = [
+    '/manifest.webmanifest', '/icon.svg', '/icon-192.png', '/icon-512.png',
+    '/apple-touch-icon.png', '/og-image.png', '/favicon.ico',
+  ];
+  app.use('/',
+    (req, res, next) => {
+      if (STATIC_PREFIXES.some((p) => req.path.startsWith(p)) || STATIC_FILES.includes(req.path)) {
+        return next();
+      }
+      res.set('Cache-Control', 'private, no-store');
+      next();
+    },
+    routes
+  ); // API first (so /leaderboard returns JSON to API clients)
 
   // ---- website pages (last) ----
   const page = (name) => (_req, res) => {

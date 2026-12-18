@@ -70,13 +70,35 @@ function parseCookies(req) {
  * `.vercel.app` would be rejected by the browser and would be a security
  * problem anyway. So anything that is not our own domain stays host-only.
  */
-function sessionCookieDomain() {
-  let host;
+function sessionCookieDomain(req) {
+  // The parent domain we'd LIKE to share (bare + www), taken from publicBaseUrl.
+  let parent = '';
   try {
-    host = new URL(config.publicBaseUrl).hostname;
+    parent = registrableDomain(new URL(config.publicBaseUrl).hostname);
   } catch {
-    return '';
+    parent = '';
   }
+  if (!parent) return '';
+
+  // Only claim the shared domain when the request actually arrived on that
+  // domain (bare or www). Any other host — the vercel.app URL, a preview
+  // deployment, localhost, a proxied sandbox — must get a HOST-ONLY cookie:
+  // a Domain attribute that does not match the response host makes the
+  // browser drop the cookie silently, and the session then dies on the very
+  // next refresh ("it logs me out every time I reload"). Deriving the
+  // decision from the request host, not from configuration, keeps one login
+  // working wherever the student actually is.
+  const host = String((req && (req.headers['x-forwarded-host'] || req.headers.host)) || '')
+    .split(',')[0]
+    .trim()
+    .toLowerCase();
+  if (!host) return '';
+  if (host === parent || host.endsWith(`.${parent}`)) return `; Domain=${parent}`;
+  return '';
+}
+
+function registrableDomain(host) {
+  if (!host) return '';
   if (host === 'localhost' || /^\d+\.\d+\.\d+\.\d+$/.test(host)) return '';
   if (host.endsWith('.vercel.app')) return '';
   // A cookie Domain must be the registrable domain, never a public suffix.
@@ -109,15 +131,15 @@ function sessionCookieDomain() {
   if (take === 2 && MULTI_LABEL_SUFFIXES.has(parent)) return '';
   // Never emit a bare TLD.
   if (!parent.includes('.')) return '';
-  return `; Domain=${parent}`;
+  return parent;
 }
 
-function setSessionCookie(res, token, { clear = false } = {}) {
+function setSessionCookie(res, token, { clear = false, req = null } = {}) {
   const maxAge = clear ? 0 : SESSION_TTL_DAYS * 24 * 60 * 60;
   const secure = config.isProduction ? '; Secure' : '';
   res.setHeader(
     'Set-Cookie',
-    `${SESSION_COOKIE}=${clear ? '' : token}; Max-Age=${maxAge}; Path=/; HttpOnly; SameSite=Lax${secure}${sessionCookieDomain()}`
+    `${SESSION_COOKIE}=${clear ? '' : token}; Max-Age=${maxAge}; Path=/; HttpOnly; SameSite=Lax${secure}${sessionCookieDomain(req)}`
   );
 }
 

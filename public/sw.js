@@ -10,7 +10,7 @@
  *   • API (/auth, /answer, /user, /leaderboard, /mock, /question, /payment)
  *                    → NEVER cached. Scores must be server-authoritative.
  */
-const VERSION = 'acquired-v1';
+const VERSION = 'acquired-v2';
 const SHELL_CACHE = `${VERSION}-shell`;
 const IMG_CACHE = `${VERSION}-img`;
 /* Constant, not versioned: a new build must not orphan downloaded packs. */
@@ -60,8 +60,10 @@ self.addEventListener('activate', (event) => {
       const keys = await caches.keys();
       await Promise.all(
         keys
-          // drop every cache from the AceUTME era and any older build of this one
-          .filter((k) => !k.startsWith(VERSION))
+          // drop every cache from the AceUTME era and any older build of this
+          // one — but never the offline packs: a new build must not make a
+          // student re-download 3.6 MB of questions they already have.
+          .filter((k) => k !== PACK_CACHE && !k.startsWith(VERSION))
           .map((k) => caches.delete(k))
       );
       await self.clients.claim();
