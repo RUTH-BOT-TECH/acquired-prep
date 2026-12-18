@@ -324,7 +324,7 @@ export function AppShell({
   }, [path]);
 
   return (
-    <div className="min-h-screen bg-bg">
+    <div className="min-h-[100svh] bg-bg">
       {/* desktop sidebar */}
       <aside className="fixed inset-y-0 left-0 z-40 hidden w-[264px] lg:block">
         <SidebarContent />

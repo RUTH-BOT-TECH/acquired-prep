@@ -360,6 +360,7 @@ export default function Dashboard() {
             </Button>
           </div>
         ) : (
+          <div className="overflow-x-auto">
           <table className="w-full">
             <tbody className="divide-y divide-line">
               {mocks.map((m) => (
@@ -388,6 +389,7 @@ export default function Dashboard() {
               ))}
             </tbody>
           </table>
+          </div>
         )}
       </Card>
     </AppShell>

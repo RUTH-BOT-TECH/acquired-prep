@@ -98,6 +98,7 @@ export default function Leaderboard() {
                   {you?.totalPlayers || rows.length} candidates
                 </span>
               </div>
+              <div className="overflow-x-auto">
               <table className="w-full">
                 <tbody className="divide-y divide-line">
                   {rest.map((r) => {
@@ -134,6 +135,7 @@ export default function Leaderboard() {
                   })}
                 </tbody>
               </table>
+              </div>
             </Card>
 
             {you?.position && (

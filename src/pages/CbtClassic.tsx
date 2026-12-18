@@ -1038,7 +1038,7 @@ export default function CbtClassic({ subject: routeSubject }: { subject: string 
 
       <div className="mx-auto flex max-w-[1400px] gap-6 px-4 py-6 sm:px-6">
         <main className="min-w-0 flex-1">
-          <div className="flex items-baseline justify-between gap-3">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1.5">
             <span className="num text-[13px] font-medium text-muted">
               Question <span className="text-text">{current + 1}</span> of {questions.length}
               {currentSection >= 0 && sections[currentSection] && (
@@ -1240,9 +1240,9 @@ export default function CbtClassic({ subject: routeSubject }: { subject: string 
         {/* question palette */}
         <aside
           className={cn(
-            "w-[248px] shrink-0",
+            "shrink-0 lg:w-[248px]",
             palette
-              ? "fixed inset-0 z-40 bg-bg p-4 lg:static lg:bg-transparent lg:p-0"
+              ? "fixed inset-0 z-40 w-full overflow-y-auto bg-bg p-4 lg:static lg:z-auto lg:w-[248px] lg:overflow-visible lg:bg-transparent lg:p-0"
               : "hidden lg:block"
           )}
         >

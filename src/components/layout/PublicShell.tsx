@@ -296,7 +296,7 @@ export function PublicFooter() {
 /** Page wrapper: public nav + footer + <main>. Used by every signed-out page. */
 export function PublicShell({ children }: { children: ReactNode }) {
   return (
-    <div className="min-h-screen bg-bg">
+    <div className="min-h-[100svh] bg-bg">
       <PublicNav />
       {/* the nav is fixed — pages must start below it */}
       <main className="pt-16 lg:pt-[70px]">{children}</main>

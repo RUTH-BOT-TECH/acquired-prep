@@ -358,3 +358,15 @@ i.em-target {
     line-height: 1.8;
   }
 }
+
+/* Phone polish: iOS Safari zooms the whole page in whenever a focused input
+   is under 16px, which is exactly what made typing feel broken on phones.
+   Keep every text control at 16px on small screens; desktop keeps its tuned
+   compact sizes. */
+@media (max-width: 767px) {
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
+}
