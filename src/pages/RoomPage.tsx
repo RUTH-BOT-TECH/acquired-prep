@@ -51,7 +51,16 @@ export default function RoomPage({ slug }: { slug: string }) {
       });
     };
     if (r.localParticipant) describe(r.localParticipant, true);
-    r.participants.forEach((p) => describe(p, false));
+    // livekit-client 2.26 renamed `Room.participants` to `Room.remoteParticipants`
+    // and dropped the old property entirely — so `r.participants.forEach` threw
+    // "Cannot read properties of undefined (reading 'forEach')" the moment the
+    // room connected (that was the study-room error on the student's screen).
+    // Accept either name so the page survives library shifts either way.
+    const others =
+      (r as unknown as { participants?: Map<string, LKParticipant> }).participants ??
+      (r as unknown as { remoteParticipants?: Map<string, LKParticipant> }).remoteParticipants ??
+      new Map<string, LKParticipant>();
+    others.forEach((p) => describe(p, false));
     setPeople(list);
   }, [muted]);
 
