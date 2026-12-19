@@ -31,6 +31,10 @@ const RIGHTS: Record<string, string> = {
     "© 1958 Chinua Achebe. All rights reserved. First published by William Heinemann (African Writers Series).",
   "Purple Hibiscus":
     "© 2003 Chimamanda Ngozi Adichie. All rights reserved. Published by Fourth Estate (HarperCollins).",
+  "So the Path Does Not Die": "Study guide only. The novel remains the property of its author and publisher.",
+  "Redemption Road": "Study guide only. The novel remains the property of its author and publisher.",
+  "To Kill a Mockingbird": "Study guide only. The novel remains the property of its author and publisher.",
+  "Path of Lucas: The Journey He Endured": "Study guide only. The novel remains the property of its author and publisher.",
 };
 
 /* ---------------------------------------------------------------- helpers */
@@ -95,11 +99,15 @@ function ChapterCard({
   questionCount,
   onPractice,
   defaultOpen,
+  guideUnit = "chapter",
+  bookTotal,
 }: {
   chapter: Chapter;
   questionCount: number | null;
   onPractice: () => void;
   defaultOpen?: boolean;
+  guideUnit?: "chapter" | "section";
+  bookTotal: number | null;
 }) {
   const [open, setOpen] = useState(Boolean(defaultOpen));
 
@@ -123,7 +131,7 @@ function ChapterCard({
         </span>
 
         <span className="flex shrink-0 items-center gap-2">
-          {questionCount !== null && questionCount > 0 && (
+          {guideUnit === "chapter" && questionCount !== null && questionCount > 0 && (
             <span className="hidden items-center gap-1 rounded-full bg-electric/10 px-2 py-0.5 text-[10.5px] font-medium text-electric sm:flex">
               <ListChecks className="h-3 w-3" />
               {questionCount}
@@ -186,25 +194,30 @@ function ChapterCard({
 
               <div className="rounded-[6px] border border-line bg-bg-deep p-3.5">
                 <p className="text-[12px] leading-relaxed text-muted">
-                  {questionCount === null
-                    ? "Checking how many questions we carry on this chapter…"
-                    : questionCount > 0
-                      ? `${questionCount} question${questionCount === 1 ? "" : "s"} in the bank come from this chapter.`
-                      : "Questions for this chapter are still being written."}
+                  {guideUnit === "section"
+                    ? bookTotal === null
+                      ? "Checking the practice questions available for this book…"
+                      : bookTotal > 0
+                        ? `This book has ${bookTotal} original practice question${bookTotal === 1 ? "" : "s"}. They are grouped by the whole text, not assigned to this study section.`
+                        : "Book-specific practice questions are still being written."
+                    : questionCount === null
+                      ? "Checking how many questions we carry on this chapter…"
+                      : questionCount > 0
+                        ? `${questionCount} question${questionCount === 1 ? "" : "s"} in the bank come from this chapter.`
+                        : "Questions for this chapter are still being written."}
                 </p>
                 <Button
                   size="sm"
-                  variant={questionCount ? "primary" : "outline"}
-                  disabled={!questionCount}
+                  variant={guideUnit === "section" ? (bookTotal ? "primary" : "outline") : (questionCount ? "primary" : "outline")}
+                  disabled={guideUnit === "section" ? !bookTotal : !questionCount}
                   onClick={onPractice}
                   className="mt-3 w-full justify-center"
                 >
-                  Test yourself — exam questions
+                  {guideUnit === "section" ? "Practise questions for this book" : "Test yourself — exam questions"}
                   <ArrowRight className="ml-1 h-3.5 w-3.5" />
                 </Button>
                 <p className="mt-2 text-[11px] leading-snug text-muted">
-                  Opens all questions on the book. Each one names its chapter in the
-                  explanation.
+                  Opens the available questions for this set text. The full novel is not reproduced here.
                 </p>
               </div>
             </div>
@@ -236,12 +249,6 @@ export default function NovelPage({ slug }: { slug: string }) {
         if (alive && hit) setTotal(hit.questions);
       })
       .catch(() => {});
-    // Count by chapter from the bank itself so the guide can't promise a quiz
-    // that isn't there. The count endpoint returns all 126 rows cheaply.
-    bank
-      .question({ subject: "English", novel: novel.title, answer: true, random: true })
-      .catch(() => {})
-      .finally(() => {});
     return () => {
       alive = false;
     };
@@ -272,7 +279,7 @@ export default function NovelPage({ slug }: { slug: string }) {
    * promises the text and the count above the button tells the truth about
    * which chapter a question came from (every explanation cites it). */
   const practice = () =>
-    navigate(`/bank?subject=English&novel=${encodeURIComponent(novel?.title || "")}`);
+    navigate(`/bank?subject=${encodeURIComponent(novel?.subject || "English")}&novel=${encodeURIComponent(novel?.title || "")}`);
 
   if (!novel) {
     return (
@@ -280,7 +287,7 @@ export default function NovelPage({ slug }: { slug: string }) {
         <div className="mx-auto max-w-2xl px-5 py-24 text-center">
           <h1 className="display text-2xl font-semibold">That text is not on the list.</h1>
           <p className="mt-2 text-[14px] text-muted">
-            We only carry the reading texts JAMB and WAEC have set.
+            We carry the set texts prescribed for JAMB, WAEC and NECO.
           </p>
           <Button className="mt-6" onClick={() => navigate("/novels")}>
             See the set texts
@@ -351,7 +358,7 @@ export default function NovelPage({ slug }: { slug: string }) {
               </span>
               <span aria-hidden className="opacity-40">·</span>
               <span className="inline-flex items-center gap-1.5">
-                <CalendarDays className="h-3.5 w-3.5" /> {novel.chapters.length} chapters
+                <CalendarDays className="h-3.5 w-3.5" /> {novel.chapters.length} {novel.guideUnit === "section" ? "study sections" : "chapters"}
               </span>
             </p>
 
@@ -365,7 +372,7 @@ export default function NovelPage({ slug }: { slug: string }) {
                 onClick={practice}
                 className="border-white/25 bg-white/10 text-white hover:bg-white/20"
               >
-                Start from Chapter 1
+                {novel.guideUnit === "section" ? "Start with the first section" : "Start from Chapter 1"}
               </Button>
             </div>
           </div>
@@ -385,11 +392,16 @@ export default function NovelPage({ slug }: { slug: string }) {
                 {novel.expectedInExam > 0 ? (
                   <>
                     <span className="font-medium text-strong">
-                      JAMB sets about {novel.expectedInExam} questions
+                      JAMB's current Use of English reading text.
                     </span>{" "}
-                    on this text in the UTME. They sit inside Use of English, unlabelled — no question
-                    announces itself as a novel question. You recognise the book by recognising the
-                    book.
+                    Practise the novel questions alongside the original book; the question count in our bank is shown separately below.
+                  </>
+                ) : novel.exams.some((exam) => ["JAMB", "WAEC", "NECO"].includes(exam)) ? (
+                  <>
+                    <span className="font-medium text-strong">
+                      Prescribed Literature prose set text for {novel.exams.join(" / ")}.
+                    </span>{" "}
+                    Use these original revision notes with the complete book. This page does not reproduce the novel.
                   </>
                 ) : (
                   <>
@@ -397,7 +409,7 @@ export default function NovelPage({ slug }: { slug: string }) {
                       A core text for Arts and Literature students.
                     </span>{" "}
                     Read it for class discussions, essay answers and your school's literature exams —
-                    the notes below keep every examinable detail in one place.
+                    the notes below keep key ideas in one place.
                   </>
                 )}
               </span>
@@ -408,14 +420,19 @@ export default function NovelPage({ slug }: { slug: string }) {
           <div className="mt-9">
             <div className="mb-4 flex items-end justify-between gap-4">
               <div>
-                <h2 className="display text-[19px] font-semibold tracking-tight">Chapter by chapter</h2>
+                <h2 className="display text-[19px] font-semibold tracking-tight">
+                  {novel.guideUnit === "section" ? "Study guide sections" : "Chapter by chapter"}
+                </h2>
                 <p className="mt-0.5 text-[12.5px] text-muted">
-                  Tap any chapter to read what happens in it — the events, the names and the
-                  numbers that get asked about. (This is the chapter summary, not the full novel.)
+                  {novel.guideUnit === "section"
+                    ? "Tap a section for an original plot overview, key details and themes. These are study sections, not invented chapter summaries."
+                    : "Tap any chapter to read the events, names and details that matter. This is a study guide, not the full novel."}
                 </p>
               </div>
               <span className="hidden text-[11.5px] text-muted sm:block">
-                {perChapter ? Object.keys(perChapter).length : "—"} of {novel.chapters.length} with questions
+                {novel.guideUnit === "section"
+                  ? (total === null ? "Checking questions…" : `${total} practice questions`)
+                  : `${perChapter ? Object.keys(perChapter).length : "—"} of ${novel.chapters.length} chapters with questions`}
               </span>
             </div>
 
@@ -425,6 +442,8 @@ export default function NovelPage({ slug }: { slug: string }) {
                   key={c.n}
                   chapter={c}
                   questionCount={perChapter ? (perChapter[c.n] ?? 0) : null}
+                  bookTotal={total}
+                  guideUnit={novel.guideUnit || "chapter"}
                   onPractice={practice}
                   defaultOpen={i === 0}
                 />
@@ -525,9 +544,9 @@ export function NovelsIndex() {
     <div className="mx-auto max-w-[1180px] px-4 pb-20 pt-4 sm:px-6 lg:px-8">
       <h1 className="display text-[clamp(1.5rem,3vw,2rem)]">Set texts</h1>
       <p className="mt-1 max-w-xl text-[13px] leading-relaxed text-muted">
-        The novels and plays JAMB, WAEC and NECO have set — plus the classics our Arts and
-        Literature students read. Read the chapter summary, then test yourself on the questions
-        we carry from that chapter.
+        Explore the prose set texts prescribed for JAMB, WAEC and NECO, plus classics our Arts
+        and Literature students read. Use the study guides, then practise the questions available
+        for each book.
       </p>
 
       <div className="mt-4 flex flex-wrap items-center gap-1.5">
@@ -572,7 +591,7 @@ export function NovelsIndex() {
                 <p className="mt-0.5 text-[11.5px] text-muted">{n.author}</p>
                 <p className="mt-2 flex items-center gap-1.5 text-[11px] text-electric">
                   <ListChecks className="h-3 w-3" />
-                  {counts[n.title] ?? "—"} questions · {n.chapters.length} chapters
+                  {counts[n.title] ?? "—"} questions · {n.chapters.length} {n.guideUnit === "section" ? "study sections" : "chapters"}
                 </p>
               </div>
             </button>

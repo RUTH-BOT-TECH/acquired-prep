@@ -35,6 +35,36 @@ function newTicketId() {
  */
 const RULES = [
   {
+    category: 'account',
+    pattern: /\b(register|registration|sign ?up|create an account|verification code|otp|verify my number)\b/i,
+    reply:
+      'To create an account, use your active Nigerian phone number and finish the verification step. ' +
+      'If the code does not arrive, check the number and network, wait a minute, then request a fresh code. ' +
+      'Never share your password or one-time code with anyone.',
+  },
+  {
+    category: 'account',
+    pattern: /\b(forgot|forget|reset|change)\b.{0,35}\b(password|pin|passcode)\b|\b(password|pin)\b.{0,35}\b(forgot|forget|reset|change)\b/i,
+    reply:
+      'Use the password reset option on the sign-in screen and enter the phone number linked to your account. ' +
+      'If you no longer have that number or the reset step fails, tell us the phone number on the account so a human can help verify it.',
+  },
+  {
+    category: 'technical',
+    escalate: true,
+    pattern: /(connection fail|failed to connect|can't connect|cannot connect|no connection|network (error|fail|problem)|no internet|wifi|wi-fi|server (is )?down|app won't connect|not connecting)/i,
+    reply:
+      'I am sorry — a connection failure can stop your message from reaching us. Check your internet, then reopen the page. ' +
+      'I have also sent this report to the support team so they can investigate; keep the reference shown below.',
+  },
+  {
+    category: 'support',
+    escalate: true,
+    pattern: /(talk to|speak to|contact|need|want) (a )?(human|person|staff|support team|real person)|\breal person\b/i,
+    reply:
+      'I have passed your request to the Acquired Prep support team. Keep the reference shown below so we can follow up.',
+  },
+  {
     category: 'payment',
     pattern:
       /(pay|paid|payment|transfer|charged|debited|stuck|money|subscri|premium not|not showing|not reflect|not active|not upgrade|billing)/i,
@@ -45,17 +75,17 @@ const RULES = [
   },
   {
     category: 'account',
-    pattern: /(log ?in|log ?in|password|sign ?in|cannot enter|can'?t enter|locked|banned|blocked|account)/i,
+    pattern: /\b(log ?in|sign ?in|sign-in|can't access|cannot access|cannot enter|can'?t enter|locked out|banned|blocked|account)\b/i,
     reply:
       'If you cannot log in, use the phone number you signed up with. ' +
       'If your account is locked or banned, drop the phone number here and we will review it.',
   },
   {
     category: 'technical',
-    pattern: /(cbt|exam|mock|question|not loading|not open|crash|hang|freeze|slow|error|bug|blank|glitch)/i,
+    pattern: /(cbt|exam|mock|question|not loading|not open|connection|connectivity|internet|network|wifi|wi-fi|offline|server error|crash|hang|freeze|slow|error|bug|blank|glitch|keeps spinning)/i,
     reply:
-      'Sorry about that. Close the page fully and open it again (or clear your browser cache). ' +
-      'If it continues, tell us the subject and the question number and we will fix it.',
+      'Sorry the page is failing. First check that other websites load, then switch between Wi-Fi and mobile data and reopen Acquired Prep. ' +
+      'If it still fails, tell us which page you were on, your phone/browser, and what you tapped; I will send that to a person with a reference number.',
   },
   {
     category: 'agent',
@@ -100,7 +130,7 @@ function botAnswer(message) {
   const text = String(message || '').trim();
   for (const rule of RULES) {
     if (rule.pattern.test(text)) {
-      return { category: rule.category, reply: rule.reply, answered: true };
+      return { category: rule.category, reply: rule.reply, answered: !rule.escalate };
     }
   }
   return { category: 'other', reply: null, answered: false };

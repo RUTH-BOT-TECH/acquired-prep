@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Headphones, LifeBuoy, RefreshCw, Send, ShieldCheck } from "lucide-react";
 import { useAuth } from "@/lib/auth";
+import { ORG } from "@/data/site";
 import { Button, Card } from "@/lib/ui";
 import { cn } from "@/utils/cn";
 
@@ -61,6 +62,7 @@ export function Help() {
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [failedMessage, setFailedMessage] = useState<string | null>(null);
   const endRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -80,17 +82,26 @@ export function Help() {
       return;
     }
     setError(null);
+    setFailedMessage(null);
     setBusy(true);
     setText("");
     setThread((t) => [...t, { from: "me", text: clean, at: new Date().toISOString() }]);
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 15000);
     try {
       const res = await fetch("/support/message", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ phone: phone.trim(), name: name.trim() || undefined, message: clean }),
+        signal: controller.signal,
       });
       const data = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(data.error || "something went wrong — try again");
+      if (!res.ok) {
+        setText(clean);
+        setError(data.error || "Customer Care could not process that message.");
+        setThread((t) => t.slice(0, -1));
+        return;
+      }
       setThread((t) => [
         ...t,
         {
@@ -101,16 +112,24 @@ export function Help() {
         },
       ]);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "something went wrong — try again");
+      const timedOut = err instanceof DOMException && err.name === "AbortError";
+      setFailedMessage(clean);
+      setText(clean);
+      setError(
+        timedOut
+          ? "Support is taking too long to respond. Your message was not confirmed as received."
+          : "Could not connect to Customer Care. Your message was not confirmed as received."
+      );
       setThread((t) => [
         ...t,
         {
           from: "bot",
-          text: "Sorry, your message did not go through. Check your connection and send it again.",
+          text: "I could not confirm that Support received your message. It is back in the message box below; retry when your connection is steady or email us directly.",
           at: new Date().toISOString(),
         },
       ]);
     } finally {
+      window.clearTimeout(timeout);
       setBusy(false);
     }
   };
@@ -221,7 +240,11 @@ export function Help() {
               rows={2}
               placeholder="Write your complaint or question…"
               value={text}
-              onChange={(e) => setText(e.target.value)}
+              onChange={(e) => {
+                setText(e.target.value);
+                if (failedMessage) setFailedMessage(null);
+                if (error) setError(null);
+              }}
               onKeyDown={(e) => {
                 if (e.key === "Enter" && !e.shiftKey) {
                   e.preventDefault();
@@ -236,7 +259,21 @@ export function Help() {
             </Button>
           </div>
 
-          {error ? <p className="mt-2 text-[12px] font-medium text-red-500">{error}</p> : null}
+          {error ? (
+            <div role="alert" className="mt-3 rounded-[8px] border border-red-500/20 bg-red-500/5 p-3 text-[12px] text-red-600">
+              <p className="font-medium">{error}</p>
+              <div className="mt-2 flex flex-wrap items-center gap-3">
+                <a className="font-semibold underline" href={`mailto:${ORG.email}?subject=${encodeURIComponent("Acquired Prep Customer Care")}`}>
+                  Email {ORG.email}
+                </a>
+                {failedMessage ? (
+                  <button type="button" disabled={busy} onClick={() => void send(failedMessage)} className="font-semibold underline disabled:opacity-50">
+                    Retry sending
+                  </button>
+                ) : null}
+              </div>
+            </div>
+          ) : null}
 
           <p className="mt-2.5 flex items-center gap-1.5 text-[11.5px] text-muted">
             <ShieldCheck className="h-3.5 w-3.5" />

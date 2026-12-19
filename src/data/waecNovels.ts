@@ -1,0 +1,172 @@
+import type { Novel } from "./novels";
+
+/**
+ * Current Literature prose set texts used by WAEC/NECO (2026–2030), with
+ * JAMB overlap recorded per the current Literature in English syllabus.
+ * These are original revision notes only, not the books themselves.
+ * Cover thumbnails are publisher jacket images for identification; all rights
+ * remain with the respective authors/publishers. Sources: Amazon (So the Path
+ * Does Not Die; Path of Lucas), Open Library (Redemption Road), and the
+ * Encyclopedia of Alabama (To Kill a Mockingbird first-edition cover).
+ */
+export const WAEC_NOVELS: Novel[] = [
+  {
+    title: "So the Path Does Not Die",
+    subtitle: "Identity, belonging, tradition and return",
+    author: "Pede Hollist",
+    year: "2026–2030",
+    exams: ["JAMB", "WAEC", "NECO"],
+    subject: "Literature in English",
+    guideUnit: "section",
+    cover: { from: "#b9cbb0", to: "#54745c", ink: "#10291b" },
+    coverImage: "/img/novel-covers/so-the-path-does-not-die.jpg",
+    blurb:
+      "Finaba Marah—later called Fina—grows up between inherited customs and the choices she must make for herself. From Talaba and Freetown to the United States and back to Sierra Leone, her search for home is shaped by family loss, migration, violence, love and the meaning of community.",
+    setting: "Talaba and Freetown in Sierra Leone, the United States, and Sierra Leone again after civil war.",
+    narrator: "A third-person narrative following Finaba/Fina across childhood and adulthood",
+    characters: [
+      { name: "Finaba (Fina) Marah", role: "The protagonist, whose search for identity and belonging links the novel's places and generations." },
+      { name: "Baramusu", role: "Fina's grandmother, a defender of the village initiation tradition and its inherited path." },
+      { name: "Nabou", role: "Fina's mother, who opposes the dangerous initiation after the family's earlier loss." },
+      { name: "Amadu", role: "Fina's father, who interrupts the initiation and moves the family away from Talaba." },
+      { name: "Isa", role: "Fina's younger sister, whose needs test Fina's loyalty and boundaries." },
+      { name: "Cammy", role: "A doctor and Fina's partner, whose relationship with her is tested by history and competing ideas of home." },
+      { name: "Jemal", role: "Fina's abusive husband, whose treatment of her leads her to leave the marriage." },
+      { name: "Mama Yegbe and Mawaf", role: "A blind older woman and a war-affected young woman whom Fina meets after returning home." },
+    ],
+    themes: [
+      { name: "Identity and belonging", note: "Fina's idea of home shifts as she moves between village, city, diaspora and return." },
+      { name: "Tradition and change", note: "The initiation conflict asks who has the right to preserve, question or change a cultural practice." },
+      { name: "Migration and return", note: "Leaving offers opportunity but does not end Fina's responsibilities or longing for home." },
+      { name: "Gender and bodily autonomy", note: "The novel examines the effects of gendered customs, abuse and the struggle to make choices." },
+      { name: "Family and community", note: "Fina's loyalty to relatives is both a source of strength and a difficult burden." },
+    ],
+    chapters: [
+      { n: 1, title: "Talaba: the disputed path", pages: "Opening movement", gist: "Fina's family is divided over the initiation custom and what it means to belong.", beats: ["Baramusu urges the initiation; Nabou and Amadu fear what happened to their first daughter.", "Amadu intervenes before Fina's initiation is completed.", "The family leaves Talaba, and the conflict follows Fina into later life."], details: ["Finaba / Fina", "Talaba", "Baramusu", "Nabou and Amadu", "Initiation and belonging"], soWhat: "The opening conflict establishes the novel's central tension: inherited identity versus personal choice." },
+      { n: 2, title: "Freetown: loss and vulnerability", pages: "Early life", gist: "After the move, family loss and dependence reshape Fina's childhood and education.", beats: ["Amadu's death changes the family's security.", "Fina grows up within the Heddle household and later attends Crowther College.", "Her experiences at college expose the vulnerability created by unequal power."], details: ["Freetown", "Pa Heddle's household", "Crowther College", "Education", "Power and exploitation"], soWhat: "Fina's early losses show how private life is shaped by economic and social structures." },
+      { n: 3, title: "America: work, relationships and responsibility", pages: "Adult life abroad", gist: "Fina builds a life abroad while continuing to support family and confront painful relationships.", beats: ["Fina migrates to the United States and works toward independence.", "Her marriage to Jemal becomes abusive and ends in divorce.", "Her relationship with Cammy brings hope but also difficult questions about culture, trust and where to live."], details: ["Migration", "Jemal", "Cammy", "Isa and family", "The meaning of 'cutting the rope'"], soWhat: "The American chapters make belonging a choice negotiated across distance, not merely a birthplace." },
+      { n: 4, title: "Return: rebuilding a chosen family", pages: "Return and resolution", gist: "Fina returns to Sierra Leone, where war has changed the country and her understanding of family.", beats: ["Fina returns and searches for Baramusu in a country altered by civil war.", "She meets Mama Yegbe and Mawaf and offers care rather than treating kinship as blood alone.", "Her work with vulnerable women and children turns personal history into community service."], details: ["Civil-war displacement", "Mama Yegbe", "Mawaf", "Chosen family", "Homecoming"], soWhat: "The ending reframes the 'path' as something sustained through care, memory and community." },
+    ],
+    expectedInExam: 0,
+  },
+  {
+    title: "Redemption Road",
+    subtitle: "Trauma, justice and peace after civil war",
+    author: "Elma Shaw",
+    year: "2026–2030",
+    exams: ["JAMB", "WAEC", "NECO"],
+    subject: "Literature in English",
+    guideUnit: "section",
+    cover: { from: "#e7bfae", to: "#9b4f48", ink: "#321310" },
+    coverImage: "/img/novel-covers/redemption-road.jpg",
+    blurb:
+      "Bendu Lewis works with survivors of Liberia's civil war through Peace in Practice, while keeping her own wartime trauma hidden. When she recognises former rebel commander Cobra living under the name Moses Varney, she must decide how to seek accountability, confront her memories and find the daughter she left behind during the conflict.",
+    setting: "Post-war Liberia, especially Monrovia and the remembered wartime setting of Duluma camp.",
+    narrator: "Third-person narration centred on Bendu, with shifts into memories of the war",
+    characters: [
+      { name: "Bendu Lewis", role: "The protagonist; a counsellor and peace worker who seeks justice and healing." },
+      { name: "Moses Varney / Commander Cobra", role: "A former rebel commander from Bendu's past who reappears in post-war Monrovia." },
+      { name: "Calvin Daniels", role: "A journalist and Bendu's old friend, whose ideas about justice are not always the same as hers." },
+      { name: "Agnes Jallah", role: "Bendu's colleague at Peace in Practice and a source of practical and emotional support." },
+      { name: "Siatta Lewis", role: "Bendu's sister, whose support is complicated by differences in how they understand the past." },
+      { name: "Samson", role: "The rebel fighter to whom Bendu is forced into a wartime relationship." },
+      { name: "Baby Girl", role: "The daughter Bendu was separated from during the war and later tries to locate." },
+      { name: "Terrance Clarke", role: "Siatta's husband, connected to political power in the post-war setting." },
+    ],
+    themes: [
+      { name: "Trauma and memory", note: "Bendu's work with others contrasts with her difficulty disclosing her own wartime experiences." },
+      { name: "Justice and revenge", note: "The novel tests legal accountability against private retaliation and the limits of both." },
+      { name: "Peace and reconciliation", note: "Healing is presented as a difficult process involving survivors, communities and institutions." },
+      { name: "Women and war", note: "The narrative centres women's survival and the harm hidden behind public accounts of conflict." },
+      { name: "Corruption and power", note: "Post-war institutions can obstruct justice when influence and money shape outcomes." },
+    ],
+    chapters: [
+      { n: 1, title: "The past returns", pages: "Part One: Time Heals Nothing", gist: "A memorial and a chance encounter reopen Bendu's memories of the war.", beats: ["Bendu's family remembers Granny May, whose death is bound to Bendu's wartime trauma.", "Bendu encounters the former commander she knew as Cobra, now using another identity.", "The encounter pushes her to stop hiding what happened at Duluma."], details: ["Bendu Lewis", "Granny May", "Duluma", "Cobra / Moses Varney", "Peace in Practice"], soWhat: "The opening connects private grief to Liberia's unfinished public reckoning with war." },
+      { n: 2, title: "Speaking and seeking justice", pages: "Part Two: Truth Lights the Way", gist: "Bendu tells more of her story and pursues accountability despite risks and resistance.", beats: ["Bendu confides in people close to her about her captivity and separation from her child.", "She seeks legal help and considers the limits of a compromised justice system.", "The pursuit of Varney brings threats, fear and difficult choices about what justice should mean."], details: ["Calvin Daniels", "Agnes Jallah", "Siatta", "Samson", "Due process and accountability"], soWhat: "Truth-telling becomes both a personal act of recovery and a challenge to public silence." },
+      { n: 3, title: "Searching for the missing", pages: "Later movement", gist: "Bendu's search for her daughter becomes inseparable from rebuilding a life after war.", beats: ["Bendu seeks help to trace the child she had to leave behind.", "The search relies on records, aid networks and other people affected by displacement.", "The possibility of reunion gives her a purpose beyond prosecuting Varney."], details: ["Baby Girl", "Family separation", "Red Cross tracing", "Displacement", "Hope"], soWhat: "The search gives the novel a practical image of recovery: reconnecting lives broken by conflict." },
+      { n: 4, title: "Peace as unfinished work", pages: "Part Three: Peace is a Reward", gist: "The resolution asks what can be repaired when the past cannot simply be undone.", beats: ["Bendu continues to weigh justice, safety and healing.", "Her relationships reveal that people can carry different memories of the same conflict.", "The ending frames peace as an ongoing responsibility rather than a simple victory."], details: ["Peacebuilding", "Community memory", "Accountability", "Healing", "The title's road metaphor"], soWhat: "The road to redemption is not a shortcut around truth; it is a process shaped by choices and consequences." },
+    ],
+    expectedInExam: 0,
+  },
+  {
+    title: "To Kill a Mockingbird",
+    subtitle: "Childhood, conscience and racial injustice",
+    author: "Harper Lee",
+    year: "2026–2030",
+    exams: ["WAEC", "NECO"],
+    subject: "Literature in English",
+    guideUnit: "section",
+    cover: { from: "#d7c9aa", to: "#82734f", ink: "#282113" },
+    coverImage: "/img/novel-covers/to-kill-a-mockingbird.jpg",
+    blurb:
+      "In Depression-era Maycomb, Alabama, Scout Finch narrates the summers and crises that change her family. Her father, Atticus, defends Tom Robinson, a Black man falsely accused by Mayella Ewell. At the same time, Scout and Jem's childhood fear of their reclusive neighbour Boo Radley gradually gives way to understanding.",
+    setting: "Maycomb, Alabama, during the Great Depression; the story is narrated retrospectively by Scout Finch.",
+    narrator: "Scout Finch, looking back on her childhood",
+    characters: [
+      { name: "Scout Finch", role: "The curious child narrator whose understanding of fairness grows through experience." },
+      { name: "Jem Finch", role: "Scout's older brother, whose faith in justice is tested by Tom Robinson's trial." },
+      { name: "Atticus Finch", role: "A lawyer and father who defends Tom Robinson and models empathy and integrity." },
+      { name: "Tom Robinson", role: "A Black man falsely accused of assaulting Mayella Ewell." },
+      { name: "Boo (Arthur) Radley", role: "A reclusive neighbour whom the children fear before they learn to see him as a person." },
+      { name: "Mayella Ewell", role: "The lonely daughter of Bob Ewell and the accuser in Tom Robinson's case." },
+      { name: "Bob Ewell", role: "Mayella's abusive father, whose accusation and later revenge drive the danger in the plot." },
+      { name: "Dill Harris", role: "The children's summer friend, drawn into their games about Boo Radley." },
+      { name: "Calpurnia", role: "The Finch family's housekeeper, who helps the children understand life beyond their own community." },
+      { name: "Heck Tate", role: "Maycomb's sheriff, who makes a consequential decision after the attack on the children." },
+    ],
+    themes: [
+      { name: "Racial injustice", note: "Tom Robinson's trial exposes how prejudice can outweigh evidence in a segregated society." },
+      { name: "Empathy", note: "Atticus urges the children to consider another person's point of view before judging." },
+      { name: "Coming of age", note: "Scout and Jem move from childhood assumptions toward a more complex moral understanding." },
+      { name: "Courage", note: "The novel distinguishes moral courage from physical strength and public approval." },
+      { name: "Innocence and protection", note: "The mockingbird image links harmlessness with the duty not to destroy the vulnerable." },
+    ],
+    chapters: [
+      { n: 1, title: "The children and the Radley mystery", pages: "Part One", gist: "Scout, Jem and Dill build stories around Boo Radley while the novel establishes Maycomb's social world.", beats: ["The children become fascinated by the secluded Radley house.", "Small gifts and unexplained acts complicate their frightening stories about Boo.", "Atticus teaches the children to look beyond rumour and imagine another person's perspective."], details: ["Scout and Jem", "Dill", "Boo Radley", "The knothole", "Maycomb"], soWhat: "The children's mistaken view of Boo prepares the reader to question easy judgments about people." },
+      { n: 2, title: "The trial and the town", pages: "Part Two", gist: "Atticus's defence of Tom Robinson brings Maycomb's racial hierarchy into the open.", beats: ["Atticus agrees to defend Tom despite pressure from the town.", "Testimony and physical evidence undermine the accusation made by Mayella Ewell.", "The jury convicts Tom, revealing the limits of fairness in a prejudiced society."], details: ["Atticus Finch", "Tom Robinson", "Mayella and Bob Ewell", "The courtroom", "The jury's verdict"], soWhat: "The trial is the central test of Maycomb's claim to justice, not simply a case to be won." },
+      { n: 3, title: "Aftermath and danger", pages: "Resolution", gist: "The consequences of the trial lead to an attack and a final encounter with Boo Radley.", beats: ["Bob Ewell seeks revenge after the trial humiliates him.", "Scout and Jem are attacked on their way home from a school event.", "Boo intervenes, and Scout's understanding of him changes."], details: ["Bob Ewell's revenge", "Halloween pageant", "Jem's injury", "Boo's intervention", "Heck Tate's decision"], soWhat: "Scout finally practices the empathy Atticus taught: she imagines the ending from Boo's point of view." },
+      { n: 4, title: "Images, symbols and moral questions", pages: "Whole novel", gist: "The mockingbird image gathers the novel's questions about innocence, harm and moral responsibility.", beats: ["The children learn the rule against harming a mockingbird, a creature that causes no harm.", "Tom and Boo can both be read through the novel's concern for vulnerable people.", "Scout's growth makes empathy an action, not just an idea."], details: ["Mockingbird symbol", "Innocence", "Perspective", "Moral courage", "Community prejudice"], soWhat: "The symbol gives students a way to connect plot events to the novel's larger moral argument." },
+    ],
+    expectedInExam: 0,
+  },
+  {
+    title: "Path of Lucas: The Journey He Endured",
+    subtitle: "Family duty, sacrifice and the endurance of love",
+    author: "Susanne Bellefeuille",
+    year: "2026–2030",
+    exams: ["JAMB", "WAEC", "NECO"],
+    subject: "Literature in English",
+    guideUnit: "section",
+    cover: { from: "#b7c8d4", to: "#4d687a", ink: "#142430" },
+    coverImage: "/img/novel-covers/path-of-lucas.jpg",
+    blurb:
+      "When Lucy is left in a coma after a car accident, her father Lucas stays beside her and recounts the story of his life. His memories move from rural Ontario in the 1950s through courtship, work, marriage, parenthood and repeated losses. The story asks what a person owes to family, and what endurance costs.",
+    setting: "Alexandria and other communities in Ontario, Canada, across several decades, with a present-day hospital frame.",
+    narrator: "Lucas recounts his life to his comatose daughter Lucy; the remembered story uses a framed, retrospective narrative.",
+    characters: [
+      { name: "Lucas Clarkson", role: "The devoted father and husband who recounts his life beside Lucy's hospital bed." },
+      { name: "Lucy Ferguson", role: "Lucas's adult daughter, whose coma frames his narration." },
+      { name: "Isabelle Bourgeois", role: "Lucas's wife, whose life with him includes family joys, illness and loss." },
+      { name: "John Clarkson", role: "Lucas's father, whose farm and needs influence Lucas's life choices." },
+      { name: "Elizabeth Clarkson", role: "Lucas's mother and a central member of the family Lucas describes." },
+      { name: "Steve Lewis", role: "Lucas's close friend, whose ambitions and later loss mark the family story." },
+      { name: "Richard", role: "Lucas and Isabelle's eldest son, whose illness becomes a major family crisis." },
+      { name: "France Bourgeois", role: "Isabelle's sister, whose difficult life and death affect Isabelle deeply." },
+      { name: "Mark Ferguson", role: "Lucy’s husband, who is present during the crisis that brings Lucas to the hospital." },
+    ],
+    themes: [
+      { name: "Family duty and sacrifice", note: "Lucas repeatedly weighs his own ambitions against the needs of parents, wife and children." },
+      { name: "Love and perseverance", note: "Care is shown through repeated actions, especially Lucas's long vigil and commitment to Isabelle." },
+      { name: "Memory and storytelling", note: "Lucas uses remembered experience as a bridge to his comatose daughter." },
+      { name: "Grief and resilience", note: "The family faces multiple losses without reducing grief to a single event." },
+      { name: "Dreams and responsibility", note: "Lucas's wish to become a mechanic is tested by economic and family obligations." },
+    ],
+    chapters: [
+      { n: 1, title: "A story told at the bedside", pages: "Present-day frame", gist: "Lucy is in a coma, and Lucas begins recounting his life in the hope of reaching her.", beats: ["An accident leaves Lucy unconscious in hospital.", "Lucas stays with his daughter and begins telling her about the past.", "The narrative shifts from the present crisis to Lucas's youth."], details: ["Lucy", "Lucas", "Hospital frame", "Story within a story", "Memory"], soWhat: "The framing narrative makes storytelling an act of love and a reason to keep vigil." },
+      { n: 2, title: "Courtship, work and family beginnings", pages: "Remembered years", gist: "Lucas meets Isabelle and builds a family while holding on to a dream of skilled work.", beats: ["Lucas meets Isabelle in rural Ontario and becomes devoted to her.", "They marry and raise a family.", "Lucas's ambition to train as a mechanic competes with duties to his parents and the farm."], details: ["Alexandria, Ontario", "Isabelle Bourgeois", "The farm", "Mechanic training", "Family responsibility"], soWhat: "The early arc establishes the tension between individual ambition and obligations to family." },
+      { n: 3, title: "Loss, illness and care", pages: "Family life", gist: "Successive hardships test the family's relationships and Lucas's determination to care for them.", beats: ["The family experiences bereavement and serious illness.", "Isabelle faces a profound mental-health crisis and a period of memory loss.", "Lucas persists in supporting her and tries to restore familiar connections."], details: ["Isabelle's illness", "Richard's illness", "Family grief", "Lucas's care", "Perseverance"], soWhat: "The novel explores endurance not as invulnerability but as continuing to care while grieving." },
+      { n: 4, title: "Return to Lucy and the ending", pages: "Present-day resolution", gist: "Lucas's story returns to the hospital frame and brings the themes of memory and devotion together.", beats: ["Lucas finishes recounting his life to Lucy.", "The present-day vigil reaches its emotional resolution.", "The story reflects on the cost of Lucas's lifelong devotion to family."], details: ["The hospital bedside", "Lucas's narration", "Lucy", "Memory", "Legacy"], soWhat: "The frame gives the past a purpose: Lucas tells it because he hopes his daughter can hear him." },
+    ],
+    expectedInExam: 0,
+  },
+];

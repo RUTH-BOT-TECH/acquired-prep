@@ -1,3 +1,5 @@
+import { WAEC_NOVELS } from "./waecNovels";
+
 /**
  * Wounds to Wings — chapter study guide.
  *
@@ -43,11 +45,16 @@ export type Novel = {
   chapters: Chapter[];
   /** How many questions JAMB is expected to set on the text. */
   expectedInExam: number;
+  /** Subject containing the question set; defaults to English for legacy guides. */
+  subject?: string;
+  /** Non-chapter study units are explicitly labelled as sections. */
+  guideUnit?: "chapter" | "section";
 };
 
 export const NOVELS: Novel[] = [
   {
     title: "Wounds to Wings",
+    subject: "English",
     subtitle: "A Journey of Reclamation and Rise",
     author: "Samuel Adekoya",
     year: "2027",
@@ -265,6 +272,7 @@ export const NOVELS: Novel[] = [
   },
   {
     title: "Things Fall Apart",
+    subject: "Literature in English",
     subtitle: "The classic novel of African literature",
     author: "Chinua Achebe",
     year: "",
@@ -630,6 +638,7 @@ export const NOVELS: Novel[] = [
   },
   {
     title: "Purple Hibiscus",
+    subject: "Literature in English",
     subtitle: "A novel of family, faith and freedom",
     author: "Chimamanda Ngozi Adichie",
     year: "",
@@ -715,6 +724,7 @@ export const NOVELS: Novel[] = [
     ],
     expectedInExam: 0,
   },
+  ...WAEC_NOVELS,
 ];
 
 export function getNovel(slug: string): Novel | undefined {

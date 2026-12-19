@@ -1048,6 +1048,17 @@ test('customer care: the bot answers what it knows and logs the rest', async () 
   assert.strictEqual(answered.body.answered, true, 'payment problems are recognised');
   assert.ok(answered.body.reply);
 
+  // A connection failure gets immediate troubleshooting and is still escalated.
+  const connection = await anon('POST', '/support/message', {
+    phone: '2348096660003',
+    message: 'The customer care says connection failed and I cannot send anything',
+  });
+  assert.strictEqual(connection.status, 200);
+  assert.strictEqual(connection.body.answered, false, 'connection failures need human follow-up');
+  assert.strictEqual(connection.body.category, 'technical');
+  assert.match(connection.body.reference, /^SUP-[A-Z0-9]+$/);
+  assert.match(connection.body.reply, /connection failure/i);
+
   // Anything else → logged with a reference for the team.
   const unknown = await anon('POST', '/support/message', {
     phone: '2348096660002',
@@ -1275,6 +1286,31 @@ test('a ref link sticks to the account at signup and pays commission later', asy
     password: 'student1',
   });
   assert.strictEqual((await store.getUser('2348093330023')).agent_ref, null);
+});
+
+test('Literature set texts: WAEC/NECO and JAMB prose novels are discoverable and practisable', async () => {
+  const rows = await sessionClient()('GET', '/novels?subject=Literature%20in%20English');
+  assert.strictEqual(rows.status, 200);
+  const expected = [
+    'So the Path Does Not Die',
+    'Redemption Road',
+    'To Kill a Mockingbird',
+    'Path of Lucas: The Journey He Endured',
+  ];
+  for (const title of expected) {
+    const entry = rows.body.novels.find((n) => n.title === title);
+    assert.ok(entry, `${title} should be listed in the Literature set-text bank`);
+    assert.ok(entry.questions >= 12, `${title} needs a usable practice set`);
+  }
+  const sample = await sessionClient()(
+    'GET',
+    `/question?subject=${encodeURIComponent('Literature in English')}&novel=${encodeURIComponent('To Kill a Mockingbird')}&random=true&answer=true`
+  );
+  assert.strictEqual(sample.status, 200);
+  assert.strictEqual(sample.body.question.novel, 'To Kill a Mockingbird');
+
+  const english = await sessionClient()('GET', '/novels?subject=English');
+  assert.ok(english.body.novels.some((n) => n.title === 'Wounds to Wings'), 'JAMB’s current English text remains available');
 });
 
 /* ----------------------------- study rooms ---------------------------- */

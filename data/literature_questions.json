@@ -720,7 +720,8 @@
     "source": "myschool.ng",
     "exam_type": "JAMB UTME",
     "topic": "Prose & Novel",
-    "topic_confidence": "low"
+    "topic_confidence": "low",
+    "novel": "So the Path Does Not Die"
   },
   {
     "id": "lite-075035",
@@ -828,7 +829,8 @@
     "source": "myschool.ng",
     "exam_type": "JAMB UTME",
     "topic": "Prose & Novel",
-    "topic_confidence": "medium"
+    "topic_confidence": "medium",
+    "novel": "So the Path Does Not Die"
   },
   {
     "id": "lite-075048",
@@ -845,8 +847,9 @@
     "explanation": "Calvin and Bendu relate as equals, without romantic tension or male dominance, emphasizing emotional support and ethical alignment.",
     "source": "myschool.ng",
     "exam_type": "JAMB UTME",
-    "topic": "General",
-    "topic_confidence": "none"
+    "topic": "Prose & Novel",
+    "topic_confidence": "none",
+    "novel": "Redemption Road"
   },
   {
     "id": "lite-075050",
@@ -864,7 +867,8 @@
     "source": "myschool.ng",
     "exam_type": "JAMB UTME",
     "topic": "Prose & Novel",
-    "topic_confidence": "medium"
+    "topic_confidence": "medium",
+    "novel": "So the Path Does Not Die"
   },
   {
     "id": "lite-075054",
@@ -882,7 +886,8 @@
     "source": "myschool.ng",
     "exam_type": "JAMB UTME",
     "topic": "Prose & Novel",
-    "topic_confidence": "high"
+    "topic_confidence": "high",
+    "novel": "Path of Lucas: The Journey He Endured"
   },
   {
     "id": "lite-075055",
@@ -900,7 +905,8 @@
     "source": "myschool.ng",
     "exam_type": "JAMB UTME",
     "topic": "Prose & Novel",
-    "topic_confidence": "low"
+    "topic_confidence": "low",
+    "novel": "Redemption Road"
   },
   {
     "id": "lite-075056",
@@ -1007,8 +1013,9 @@
     "explanation": "Cobra's surface transformation conceals his refusal to take responsibility, complicating ideas of repentance.",
     "source": "myschool.ng",
     "exam_type": "JAMB UTME",
-    "topic": "General",
-    "topic_confidence": "none"
+    "topic": "Prose & Novel",
+    "topic_confidence": "none",
+    "novel": "Redemption Road"
   },
   {
     "id": "lite-075065",
@@ -1026,7 +1033,8 @@
     "source": "myschool.ng",
     "exam_type": "JAMB UTME",
     "topic": "Prose & Novel",
-    "topic_confidence": "low"
+    "topic_confidence": "low",
+    "novel": "So the Path Does Not Die"
   },
   {
     "id": "lite-075067",
@@ -1061,8 +1069,9 @@
     "explanation": "Lucy's unconscious state mirrors the emotional and generational distance that Lucas seeks to bridge through memory.",
     "source": "myschool.ng",
     "exam_type": "JAMB UTME",
-    "topic": "Poetry",
-    "topic_confidence": "low"
+    "topic": "Prose & Novel",
+    "topic_confidence": "low",
+    "novel": "Path of Lucas: The Journey He Endured"
   },
   {
     "id": "lite-075069",
@@ -1097,8 +1106,9 @@
     "explanation": "Benji's unjust execution and forgotten legacy show how silence can erase personal and political history.",
     "source": "myschool.ng",
     "exam_type": "JAMB UTME",
-    "topic": "General",
-    "topic_confidence": "none"
+    "topic": "Prose & Novel",
+    "topic_confidence": "none",
+    "novel": "Redemption Road"
   },
   {
     "id": "lite-075075",
@@ -1133,8 +1143,9 @@
     "explanation": "Lucas remains emotionally committed to Isabelle even after her death, showing rare devotion.",
     "source": "myschool.ng",
     "exam_type": "JAMB UTME",
-    "topic": "General",
-    "topic_confidence": "none"
+    "topic": "Prose & Novel",
+    "topic_confidence": "none",
+    "novel": "Path of Lucas: The Journey He Endured"
   },
   {
     "id": "lite-075077",
@@ -1241,8 +1252,9 @@
     "explanation": "Lucas’s farming serves as a symbol of faithful, repetitive love for his family.",
     "source": "myschool.ng",
     "exam_type": "JAMB UTME",
-    "topic": "General",
-    "topic_confidence": "none"
+    "topic": "Prose & Novel",
+    "topic_confidence": "none",
+    "novel": "Path of Lucas: The Journey He Endured"
   },
   {
     "id": "lite-075091",
@@ -1386,7 +1398,8 @@
     "source": "myschool.ng",
     "exam_type": "JAMB UTME",
     "topic": "Prose & Novel",
-    "topic_confidence": "medium"
+    "topic_confidence": "medium",
+    "novel": "Redemption Road"
   },
   {
     "id": "lite-075246",
@@ -1421,8 +1434,9 @@
     "explanation": "Though Fina faces racism, economic pressure, and identity crises, language is not one of her obstacles.",
     "source": "myschool.ng",
     "exam_type": "JAMB UTME",
-    "topic": "General",
-    "topic_confidence": "none"
+    "topic": "Prose & Novel",
+    "topic_confidence": "none",
+    "novel": "So the Path Does Not Die"
   },
   {
     "id": "lite-075267",
@@ -1439,8 +1453,9 @@
     "explanation": "Her recovery is a metaphor for healing between generations and the triumph of love over silence.",
     "source": "myschool.ng",
     "exam_type": "JAMB UTME",
-    "topic": "Poetry",
-    "topic_confidence": "low"
+    "topic": "Prose & Novel",
+    "topic_confidence": "low",
+    "novel": "Path of Lucas: The Journey He Endured"
   },
   {
     "id": "lite-075274",
@@ -1458,7 +1473,8 @@
     "source": "myschool.ng",
     "exam_type": "JAMB UTME",
     "topic": "Prose & Novel",
-    "topic_confidence": "low"
+    "topic_confidence": "low",
+    "novel": "Redemption Road"
   },
   {
     "id": "lite-075278",
@@ -1494,7 +1510,8 @@
     "source": "myschool.ng",
     "exam_type": "JAMB UTME",
     "topic": "Prose & Novel",
-    "topic_confidence": "medium"
+    "topic_confidence": "medium",
+    "novel": "Path of Lucas: The Journey He Endured"
   },
   {
     "id": "lite-075285",
@@ -1529,8 +1546,9 @@
     "explanation": "The act encapsulates her trauma and the psychological fragmentation caused by captivity.",
     "source": "myschool.ng",
     "exam_type": "JAMB UTME",
-    "topic": "Drama",
-    "topic_confidence": "medium"
+    "topic": "Prose & Novel",
+    "topic_confidence": "medium",
+    "novel": "Redemption Road"
   },
   {
     "id": "lite-075297",
@@ -1584,7 +1602,8 @@
     "source": "myschool.ng",
     "exam_type": "JAMB UTME",
     "topic": "Prose & Novel",
-    "topic_confidence": "low"
+    "topic_confidence": "low",
+    "novel": "So the Path Does Not Die"
   },
   {
     "id": "lite-075308",
@@ -1637,8 +1656,9 @@
     "explanation": "Lucas leads by example, choosing sacrifice and empathy over dominance.",
     "source": "myschool.ng",
     "exam_type": "JAMB UTME",
-    "topic": "General",
-    "topic_confidence": "none"
+    "topic": "Prose & Novel",
+    "topic_confidence": "none",
+    "novel": "Path of Lucas: The Journey He Endured"
   },
   {
     "id": "lite-075316",
@@ -1817,8 +1837,9 @@
     "explanation": "Entering the Fafei, a sacred space forbidden to men, is seen as a grave cultural offense by the villagers.",
     "source": "myschool.ng",
     "exam_type": "JAMB UTME",
-    "topic": "General",
-    "topic_confidence": "none"
+    "topic": "Prose & Novel",
+    "topic_confidence": "none",
+    "novel": "So the Path Does Not Die"
   },
   {
     "id": "lite-075338",
@@ -1871,8 +1892,9 @@
     "explanation": "The rigid rules of Musudugu push many women away; the price of such isolation becomes unbearable, showcasing the mental toll of extreme idealism.",
     "source": "myschool.ng",
     "exam_type": "JAMB UTME",
-    "topic": "General",
-    "topic_confidence": "none"
+    "topic": "Prose & Novel",
+    "topic_confidence": "none",
+    "novel": "So the Path Does Not Die"
   },
   {
     "id": "lite-075344",
@@ -1890,7 +1912,8 @@
     "source": "myschool.ng",
     "exam_type": "JAMB UTME",
     "topic": "Prose & Novel",
-    "topic_confidence": "medium"
+    "topic_confidence": "medium",
+    "novel": "Redemption Road"
   },
   {
     "id": "lite-075345",
@@ -3601,5 +3624,923 @@
     "exam_type": "JAMB UTME",
     "topic": "General",
     "topic_confidence": "none"
+  },
+  {
+    "id": "lit-novel-stpd-001",
+    "subject": "Literature in English",
+    "year": null,
+    "question": "This is an original practice question on So the Path Does Not Die.\nWhat is Finaba's name shortened to by the Heddle family?",
+    "options": {
+      "A": "Nabou",
+      "B": "Fina",
+      "C": "Isa",
+      "D": "Mawaf"
+    },
+    "answer": "B",
+    "explanation": "The Heddle family shortens Finaba's name to Fina.",
+    "source": "ACQUIRED PREP — original practice",
+    "exam_type": "Original practice",
+    "topic": "Prose & Novel",
+    "novel": "So the Path Does Not Die"
+  },
+  {
+    "id": "lit-novel-stpd-002",
+    "subject": "Literature in English",
+    "year": null,
+    "question": "This is an original practice question on So the Path Does Not Die.\nWhere does the novel's opening cultural conflict take place?",
+    "options": {
+      "A": "Maycomb",
+      "B": "Alexandria",
+      "C": "Talaba",
+      "D": "Monrovia"
+    },
+    "answer": "C",
+    "explanation": "The opening conflict over Fina's initiation takes place in Talaba, Sierra Leone.",
+    "source": "ACQUIRED PREP — original practice",
+    "exam_type": "Original practice",
+    "topic": "Prose & Novel",
+    "novel": "So the Path Does Not Die"
+  },
+  {
+    "id": "lit-novel-stpd-003",
+    "subject": "Literature in English",
+    "year": null,
+    "question": "This is an original practice question on So the Path Does Not Die.\nWhy does Amadu interrupt Fina's initiation?",
+    "options": {
+      "A": "He wants Fina to move to America",
+      "B": "He has promised Baramusu to delay it",
+      "C": "He wants her to leave school",
+      "D": "He opposes the dangerous practice and wants to protect his daughter"
+    },
+    "answer": "D",
+    "explanation": "Amadu intervenes because he and Nabou fear the harm associated with the rite, especially after the family's earlier loss.",
+    "source": "ACQUIRED PREP — original practice",
+    "exam_type": "Original practice",
+    "topic": "Prose & Novel",
+    "novel": "So the Path Does Not Die"
+  },
+  {
+    "id": "lit-novel-stpd-004",
+    "subject": "Literature in English",
+    "year": null,
+    "question": "This is an original practice question on So the Path Does Not Die.\nWho strongly supports the traditional initiation that divides Fina's family?",
+    "options": {
+      "A": "Baramusu",
+      "B": "Cammy",
+      "C": "Isa",
+      "D": "Mawaf"
+    },
+    "answer": "A",
+    "explanation": "Baramusu, Fina's grandmother, defends the tradition and its connection to belonging.",
+    "source": "ACQUIRED PREP — original practice",
+    "exam_type": "Original practice",
+    "topic": "Prose & Novel",
+    "novel": "So the Path Does Not Die"
+  },
+  {
+    "id": "lit-novel-stpd-005",
+    "subject": "Literature in English",
+    "year": null,
+    "question": "This is an original practice question on So the Path Does Not Die.\nWhich country does Fina migrate to as an adult?",
+    "options": {
+      "A": "Canada",
+      "B": "The United States",
+      "C": "Ghana",
+      "D": "Liberia"
+    },
+    "answer": "B",
+    "explanation": "Fina moves to the United States, where she works and supports relatives back home.",
+    "source": "ACQUIRED PREP — original practice",
+    "exam_type": "Original practice",
+    "topic": "Prose & Novel",
+    "novel": "So the Path Does Not Die"
+  },
+  {
+    "id": "lit-novel-stpd-006",
+    "subject": "Literature in English",
+    "year": null,
+    "question": "This is an original practice question on So the Path Does Not Die.\nWhat is one central reason Fina returns to Sierra Leone?",
+    "options": {
+      "A": "To take over Cammy's medical practice",
+      "B": "To continue college at Crowther College",
+      "C": "To reconnect with her roots and help people affected by the war",
+      "D": "To find employment in a government office"
+    },
+    "answer": "C",
+    "explanation": "Her return is tied to her search for belonging and to her work with vulnerable people after the civil war.",
+    "source": "ACQUIRED PREP — original practice",
+    "exam_type": "Original practice",
+    "topic": "Prose & Novel",
+    "novel": "So the Path Does Not Die"
+  },
+  {
+    "id": "lit-novel-stpd-007",
+    "subject": "Literature in English",
+    "year": null,
+    "question": "This is an original practice question on So the Path Does Not Die.\nWhat happens to Fina's relationship with Jemal?",
+    "options": {
+      "A": "They move together to Talaba",
+      "B": "He becomes her college lecturer",
+      "C": "They adopt Cammy's son",
+      "D": "She leaves an abusive marriage"
+    },
+    "answer": "D",
+    "explanation": "Fina ends the marriage after experiencing abuse and control.",
+    "source": "ACQUIRED PREP — original practice",
+    "exam_type": "Original practice",
+    "topic": "Prose & Novel",
+    "novel": "So the Path Does Not Die"
+  },
+  {
+    "id": "lit-novel-stpd-008",
+    "subject": "Literature in English",
+    "year": null,
+    "question": "This is an original practice question on So the Path Does Not Die.\nWhich character is associated with Fina's later romantic relationship and debates about culture and home?",
+    "options": {
+      "A": "Cammy",
+      "B": "Pa Heddle",
+      "C": "Amadu",
+      "D": "Alhaji Umaru"
+    },
+    "answer": "A",
+    "explanation": "Cammy is Fina's partner; their relationship is tested by differing histories and choices about home.",
+    "source": "ACQUIRED PREP — original practice",
+    "exam_type": "Original practice",
+    "topic": "Prose & Novel",
+    "novel": "So the Path Does Not Die"
+  },
+  {
+    "id": "lit-novel-stpd-009",
+    "subject": "Literature in English",
+    "year": null,
+    "question": "This is an original practice question on So the Path Does Not Die.\nWho is Mawaf in the later part of the novel?",
+    "options": {
+      "A": "Fina's grandmother",
+      "B": "A war-affected young woman Fina comes to care for",
+      "C": "Fina's college tutor",
+      "D": "Cammy's sister"
+    },
+    "answer": "B",
+    "explanation": "Mawaf is a young woman affected by the war whom Fina meets after returning to Sierra Leone.",
+    "source": "ACQUIRED PREP — original practice",
+    "exam_type": "Original practice",
+    "topic": "Prose & Novel",
+    "novel": "So the Path Does Not Die"
+  },
+  {
+    "id": "lit-novel-stpd-010",
+    "subject": "Literature in English",
+    "year": null,
+    "question": "This is an original practice question on So the Path Does Not Die.\nThe repeated idea of not 'cutting the rope' most strongly suggests",
+    "options": {
+      "A": "refusing to travel by road",
+      "B": "ending all contact with the past",
+      "C": "maintaining bonds and responsibilities to family",
+      "D": "rejecting education"
+    },
+    "answer": "C",
+    "explanation": "The rope image represents Fina's determination to remain connected to family, even when the burden is difficult.",
+    "source": "ACQUIRED PREP — original practice",
+    "exam_type": "Original practice",
+    "topic": "Prose & Novel",
+    "novel": "So the Path Does Not Die"
+  },
+  {
+    "id": "lit-novel-stpd-011",
+    "subject": "Literature in English",
+    "year": null,
+    "question": "This is an original practice question on So the Path Does Not Die.\nWhich theme is most directly explored through the disagreement over Fina's initiation?",
+    "options": {
+      "A": "Industrialisation and trade",
+      "B": "Scientific progress",
+      "C": "Urban transport",
+      "D": "Tradition and personal choice"
+    },
+    "answer": "D",
+    "explanation": "The conflict asks how inherited custom and individual autonomy can coexist.",
+    "source": "ACQUIRED PREP — original practice",
+    "exam_type": "Original practice",
+    "topic": "Prose & Novel",
+    "novel": "So the Path Does Not Die"
+  },
+  {
+    "id": "lit-novel-stpd-012",
+    "subject": "Literature in English",
+    "year": null,
+    "question": "This is an original practice question on So the Path Does Not Die.\nFina's movement between Sierra Leone and the United States mainly develops the theme of",
+    "options": {
+      "A": "migration, home and belonging",
+      "B": "military rivalry",
+      "C": "courtroom procedure",
+      "D": "school competition"
+    },
+    "answer": "A",
+    "explanation": "The changes of setting foreground how migration affects identity, family ties and the meaning of home.",
+    "source": "ACQUIRED PREP — original practice",
+    "exam_type": "Original practice",
+    "topic": "Prose & Novel",
+    "novel": "So the Path Does Not Die"
+  },
+  {
+    "id": "lit-novel-rr-001",
+    "subject": "Literature in English",
+    "year": null,
+    "question": "This is an original practice question on Redemption Road.\nWhat organisation does Bendu help lead?",
+    "options": {
+      "A": "De-Classic Group",
+      "B": "Peace in Practice",
+      "C": "Crowther College",
+      "D": "Pathfinder Orphanage"
+    },
+    "answer": "B",
+    "explanation": "Bendu works with Agnes at Peace in Practice, supporting people affected by the war.",
+    "source": "ACQUIRED PREP — original practice",
+    "exam_type": "Original practice",
+    "topic": "Prose & Novel",
+    "novel": "Redemption Road"
+  },
+  {
+    "id": "lit-novel-rr-002",
+    "subject": "Literature in English",
+    "year": null,
+    "question": "This is an original practice question on Redemption Road.\nBy what name did Bendu know the former rebel commander?",
+    "options": {
+      "A": "Mr Brown",
+      "B": "Uncle Deji",
+      "C": "Commander Cobra",
+      "D": "Baramusu"
+    },
+    "answer": "C",
+    "explanation": "Bendu's wartime abuser was known as Commander Cobra; in the present he uses the name Moses Varney.",
+    "source": "ACQUIRED PREP — original practice",
+    "exam_type": "Original practice",
+    "topic": "Prose & Novel",
+    "novel": "Redemption Road"
+  },
+  {
+    "id": "lit-novel-rr-003",
+    "subject": "Literature in English",
+    "year": null,
+    "question": "This is an original practice question on Redemption Road.\nWhat is Bendu's main response when she recognises Varney in Monrovia?",
+    "options": {
+      "A": "She immediately leaves Liberia",
+      "B": "She joins his political movement",
+      "C": "She asks him to lead Peace in Practice",
+      "D": "She pursues accountability for what happened during the war"
+    },
+    "answer": "D",
+    "explanation": "Bendu decides not to remain silent and seeks legal accountability, despite the danger.",
+    "source": "ACQUIRED PREP — original practice",
+    "exam_type": "Original practice",
+    "topic": "Prose & Novel",
+    "novel": "Redemption Road"
+  },
+  {
+    "id": "lit-novel-rr-004",
+    "subject": "Literature in English",
+    "year": null,
+    "question": "This is an original practice question on Redemption Road.\nWho is Calvin Daniels?",
+    "options": {
+      "A": "A journalist and Bendu's old friend",
+      "B": "Bendu's younger brother",
+      "C": "A judge handling Varney's case",
+      "D": "The director of the Red Cross"
+    },
+    "answer": "A",
+    "explanation": "Calvin is a journalist and an old friend who supports Bendu, though his views on justice differ from hers.",
+    "source": "ACQUIRED PREP — original practice",
+    "exam_type": "Original practice",
+    "topic": "Prose & Novel",
+    "novel": "Redemption Road"
+  },
+  {
+    "id": "lit-novel-rr-005",
+    "subject": "Literature in English",
+    "year": null,
+    "question": "This is an original practice question on Redemption Road.\nWhich camp is associated with Bendu's wartime captivity?",
+    "options": {
+      "A": "Talaba",
+      "B": "Duluma",
+      "C": "Maycomb",
+      "D": "Uxbridge"
+    },
+    "answer": "B",
+    "explanation": "Bendu's memories of captivity centre on Duluma camp.",
+    "source": "ACQUIRED PREP — original practice",
+    "exam_type": "Original practice",
+    "topic": "Prose & Novel",
+    "novel": "Redemption Road"
+  },
+  {
+    "id": "lit-novel-rr-006",
+    "subject": "Literature in English",
+    "year": null,
+    "question": "This is an original practice question on Redemption Road.\nWhat does Bendu call the daughter she was separated from?",
+    "options": {
+      "A": "Mawaf",
+      "B": "Dimusu",
+      "C": "Baby Girl",
+      "D": "Scout"
+    },
+    "answer": "C",
+    "explanation": "Because she does not know the child's later identity, Bendu refers to her as Baby Girl while searching.",
+    "source": "ACQUIRED PREP — original practice",
+    "exam_type": "Original practice",
+    "topic": "Prose & Novel",
+    "novel": "Redemption Road"
+  },
+  {
+    "id": "lit-novel-rr-007",
+    "subject": "Literature in English",
+    "year": null,
+    "question": "This is an original practice question on Redemption Road.\nWhich organisation assists with tracing family members separated during conflict?",
+    "options": {
+      "A": "The De-Classic Group",
+      "B": "The Judiciary chambers",
+      "C": "Crowther College",
+      "D": "The International Committee of the Red Cross"
+    },
+    "answer": "D",
+    "explanation": "Bendu seeks tracing assistance through the Red Cross to find her missing daughter.",
+    "source": "ACQUIRED PREP — original practice",
+    "exam_type": "Original practice",
+    "topic": "Prose & Novel",
+    "novel": "Redemption Road"
+  },
+  {
+    "id": "lit-novel-rr-008",
+    "subject": "Literature in English",
+    "year": null,
+    "question": "This is an original practice question on Redemption Road.\nHow does Bendu's approach to justice differ from Calvin's at key points?",
+    "options": {
+      "A": "She emphasizes lawful accountability, while he can favour personal action",
+      "B": "She rejects justice, while he supports courts",
+      "C": "She wants to hide the war, while he wants to leave Liberia",
+      "D": "She seeks revenge on her family, while he seeks reconciliation"
+    },
+    "answer": "A",
+    "explanation": "Bendu pursues formal accountability; Calvin's understanding is shaped by his own trauma and can lean toward personal retaliation.",
+    "source": "ACQUIRED PREP — original practice",
+    "exam_type": "Original practice",
+    "topic": "Prose & Novel",
+    "novel": "Redemption Road"
+  },
+  {
+    "id": "lit-novel-rr-009",
+    "subject": "Literature in English",
+    "year": null,
+    "question": "This is an original practice question on Redemption Road.\nThe novel's movement between the present and Bendu's wartime memories chiefly highlights",
+    "options": {
+      "A": "a change from prose to poetry",
+      "B": "how unresolved trauma shapes present choices",
+      "C": "a comic misunderstanding",
+      "D": "the growth of a business"
+    },
+    "answer": "B",
+    "explanation": "The shifts between present action and flashback show how the past remains active in Bendu's life.",
+    "source": "ACQUIRED PREP — original practice",
+    "exam_type": "Original practice",
+    "topic": "Prose & Novel",
+    "novel": "Redemption Road"
+  },
+  {
+    "id": "lit-novel-rr-010",
+    "subject": "Literature in English",
+    "year": null,
+    "question": "This is an original practice question on Redemption Road.\nWhich theme is most central to Bendu's work and personal struggle?",
+    "options": {
+      "A": "Competitive farming",
+      "B": "Scientific discovery",
+      "C": "Trauma, healing and justice",
+      "D": "The search for treasure"
+    },
+    "answer": "C",
+    "explanation": "Bendu supports survivors while confronting her own trauma and seeking accountability.",
+    "source": "ACQUIRED PREP — original practice",
+    "exam_type": "Original practice",
+    "topic": "Prose & Novel",
+    "novel": "Redemption Road"
+  },
+  {
+    "id": "lit-novel-rr-011",
+    "subject": "Literature in English",
+    "year": null,
+    "question": "This is an original practice question on Redemption Road.\nWhat does the title's 'road' most naturally suggest in the context of the novel?",
+    "options": {
+      "A": "A literal route to a school",
+      "B": "A plan to become a politician",
+      "C": "A journey to escape all responsibility",
+      "D": "A difficult process toward peace and recovery"
+    },
+    "answer": "D",
+    "explanation": "The title frames redemption as a difficult process, not an instant solution.",
+    "source": "ACQUIRED PREP — original practice",
+    "exam_type": "Original practice",
+    "topic": "Prose & Novel",
+    "novel": "Redemption Road"
+  },
+  {
+    "id": "lit-novel-rr-012",
+    "subject": "Literature in English",
+    "year": null,
+    "question": "This is an original practice question on Redemption Road.\nWhich character is Bendu's colleague and co-director at Peace in Practice?",
+    "options": {
+      "A": "Agnes Jallah",
+      "B": "Siatta Lewis",
+      "C": "Eva Lewis",
+      "D": "Mayella Ewell"
+    },
+    "answer": "A",
+    "explanation": "Agnes Jallah works alongside Bendu at Peace in Practice.",
+    "source": "ACQUIRED PREP — original practice",
+    "exam_type": "Original practice",
+    "topic": "Prose & Novel",
+    "novel": "Redemption Road"
+  },
+  {
+    "id": "lit-novel-pol-001",
+    "subject": "Literature in English",
+    "year": null,
+    "question": "This is an original practice question on Path of Lucas: The Journey He Endured.\nWhat event provides the present-day frame for Lucas's life story?",
+    "options": {
+      "A": "Lucas is on trial for theft",
+      "B": "Lucy is in a coma after a car accident",
+      "C": "Isabelle moves to Maycomb",
+      "D": "Steve returns from a war"
+    },
+    "answer": "B",
+    "explanation": "Lucas begins recounting his past while keeping vigil beside his comatose daughter Lucy.",
+    "source": "ACQUIRED PREP — original practice",
+    "exam_type": "Original practice",
+    "topic": "Prose & Novel",
+    "novel": "Path of Lucas: The Journey He Endured"
+  },
+  {
+    "id": "lit-novel-pol-002",
+    "subject": "Literature in English",
+    "year": null,
+    "question": "This is an original practice question on Path of Lucas: The Journey He Endured.\nTo whom does Lucas tell the story of his life?",
+    "options": {
+      "A": "His friend Steve",
+      "B": "His father John",
+      "C": "His daughter Lucy",
+      "D": "His wife Isabelle"
+    },
+    "answer": "C",
+    "explanation": "Lucas tells his memories to Lucy at her hospital bedside, hoping to reach her.",
+    "source": "ACQUIRED PREP — original practice",
+    "exam_type": "Original practice",
+    "topic": "Prose & Novel",
+    "novel": "Path of Lucas: The Journey He Endured"
+  },
+  {
+    "id": "lit-novel-pol-003",
+    "subject": "Literature in English",
+    "year": null,
+    "question": "This is an original practice question on Path of Lucas: The Journey He Endured.\nWhere does much of Lucas's remembered life take place?",
+    "options": {
+      "A": "Liberia",
+      "B": "Sierra Leone",
+      "C": "Alabama",
+      "D": "Ontario, Canada"
+    },
+    "answer": "D",
+    "explanation": "The novel's family story is largely set in rural and small-town Ontario.",
+    "source": "ACQUIRED PREP — original practice",
+    "exam_type": "Original practice",
+    "topic": "Prose & Novel",
+    "novel": "Path of Lucas: The Journey He Endured"
+  },
+  {
+    "id": "lit-novel-pol-004",
+    "subject": "Literature in English",
+    "year": null,
+    "question": "This is an original practice question on Path of Lucas: The Journey He Endured.\nWhat is Lucas's personal career ambition?",
+    "options": {
+      "A": "To become a certified mechanic",
+      "B": "To become a judge",
+      "C": "To become a teacher in Liberia",
+      "D": "To become a journalist"
+    },
+    "answer": "A",
+    "explanation": "Lucas wants to train and work as a mechanic, but family responsibilities repeatedly affect his plans.",
+    "source": "ACQUIRED PREP — original practice",
+    "exam_type": "Original practice",
+    "topic": "Prose & Novel",
+    "novel": "Path of Lucas: The Journey He Endured"
+  },
+  {
+    "id": "lit-novel-pol-005",
+    "subject": "Literature in English",
+    "year": null,
+    "question": "This is an original practice question on Path of Lucas: The Journey He Endured.\nWho is Isabelle Bourgeois?",
+    "options": {
+      "A": "Lucy's daughter",
+      "B": "Lucas's wife",
+      "C": "Lucas's sister",
+      "D": "A hospital nurse"
+    },
+    "answer": "B",
+    "explanation": "Isabelle is Lucas's wife and the mother of their children.",
+    "source": "ACQUIRED PREP — original practice",
+    "exam_type": "Original practice",
+    "topic": "Prose & Novel",
+    "novel": "Path of Lucas: The Journey He Endured"
+  },
+  {
+    "id": "lit-novel-pol-006",
+    "subject": "Literature in English",
+    "year": null,
+    "question": "This is an original practice question on Path of Lucas: The Journey He Endured.\nWhy does Lucas return to help with the family farm?",
+    "options": {
+      "A": "He is ordered to by a court",
+      "B": "Isabelle refuses to move to Ontario",
+      "C": "His aging father needs support and the farm faces difficulties",
+      "D": "He has been dismissed from mechanic school"
+    },
+    "answer": "C",
+    "explanation": "Lucas gives up opportunities to support his parents and the family farm.",
+    "source": "ACQUIRED PREP — original practice",
+    "exam_type": "Original practice",
+    "topic": "Prose & Novel",
+    "novel": "Path of Lucas: The Journey He Endured"
+  },
+  {
+    "id": "lit-novel-pol-007",
+    "subject": "Literature in English",
+    "year": null,
+    "question": "This is an original practice question on Path of Lucas: The Journey He Endured.\nWhich narrative technique is created by Lucas telling his past while Lucy lies in hospital?",
+    "options": {
+      "A": "A sequence of letters only",
+      "B": "An epistolary diary",
+      "C": "A dramatic monologue on stage",
+      "D": "A frame narrative with flashbacks"
+    },
+    "answer": "D",
+    "explanation": "The present-day hospital situation frames Lucas's extended memories of earlier events.",
+    "source": "ACQUIRED PREP — original practice",
+    "exam_type": "Original practice",
+    "topic": "Prose & Novel",
+    "novel": "Path of Lucas: The Journey He Endured"
+  },
+  {
+    "id": "lit-novel-pol-008",
+    "subject": "Literature in English",
+    "year": null,
+    "question": "This is an original practice question on Path of Lucas: The Journey He Endured.\nWhich friend is closely associated with Lucas's youth and his own ambition?",
+    "options": {
+      "A": "Steve Lewis",
+      "B": "Calvin Daniels",
+      "C": "Dill Harris",
+      "D": "Kizzy"
+    },
+    "answer": "A",
+    "explanation": "Steve is Lucas's close friend; their different ambitions and later separation matter to the story.",
+    "source": "ACQUIRED PREP — original practice",
+    "exam_type": "Original practice",
+    "topic": "Prose & Novel",
+    "novel": "Path of Lucas: The Journey He Endured"
+  },
+  {
+    "id": "lit-novel-pol-009",
+    "subject": "Literature in English",
+    "year": null,
+    "question": "This is an original practice question on Path of Lucas: The Journey He Endured.\nWhat does Lucas's repeated care for his family primarily reveal?",
+    "options": {
+      "A": "His desire for public recognition",
+      "B": "His sense of duty and perseverance",
+      "C": "His rejection of family life",
+      "D": "His lack of affection"
+    },
+    "answer": "B",
+    "explanation": "Lucas's decisions repeatedly show commitment to family, even when he sacrifices personal plans.",
+    "source": "ACQUIRED PREP — original practice",
+    "exam_type": "Original practice",
+    "topic": "Prose & Novel",
+    "novel": "Path of Lucas: The Journey He Endured"
+  },
+  {
+    "id": "lit-novel-pol-010",
+    "subject": "Literature in English",
+    "year": null,
+    "question": "This is an original practice question on Path of Lucas: The Journey He Endured.\nWhich theme is emphasized by Lucas's narration to Lucy?",
+    "options": {
+      "A": "The dangers of political propaganda",
+      "B": "The conflict between city and village chiefs",
+      "C": "Memory and the power of storytelling",
+      "D": "The use of courtroom evidence"
+    },
+    "answer": "C",
+    "explanation": "His story is an attempt to connect through memory and love.",
+    "source": "ACQUIRED PREP — original practice",
+    "exam_type": "Original practice",
+    "topic": "Prose & Novel",
+    "novel": "Path of Lucas: The Journey He Endured"
+  },
+  {
+    "id": "lit-novel-pol-011",
+    "subject": "Literature in English",
+    "year": null,
+    "question": "This is an original practice question on Path of Lucas: The Journey He Endured.\nIsabelle's illness and memory loss chiefly test",
+    "options": {
+      "A": "Scout's relationship with Atticus",
+      "B": "Bendu's legal strategy",
+      "C": "Fina's college admission",
+      "D": "Lucas's patience and commitment as a caregiver"
+    },
+    "answer": "D",
+    "explanation": "Lucas remains committed to Isabelle as she faces a serious mental-health crisis.",
+    "source": "ACQUIRED PREP — original practice",
+    "exam_type": "Original practice",
+    "topic": "Prose & Novel",
+    "novel": "Path of Lucas: The Journey He Endured"
+  },
+  {
+    "id": "lit-novel-pol-012",
+    "subject": "Literature in English",
+    "year": null,
+    "question": "This is an original practice question on Path of Lucas: The Journey He Endured.\nThe novel's title points most directly to",
+    "options": {
+      "A": "the hardships Lucas endures across family life",
+      "B": "a road trip taken by Lucy alone",
+      "C": "a legal case against Lucas",
+      "D": "the history of a Canadian railway"
+    },
+    "answer": "A",
+    "explanation": "The journey refers to Lucas's long life of sacrifice, grief and continued care.",
+    "source": "ACQUIRED PREP — original practice",
+    "exam_type": "Original practice",
+    "topic": "Prose & Novel",
+    "novel": "Path of Lucas: The Journey He Endured"
+  },
+  {
+    "id": "lit-novel-tkam-001",
+    "subject": "Literature in English",
+    "year": null,
+    "question": "This is an original practice question on To Kill a Mockingbird.\nWho narrates the story retrospectively?",
+    "options": {
+      "A": "Atticus Finch",
+      "B": "Scout Finch",
+      "C": "Boo Radley",
+      "D": "Tom Robinson"
+    },
+    "answer": "B",
+    "explanation": "Scout Finch looks back on the events of her childhood in Maycomb.",
+    "source": "ACQUIRED PREP — original practice",
+    "exam_type": "Original practice",
+    "topic": "Prose & Novel",
+    "novel": "To Kill a Mockingbird"
+  },
+  {
+    "id": "lit-novel-tkam-002",
+    "subject": "Literature in English",
+    "year": null,
+    "question": "This is an original practice question on To Kill a Mockingbird.\nWhere is the novel primarily set?",
+    "options": {
+      "A": "Monrovia, Liberia",
+      "B": "Talaba, Sierra Leone",
+      "C": "Maycomb, Alabama",
+      "D": "Alexandria, Ontario"
+    },
+    "answer": "C",
+    "explanation": "Maycomb, Alabama, is the small Southern town where the Finch family lives.",
+    "source": "ACQUIRED PREP — original practice",
+    "exam_type": "Original practice",
+    "topic": "Prose & Novel",
+    "novel": "To Kill a Mockingbird"
+  },
+  {
+    "id": "lit-novel-tkam-003",
+    "subject": "Literature in English",
+    "year": null,
+    "question": "This is an original practice question on To Kill a Mockingbird.\nWho is Atticus Finch appointed to defend?",
+    "options": {
+      "A": "Bob Ewell",
+      "B": "Boo Radley",
+      "C": "Dill Harris",
+      "D": "Tom Robinson"
+    },
+    "answer": "D",
+    "explanation": "Atticus defends Tom Robinson, a Black man accused by Mayella Ewell.",
+    "source": "ACQUIRED PREP — original practice",
+    "exam_type": "Original practice",
+    "topic": "Prose & Novel",
+    "novel": "To Kill a Mockingbird"
+  },
+  {
+    "id": "lit-novel-tkam-004",
+    "subject": "Literature in English",
+    "year": null,
+    "question": "This is an original practice question on To Kill a Mockingbird.\nWho is Jem Finch?",
+    "options": {
+      "A": "Scout's older brother",
+      "B": "Atticus's brother",
+      "C": "Tom Robinson's son",
+      "D": "The Maycomb sheriff"
+    },
+    "answer": "A",
+    "explanation": "Jem is Scout's older brother and shares many of the novel's formative experiences.",
+    "source": "ACQUIRED PREP — original practice",
+    "exam_type": "Original practice",
+    "topic": "Prose & Novel",
+    "novel": "To Kill a Mockingbird"
+  },
+  {
+    "id": "lit-novel-tkam-005",
+    "subject": "Literature in English",
+    "year": null,
+    "question": "This is an original practice question on To Kill a Mockingbird.\nWhat is the children's nickname for Arthur Radley?",
+    "options": {
+      "A": "Dill",
+      "B": "Boo",
+      "C": "Heck",
+      "D": "Cecil"
+    },
+    "answer": "B",
+    "explanation": "The children call their reclusive neighbour Arthur Radley 'Boo.'",
+    "source": "ACQUIRED PREP — original practice",
+    "exam_type": "Original practice",
+    "topic": "Prose & Novel",
+    "novel": "To Kill a Mockingbird"
+  },
+  {
+    "id": "lit-novel-tkam-006",
+    "subject": "Literature in English",
+    "year": null,
+    "question": "This is an original practice question on To Kill a Mockingbird.\nWho falsely accuses Tom Robinson?",
+    "options": {
+      "A": "Scout Finch",
+      "B": "Calpurnia",
+      "C": "Mayella Ewell",
+      "D": "Miss Maudie"
+    },
+    "answer": "C",
+    "explanation": "Mayella Ewell accuses Tom, while evidence and testimony undermine her account.",
+    "source": "ACQUIRED PREP — original practice",
+    "exam_type": "Original practice",
+    "topic": "Prose & Novel",
+    "novel": "To Kill a Mockingbird"
+  },
+  {
+    "id": "lit-novel-tkam-007",
+    "subject": "Literature in English",
+    "year": null,
+    "question": "This is an original practice question on To Kill a Mockingbird.\nWhat does Tom Robinson's trial reveal about Maycomb?",
+    "options": {
+      "A": "Everyone in town has equal power",
+      "B": "The jury refuses to hear the case",
+      "C": "Atticus is not a lawyer",
+      "D": "Racial prejudice can defeat evidence and fairness"
+    },
+    "answer": "D",
+    "explanation": "The guilty verdict despite weaknesses in the accusation exposes entrenched racial injustice.",
+    "source": "ACQUIRED PREP — original practice",
+    "exam_type": "Original practice",
+    "topic": "Prose & Novel",
+    "novel": "To Kill a Mockingbird"
+  },
+  {
+    "id": "lit-novel-tkam-008",
+    "subject": "Literature in English",
+    "year": null,
+    "question": "This is an original practice question on To Kill a Mockingbird.\nWho is Bob Ewell?",
+    "options": {
+      "A": "Mayella's father",
+      "B": "Atticus's brother",
+      "C": "Boo Radley's father",
+      "D": "Tom Robinson's lawyer"
+    },
+    "answer": "A",
+    "explanation": "Bob Ewell is Mayella's father and later seeks revenge against Atticus.",
+    "source": "ACQUIRED PREP — original practice",
+    "exam_type": "Original practice",
+    "topic": "Prose & Novel",
+    "novel": "To Kill a Mockingbird"
+  },
+  {
+    "id": "lit-novel-tkam-009",
+    "subject": "Literature in English",
+    "year": null,
+    "question": "This is an original practice question on To Kill a Mockingbird.\nWhat lesson does Atticus encourage Scout to practise?",
+    "options": {
+      "A": "Never speak to neighbours",
+      "B": "Try to see things from another person's point of view",
+      "C": "Avoid asking questions",
+      "D": "Trust every rumour"
+    },
+    "answer": "B",
+    "explanation": "Atticus teaches Scout empathy: understanding another person requires imagining their perspective.",
+    "source": "ACQUIRED PREP — original practice",
+    "exam_type": "Original practice",
+    "topic": "Prose & Novel",
+    "novel": "To Kill a Mockingbird"
+  },
+  {
+    "id": "lit-novel-tkam-010",
+    "subject": "Literature in English",
+    "year": null,
+    "question": "This is an original practice question on To Kill a Mockingbird.\nWhat does the mockingbird symbol most strongly represent?",
+    "options": {
+      "A": "Wealth and social status",
+      "B": "The law's power to punish",
+      "C": "Innocence and vulnerable beings who should not be harmed",
+      "D": "The children's fear of school"
+    },
+    "answer": "C",
+    "explanation": "The mockingbird represents harmless innocence, a symbol connected to vulnerable characters.",
+    "source": "ACQUIRED PREP — original practice",
+    "exam_type": "Original practice",
+    "topic": "Prose & Novel",
+    "novel": "To Kill a Mockingbird"
+  },
+  {
+    "id": "lit-novel-tkam-011",
+    "subject": "Literature in English",
+    "year": null,
+    "question": "This is an original practice question on To Kill a Mockingbird.\nWho is the sheriff of Maycomb?",
+    "options": {
+      "A": "Calpurnia",
+      "B": "Dill Harris",
+      "C": "Nathan Radley",
+      "D": "Heck Tate"
+    },
+    "answer": "D",
+    "explanation": "Heck Tate is the town sheriff and makes a key decision after the attack on the children.",
+    "source": "ACQUIRED PREP — original practice",
+    "exam_type": "Original practice",
+    "topic": "Prose & Novel",
+    "novel": "To Kill a Mockingbird"
+  },
+  {
+    "id": "lit-novel-tkam-012",
+    "subject": "Literature in English",
+    "year": null,
+    "question": "This is an original practice question on To Kill a Mockingbird.\nWhat happens to Tom Robinson after his conviction?",
+    "options": {
+      "A": "He is shot while attempting to escape",
+      "B": "He becomes the town sheriff",
+      "C": "He moves to Canada",
+      "D": "He is adopted by Atticus"
+    },
+    "answer": "A",
+    "explanation": "Tom is later shot while trying to escape from prison.",
+    "source": "ACQUIRED PREP — original practice",
+    "exam_type": "Original practice",
+    "topic": "Prose & Novel",
+    "novel": "To Kill a Mockingbird"
+  },
+  {
+    "id": "lit-novel-tkam-013",
+    "subject": "Literature in English",
+    "year": null,
+    "question": "This is an original practice question on To Kill a Mockingbird.\nWho helps Scout and Jem when Bob Ewell attacks them?",
+    "options": {
+      "A": "Nathan Radley",
+      "B": "Boo Radley",
+      "C": "Mayella Ewell",
+      "D": "Judge Taylor"
+    },
+    "answer": "B",
+    "explanation": "Boo Radley intervenes and saves the children during the attack.",
+    "source": "ACQUIRED PREP — original practice",
+    "exam_type": "Original practice",
+    "topic": "Prose & Novel",
+    "novel": "To Kill a Mockingbird"
+  },
+  {
+    "id": "lit-novel-tkam-014",
+    "subject": "Literature in English",
+    "year": null,
+    "question": "This is an original practice question on To Kill a Mockingbird.\nWhy does Heck Tate decide not to expose Boo publicly?",
+    "options": {
+      "A": "He wants Boo to stand for election",
+      "B": "Atticus orders him to leave town",
+      "C": "He believes public attention would harm Boo and calls the death accidental",
+      "D": "He did not meet Boo"
+    },
+    "answer": "C",
+    "explanation": "The sheriff shields Boo from public scrutiny, believing that exposing him would be unjust.",
+    "source": "ACQUIRED PREP — original practice",
+    "exam_type": "Original practice",
+    "topic": "Prose & Novel",
+    "novel": "To Kill a Mockingbird"
+  },
+  {
+    "id": "lit-novel-tkam-015",
+    "subject": "Literature in English",
+    "year": null,
+    "question": "This is an original practice question on To Kill a Mockingbird.\nWhat is the novel's main narrative perspective?",
+    "options": {
+      "A": "Third-person account by Atticus",
+      "B": "Letters written by Boo",
+      "C": "A courtroom transcript",
+      "D": "First-person recollection by Scout"
+    },
+    "answer": "D",
+    "explanation": "Scout narrates in the first person while looking back on her childhood.",
+    "source": "ACQUIRED PREP — original practice",
+    "exam_type": "Original practice",
+    "topic": "Prose & Novel",
+    "novel": "To Kill a Mockingbird"
   }
 ]

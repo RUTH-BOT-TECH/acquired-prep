@@ -102,6 +102,21 @@
   .note { font-size: 12px; color: var(--muted); margin-top: 10px; line-height: 1.6; }
   .note code { font-family: var(--mono); font-size: 11.5px; background: var(--panel-2); padding: 1px 5px; border-radius: 4px; }
   .hidden { display: none !important; }
+  .section-nav { display:flex; gap:6px; overflow:auto; padding:8px; margin:0 0 22px; background:var(--panel); border:1px solid var(--line); border-radius:12px; scrollbar-width:thin; }
+  .section-nav button { flex:0 0 auto; border-color:transparent; background:transparent; color:var(--muted); padding:9px 13px; }
+  .section-nav button[aria-selected="true"] { color:#fff; background:#1b2d4b; border-color:#29436b; }
+  .nav-count { display:inline-grid; min-width:20px; height:20px; place-items:center; margin-left:5px; border-radius:99px; padding:0 5px; background:#2d1b1b; color:#ff9d95; font:600 11px/1 var(--mono); }
+  .view-panel { display:none; }
+  .view-panel.active { display:block; }
+  .view-panel > h2:first-child { margin-top:0; }
+  .section-tools { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin:0 0 12px; }
+  .section-tools input { width:min(100%, 340px); }
+  .section-tools select { width:auto; min-width:150px; padding:10px 12px; border-radius:8px; border:1px solid var(--line); background:var(--bg); color:var(--text); font:inherit; }
+  .view-title { display:flex; justify-content:space-between; align-items:flex-end; gap:12px; margin:0 0 16px; }
+  .view-title h2 { margin:0 0 3px; color:var(--text); text-transform:none; letter-spacing:-.02em; font-size:22px; }
+  .view-title p { color:var(--muted); margin:0; font-size:13px; }
+  .status-line { min-height:20px; color:var(--muted); font-size:12px; }
+  @media (max-width:520px) { .section-nav { position:sticky; top:0; z-index:5; } .view-title { align-items:flex-start; flex-direction:column; } th,td { padding:8px 9px; } }
 </style>
 </head>
 <body>
@@ -144,12 +159,22 @@
     </div>
   </header>
 
+  <nav class="section-nav" role="tablist" aria-label="Admin sections">
+    <button type="button" data-view="overview" role="tab" aria-selected="true">Overview</button>
+    <button type="button" data-view="students" role="tab" aria-selected="false">Students</button>
+    <button type="button" data-view="payments" role="tab" aria-selected="false">Payments</button>
+    <button type="button" data-view="agents" role="tab" aria-selected="false">Agents</button>
+    <button type="button" data-view="support" role="tab" aria-selected="false">Customer care <span class="nav-count" id="supportCount">—</span></button>
+    <button type="button" data-view="system" role="tab" aria-selected="false">System</button>
+  </nav>
+
+  <section class="view-panel active" data-view-panel="overview">
+    <div class="view-title"><div><h2>Overview</h2><p>Live activity and revenue at a glance.</p></div></div>
   <div class="grid k4">
     <div class="card accent">
       <div class="label">Earned (yours)</div>
       <div class="big money" id="mNet">—</div>
       <div class="foot" id="mNetFoot">after Flutterwave fee &amp; VAT</div>
-      <button id="syncPay" style="margin-top:8px;padding:6px 12px;border-radius:8px;border:1px solid var(--line,#444);background:transparent;color:inherit;cursor:pointer;font-size:12px;font-weight:600">Sync payments</button>
     </div>
     <div class="card">
       <div class="label">Collected from students</div>
@@ -212,7 +237,11 @@
     <div class="chart" id="signChart"></div>
   </div>
 
-  <h2>Students <span class="dim" id="stuCount" style="text-transform:none;letter-spacing:0"></span></h2>
+  </section>
+
+  <section class="view-panel" data-view-panel="students">
+    <div class="view-title"><div><h2>Students</h2><p>Search accounts, review progress, and manage access.</p></div><span class="tag" id="stuCount">—</span></div>
+    <div class="section-tools"><input id="stuSearch" type="search" placeholder="Search name, phone, or status" aria-label="Search students" /></div>
   <div class="card" style="padding:0">
     <div class="scroll" style="border:none;max-height:460px">
       <table>
@@ -228,7 +257,12 @@
     </div>
   </div>
 
-  <h2>Transactions <span class="dim" style="text-transform:none;letter-spacing:0">(latest 200)</span></h2>
+  </section>
+
+  <section class="view-panel" data-view-panel="payments">
+    <div class="view-title"><div><h2>Payments</h2><p>Recent transactions, pending checkouts, and payment reconciliation.</p></div><button class="sm" type="button" data-action="sync-payments">Sync payments</button></div>
+    <div class="section-tools"><input id="txSearch" type="search" placeholder="Search reference, phone, or status" aria-label="Search transactions" /><select id="txStatus" aria-label="Filter by payment status"><option value="">All statuses</option><option value="success">Successful</option><option value="pending">Pending</option><option value="failed">Failed</option></select></div>
+    <h2>Transactions <span class="dim" style="text-transform:none;letter-spacing:0">(latest 200)</span></h2>
   <div class="card" style="padding:0">
     <div class="scroll" style="border:none;max-height:420px">
       <table>
@@ -240,7 +274,12 @@
     </div>
   </div>
 
-  <h2>Agents <span class="dim" style="text-transform:none;letter-spacing:0">reseller programme — Premium only</span></h2>
+  </section>
+
+  <section class="view-panel" data-view-panel="agents">
+    <div class="view-title"><div><h2>Agents</h2><p>Applications, commissions, and withdrawals for the reseller programme.</p></div></div>
+    <div class="section-tools"><input id="agentSearch" type="search" placeholder="Search code, phone, bank, or status" aria-label="Search agents" /></div>
+    <h2>Agent rates &amp; withdrawals</h2>
   <div class="grid k2">
     <div class="card">
       <div class="label">Rates</div>
@@ -289,8 +328,24 @@
     </div>
   </div>
 
-  <h2>System</h2>
-  <div class="card"><div id="sys" class="num" style="font-size:12.5px;line-height:1.9"></div></div>
+  </section>
+
+  <section class="view-panel" data-view-panel="support">
+    <div class="view-title"><div><h2>Customer care</h2><p>Open complaints first. Resolve each only after the student has been helped.</p></div><button class="sm" type="button" id="supportReload">Refresh inbox</button></div>
+    <div class="section-tools">
+      <input id="supportSearch" type="search" placeholder="Search reference, phone, name, or message" aria-label="Search support tickets" />
+      <select id="supportStatus" aria-label="Filter support tickets"><option value="open">Open complaints</option><option value="answered">Answered by bot</option><option value="resolved">Resolved</option><option value="">All tickets</option></select>
+    </div>
+    <div class="card" style="padding:0"><div class="scroll" style="border:none;max-height:620px">
+      <table><thead><tr><th>Reference</th><th>Student</th><th>Category</th><th>Message</th><th>Reply</th><th>Received</th><th>Status</th><th></th></tr></thead><tbody id="supportBody"><tr><td colspan="8" class="empty">Loading complaints…</td></tr></tbody></table>
+    </div></div>
+    <p class="note">Resolve only after following up. Open items are the ones that need a human response.</p>
+  </section>
+
+  <section class="view-panel" data-view-panel="system">
+    <div class="view-title"><div><h2>System health</h2><p>Current backend configuration and question-bank status.</p></div></div>
+    <div class="card"><div id="sys" class="num" style="font-size:12.5px;line-height:1.9"></div></div>
+  </section>
 </div>
 
 <script>
@@ -366,6 +421,28 @@
     });
   }
 
+  function filterRows(inputId, bodyId, statusId) {
+    var input = $(inputId);
+    var body = $(bodyId);
+    if (!input || !body) return;
+    var query = String(input.value || "").toLowerCase().trim();
+    var status = statusId && $(statusId) ? String($(statusId).value || "").toLowerCase() : "";
+    Array.prototype.forEach.call(body.querySelectorAll("tr"), function (row) {
+      var text = row.textContent.toLowerCase();
+      var statusMatch = !status || text.indexOf(status) >= 0;
+      row.hidden = !(text.indexOf(query) >= 0 && statusMatch);
+    });
+  }
+
+  function setView(view) {
+    Array.prototype.forEach.call(document.querySelectorAll("[data-view-panel]"), function (panel) {
+      panel.classList.toggle("active", panel.getAttribute("data-view-panel") === view);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-view]"), function (button) {
+      button.setAttribute("aria-selected", button.getAttribute("data-view") === view ? "true" : "false");
+    });
+  }
+
   function bars(el, series, key) {
     var max = 0;
     series.forEach(function (d) { var v = Number(d[key] || 0); if (v > max) max = v; });
@@ -433,6 +510,7 @@
             );
           }).join("")
         : '<tr><td colspan="8" style="color:var(--muted)">No agents yet. The application form is at /agent.</td></tr>';
+      filterRows("agentSearch", "agentBody");
     }).catch(function (err) {
       $("agentBody").innerHTML = '<tr><td colspan="8" style="color:var(--bad)">' + esc(err.message) + "</td></tr>";
     });
@@ -462,9 +540,53 @@
     });
   }
 
+  function loadSupport() {
+    var status = $("supportStatus") ? $("supportStatus").value : "open";
+    var path = "/support/tickets" + (status ? "?status=" + encodeURIComponent(status) : "");
+    $("supportBody").innerHTML = '<tr><td colspan="8" class="empty">Loading complaints…</td></tr>';
+    api(path).then(function (d) {
+      var rows = d.tickets || [];
+      if (status === "open") $("supportCount").textContent = num(rows.length);
+      $("supportBody").innerHTML = rows.length ? rows.map(function (ticket) {
+        var state = String(ticket.status || (ticket.answered ? "answered" : "open")).toLowerCase();
+        var pill = state === "resolved" ? "good" : state === "open" ? "warn" : "";
+        var action = state === "open"
+          ? '<button class="sm" data-ticket-resolve="' + esc(ticket.id) + '">Resolve</button>'
+          : '<span class="dim">—</span>';
+        return "<tr>" +
+          '<td class="num"><strong>' + esc(ticket.id) + "</strong></td>" +
+          '<td>' + esc(ticket.name || "Student") + '<br><span class="dim num">' + esc(ticket.phone) + "</span></td>" +
+          '<td><span class="pill">' + esc(ticket.category || "other") + "</span></td>" +
+          '<td style="white-space:normal;min-width:220px;max-width:340px">' + esc(ticket.message) + "</td>" +
+          '<td style="white-space:normal;min-width:180px;max-width:280px" class="dim">' + esc(ticket.bot_reply || "Needs human follow-up") + "</td>" +
+          '<td class="dim">' + when(ticket.created_at) + "</td>" +
+          '<td><span class="pill ' + pill + '">' + esc(state) + "</span></td>" +
+          '<td class="r">' + action + "</td></tr>";
+      }).join("") : '<tr><td colspan="8" class="empty">No complaints in this view.</td></tr>';
+      filterRows("supportSearch", "supportBody");
+    }).catch(function (err) {
+      if (err.status === 401) { signOut(); return; }
+      $("supportBody").innerHTML = '<tr><td colspan="8" class="empty" style="color:var(--bad)">Could not load complaints: ' + esc(err.message) + "</td></tr>";
+    });
+  }
+
   document.addEventListener("click", function (e) {
     var t = e.target;
     if (!t || !t.getAttribute) return;
+
+    var action = t.getAttribute("data-action");
+    if (action === "sync-payments") { syncPayments(t); return; }
+
+    var ticketId = t.getAttribute("data-ticket-resolve");
+    if (ticketId) {
+      if (!confirm("Mark " + ticketId + " as resolved? Do this only after following up with the student.")) return;
+      t.disabled = true;
+      api("/support/tickets/" + encodeURIComponent(ticketId) + "/resolve", {
+        method: "POST",
+        body: { note: "Resolved from admin console" },
+      }).then(loadSupport).catch(function (err) { t.disabled = false; alert(err.message); });
+      return;
+    }
 
     var act = t.getAttribute("data-act");
     if (act) {
@@ -513,6 +635,7 @@
       .then(function (d) {
         render(d);
         loadAgents();
+        loadSupport();
       })
       .catch(function (err) {
         if (err.status === 401 || err.status === 503) { signOut(); return; }
@@ -523,25 +646,20 @@
   /* Re-check recent unsettled payments with Flutterwave and settle whatever
    * actually paid — same path the webhook would have taken. The owner's
    * recovery button when the money card looks behind. */
-  $("syncPay").addEventListener("click", function () {
-    var b = $("syncPay");
+  function syncPayments(b) {
+    var old = b.textContent;
     b.disabled = true;
-    b.textContent = "Checking with Flutterwave…";
+    b.textContent = "Checking payments…";
     api("/admin/verify-payments", { method: "POST", body: {} })
       .then(function (d) {
-        b.disabled = false;
-        b.textContent = "Sync payments";
         return load().then(function () {
           $("updated").textContent =
             "Synced " + when(new Date().toISOString()) + " — " + num(d.settled) + " settled of " + num(d.checked) + " checked";
         });
       })
-      .catch(function (err) {
-        b.disabled = false;
-        b.textContent = "Sync payments";
-        $("updated").textContent = "Sync failed: " + err.message;
-      });
-  });
+      .catch(function (err) { $("updated").textContent = "Sync failed: " + err.message; })
+      .then(function () { b.disabled = false; b.textContent = old; });
+  }
 
   /* ---------------------------------------------------------------- render */
 
@@ -621,6 +739,7 @@
         );
       }).join("");
     }
+    filterRows("stuSearch", "stuBody");
 
     // transactions
     var tx = $("txBody");
@@ -646,6 +765,7 @@
         );
       }).join("");
     }
+    filterRows("txSearch", "txBody", "txStatus");
 
     // system
     $("sys").innerHTML =
@@ -673,6 +793,17 @@
   }
 
   /* ------------------------------------------------------------------ wire */
+
+  Array.prototype.forEach.call(document.querySelectorAll("[data-view]"), function (button) {
+    button.addEventListener("click", function () { setView(button.getAttribute("data-view")); });
+  });
+  $("stuSearch").addEventListener("input", function () { filterRows("stuSearch", "stuBody"); });
+  $("txSearch").addEventListener("input", function () { filterRows("txSearch", "txBody", "txStatus"); });
+  $("txStatus").addEventListener("change", function () { filterRows("txSearch", "txBody", "txStatus"); });
+  $("agentSearch").addEventListener("input", function () { filterRows("agentSearch", "agentBody"); });
+  $("supportSearch").addEventListener("input", function () { filterRows("supportSearch", "supportBody"); });
+  $("supportStatus").addEventListener("change", loadSupport);
+  $("supportReload").addEventListener("click", loadSupport);
 
   $("go").addEventListener("click", function () {
     var pw = $("pw").value;

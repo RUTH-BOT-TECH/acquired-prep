@@ -52,6 +52,31 @@ function makeQuestion(subject, i) {
 fs.mkdirSync(outDir, { recursive: true });
 for (const subject of SUBJECTS) {
   const rows = Array.from({ length: perSubject }, (_, i) => makeQuestion(subject, i));
+  if (subject.name === 'Literature in English') {
+    const proseTexts = [
+      'So the Path Does Not Die',
+      'Redemption Road',
+      'To Kill a Mockingbird',
+      'Path of Lucas: The Journey He Endured',
+    ];
+    for (const [bookIndex, title] of proseTexts.entries()) {
+      for (let j = 0; j < 12; j++) {
+        rows.push({
+          id: `lit-fixture-${bookIndex}-${String(j + 1).padStart(3, '0')}`,
+          subject: 'Literature in English',
+          year: null,
+          question: `Original fixture practice ${j + 1} for ${title}.`,
+          options: { A: 'Option A', B: 'Option B', C: 'Option C', D: 'Option D' },
+          answer: 'B',
+          explanation: `Fixture item for the ${title} set-text endpoint.`,
+          source: 'fixture',
+          exam_type: 'Original practice',
+          topic: 'Prose & Novel',
+          novel: title,
+        });
+      }
+    }
+  }
   if (subject.name === 'English') {
     // Real Use of English carries set-text questions and five-option items;
     // fixtures must too, or the novel-mix and A–E paths have nothing to test.
