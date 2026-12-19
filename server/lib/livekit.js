@@ -96,6 +96,11 @@ function removeParticipant(room, identity) {
   return twirp('RemoveParticipant', { room, identity });
 }
 
+/** End a broadcast room and disconnect all participants. */
+function deleteRoom(room) {
+  return twirp('DeleteRoom', { room });
+}
+
 /** Live occupancy for the room list (empty when LiveKit is idle). */
 async function listRooms() {
   const out = await twirp('ListRooms', {});
@@ -108,4 +113,4 @@ async function listParticipants(room) {
   return out.participants || [];
 }
 
-module.exports = { configured, signToken, removeParticipant, listRooms, listParticipants };
+module.exports = { configured, signToken, removeParticipant, deleteRoom, listRooms, listParticipants };

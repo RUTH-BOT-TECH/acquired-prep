@@ -165,6 +165,7 @@
     <button type="button" data-view="payments" role="tab" aria-selected="false">Payments</button>
     <button type="button" data-view="agents" role="tab" aria-selected="false">Agents</button>
     <button type="button" data-view="support" role="tab" aria-selected="false">Customer care <span class="nav-count" id="supportCount">—</span></button>
+    <button type="button" data-view="livestream" role="tab" aria-selected="false">Livestream</button>
     <button type="button" data-view="system" role="tab" aria-selected="false">System</button>
   </nav>
 
@@ -340,6 +341,15 @@
       <table><thead><tr><th>Reference</th><th>Student</th><th>Category</th><th>Message</th><th>Reply</th><th>Received</th><th>Status</th><th></th></tr></thead><tbody id="supportBody"><tr><td colspan="8" class="empty">Loading complaints…</td></tr></tbody></table>
     </div></div>
     <p class="note">Resolve only after following up. Open items are the ones that need a human response.</p>
+  </section>
+
+  <section class="view-panel" data-view-panel="livestream">
+    <div class="view-title"><div><h2>Teacher livestream</h2><p>One-way live video/audio broadcast for Premium students. Students cannot publish camera or microphone.</p></div></div>
+    <div class="card" style="max-width:760px">
+      <p class="note" style="margin-top:0">Starting a broadcast posts an in-app notification to every real student. You can also choose email or SMS when configured. SMS charges may apply.</p>
+      <button class="primary" type="button" id="openBroadcast">Open livestream controls</button>
+      <p class="note">The broadcast requires LiveKit server credentials to be configured for this deployment. The control screen shows whether livestreaming is ready.</p>
+    </div>
   </section>
 
   <section class="view-panel" data-view-panel="system">
@@ -797,6 +807,7 @@
   Array.prototype.forEach.call(document.querySelectorAll("[data-view]"), function (button) {
     button.addEventListener("click", function () { setView(button.getAttribute("data-view")); });
   });
+  $("openBroadcast").addEventListener("click", function () { window.location.href = "/#/broadcast"; });
   $("stuSearch").addEventListener("input", function () { filterRows("stuSearch", "stuBody"); });
   $("txSearch").addEventListener("input", function () { filterRows("txSearch", "txBody", "txStatus"); });
   $("txStatus").addEventListener("change", function () { filterRows("txSearch", "txBody", "txStatus"); });

@@ -1498,6 +1498,54 @@ test('study rooms: voice tokens are Premium-only and carry LiveKit grants', asyn
   delete process.env.LIVEKIT_API_SECRET;
 });
 
+test('livestream: admin broadcasts, everyone is notified, and only Premium gets a subscribe-only token', async () => {
+  process.env.LIVEKIT_URL = 'wss://test.livekit.example';
+  process.env.LIVEKIT_API_KEY = 'test-key';
+  process.env.LIVEKIT_API_SECRET = 'test-secret';
+  process.env.ADMIN_PASSWORD = 'test-admin-pass';
+  const phone = '2348091115099';
+  const student = sessionClient();
+  await student('POST', '/auth/signup', { name: 'Live Class User', phone, password: 'Passw0rd!23' });
+  try {
+    const login = await api('POST', '/admin/login', { password: 'test-admin-pass' });
+    assert.ok(login.body.token);
+    const started = await fetch(base + '/admin/livestream/start', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-admin-token': login.body.token },
+      body: JSON.stringify({ title: 'Chemistry review' }),
+    });
+    assert.strictEqual(started.status, 201);
+    const broadcast = await started.json();
+    assert.strictEqual(broadcast.stream.title, 'Chemistry review');
+    assert.ok(broadcast.delivery.inApp >= 1);
+    const hostClaims = JSON.parse(Buffer.from(broadcast.token.split('.')[1], 'base64url').toString('utf8')).video;
+    assert.strictEqual(hostClaims.canPublish, true);
+
+    const notice = await student('GET', '/community/notifications');
+    assert.ok(notice.body.notifications.some((n) => n.kind === 'livestream' && /Chemistry review/.test(n.message)));
+    const free = await student('POST', '/livestream/watch-token');
+    assert.strictEqual(free.status, 402);
+    assert.strictEqual(free.body.paywall, true);
+
+    const { getStore } = require('../server/store');
+    const store = await getStore();
+    const user = await store.getUser(phone);
+    user.premium_until = '2099-12-31';
+    await store.saveUser(user);
+    const watcher = await student('POST', '/livestream/watch-token');
+    assert.strictEqual(watcher.status, 200);
+    const watcherClaims = JSON.parse(Buffer.from(watcher.body.token.split('.')[1], 'base64url').toString('utf8')).video;
+    assert.strictEqual(watcherClaims.canPublish, false);
+    assert.strictEqual(watcherClaims.canSubscribe, true);
+    await store.setSetting('live_stream', null);
+  } finally {
+    delete process.env.ADMIN_PASSWORD;
+    delete process.env.LIVEKIT_URL;
+    delete process.env.LIVEKIT_API_KEY;
+    delete process.env.LIVEKIT_API_SECRET;
+  }
+});
+
 test('study rooms: admins ban students out of rooms', async () => {
   process.env.LIVEKIT_URL = 'wss://test.livekit.example';
   process.env.LIVEKIT_API_KEY = 'test-key';

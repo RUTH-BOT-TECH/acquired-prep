@@ -9,6 +9,7 @@ import { useAuth } from "@/lib/auth";
 import { LESSONS } from "@/data/learning";
 import { EXAM_CATEGORIES } from "@/data/site";
 import { cn } from "@/utils/cn";
+import { community, type CommunityNotification } from "@/lib/api";
 
 export type NavItem = {
   id: string;
@@ -318,12 +319,25 @@ export function AppShell({
     .join("");
   const [mobileOpen, setMobileOpen] = useState(false);
   const [notifOpen, setNotifOpen] = useState(false);
-  const [unread, setUnread] = useState(true);
+  const [notifications, setNotifications] = useState<CommunityNotification[]>([]);
+  const unread = notifications.some((n) => !n.read_at);
   const current = NAV_ITEMS.find((n) => path.startsWith(n.href));
 
   useEffect(() => {
     setMobileOpen(false);
   }, [path]);
+
+  useEffect(() => {
+    let live = true;
+    const load = () => community.notifications().then((r) => { if (live) setNotifications(r.notifications); }).catch(() => {});
+    if (user) {
+      load();
+      const timer = window.setInterval(load, 30000);
+      return () => { live = false; window.clearInterval(timer); };
+    }
+    setNotifications([]);
+    return () => { live = false; };
+  }, [user?.phone]);
 
   return (
     <div className="min-h-[100svh] bg-bg">
@@ -447,7 +461,8 @@ export function AppShell({
                         <span className="label text-muted-warm">Reminders</span>
                         <button
                           onClick={() => {
-                            setUnread(false);
+                            community.readNotifications().catch(() => {});
+                            setNotifications((items) => items.map((n) => ({ ...n, read_at: n.read_at || new Date().toISOString() })));
                             setNotifOpen(false);
                           }}
                           className="text-[12px] font-medium text-electric hover:underline"
@@ -456,28 +471,21 @@ export function AppShell({
                         </button>
                       </div>
                       <ul className="divide-y divide-line">
-                        {[
-                          { t: "Physics revision in 30 min", m: "18:30 · Today", tone: "blue" },
-                          { t: "Mock Paper 05 scheduled", m: "16:00 · Saturday", tone: "neutral" },
-                          { t: "Score improved by 14 marks", m: "Mock 08 report ready", tone: "green" },
-                        ].map((n) => (
-                          <li key={n.t} className="flex gap-3 px-4 py-3">
-                            <span
-                              className={cn(
-                                "mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full",
-                                n.tone === "blue"
-                                  ? "bg-electric"
-                                  : n.tone === "green"
-                                    ? "bg-correct"
-                                    : "bg-line-strong"
-                              )}
-                            />
-                            <span>
-                              <span className="block text-[13px] font-medium">{n.t}</span>
-                              <span className="block text-[12px] text-muted">{n.m}</span>
-                            </span>
+                        {notifications.length ? notifications.slice(0, 8).map((n) => (
+                          <li key={n.id}>
+                            <button
+                              type="button"
+                              onClick={() => { setNotifOpen(false); if (n.kind === "livestream") navigate("/live"); }}
+                              className="flex w-full gap-3 px-4 py-3 text-left hover:bg-bg"
+                            >
+                              <span className={cn("mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full", n.read_at ? "bg-line-strong" : "bg-electric")} />
+                              <span>
+                                <span className="block text-[13px] font-medium">{n.message}</span>
+                                <span className="block text-[12px] text-muted">{new Date(n.created_at).toLocaleString()}</span>
+                              </span>
+                            </button>
                           </li>
-                        ))}
+                        )) : <li className="px-4 py-5 text-[13px] text-muted">You’re all caught up.</li>}
                       </ul>
                     </motion.div>
                   )}

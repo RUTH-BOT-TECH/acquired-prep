@@ -493,6 +493,11 @@ export const community = {
     request<{ ok: true }>(`/community/notifications/read`, { method: "POST" }),
 };
 
+export const livestream = {
+  active: () => request<{ ok: true; stream: { id: string; title: string; startedAt: string } | null }>(`/livestream/active`),
+  watchToken: () => request<{ ok: true; token: string; url: string; stream: { id: string; title: string; startedAt: string } }>(`/livestream/watch-token`, { method: "POST" }),
+};
+
 export const rooms = {
   list: () =>
     request<{ ok: true; voiceReady: boolean; rooms: RoomInfo[] }>(`/rooms`),

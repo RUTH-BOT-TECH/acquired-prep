@@ -16,6 +16,7 @@ router.use(require('./leaderboard'));
 router.use(require('./payments'));
 router.use(require('./community'));
 router.use(require('./rooms'));
+router.use(require('./livestream'));
 router.use(require('./cron'));
 router.use(require('./pins').router);
 router.use(require('./agents'));
