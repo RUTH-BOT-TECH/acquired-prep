@@ -192,4 +192,25 @@ router.post(
   })
 );
 
+/**
+ * DELETE /community/questions/:id — a student can remove their own question
+ * (with its comments). Nobody else's. The board is theirs to clean up.
+ */
+router.delete(
+  '/community/questions/:id',
+  requireAuth,
+  wrap(async (req, res) => {
+    const id = Number(req.params.id);
+    if (!Number.isSafeInteger(id) || id < 1) throw new ApiError(404, 'question not found');
+    const db = await getCommunityDb();
+    const q = await db.getQuestion(id);
+    if (!q) throw new ApiError(404, 'question not found');
+    if (q.user_phone !== req.user.phone) {
+      throw new ApiError(403, 'you can only delete your own questions');
+    }
+    await db.deleteQuestion(q.id);
+    res.json({ ok: true });
+  })
+);
+
 module.exports = router;

@@ -468,6 +468,8 @@ export const community = {
     request<{ ok: true; question: CommunityQuestion; comments: CommunityComment[] }>(
       `/community/questions/${id}`
     ),
+  remove: (id: number) =>
+    request<{ ok: true }>(`/community/questions/${id}`, { method: "DELETE" }),
   ask: (body: { subject: string; body: string; image?: string | null }) =>
     request<{ ok: true; question: CommunityQuestion }>(`/community/questions`, {
       method: "POST",

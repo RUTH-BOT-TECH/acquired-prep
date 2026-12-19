@@ -253,6 +253,27 @@ class CommunityDb {
     return rows[0] || null;
   }
 
+  /** A question and everything under it — the asker removing their own post. */
+  async deleteQuestion(id) {
+    const qid = Number(id);
+    if (this.kind === 'json') {
+      const before = this.json.questions.length;
+      this.json.questions = this.json.questions.filter((q) => q.id !== qid);
+      this.json.comments = this.json.comments.filter((c) => c.question_id !== qid);
+      this._saveJson();
+      return this.json.questions.length < before;
+    }
+    await this.run('DELETE FROM community_comments WHERE question_id = $1', [qid]);
+    // PostgreSQL supports RETURNING; the generic SQLite runner reports changes
+    // for DML, so keep each driver's result semantics explicit.
+    if (this.kind === 'postgres') {
+      const rows = await this.run('DELETE FROM community_questions WHERE id = $1 RETURNING id', [qid]);
+      return rows.length > 0;
+    }
+    const rows = await this.run('DELETE FROM community_questions WHERE id = $1', [qid]);
+    return Number(rows[0]?.changes || 0) > 0;
+  }
+
   async addComment({ questionId, userPhone, userName, body }) {
     const at = now();
     if (this.kind === 'json') {
@@ -346,9 +367,20 @@ class CommunityDb {
         .filter((m) => m.room === room && m.id > Number(afterId || 0))
         .slice(-lim);
     }
+    const cursor = Number(afterId) || 0;
+    if (cursor <= 0) {
+      // Start at the newest page, but display it chronologically. Subsequent
+      // polls use the returned greatest ID and stream forward from there.
+      return this.run(
+        `SELECT * FROM (
+           SELECT * FROM room_messages WHERE room = $1 ORDER BY id DESC LIMIT $2
+         ) recent ORDER BY id ASC`,
+        [room, lim]
+      );
+    }
     return this.run(
       'SELECT * FROM room_messages WHERE room = $1 AND id > $2 ORDER BY id LIMIT $3',
-      [room, Number(afterId) || 0, lim]
+      [room, cursor, lim]
     );
   }
 

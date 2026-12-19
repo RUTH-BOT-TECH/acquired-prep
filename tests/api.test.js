@@ -1342,6 +1342,36 @@ test('study rooms: premium students ask, comment and get notified', async () => 
   assert.ok(feed.body.questions.some((q) => q.id === qid && Number(q.comment_count) === 1));
 });
 
+test('study rooms: students can delete their own question and its comments only', async () => {
+  const askerPhone = '2348091115091';
+  const otherPhone = '2348091115092';
+  const asker = sessionClient();
+  const other = sessionClient();
+  await asker('POST', '/auth/signup', { name: 'Delete Owner', phone: askerPhone, password: 'Passw0rd!23' });
+  await other('POST', '/auth/signup', { name: 'Not Owner', phone: otherPhone, password: 'Passw0rd!23' });
+  const { getStore } = require('../server/store');
+  const store = await getStore();
+  for (const phone of [askerPhone, otherPhone]) {
+    const u = await store.getUser(phone);
+    u.premium_until = '2099-12-31';
+    await store.saveUser(u);
+  }
+  const posted = await asker('POST', '/community/questions', { subject: 'general', body: 'Please explain this question for my test.' });
+  assert.strictEqual(posted.status, 201);
+  const qid = posted.body.question.id;
+  const comment = await other('POST', `/community/questions/${qid}/comments`, { body: 'Here is an explanation.' });
+  assert.strictEqual(comment.status, 201);
+
+  const denied = await other('DELETE', `/community/questions/${qid}`);
+  assert.strictEqual(denied.status, 403, 'another student cannot delete it');
+  const deleted = await asker('DELETE', `/community/questions/${qid}`);
+  assert.strictEqual(deleted.status, 200);
+  const missing = await asker('GET', `/community/questions/${qid}`);
+  assert.strictEqual(missing.status, 404);
+  const listed = await asker('GET', '/community/questions?subject=general');
+  assert.ok(!listed.body.questions.some((q) => q.id === qid));
+});
+
 test('study rooms: question images must be small real pictures', async () => {
   const phone = '2348091115004';
   const student = sessionClient();

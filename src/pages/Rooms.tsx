@@ -11,6 +11,7 @@ import {
   Send,
   Sparkles,
   Users,
+  Trash2,
 } from "lucide-react";
 import { AppShell } from "@/components/layout/AppShell";
 import { useRequireAuth } from "@/lib/auth";
@@ -115,7 +116,7 @@ function QuestionCard({
             />
           ) : null}
 
-          <div className="mt-3 flex items-center gap-3">
+          <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2">
             <button
               onClick={() => setOpen((v) => !v)}
               className="flex items-center gap-1.5 text-xs font-semibold text-muted hover:text-text"
@@ -136,6 +137,22 @@ function QuestionCard({
             >
               <Flag className="h-3.5 w-3.5" /> Report
             </button>
+            {canModerate ? (
+              <button
+                onClick={() => {
+                  if (window.confirm("Delete this question? Its comments will go too.")) {
+                    void community
+                      .remove(q.id)
+                      .then(() => onHelped(q.id))
+                      .catch((e) => window.alert(apiError(e, "Could not delete the question")));
+                  }
+                }}
+                className="flex items-center gap-1.5 text-xs font-medium text-wrong/80 hover:text-wrong"
+                aria-label="Delete your question"
+              >
+                <Trash2 className="h-3.5 w-3.5" /> Delete
+              </button>
+            ) : null}
           </div>
 
           {open && (
@@ -308,7 +325,7 @@ export default function Rooms() {
     >
       <div className="mx-auto max-w-[940px]">
         {/* tabs */}
-        <div className="flex items-center gap-2">
+        <div className="-mx-1 flex items-center gap-2 overflow-x-auto px-1 pb-1">
           {(
             [
               ["questions", "Question board", MessageCircle],
@@ -319,7 +336,7 @@ export default function Rooms() {
               key={id}
               onClick={() => setTab(id)}
               className={cn(
-                "flex items-center gap-1.5 rounded-[6px] px-3.5 py-2 text-sm font-semibold transition-colors",
+                "flex shrink-0 items-center gap-1.5 rounded-[6px] px-3 py-2 text-xs font-semibold transition-colors sm:px-3.5 sm:text-sm",
                 tab === id ? "bg-brand text-white" : "bg-surface text-muted hover:text-text"
               )}
             >
@@ -424,7 +441,7 @@ export default function Rooms() {
                   <p className="text-sm text-text">
                     You can read every question and answer. <b>Premium students</b> can ask, comment and join voice rooms.
                   </p>
-                  <Button href="/premium" className="mt-3" size="sm">
+                  <Button href="#/premium" className="mt-3" size="sm">
                     Upgrade to Premium
                   </Button>
                 </div>
@@ -503,14 +520,14 @@ export default function Rooms() {
                 <p className="text-sm text-text">
                   Voice rooms are part of <b>Premium</b> — listen in, ask live, learn faster.
                 </p>
-                <Button href="/premium" className="mt-3" size="sm">
+                <Button href="#/premium" className="mt-3" size="sm">
                   Upgrade to Premium
                 </Button>
               </Card>
             ) : null}
             <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {roomList.map((r) => (
-                <Card key={r.slug} hover className="p-4">
+                <Card key={r.slug} hover className="p-3 sm:p-4">
                   <div className="flex items-center gap-2">
                     <span className="text-2xl">{r.emoji}</span>
                     <div className="min-w-0">
@@ -518,12 +535,12 @@ export default function Rooms() {
                       <p className="text-[11px] text-muted">{r.group}</p>
                     </div>
                   </div>
-                  <div className="mt-3 flex items-center justify-between">
+                  <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
                     <span className="flex items-center gap-1.5 text-xs text-muted">
                       <Users className="h-3.5 w-3.5" /> {r.live} in the room
                     </span>
                     <Button
-                      href={`/rooms/${r.slug}`}
+                      href={`#/rooms/${r.slug}`}
                       size="sm"
                       variant={isPremium ? "primary" : "ghost"}
                     >
