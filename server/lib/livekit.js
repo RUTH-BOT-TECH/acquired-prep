@@ -102,4 +102,10 @@ async function listRooms() {
   return out.rooms || [];
 }
 
-module.exports = { configured, signToken, removeParticipant, listRooms };
+/** Who is actually in this room right now — the authoritative headcount. */
+async function listParticipants(room) {
+  const out = await twirp('ListParticipants', { room });
+  return out.participants || [];
+}
+
+module.exports = { configured, signToken, removeParticipant, listRooms, listParticipants };

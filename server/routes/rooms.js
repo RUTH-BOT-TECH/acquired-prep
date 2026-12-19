@@ -64,11 +64,27 @@ router.get(
     if (livekit.configured()) {
       try {
         live = await livekit.listRooms();
-      } catch {
+      } catch (err) {
+        console.warn('[rooms] LiveKit occupancy unavailable:', err.message);
         live = []; // occupancy is a bonus, never a hard dependency
       }
     }
-    const counts = new Map(live.map((r) => [r.name, Number(r.numParticipants || 0)]));
+    // A room that exists in ListRooms is never empty. Use the reported count
+    // when present; otherwise count heads directly so the list can never say
+    // "0 in the room" while people are actually talking.
+    const counts = new Map();
+    for (const r of live) {
+      let n = Number(r.numParticipants || 0);
+      if (!n) {
+        try {
+          n = (await livekit.listParticipants(r.name)).length;
+        } catch (err) {
+          console.warn('[rooms] participant count failed for', r.name, err.message);
+          n = 0;
+        }
+      }
+      counts.set(r.name, n);
+    }
     res.json({
       ok: true,
       voiceReady: livekit.configured(),

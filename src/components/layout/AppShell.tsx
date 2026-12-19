@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { BadgeCheck, Bell, BookOpen, ClipboardList, Gauge, GraduationCap, LibraryBig, LifeBuoy, LogOut, Menu, MessageCircle, Mic, MonitorPlay, Moon, Search, Settings, Sun, Ticket, Trophy, User, X } from "lucide-react";
+import { VoiceBar } from "@/components/VoiceBar";
 import { Logo } from "@/lib/ui";
 import { useRouter } from "@/lib/router";
 import { useTheme } from "@/hooks/useTheme";
@@ -511,6 +512,7 @@ export function AppShell({
           )}
           {children}
         </main>
+        <VoiceBar />
       </div>
     </div>
   );

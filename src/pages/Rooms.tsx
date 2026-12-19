@@ -238,6 +238,30 @@ export default function Rooms() {
     if (ready) void refresh();
   }, [ready, refresh]);
 
+  // Occupancy is live data: refresh it quietly every 20s (and whenever the
+  // tab comes back to the front) so "N in the room" is never a stale lie.
+  useEffect(() => {
+    if (!ready) return;
+    const tick = () => {
+      roomsApi
+        .list()
+        .then((r) => {
+          setRoomList(r.rooms);
+          setVoiceReady(r.voiceReady);
+        })
+        .catch(() => undefined);
+    };
+    const t = window.setInterval(tick, 20000);
+    const onVis = () => {
+      if (document.visibilityState === "visible") tick();
+    };
+    document.addEventListener("visibilitychange", onVis);
+    return () => {
+      window.clearInterval(t);
+      document.removeEventListener("visibilitychange", onVis);
+    };
+  }, [ready]);
+
   useEffect(() => {
     if (!ready || !isPremium) return;
     community

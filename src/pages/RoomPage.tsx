@@ -1,130 +1,156 @@
-import { useCallback, useEffect, useRef, useState } from "react";
-import { ArrowLeft, MessageCircle, Mic, MicOff, PhoneOff, Send, ShieldAlert, Users } from "lucide-react";
-import type { Participant as LKParticipant, Room as LKRoom } from "livekit-client";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import {
+  ArrowLeft,
+  Camera,
+  MessageCircle,
+  Mic,
+  MicOff,
+  PhoneOff,
+  Send,
+  ShieldAlert,
+  Sparkles,
+  Users,
+} from "lucide-react";
 import { AppShell } from "@/components/layout/AppShell";
 import { useRequireAuth } from "@/lib/auth";
-import { rooms as roomsApi, type RoomMessage } from "@/lib/api";
-import { Button, Card, Input } from "@/lib/ui";
+import { community, rooms as roomsApi, type RoomMessage } from "@/lib/api";
+import { Button, Card, Input, useToast } from "@/lib/ui";
+import * as voice from "@/lib/voice";
 import { cn } from "@/utils/cn";
 
-type Status = "idle" | "joining" | "joined" | "error";
-
-type Person = {
-  identity: string;
-  name: string;
-  isLocal: boolean;
-  micOn: boolean;
-};
+/**
+ * /rooms/:slug — one voice room.
+ *
+ * The call itself lives in lib/voice (module scope), NOT in this component:
+ * navigating away — to upload a question, check results, anything — keeps
+ * the room talking. Only the Leave button ends the call. This page is the
+ * full view: stage, people, controls, chat, and the question uploader.
+ */
 
 function apiError(e: unknown, fallback: string): string {
   return e instanceof Error && e.message ? e.message : fallback;
 }
 
+/* --------------------------- ask a question --------------------------- */
+
+function AskPanel({ slug, onAsked }: { slug: string; onAsked: (note: string) => void }) {
+  const toast = useToast();
+  const [open, setOpen] = useState(false);
+  const [body, setBody] = useState("");
+  const [image, setImage] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState("");
+  const fileRef = useRef<HTMLInputElement>(null);
+
+  const pickImage = (file?: File) => {
+    if (!file) return;
+    if (!/^image\/(png|jpe?g|webp)$/.test(file.type)) {
+      setErr("The question image must be a PNG, JPG or WEBP");
+      return;
+    }
+    if (file.size > 3 * 1024 * 1024) {
+      setErr("That image is over 3 MB — please choose a smaller one");
+      return;
+    }
+    setErr("");
+    const reader = new FileReader();
+    reader.onload = () => setImage(String(reader.result || ""));
+    reader.readAsDataURL(file);
+  };
+
+  const submit = async () => {
+    const text = body.trim();
+    if (!text && !image) return;
+    setBusy(true);
+    setErr("");
+    try {
+      await community.ask({ subject: slug, body: text || "Please help with the attached question", image: image || undefined });
+      toast("Question posted to the board", "success");
+      onAsked(text || "a photo question");
+      setBody("");
+      setImage(null);
+      setOpen(false);
+    } catch (e) {
+      setErr(apiError(e, "Could not post your question"));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  if (!open) {
+    return (
+      <Button variant="outline" onClick={() => setOpen(true)}>
+        <Camera className="mr-1.5 h-4 w-4" /> Upload a question
+      </Button>
+    );
+  }
+
+  return (
+    <Card className="mt-4 p-4">
+      <h3 className="flex items-center gap-1.5 text-sm font-bold text-text">
+        <Sparkles className="h-4 w-4 text-electric" /> Ask the room's question
+      </h3>
+      <p className="mt-1 text-xs text-muted">
+        Snap the question and upload it here — it posts to the question board WITHOUT leaving the call.
+      </p>
+      <textarea
+        rows={2}
+        value={body}
+        onChange={(e) => setBody(e.target.value)}
+        placeholder="Type the question, or describe where you are stuck…"
+        className="mt-2.5 w-full resize-none rounded-[8px] border border-line bg-bg px-3 py-2.5 text-[15px] text-text outline-none focus:border-electric"
+      />
+      <div className="mt-2 flex flex-wrap items-center gap-2">
+        <input
+          ref={fileRef}
+          type="file"
+          accept="image/png,image/jpeg,image/webp"
+          className="hidden"
+          onChange={(e) => pickImage(e.target.files?.[0])}
+        />
+        <Button variant="outline" onClick={() => fileRef.current?.click()}>
+          <Camera className="mr-1.5 h-3.5 w-3.5" /> {image ? "Change photo" : "Add photo"}
+        </Button>
+        {image ? (
+          <img src={image} alt="question" className="h-12 w-12 rounded-[6px] border border-line object-cover" />
+        ) : null}
+        <span className="flex-1" />
+        <Button variant="ghost" onClick={() => setOpen(false)}>
+          Cancel
+        </Button>
+        <Button onClick={() => void submit()} loading={busy}>
+          Post question
+        </Button>
+      </div>
+      {err ? <p className="mt-2 text-xs font-medium text-wrong">{err}</p> : null}
+    </Card>
+  );
+}
+
+/* ------------------------------ the room ------------------------------ */
+
 export default function RoomPage({ slug }: { slug: string }) {
   const { user } = useRequireAuth();
-  const [status, setStatus] = useState<Status>("idle");
-  const [error, setError] = useState("");
-  const [paywalled, setPaywalled] = useState(false);
-  const [people, setPeople] = useState<Person[]>([]);
-  const [speaking, setSpeaking] = useState<Set<string>>(new Set());
-  const [muted, setMuted] = useState(false);
+  const toast = useToast();
+  const s = useSyncExternalStore(voice.subscribe, voice.getSnapshot);
   const [messages, setMessages] = useState<RoomMessage[]>([]);
   const [text, setText] = useState("");
-  const roomRef = useRef<LKRoom | null>(null);
-  const trackRef = useRef<typeof LKTrack | null>(null);
   const chatEndRef = useRef<HTMLDivElement>(null);
 
   const roomName = slug.replace(/-/g, " ");
+  const joined = s.status === "joined" && s.slug === slug;
 
-  const syncPeople = useCallback(() => {
-    const r = roomRef.current;
-    if (!r) return;
-    const T = trackRef.current;
-    const list: Person[] = [];
-    const describe = (p: LKParticipant, isLocal: boolean) => {
-      const pub = T ? p.getTrackPublication(T.Source.Microphone) : undefined;
-      list.push({
-        identity: p.identity,
-        name: p.name || p.identity.replace(/^u/, ""),
-        isLocal,
-        micOn: isLocal ? !muted : Boolean(pub && !pub.isMuted),
-      });
-    };
-    if (r.localParticipant) describe(r.localParticipant, true);
-    // livekit-client 2.26 renamed `Room.participants` to `Room.remoteParticipants`
-    // and dropped the old property entirely — so `r.participants.forEach` threw
-    // "Cannot read properties of undefined (reading 'forEach')" the moment the
-    // room connected (that was the study-room error on the student's screen).
-    // Accept either name so the page survives library shifts either way.
-    const others =
-      (r as unknown as { participants?: Map<string, LKParticipant> }).participants ??
-      (r as unknown as { remoteParticipants?: Map<string, LKParticipant> }).remoteParticipants ??
-      new Map<string, LKParticipant>();
-    others.forEach((p) => describe(p, false));
-    setPeople(list);
-  }, [muted]);
-
-  const join = useCallback(async () => {
-    setStatus("joining");
-    setError("");
-    setPaywalled(false);
-    try {
-      const mod = await import("livekit-client");
-      const cred = await roomsApi.token(slug);
-      const r = new mod.Room({ adaptiveStream: true, dynacast: true });
-      trackRef.current = mod.Track;
-      r.on(mod.RoomEvent.Connected, () => {
-        setStatus("joined");
-        syncPeople();
-      });
-      r.on(mod.RoomEvent.Disconnected, () => {
-        setStatus("idle");
-        setPeople([]);
-        roomRef.current = null;
-      });
-      r.on(mod.RoomEvent.ActiveSpeakersChanged, (speakers) => {
-        setSpeaking(new Set(speakers.map((p) => p.identity)));
-        syncPeople();
-      });
-      r.on(mod.RoomEvent.ParticipantConnected, syncPeople);
-      r.on(mod.RoomEvent.ParticipantDisconnected, syncPeople);
-      r.on(mod.RoomEvent.TrackSubscribed, (track) => {
-        if (track.kind === mod.Track.Kind.Audio) track.attach();
-      });
-      r.on(mod.RoomEvent.TrackUnsubscribed, (track) => track.detach());
-      roomRef.current = r;
-      await r.connect(cred.url, cred.token);
-      await r.localParticipant.setMicrophoneEnabled(true);
-      setMuted(false);
-      syncPeople();
-    } catch (e) {
-      const msg = apiError(e, "Could not join the room");
-      setPaywalled(/premium/i.test(msg));
-      setError(msg);
-      setStatus("error");
-    }
-  }, [slug, syncPeople]);
-
-  const leave = useCallback(() => {
-    roomRef.current?.disconnect();
-    roomRef.current = null;
-    setPeople([]);
-    setStatus("idle");
-  }, []);
-
-  const toggleMic = useCallback(async () => {
-    const r = roomRef.current;
-    if (!r) return;
-    const next = !muted;
-    await r.localParticipant.setMicrophoneEnabled(!next);
-    setMuted(next);
-    syncPeople();
-  }, [muted, syncPeople]);
+  // Auto-rejoin nothing: joining is explicit. If the call is already live
+  // (because you never left), the page simply shows the live room.
+  const join = useCallback(() => {
+    void voice.join(slug, roomName);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [slug, roomName]);
 
   // Chat: pull new messages every 3s while in the room.
   const lastId = messages.length ? messages[messages.length - 1].id : 0;
   useEffect(() => {
-    if (status !== "joined") return;
+    if (!joined) return;
     let alive = true;
     const tick = async () => {
       try {
@@ -145,19 +171,11 @@ export default function RoomPage({ slug }: { slug: string }) {
       alive = false;
       window.clearInterval(t);
     };
-  }, [status, slug, lastId]);
+  }, [joined, slug, lastId]);
 
   useEffect(() => {
     chatEndRef.current?.scrollIntoView({ block: "nearest" });
   }, [messages.length]);
-
-  // Leaving the page drops the call.
-  useEffect(() => {
-    return () => {
-      roomRef.current?.disconnect();
-      roomRef.current = null;
-    };
-  }, []);
 
   const send = async () => {
     const body = text.trim();
@@ -167,7 +185,7 @@ export default function RoomPage({ slug }: { slug: string }) {
       const r = await roomsApi.say(slug, body);
       setMessages((prev) => (prev.some((m) => m.id === r.message.id) ? prev : [...prev, r.message]));
     } catch (e) {
-      setError(apiError(e, "Could not send the message"));
+      toast(apiError(e, "Could not send the message"), "error");
     }
   };
 
@@ -181,15 +199,16 @@ export default function RoomPage({ slug }: { slug: string }) {
         <div>
           <Card className="p-5">
             <div className="flex items-center justify-between">
-              <a href="/rooms" className="flex items-center gap-1.5 text-sm font-semibold text-muted hover:text-text">
+              <a href="#/rooms" className="flex items-center gap-1.5 text-sm font-semibold text-muted hover:text-text">
                 <ArrowLeft className="h-4 w-4" /> All rooms
               </a>
               <span className="flex items-center gap-1.5 text-xs text-muted">
-                <Users className="h-3.5 w-3.5" /> {people.length} {people.length === 1 ? "person" : "people"} here
+                <Users className="h-3.5 w-3.5" /> {s.people.length}{" "}
+                {s.people.length === 1 ? "person" : "people"} here
               </span>
             </div>
 
-            {status !== "joined" ? (
+            {!joined ? (
               <div className="mt-6 flex flex-col items-center py-8 text-center">
                 <div className="grid h-16 w-16 place-items-center rounded-full bg-electric/10">
                   <Mic className="h-7 w-7 text-electric" />
@@ -197,37 +216,44 @@ export default function RoomPage({ slug }: { slug: string }) {
                 <h2 className="mt-4 text-lg font-bold capitalize text-text">{roomName} voice room</h2>
                 <p className="mt-1 max-w-sm text-sm text-muted">
                   Join to listen and talk. Your microphone starts on — you can mute yourself any time.
+                  The call keeps running even if you browse the app.
                 </p>
-                {error ? (
+                {s.error ? (
                   <div className="mt-4 rounded-[6px] border border-wrong/40 bg-wrong/10 px-3 py-2 text-sm text-wrong">
-                    {error}
+                    {s.error}
                   </div>
                 ) : null}
-                {paywalled ? (
-                  <Button href="/premium" className="mt-4">
+                {s.status === "joined" && s.slug && s.slug !== slug ? (
+                  <p className="mt-3 text-xs text-muted">
+                    You are live in <b>{s.roomName}</b> — joining here switches rooms.
+                  </p>
+                ) : null}
+                {s.paywalled ? (
+                  <Button href="#/premium" className="mt-4">
                     Upgrade to Premium
                   </Button>
                 ) : (
-                  <Button className="mt-4" onClick={join} loading={status === "joining"}>
-                    <Mic className="mr-1.5 h-4 w-4" /> {status === "error" ? "Try again" : "Join the room"}
+                  <Button className="mt-4" onClick={join} loading={s.status === "joining"}>
+                    <Mic className="mr-1.5 h-4 w-4" />{" "}
+                    {s.status === "error" ? "Try again" : s.status === "joined" ? "Switch to this room" : "Join the room"}
                   </Button>
                 )}
               </div>
             ) : (
               <>
                 <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
-                  {people.map((p) => (
+                  {s.people.map((p) => (
                     <div
                       key={p.identity}
                       className={cn(
                         "flex flex-col items-center rounded-[10px] border p-4 transition-colors",
-                        speaking.has(p.identity) ? "border-electric bg-electric/5" : "border-line"
+                        s.speaking.includes(p.identity) ? "border-electric bg-electric/5" : "border-line"
                       )}
                     >
                       <div
                         className={cn(
                           "grid h-12 w-12 place-items-center rounded-full text-base font-bold",
-                          speaking.has(p.identity) ? "bg-electric text-white" : "bg-bg-deep text-text"
+                          s.speaking.includes(p.identity) ? "bg-electric text-white" : "bg-bg-deep text-text"
                         )}
                       >
                         {(p.name || "?").slice(0, 1).toUpperCase()}
@@ -245,17 +271,33 @@ export default function RoomPage({ slug }: { slug: string }) {
                   ))}
                 </div>
 
-                <div className="mt-6 flex items-center justify-center gap-3">
-                  <Button variant={muted ? "outline" : "primary"} onClick={toggleMic}>
-                    {muted ? <MicOff className="mr-1.5 h-4 w-4" /> : <Mic className="mr-1.5 h-4 w-4" />}
-                    {muted ? "Unmute" : "Mute"}
+                <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+                  <Button variant={s.muted ? "outline" : "primary"} onClick={() => void voice.toggleMic()}>
+                    {s.muted ? <MicOff className="mr-1.5 h-4 w-4" /> : <Mic className="mr-1.5 h-4 w-4" />}
+                    {s.muted ? "Unmute" : "Mute"}
                   </Button>
-                  <Button variant="danger" onClick={leave}>
+                  <Button variant="danger" onClick={() => void voice.leave()}>
                     <PhoneOff className="mr-1.5 h-4 w-4" /> Leave
                   </Button>
                 </div>
               </>
             )}
+
+            <AskPanel
+              slug={slug}
+              onAsked={(note) =>
+                setMessages((prev) => [
+                  ...prev,
+                  {
+                    id: Date.now(),
+                    user_phone: user?.phone || "",
+                    user_name: user?.name || "You",
+                    body: `📎 I posted a question on the board: ${note.slice(0, 80)}`,
+                    created_at: new Date().toISOString(),
+                  } as RoomMessage,
+                ])
+              }
+            />
           </Card>
 
           <div className="mt-3 flex items-start gap-2 rounded-[8px] border border-line bg-surface-2 px-3 py-2.5 text-xs text-muted">
@@ -298,13 +340,13 @@ export default function RoomPage({ slug }: { slug: string }) {
             <Input
               value={text}
               onChange={(e) => setText(e.target.value)}
-              placeholder={status === "joined" ? "Type a message…" : "Join to chat"}
-              disabled={status !== "joined"}
+              placeholder={joined ? "Type a message…" : "Join to chat"}
+              disabled={!joined}
               onKeyDown={(e) => {
                 if (e.key === "Enter") void send();
               }}
             />
-            <Button onClick={send} disabled={status !== "joined" || !text.trim()} size="sm">
+            <Button onClick={send} disabled={!joined || !text.trim()} size="sm">
               <Send className="h-3.5 w-3.5" />
             </Button>
           </div>
