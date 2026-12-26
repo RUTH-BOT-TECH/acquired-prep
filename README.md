@@ -86,7 +86,7 @@ Everything is phone-friendly — practise anywhere, even with small data. 💪
 |---|---|---|
 | **Free** | ₦0 | Question bank access, daily practice, class notes |
 | **Premium** | ₦2,000 / year | Everything unlocked, higher daily limits, full CBT modes |
-| **Developer API** | from ₦5,000 / month | Programmatic access to the question bank for apps and schools |
+| **Developer API** | Free key instantly; paid from ₦5,000 / month | Programmatic access to the question bank for apps and schools — self-serve keys & Flutterwave checkout at [acquiredprep.com.ng/dev](https://acquiredprep.com.ng/dev) |
 
 ---
 
